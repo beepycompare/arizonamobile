@@ -5,12 +5,12 @@ import io.appmetrica.analytics.coreapi.internal.data.JsonParser;
 import io.appmetrica.analytics.modulesapi.internal.service.RemoteConfigExtensionConfiguration;
 import org.json.JSONObject;
 public final class C0735yd implements JsonParser, Converter {
-    public final RemoteConfigExtensionConfiguration f1299a;
+    public final RemoteConfigExtensionConfiguration f1302a;
     public final JsonParser b;
     public final Converter c;
 
     public C0735yd(RemoteConfigExtensionConfiguration<Object> remoteConfigExtensionConfiguration) {
-        this.f1299a = remoteConfigExtensionConfiguration;
+        this.f1302a = remoteConfigExtensionConfiguration;
         this.b = remoteConfigExtensionConfiguration.getJsonParser();
         this.c = remoteConfigExtensionConfiguration.getProtobufConverter();
     }
@@ -52,6 +52,6 @@ public final class C0735yd implements JsonParser, Converter {
     }
 
     public final RemoteConfigExtensionConfiguration<Object> a() {
-        return this.f1299a;
+        return this.f1302a;
     }
 }

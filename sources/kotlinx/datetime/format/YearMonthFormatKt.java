@@ -76,7 +76,7 @@ public final class YearMonthFormatKt {
     static final Unit ISO_YEAR_MONTH_delegate$lambda$1$lambda$0(DateTimeFormatBuilder.WithYearMonth build) {
         Intrinsics.checkNotNullParameter(build, "$this$build");
         DateTimeFormatBuilder.WithYearMonth.year$default(build, null, 1, null);
-        DateTimeFormatBuilderKt.m11603char(build, '-');
+        DateTimeFormatBuilderKt.m11615char(build, '-');
         DateTimeFormatBuilder.WithYearMonth.monthNumber$default(build, null, 1, null);
         return Unit.INSTANCE;
     }

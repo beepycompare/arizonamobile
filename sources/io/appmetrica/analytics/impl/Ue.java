@@ -3,11 +3,11 @@ package io.appmetrica.analytics.impl;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 public final class Ue implements InterfaceC0420m9, Ve {
-    public final C0160c7 f796a;
+    public final C0160c7 f799a;
     public final AtomicLong b;
 
     public Ue(C0160c7 c0160c7) {
-        this.f796a = c0160c7;
+        this.f799a = c0160c7;
         this.b = new AtomicLong(c0160c7.a());
         c0160c7.a(this);
     }
@@ -24,7 +24,7 @@ public final class Ue implements InterfaceC0420m9, Ve {
 
     @Override
     public final void a() {
-        this.b.set(this.f796a.a());
+        this.b.set(this.f799a.a());
     }
 
     public final long b() {

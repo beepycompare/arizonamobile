@@ -10,20 +10,20 @@ import io.appmetrica.analytics.coreapi.internal.permission.PermissionResolutionS
 import io.appmetrica.analytics.coreutils.internal.system.SystemServiceUtils;
 import io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractor;
 public class u implements LastKnownLocationExtractor {
-    public final Context f1348a;
+    public final Context f1351a;
     public final PermissionResolutionStrategy b;
     public final LocationListener c;
     public final String d;
 
     public u(Context context, PermissionResolutionStrategy permissionResolutionStrategy, LocationListener locationListener, String str) {
-        this.f1348a = context;
+        this.f1351a = context;
         this.b = permissionResolutionStrategy;
         this.c = locationListener;
         this.d = str;
     }
 
     public final Context a() {
-        return this.f1348a;
+        return this.f1351a;
     }
 
     public final LocationListener b() {
@@ -41,7 +41,7 @@ public class u implements LastKnownLocationExtractor {
     @Override
     public final void updateLastKnownLocation() {
         Location location;
-        if (!this.b.hasNecessaryPermissions(this.f1348a) || (location = (Location) SystemServiceUtils.accessSystemServiceByNameSafely(this.f1348a, FirebaseAnalytics.Param.LOCATION, "getting last known location for provider " + this.d, "location manager", new FunctionWithThrowable() {
+        if (!this.b.hasNecessaryPermissions(this.f1351a) || (location = (Location) SystemServiceUtils.accessSystemServiceByNameSafely(this.f1351a, FirebaseAnalytics.Param.LOCATION, "getting last known location for provider " + this.d, "location manager", new FunctionWithThrowable() {
             @Override
             public final Object apply(Object obj) {
                 return u.a(u.this, (LocationManager) obj);

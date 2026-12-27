@@ -14,7 +14,7 @@ import kotlin.text.Typography;
 @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010$\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\u0005H\u0007R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lkotlinx/metadata/internal/metadata/jvm/deserialization/ClassMapperLite;", "", "<init>", "()V", "kotlin", "", "map", "", "mapClass", "classId", "metadata.jvm"}, k = 1, mv = {2, 0, 0}, xi = 50)
 public final class ClassMapperLite {
     public static final ClassMapperLite INSTANCE = new ClassMapperLite();
-    private static final String f1436kotlin = CollectionsKt.joinToString$default(CollectionsKt.listOf((Object[]) new Character[]{'k', 'o', 't', 'l', 'i', 'n'}), "", null, null, 0, null, null, 62, null);
+    private static final String f1439kotlin = CollectionsKt.joinToString$default(CollectionsKt.listOf((Object[]) new Character[]{'k', 'o', 't', 'l', 'i', 'n'}), "", null, null, 0, null, null, 62, null);
     private static final Map<String, String> map;
 
     private ClassMapperLite() {
@@ -38,7 +38,7 @@ public final class ClassMapperLite {
             while (true) {
                 StringBuilder sb = new StringBuilder();
                 c = c5;
-                String str = f1436kotlin;
+                String str = f1439kotlin;
                 c2 = c6;
                 c3 = c7;
                 c4 = c8;
@@ -59,7 +59,7 @@ public final class ClassMapperLite {
             c3 = 5;
             c4 = '\b';
         }
-        linkedHashMap.put(f1436kotlin + "/Unit", ExifInterface.GPS_MEASUREMENT_INTERRUPTED);
+        linkedHashMap.put(f1439kotlin + "/Unit", ExifInterface.GPS_MEASUREMENT_INTERRUPTED);
         map$lambda$0$add(linkedHashMap, "Any", "java/lang/Object");
         map$lambda$0$add(linkedHashMap, "Nothing", "java/lang/Void");
         map$lambda$0$add(linkedHashMap, "Annotation", "java/lang/annotation/Annotation");
@@ -91,7 +91,7 @@ public final class ClassMapperLite {
         map$lambda$0$add(linkedHashMap, "collections/MutableMap.MutableEntry", "java/util/Map$Entry");
         for (int i3 = 0; i3 < 23; i3++) {
             StringBuilder sb2 = new StringBuilder();
-            String str4 = f1436kotlin;
+            String str4 = f1439kotlin;
             map$lambda$0$add(linkedHashMap, "Function" + i3, sb2.append(str4).append("/jvm/functions/Function").append(i3).toString());
             map$lambda$0$add(linkedHashMap, "reflect/KFunction" + i3, str4 + "/reflect/KFunction");
         }
@@ -106,13 +106,13 @@ public final class ClassMapperLite {
         strArr3[7] = "String";
         strArr3[c4] = "Enum";
         for (String str5 : CollectionsKt.listOf((Object[]) strArr3)) {
-            map$lambda$0$add(linkedHashMap, str5 + ".Companion", f1436kotlin + "/jvm/internal/" + str5 + "CompanionObject");
+            map$lambda$0$add(linkedHashMap, str5 + ".Companion", f1439kotlin + "/jvm/internal/" + str5 + "CompanionObject");
         }
         map = linkedHashMap;
     }
 
     private static final void map$lambda$0$add(Map<String, String> map2, String str, String str2) {
-        map2.put(f1436kotlin + '/' + str, "L" + str2 + ';');
+        map2.put(f1439kotlin + '/' + str, "L" + str2 + ';');
     }
 
     @JvmStatic

@@ -10,9 +10,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
+import kotlinx.metadata.internal.metadata.builtins.BuiltInsProtoBuf;
 import ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskAdapter;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$initRetrofit$1", f = "EmploymentTaskScreen.kt", i = {}, l = {157, 158}, m = "invokeSuspend", n = {}, nl = {158, 161}, s = {}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$initRetrofit$1", f = "EmploymentTaskScreen.kt", i = {}, l = {151, BuiltInsProtoBuf.PROPERTY_GETTER_ANNOTATION_FIELD_NUMBER}, m = "invokeSuspend", n = {}, nl = {BuiltInsProtoBuf.PROPERTY_GETTER_ANNOTATION_FIELD_NUMBER, 155}, s = {}, v = 2)
 final class EmploymentTaskScreen$initRetrofit$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     Object L$0;
     int label;

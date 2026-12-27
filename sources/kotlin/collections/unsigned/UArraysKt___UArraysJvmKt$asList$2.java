@@ -18,20 +18,20 @@ public final class UArraysKt___UArraysJvmKt$asList$2 extends AbstractList<ULong>
     @Override
     public final boolean contains(Object obj) {
         if (obj instanceof ULong) {
-            return m10496containsVKZWuLQ(((ULong) obj).m10207unboximpl());
+            return m10508containsVKZWuLQ(((ULong) obj).m10219unboximpl());
         }
         return false;
     }
 
     @Override
     public Object get(int i) {
-        return ULong.m10149boximpl(m10497getsVKNKU(i));
+        return ULong.m10161boximpl(m10509getsVKNKU(i));
     }
 
     @Override
     public final int indexOf(Object obj) {
         if (obj instanceof ULong) {
-            return m10498indexOfVKZWuLQ(((ULong) obj).m10207unboximpl());
+            return m10510indexOfVKZWuLQ(((ULong) obj).m10219unboximpl());
         }
         return -1;
     }
@@ -39,34 +39,34 @@ public final class UArraysKt___UArraysJvmKt$asList$2 extends AbstractList<ULong>
     @Override
     public final int lastIndexOf(Object obj) {
         if (obj instanceof ULong) {
-            return m10499lastIndexOfVKZWuLQ(((ULong) obj).m10207unboximpl());
+            return m10511lastIndexOfVKZWuLQ(((ULong) obj).m10219unboximpl());
         }
         return -1;
     }
 
     @Override
     public int getSize() {
-        return ULongArray.m10216getSizeimpl(this.$this_asList);
+        return ULongArray.m10228getSizeimpl(this.$this_asList);
     }
 
     @Override
     public boolean isEmpty() {
-        return ULongArray.m10218isEmptyimpl(this.$this_asList);
+        return ULongArray.m10230isEmptyimpl(this.$this_asList);
     }
 
-    public boolean m10496containsVKZWuLQ(long j) {
-        return ULongArray.m10211containsVKZWuLQ(this.$this_asList, j);
+    public boolean m10508containsVKZWuLQ(long j) {
+        return ULongArray.m10223containsVKZWuLQ(this.$this_asList, j);
     }
 
-    public long m10497getsVKNKU(int i) {
-        return ULongArray.m10215getsVKNKU(this.$this_asList, i);
+    public long m10509getsVKNKU(int i) {
+        return ULongArray.m10227getsVKNKU(this.$this_asList, i);
     }
 
-    public int m10498indexOfVKZWuLQ(long j) {
+    public int m10510indexOfVKZWuLQ(long j) {
         return ArraysKt.indexOf(this.$this_asList, j);
     }
 
-    public int m10499lastIndexOfVKZWuLQ(long j) {
+    public int m10511lastIndexOfVKZWuLQ(long j) {
         return ArraysKt.lastIndexOf(this.$this_asList, j);
     }
 }

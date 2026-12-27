@@ -8,10 +8,10 @@ final class ClassValueCtorCache extends CtorCache {
     public static final ClassValueCtorCache INSTANCE = new ClassValueCtorCache();
     private static final ClassValueCtorCache$cache$1 cache = new ClassValue<Function1<? super Throwable, ? extends Throwable>>() {
         public Object computeValue(Class cls) {
-            return m11558computeValue((Class<?>) cls);
+            return m11570computeValue((Class<?>) cls);
         }
 
-        protected Function1<Throwable, Throwable> m11558computeValue(Class<?> cls) {
+        protected Function1<Throwable, Throwable> m11570computeValue(Class<?> cls) {
             Intrinsics.checkNotNull(cls, "null cannot be cast to non-null type java.lang.Class<out kotlin.Throwable>");
             return ExceptionsConstructorKt.access$createConstructor(cls);
         }

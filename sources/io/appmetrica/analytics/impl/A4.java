@@ -1,6 +1,6 @@
 package io.appmetrica.analytics.impl;
 public final class A4 {
-    public boolean f454a = B4.f471a;
+    public boolean f457a = B4.f474a;
     public boolean b = B4.b;
     public boolean c = B4.c;
     public boolean d = B4.d;

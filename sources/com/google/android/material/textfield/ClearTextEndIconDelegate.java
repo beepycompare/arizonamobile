@@ -25,7 +25,7 @@ class ClearTextEndIconDelegate extends EndIconDelegate {
     private final View.OnFocusChangeListener onFocusChangeListener;
     private final View.OnClickListener onIconClickListener;
 
-    void m9682xfc81bd94(View view) {
+    void m9691xfc81bd94(View view) {
         EditText editText = this.editText;
         if (editText == null) {
             return;
@@ -40,7 +40,7 @@ class ClearTextEndIconDelegate extends EndIconDelegate {
         refreshIconState();
     }
 
-    void m9683x7ae2c173(View view, boolean z) {
+    void m9692x7ae2c173(View view, boolean z) {
         animateIcon(shouldBeVisible());
     }
 
@@ -49,13 +49,13 @@ class ClearTextEndIconDelegate extends EndIconDelegate {
         this.onIconClickListener = new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                ClearTextEndIconDelegate.this.m9682xfc81bd94(view);
+                ClearTextEndIconDelegate.this.m9691xfc81bd94(view);
             }
         };
         this.onFocusChangeListener = new View.OnFocusChangeListener() {
             @Override
             public final void onFocusChange(View view, boolean z) {
-                ClearTextEndIconDelegate.this.m9683x7ae2c173(view, z);
+                ClearTextEndIconDelegate.this.m9692x7ae2c173(view, z);
             }
         };
         this.animationFadeDuration = MotionUtils.resolveThemeDuration(endCompoundLayout.getContext(), R.attr.motionDurationShort3, 100);
@@ -76,13 +76,13 @@ class ClearTextEndIconDelegate extends EndIconDelegate {
             editText.post(new Runnable() {
                 @Override
                 public final void run() {
-                    ClearTextEndIconDelegate.this.m9684x26d8c5f4();
+                    ClearTextEndIconDelegate.this.m9693x26d8c5f4();
                 }
             });
         }
     }
 
-    void m9684x26d8c5f4() {
+    void m9693x26d8c5f4() {
         animateIcon(true);
     }
 
@@ -180,13 +180,13 @@ class ClearTextEndIconDelegate extends EndIconDelegate {
         ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                ClearTextEndIconDelegate.this.m9680xa5c23ba8(valueAnimator);
+                ClearTextEndIconDelegate.this.m9689xa5c23ba8(valueAnimator);
             }
         });
         return ofFloat;
     }
 
-    void m9680xa5c23ba8(ValueAnimator valueAnimator) {
+    void m9689xa5c23ba8(ValueAnimator valueAnimator) {
         this.endIconView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
@@ -197,13 +197,13 @@ class ClearTextEndIconDelegate extends EndIconDelegate {
         ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                ClearTextEndIconDelegate.this.m9681x3819711b(valueAnimator);
+                ClearTextEndIconDelegate.this.m9690x3819711b(valueAnimator);
             }
         });
         return ofFloat;
     }
 
-    void m9681x3819711b(ValueAnimator valueAnimator) {
+    void m9690x3819711b(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.endIconView.setScaleX(floatValue);
         this.endIconView.setScaleY(floatValue);

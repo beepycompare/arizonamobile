@@ -34,12 +34,12 @@ public class DefaultScheduler implements Scheduler {
         this.executor.execute(new Runnable() {
             @Override
             public final void run() {
-                DefaultScheduler.this.m9547x41d0caed(transportContext, transportScheduleCallback, eventInternal);
+                DefaultScheduler.this.m9556x41d0caed(transportContext, transportScheduleCallback, eventInternal);
             }
         });
     }
 
-    void m9547x41d0caed(final TransportContext transportContext, TransportScheduleCallback transportScheduleCallback, EventInternal eventInternal) {
+    void m9556x41d0caed(final TransportContext transportContext, TransportScheduleCallback transportScheduleCallback, EventInternal eventInternal) {
         try {
             TransportBackend transportBackend = this.backendRegistry.get(transportContext.getBackendName());
             if (transportBackend == null) {
@@ -52,7 +52,7 @@ public class DefaultScheduler implements Scheduler {
             this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
                 @Override
                 public final Object execute() {
-                    return DefaultScheduler.this.m9546x8f06a4e(transportContext, decorate);
+                    return DefaultScheduler.this.m9555x8f06a4e(transportContext, decorate);
                 }
             });
             transportScheduleCallback.onSchedule(null);
@@ -62,7 +62,7 @@ public class DefaultScheduler implements Scheduler {
         }
     }
 
-    Object m9546x8f06a4e(TransportContext transportContext, EventInternal eventInternal) {
+    Object m9555x8f06a4e(TransportContext transportContext, EventInternal eventInternal) {
         this.eventStore.persist(transportContext, eventInternal);
         this.workScheduler.schedule(transportContext, 1);
         return null;

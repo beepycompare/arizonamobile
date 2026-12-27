@@ -46,23 +46,23 @@ public final class SimpleActor<T> {
         function1.invoke(th);
         simpleActor.messageQueue.close(th);
         while (true) {
-            Object m11528getOrNullimpl = ChannelResult.m11528getOrNullimpl(simpleActor.messageQueue.mo11517tryReceivePtdJZtk());
-            if (m11528getOrNullimpl == null) {
+            Object m11540getOrNullimpl = ChannelResult.m11540getOrNullimpl(simpleActor.messageQueue.mo11529tryReceivePtdJZtk());
+            if (m11540getOrNullimpl == null) {
                 return Unit.INSTANCE;
             }
-            function2.invoke(m11528getOrNullimpl, th);
+            function2.invoke(m11540getOrNullimpl, th);
         }
     }
 
     public final void offer(T t) {
         Object obj = this.messageQueue.mo9057trySendJP2dKIU(t);
         if (obj instanceof ChannelResult.Closed) {
-            Throwable m11527exceptionOrNullimpl = ChannelResult.m11527exceptionOrNullimpl(obj);
-            if (m11527exceptionOrNullimpl != null) {
-                throw m11527exceptionOrNullimpl;
+            Throwable m11539exceptionOrNullimpl = ChannelResult.m11539exceptionOrNullimpl(obj);
+            if (m11539exceptionOrNullimpl != null) {
+                throw m11539exceptionOrNullimpl;
             }
             throw new ClosedSendChannelException("Channel was closed normally");
-        } else if (!ChannelResult.m11533isSuccessimpl(obj)) {
+        } else if (!ChannelResult.m11545isSuccessimpl(obj)) {
             throw new IllegalStateException("Check failed.".toString());
         } else {
             if (this.remainingMessages.getAndIncrement() == 0) {

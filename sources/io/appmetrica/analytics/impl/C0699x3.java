@@ -5,20 +5,20 @@ import java.util.List;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 public final class C0699x3 implements Hg {
-    public final Hg f1278a;
+    public final Hg f1281a;
     public final InterfaceC0712xg b;
     public boolean c;
     public final ArrayList d = new ArrayList();
     public final Object e = new Object();
 
     public C0699x3(Hg hg, InterfaceC0712xg interfaceC0712xg) {
-        this.f1278a = hg;
+        this.f1281a = hg;
         this.b = interfaceC0712xg;
     }
 
     @Override
     public final String a() {
-        return this.f1278a.a();
+        return this.f1281a.a();
     }
 
     public final void b() {
@@ -32,7 +32,7 @@ public final class C0699x3 implements Hg {
             }
             Unit unit = Unit.INSTANCE;
             try {
-                this.f1278a.a(new Dg() {
+                this.f1281a.a(new Dg() {
                     @Override
                     public final void a(Lg lg) {
                         C0699x3.a(C0699x3.this, lg);

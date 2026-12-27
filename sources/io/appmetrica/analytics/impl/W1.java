@@ -10,7 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import kotlin.jvm.internal.Intrinsics;
 public final class W1 {
-    public final Sa f821a = new Sa();
+    public final Sa f824a = new Sa();
     public final LinkedHashMap b = new LinkedHashMap();
     public final LinkedHashMap c = new LinkedHashMap();
 
@@ -33,7 +33,7 @@ public final class W1 {
         if (intent != null) {
             String action = intent.getAction();
             if (!TextUtils.isEmpty(action)) {
-                this.f821a.a(action, Integer.valueOf(a(intent)));
+                this.f824a.a(action, Integer.valueOf(a(intent)));
             }
             for (Map.Entry entry : this.b.entrySet()) {
                 V1 v1 = (V1) entry.getKey();
@@ -48,12 +48,12 @@ public final class W1 {
         if (intent != null) {
             String action = intent.getAction();
             if (!TextUtils.isEmpty(action)) {
-                Sa sa = this.f821a;
+                Sa sa = this.f824a;
                 Integer valueOf = Integer.valueOf(a(intent));
-                Collection collection = (Collection) sa.f767a.get(action);
+                Collection collection = (Collection) sa.f770a.get(action);
                 if (collection != null && collection.remove(valueOf)) {
                     if (collection.isEmpty() && sa.b) {
-                        sa.f767a.remove(action);
+                        sa.f770a.remove(action);
                     }
                     new ArrayList(collection);
                 }
@@ -71,7 +71,7 @@ public final class W1 {
         if (intent != null) {
             String action = intent.getAction();
             if (!TextUtils.isEmpty(action)) {
-                this.f821a.a(action, Integer.valueOf(a(intent)));
+                this.f824a.a(action, Integer.valueOf(a(intent)));
             }
             for (Map.Entry entry : this.b.entrySet()) {
                 V1 v1 = (V1) entry.getKey();
@@ -94,7 +94,7 @@ public final class W1 {
     public static final boolean a(W1 w1, Intent intent) {
         w1.getClass();
         if (Intrinsics.areEqual("io.appmetrica.analytics.IAppMetricaService", intent.getAction())) {
-            Collection collection = (Collection) w1.f821a.f767a.get("io.appmetrica.analytics.IAppMetricaService");
+            Collection collection = (Collection) w1.f824a.f770a.get("io.appmetrica.analytics.IAppMetricaService");
             return collection == null || collection.size() == 0;
         }
         return false;
@@ -140,6 +140,6 @@ public final class W1 {
     public static final boolean b(W1 w1, Intent intent) {
         Collection collection;
         w1.getClass();
-        return Intrinsics.areEqual("io.appmetrica.analytics.IAppMetricaService", intent.getAction()) && (collection = (Collection) w1.f821a.f767a.get("io.appmetrica.analytics.IAppMetricaService")) != null && collection.size() == 1;
+        return Intrinsics.areEqual("io.appmetrica.analytics.IAppMetricaService", intent.getAction()) && (collection = (Collection) w1.f824a.f770a.get("io.appmetrica.analytics.IAppMetricaService")) != null && collection.size() == 1;
     }
 }

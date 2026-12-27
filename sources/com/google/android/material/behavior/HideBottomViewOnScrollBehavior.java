@@ -99,7 +99,7 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
         AccessibilityManager.TouchExplorationStateChangeListener touchExplorationStateChangeListener = new AccessibilityManager.TouchExplorationStateChangeListener() {
             @Override
             public final void onTouchExplorationStateChanged(boolean z) {
-                HideBottomViewOnScrollBehavior.this.m9573x79d795e8(v, z);
+                HideBottomViewOnScrollBehavior.this.m9582x79d795e8(v, z);
             }
         };
         this.touchExplorationListener = touchExplorationStateChangeListener;
@@ -120,7 +120,7 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
         });
     }
 
-    void m9573x79d795e8(View view, boolean z) {
+    void m9582x79d795e8(View view, boolean z) {
         if (z && isScrolledDown()) {
             slideUp(view);
         }

@@ -12,9 +12,8 @@ import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-import kotlinx.metadata.internal.metadata.builtins.BuiltInsProtoBuf;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult;", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$execute$2", f = "ArchivePackageUpdater.kt", i = {0}, l = {147}, m = "invokeSuspend", n = {"$this$supervisorScope"}, nl = {BuiltInsProtoBuf.PROPERTY_SETTER_ANNOTATION_FIELD_NUMBER}, s = {"L$0"}, v = 2)
+@DebugMetadata(c = "com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$execute$2", f = "ArchivePackageUpdater.kt", i = {0}, l = {148}, m = "invokeSuspend", n = {"$this$supervisorScope"}, nl = {154}, s = {"L$0"}, v = 2)
 final class ArchivePackageUpdater$execute$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super ArchiveUpdaterResult>, Object> {
     final ArchiveUpdaterListener $listener;
     final ArchiveUpdatePlan $plan;

@@ -9,7 +9,7 @@ import kotlin.text.StringsKt;
 @Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\b\n\u0002\u0010\u000e\n\u0002\b\u0002\u001a\u0013\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u0002H\u0000¢\u0006\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"toBackendColorOrNull", "", "", "(Ljava/lang/String;)Ljava/lang/Integer;", "battle-pass-view"}, k = 2, mv = {2, 4, 0}, xi = 48)
 public final class RewardItemAdapterKt {
     public static final Integer toBackendColorOrNull(String str) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         Intrinsics.checkNotNullParameter(str, "<this>");
         try {
             Result.Companion companion = Result.Companion;
@@ -21,11 +21,11 @@ public final class RewardItemAdapterKt {
                 Intrinsics.checkNotNullExpressionValue(substring2, "substring(...)");
                 obj = "#" + substring + substring2;
             }
-            m9975constructorimpl = Result.m9975constructorimpl(Integer.valueOf(Color.parseColor(obj)));
+            m9987constructorimpl = Result.m9987constructorimpl(Integer.valueOf(Color.parseColor(obj)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+        return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
     }
 }

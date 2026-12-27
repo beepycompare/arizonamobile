@@ -63,7 +63,7 @@ public final class EstateAdapter extends RecyclerView.Adapter<EstateItemViewHold
     */
     public void onBindViewHolder(com.arizonagames.feature.arizona.family.adapters.EstateItemViewHolder r19, int r20) {
         /*
-            Method dump skipped, instructions count: 820
+            Method dump skipped, instructions count: 788
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.arizonagames.feature.arizona.family.adapters.EstateAdapter.onBindViewHolder(com.arizonagames.feature.arizona.family.adapters.EstateItemViewHolder, int):void");

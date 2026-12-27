@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class L8 extends MessageNano {
     public static volatile L8[] c;
-    public G8 f647a;
+    public G8 f650a;
     public I8 b;
 
     public L8() {
@@ -28,7 +28,7 @@ public final class L8 extends MessageNano {
     }
 
     public final L8 a() {
-        this.f647a = null;
+        this.f650a = null;
         this.b = null;
         this.cachedSize = -1;
         return this;
@@ -37,7 +37,7 @@ public final class L8 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        G8 g8 = this.f647a;
+        G8 g8 = this.f650a;
         if (g8 != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, g8);
         }
@@ -47,7 +47,7 @@ public final class L8 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        G8 g8 = this.f647a;
+        G8 g8 = this.f650a;
         if (g8 != null) {
             codedOutputByteBufferNano.writeMessage(1, g8);
         }
@@ -65,10 +65,10 @@ public final class L8 extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                if (this.f647a == null) {
-                    this.f647a = new G8();
+                if (this.f650a == null) {
+                    this.f650a = new G8();
                 }
-                codedInputByteBufferNano.readMessage(this.f647a);
+                codedInputByteBufferNano.readMessage(this.f650a);
             } else if (readTag != 18) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

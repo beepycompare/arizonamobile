@@ -5,7 +5,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
@@ -13,17 +12,17 @@ public final class EventPriseItemEventBinding implements ViewBinding {
     public final FrameLayout bg;
     public final ImageView imagePrise;
     public final View rarity;
-    private final LinearLayout rootView;
+    private final FrameLayout rootView;
 
-    private EventPriseItemEventBinding(LinearLayout linearLayout, FrameLayout frameLayout, ImageView imageView, View view) {
-        this.rootView = linearLayout;
-        this.bg = frameLayout;
+    private EventPriseItemEventBinding(FrameLayout frameLayout, FrameLayout frameLayout2, ImageView imageView, View view) {
+        this.rootView = frameLayout;
+        this.bg = frameLayout2;
         this.imagePrise = imageView;
         this.rarity = view;
     }
 
     @Override
-    public LinearLayout getRoot() {
+    public FrameLayout getRoot() {
         return this.rootView;
     }
 
@@ -47,7 +46,7 @@ public final class EventPriseItemEventBinding implements ViewBinding {
             i = R.id.imagePrise;
             ImageView imageView = (ImageView) ViewBindings.findChildViewById(view, i);
             if (imageView != null && (findChildViewById = ViewBindings.findChildViewById(view, (i = R.id.rarity))) != null) {
-                return new EventPriseItemEventBinding((LinearLayout) view, frameLayout, imageView, findChildViewById);
+                return new EventPriseItemEventBinding((FrameLayout) view, frameLayout, imageView, findChildViewById);
             }
         }
         throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));

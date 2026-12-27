@@ -5,7 +5,7 @@ import android.content.Intent;
 import io.appmetrica.analytics.coreapi.internal.backport.FunctionWithThrowable;
 import io.appmetrica.analytics.coreutils.internal.system.SystemServiceUtils;
 public final class Hn {
-    public final B0 f587a;
+    public final B0 f590a;
     public final lp b;
     public final C0462o c;
     public final Bl d;
@@ -13,7 +13,7 @@ public final class Hn {
     public final C0758za f;
 
     public Hn(B0 b0, lp lpVar, C0462o c0462o, Bl bl, U5 u5, C0758za c0758za) {
-        this.f587a = b0;
+        this.f590a = b0;
         this.b = lpVar;
         this.c = c0462o;
         this.d = bl;

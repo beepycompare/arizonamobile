@@ -162,14 +162,14 @@ public final class CrossfadePainter extends Painter {
             timeMark = this.timeSource.markNow();
             this.startTime = timeMark;
         }
-        float m11363getInWholeMillisecondsimpl = ((float) Duration.m11363getInWholeMillisecondsimpl(timeMark.mo11340elapsedNowUwyO8pc())) / ((float) Duration.m11363getInWholeMillisecondsimpl(this.duration));
-        float coerceIn = RangesKt.coerceIn(m11363getInWholeMillisecondsimpl, 0.0f, 1.0f);
+        float m11375getInWholeMillisecondsimpl = ((float) Duration.m11375getInWholeMillisecondsimpl(timeMark.mo11352elapsedNowUwyO8pc())) / ((float) Duration.m11375getInWholeMillisecondsimpl(this.duration));
+        float coerceIn = RangesKt.coerceIn(m11375getInWholeMillisecondsimpl, 0.0f, 1.0f);
         float f = this.maxAlpha;
         float f2 = coerceIn * f;
         if (this.fadeStart) {
             f -= f2;
         }
-        this.isDone = m11363getInWholeMillisecondsimpl >= 1.0f;
+        this.isDone = m11375getInWholeMillisecondsimpl >= 1.0f;
         drawPainter(drawScope, this.start, f);
         drawPainter(drawScope, this.end, f2);
         if (this.isDone) {

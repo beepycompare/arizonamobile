@@ -118,7 +118,7 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
                 this.components.put(component, new Lazy(new Provider() {
                     @Override
                     public final Object get() {
-                        return ComponentRuntime.this.m9738xc080f8d8(component);
+                        return ComponentRuntime.this.m9747xc080f8d8(component);
                     }
                 }));
             }
@@ -132,7 +132,7 @@ public class ComponentRuntime implements ComponentContainer, ComponentLoader {
         maybeInitializeEagerComponents();
     }
 
-    Object m9738xc080f8d8(Component component) {
+    Object m9747xc080f8d8(Component component) {
         return component.getFactory().create(new RestrictedComponentContainer(component, this));
     }
 

@@ -16,7 +16,7 @@ import kotlin.jvm.internal.Intrinsics;
 @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0004\b\u0000\u0018\u0000 \u000e2\u00020\u0001:\u0003\f\r\u000eB\u0011\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Lcom/miami/game/core/settings/mods/ModsManifestStore;", "", "io", "Lcom/miami/game/core/settings/mods/ModsManifestStore$Operations;", "<init>", "(Lcom/miami/game/core/settings/mods/ModsManifestStore$Operations;)V", "publish", "", "root", "Ljava/io/File;", "bytes", "", "Operations", "SystemOperations", "Companion", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class ModsManifestStore {
     public static final Companion Companion = new Companion(null);
-    private final Operations f208io;
+    private final Operations f211io;
 
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\b`\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\u0010\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0003H&J\u0010\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u0005H&J\u0018\u0010\u000b\u001a\u00020\u00072\u0006\u0010\f\u001a\u00020\u00052\u0006\u0010\r\u001a\u00020\u0005H&¨\u0006\u000eÀ\u0006\u0003"}, d2 = {"Lcom/miami/game/core/settings/mods/ModsManifestStore$Operations;", "", TtmlNode.TEXT_EMPHASIS_MARK_OPEN, "Ljava/io/FileOutputStream;", UtilsKt.SCHEME_FILE, "Ljava/io/File;", "sync", "", "stream", "syncDirectory", "directory", "replace", "source", FirebaseAnalytics.Param.DESTINATION, "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public interface Operations {
@@ -35,7 +35,7 @@ public final class ModsManifestStore {
 
     public ModsManifestStore(Operations io2) {
         Intrinsics.checkNotNullParameter(io2, "io");
-        this.f208io = io2;
+        this.f211io = io2;
     }
 
     public ModsManifestStore(SystemOperations systemOperations, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -48,17 +48,17 @@ public final class ModsManifestStore {
         File file = new File(root, "manifest.json");
         File createTempFile = File.createTempFile("manifest-", ".tmp", root);
         try {
-            Operations operations = this.f208io;
+            Operations operations = this.f211io;
             Intrinsics.checkNotNull(createTempFile);
             FileOutputStream open = operations.open(createTempFile);
             FileOutputStream fileOutputStream = open;
             fileOutputStream.write(bytes);
-            this.f208io.sync(fileOutputStream);
+            this.f211io.sync(fileOutputStream);
             Unit unit = Unit.INSTANCE;
             CloseableKt.closeFinally(open, null);
-            this.f208io.syncDirectory(new File(root, "objects"));
-            this.f208io.replace(createTempFile, file);
-            this.f208io.syncDirectory(root);
+            this.f211io.syncDirectory(new File(root, "objects"));
+            this.f211io.replace(createTempFile, file);
+            this.f211io.syncDirectory(root);
         } finally {
             createTempFile.delete();
         }

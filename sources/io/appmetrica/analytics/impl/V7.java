@@ -7,7 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 public final class V7 implements InterfaceC0321id {
-    public Location f809a;
+    public Location f812a;
     public Boolean b;
     public Boolean c;
     public Boolean e;
@@ -25,7 +25,7 @@ public final class V7 implements InterfaceC0321id {
         if (appMetricaConfig.locationTracking == null && Oo.a(bool)) {
             builder.withLocationTracking(bool.booleanValue());
         }
-        Location location = this.f809a;
+        Location location = this.f812a;
         if (appMetricaConfig.location == null && Oo.a(location)) {
             builder.withLocation(location);
         }
@@ -61,7 +61,7 @@ public final class V7 implements InterfaceC0321id {
         AppMetricaConfig.Builder a2 = a(appMetricaConfig);
         a(a2, appMetricaConfig);
         this.k = true;
-        this.f809a = null;
+        this.f812a = null;
         this.b = null;
         this.c = null;
         this.d = Boolean.FALSE;
@@ -78,7 +78,7 @@ public final class V7 implements InterfaceC0321id {
     }
 
     public final Location k() {
-        return this.f809a;
+        return this.f812a;
     }
 
     public final Boolean l() {
@@ -144,7 +144,7 @@ public final class V7 implements InterfaceC0321id {
 
     @Override
     public final void a(Location location) {
-        this.f809a = location;
+        this.f812a = location;
     }
 
     @Override

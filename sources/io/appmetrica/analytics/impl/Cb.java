@@ -14,18 +14,18 @@ import java.util.Map;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.collections.MapsKt;
 public final class Cb implements InternalClientModuleFacade {
-    public final C0502pd f498a = new C0502pd();
+    public final C0502pd f501a = new C0502pd();
 
     @Override
     public final void reportAdRevenue(ModuleAdRevenue moduleAdRevenue) {
         AdType adType;
         Map<String, String> linkedHashMap;
-        C0502pd c0502pd = this.f498a;
+        C0502pd c0502pd = this.f501a;
         c0502pd.getClass();
         AdRevenue.Builder newBuilder = AdRevenue.newBuilder(moduleAdRevenue.getAdRevenue(), moduleAdRevenue.getCurrency());
         ModuleAdType adType2 = moduleAdRevenue.getAdType();
         ModuleAdType.values();
-        switch (adType2 == null ? -1 : AbstractC0476od.f1134a[adType2.ordinal()]) {
+        switch (adType2 == null ? -1 : AbstractC0476od.f1137a[adType2.ordinal()]) {
             case -1:
                 adType = null;
                 break;
@@ -59,7 +59,7 @@ public final class Cb implements InternalClientModuleFacade {
         if (payload == null || (linkedHashMap = MapsKt.toMutableMap(payload)) == null) {
             linkedHashMap = new LinkedHashMap<>();
         }
-        c0502pd.f1150a.getClass();
+        c0502pd.f1153a.getClass();
         linkedHashMap.put(AdRevenueConstants.LAYER_KEY, "native");
         ModulesFacade.reportAdRevenue(withPrecision.withPayload(linkedHashMap).build(), Boolean.valueOf(moduleAdRevenue.getAutoCollected()));
     }
@@ -74,7 +74,7 @@ public final class Cb implements InternalClientModuleFacade {
         }
         InternalModuleEvent.Category category2 = internalModuleEvent.getCategory();
         if (category2 != null) {
-            int i = Bb.f478a[category2.ordinal()];
+            int i = Bb.f481a[category2.ordinal()];
             if (i != 1) {
                 category = i != 2 ? null : ModuleEvent.Category.GENERAL;
             } else {

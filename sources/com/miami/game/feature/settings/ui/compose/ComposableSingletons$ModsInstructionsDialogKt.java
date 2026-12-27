@@ -17,19 +17,19 @@ import kotlin.jvm.internal.Intrinsics;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
 public final class ComposableSingletons$ModsInstructionsDialogKt {
     public static final ComposableSingletons$ModsInstructionsDialogKt INSTANCE = new ComposableSingletons$ModsInstructionsDialogKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> f71lambda$160609614 = ComposableLambdaKt.composableLambdaInstance(-160609614, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f73lambda$160609614 = ComposableLambdaKt.composableLambdaInstance(-160609614, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ModsInstructionsDialogKt.lambda__160609614$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<BoxScope, Composer, Integer, Unit> f73lambda$70836385 = ComposableLambdaKt.composableLambdaInstance(-70836385, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f75lambda$70836385 = ComposableLambdaKt.composableLambdaInstance(-70836385, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ModsInstructionsDialogKt.lambda__70836385$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<BoxScope, Composer, Integer, Unit> f72lambda$1983831800 = ComposableLambdaKt.composableLambdaInstance(-1983831800, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f74lambda$1983831800 = ComposableLambdaKt.composableLambdaInstance(-1983831800, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ModsInstructionsDialogKt.lambda__1983831800$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -42,16 +42,16 @@ public final class ComposableSingletons$ModsInstructionsDialogKt {
         }
     });
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9891getLambda$160609614$settings() {
-        return f71lambda$160609614;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9900getLambda$160609614$settings() {
+        return f73lambda$160609614;
     }
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9892getLambda$1983831800$settings() {
-        return f72lambda$1983831800;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9901getLambda$1983831800$settings() {
+        return f74lambda$1983831800;
     }
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9893getLambda$70836385$settings() {
-        return f73lambda$70836385;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9902getLambda$70836385$settings() {
+        return f75lambda$70836385;
     }
 
     public final Function3<BoxScope, Composer, Integer, Unit> getLambda$1244585443$settings() {

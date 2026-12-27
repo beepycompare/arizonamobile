@@ -99,7 +99,7 @@ public class RemoteConfigComponent implements FirebaseRemoteConfigInterop {
         try {
             try {
                 cacheClient = getCacheClient(str, FETCH_FILE_NAME);
-                cacheClient2 = getCacheClient(str, ACTIVATE_FILE_NAME);
+                cacheClient2 = getCacheClient(str, "activate");
                 cacheClient3 = getCacheClient(str, DEFAULTS_FILE_NAME);
                 sharedPrefsClient = getSharedPrefsClient(this.context, this.appId, str);
                 getHandler = getGetHandler(cacheClient2, cacheClient3);

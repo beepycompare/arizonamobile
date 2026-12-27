@@ -85,13 +85,13 @@ final class ReportQueue {
         new Thread(new Runnable() {
             @Override
             public final void run() {
-                ReportQueue.this.m9774x23ee29ee(countDownLatch);
+                ReportQueue.this.m9783x23ee29ee(countDownLatch);
             }
         }).start();
         Utils.awaitUninterruptibly(countDownLatch, 2L, TimeUnit.SECONDS);
     }
 
-    void m9774x23ee29ee(CountDownLatch countDownLatch) {
+    void m9783x23ee29ee(CountDownLatch countDownLatch) {
         try {
             ForcedSender.sendBlocking(this.transport, Priority.HIGHEST);
         } catch (Exception unused) {
@@ -105,12 +105,12 @@ final class ReportQueue {
         this.transport.schedule(Event.ofUrgent(crashlyticsReportWithSessionId.getReport()), new TransportScheduleCallback() {
             @Override
             public final void onSchedule(Exception exc) {
-                ReportQueue.this.m9775xc033738(taskCompletionSource, z, crashlyticsReportWithSessionId, exc);
+                ReportQueue.this.m9784xc033738(taskCompletionSource, z, crashlyticsReportWithSessionId, exc);
             }
         });
     }
 
-    void m9775xc033738(TaskCompletionSource taskCompletionSource, boolean z, CrashlyticsReportWithSessionId crashlyticsReportWithSessionId, Exception exc) {
+    void m9784xc033738(TaskCompletionSource taskCompletionSource, boolean z, CrashlyticsReportWithSessionId crashlyticsReportWithSessionId, Exception exc) {
         if (exc != null) {
             taskCompletionSource.trySetException(exc);
             return;

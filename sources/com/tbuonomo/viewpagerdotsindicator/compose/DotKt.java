@@ -35,9 +35,9 @@ public final class DotKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1695287159, i2, -1, "com.tbuonomo.viewpagerdotsindicator.compose.Dot (Dot.kt:14)");
             }
-            Modifier m1117size3ABfNKs = SizeKt.m1117size3ABfNKs(BackgroundKt.m287backgroundbw27NRU(modifier, graphic.m9949getColor0d7_KjU(), graphic.getShape()), graphic.m9950getSizeD9Ej5fM());
-            Dp m9948getBorderWidthlTKBWiU = graphic.m9948getBorderWidthlTKBWiU();
-            if (m9948getBorderWidthlTKBWiU != null && (m299borderxT4_qwU = BorderKt.m299borderxT4_qwU(m1117size3ABfNKs, m9948getBorderWidthlTKBWiU.m8174unboximpl(), graphic.m9947getBorderColor0d7_KjU(), graphic.getShape())) != null) {
+            Modifier m1117size3ABfNKs = SizeKt.m1117size3ABfNKs(BackgroundKt.m287backgroundbw27NRU(modifier, graphic.m9961getColor0d7_KjU(), graphic.getShape()), graphic.m9962getSizeD9Ej5fM());
+            Dp m9960getBorderWidthlTKBWiU = graphic.m9960getBorderWidthlTKBWiU();
+            if (m9960getBorderWidthlTKBWiU != null && (m299borderxT4_qwU = BorderKt.m299borderxT4_qwU(m1117size3ABfNKs, m9960getBorderWidthlTKBWiU.m8174unboximpl(), graphic.m9959getBorderColor0d7_KjU(), graphic.getShape())) != null) {
                 m1117size3ABfNKs = m299borderxT4_qwU;
             }
             BoxKt.Box(m1117size3ABfNKs, startRestartGroup, 0);

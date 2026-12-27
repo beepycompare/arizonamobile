@@ -7,6 +7,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.CountDownTimer;
 import android.text.SpannableString;
+import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.style.ForegroundColorSpan;
 import android.view.View;
@@ -16,9 +17,11 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.view.OneShotPreDrawListener;
 import androidx.core.widget.TextViewCompat;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.arizona.common.utils.EasyAnimation;
+import com.arizonagames.feature.arizona.newyearmail.ui.MailCardAdapter;
+import com.arizonagames.feature.minigames.ashinspection.AshInspectionProtocol;
 import com.miami.game.core.connection.resolver.FirebaseConfigHelper;
 import com.squareup.picasso.Picasso;
 import io.appmetrica.analytics.impl.M2;
@@ -52,12 +55,13 @@ import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.rewards_screen.databinding.RewardsLayoutBinding;
 import ru.mrlargha.feature.rewards_screen.databinding.RewardsLayoutItemBinding;
 import ru.mrlargha.feature.rewards_screen.databinding.RewardsPosterBinding;
-@Metadata(d1 = {"\u0000¤\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\f\u0018\u0000 Q2\u00020\u0001:\u0002QRB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001cH\u0016J\b\u0010\u001d\u001a\u00020\u001aH\u0002J\u0018\u0010\u001e\u001a\u00020\u001a2\u0006\u0010\u001f\u001a\u00020\u00052\u0006\u0010 \u001a\u00020\u0005H\u0002J\u0010\u0010!\u001a\u00020\u001a2\u0006\u0010\"\u001a\u00020\u000fH\u0002J\u0010\u0010#\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001cH\u0002J\b\u0010$\u001a\u00020\u001aH\u0002J\u0010\u0010%\u001a\u00020\u001a2\u0006\u0010&\u001a\u00020'H\u0002J\u0010\u0010(\u001a\u00020\u001a2\u0006\u0010)\u001a\u00020*H\u0002J\u0010\u0010+\u001a\u00020\u001a2\u0006\u0010,\u001a\u00020-H\u0002J\u0010\u0010.\u001a\u00020\u001a2\u0006\u0010,\u001a\u00020-H\u0002J(\u0010/\u001a\u00020\u001a2\u0006\u00100\u001a\u0002012\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u00020\u00052\u0006\u00105\u001a\u00020\u000fH\u0002J\u0019\u00106\u001a\u0004\u0018\u00010\u00052\b\u00107\u001a\u0004\u0018\u00010\u000fH\u0002¢\u0006\u0002\u00108J\u0010\u00109\u001a\u00020:2\u0006\u0010;\u001a\u00020\u0005H\u0002J\u001a\u0010<\u001a\u00020\u001a2\u0010\u0010=\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u000f\u0018\u00010>H\u0002J\u001e\u0010?\u001a\u00020@2\f\u0010=\u001a\b\u0012\u0004\u0012\u00020\u00050>2\u0006\u0010A\u001a\u00020\u0015H\u0002J \u0010B\u001a\u00020\u001a2\u0006\u0010&\u001a\u00020'2\u0006\u0010C\u001a\u00020D2\u0006\u00107\u001a\u00020\u0005H\u0002J\u0010\u0010E\u001a\u00020\u000f2\u0006\u0010F\u001a\u00020GH\u0002J(\u0010H\u001a\u00020\u001a2\u0006\u0010I\u001a\u0002032\u0006\u0010J\u001a\u00020\u000f2\u0006\u0010K\u001a\u00020\u000f2\u0006\u00107\u001a\u00020\u0005H\u0002J\u0018\u0010L\u001a\u00020\u001a2\u0006\u0010M\u001a\u00020\u000f2\u0006\u0010N\u001a\u00020\u0005H\u0016J\u0010\u0010O\u001a\u00020\u001a2\u0006\u0010M\u001a\u00020\u000fH\u0002J\b\u0010P\u001a\u00020\u001aH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0016\u001a\n \u0018*\u0004\u0018\u00010\u00170\u0017X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006S"}, d2 = {"Lru/mrlargha/feature/rewards_screen/RewardsScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "layout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/feature/rewards_screen/databinding/RewardsLayoutBinding;", "timer", "Landroid/os/CountDownTimer;", "path", "", "setsPage", "Lru/mrlargha/feature/rewards_screen/RewardSetsPage;", "poster", "Lru/mrlargha/feature/rewards_screen/databinding/RewardsPosterBinding;", "posterTitleSize", "", "defaultTitleTypeface", "Landroid/graphics/Typeface;", "kotlin.jvm.PlatformType", "setVisibility", "", "visible", "", "initPoster", "fitPosterCard", "width", "height", "fitPosterTitle", "title", "showPoster", "resetContent", "resetItem", "itemBinding", "Lru/mrlargha/feature/rewards_screen/databinding/RewardsLayoutItemBinding;", "clearImage", "imageView", "Landroid/widget/ImageView;", "setRewardScreenInfo", "info", "Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion$RewardScreenInfo;", "setPosterInfo", "startButtonTimer", "button", "Landroid/view/View;", "buttonText", "Landroid/widget/TextView;", "seconds", "buttonName", "parseColorOrNull", "color", "(Ljava/lang/String;)Ljava/lang/Integer;", "applyRewardsLayout", "Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;", "count", "applyButtonColors", "colors", "", "gradientBackground", "Landroid/graphics/drawable/GradientDrawable;", "radius", "setItemReward", "rewardItem", "Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion$RewardItem;", "formatTime", "millisUntilFinished", "", "colorizeTextView", "textView", "fullString", "subString", "onBackendMessageHandled", "data", "subId", "showSetsPage", "hideSetsPage", "Companion", "Spawner", "rewards-screen"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000¦\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\f\u0018\u0000 S2\u00020\u0001:\u0002STB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0016J\b\u0010\u001e\u001a\u00020\u001bH\u0002J\u0018\u0010\u001f\u001a\u00020\u001b2\u0006\u0010 \u001a\u00020\u00052\u0006\u0010!\u001a\u00020\u0005H\u0002J\u0010\u0010\"\u001a\u00020\u001b2\u0006\u0010#\u001a\u00020\u000fH\u0002J\b\u0010$\u001a\u00020\u001bH\u0002J\u0010\u0010%\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0002J\b\u0010&\u001a\u00020\u001bH\u0002J\u0010\u0010'\u001a\u00020\u001b2\u0006\u0010(\u001a\u00020)H\u0002J\u0010\u0010*\u001a\u00020\u001b2\u0006\u0010+\u001a\u00020,H\u0002J\u0010\u0010-\u001a\u00020\u001b2\u0006\u0010.\u001a\u00020/H\u0002J\u0010\u00100\u001a\u00020\u001b2\u0006\u0010.\u001a\u00020/H\u0002J(\u00101\u001a\u00020\u001b2\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u0002052\u0006\u00106\u001a\u00020\u00052\u0006\u00107\u001a\u00020\u000fH\u0002J\u0019\u00108\u001a\u0004\u0018\u00010\u00052\b\u00109\u001a\u0004\u0018\u00010\u000fH\u0002¢\u0006\u0002\u0010:J\u0010\u0010;\u001a\u00020<2\u0006\u0010=\u001a\u00020\u0005H\u0002J\u001a\u0010>\u001a\u00020\u001b2\u0010\u0010?\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u000f\u0018\u00010@H\u0002J\u001e\u0010A\u001a\u00020B2\f\u0010?\u001a\b\u0012\u0004\u0012\u00020\u00050@2\u0006\u0010C\u001a\u00020\u0015H\u0002J \u0010D\u001a\u00020\u001b2\u0006\u0010(\u001a\u00020)2\u0006\u0010E\u001a\u00020F2\u0006\u00109\u001a\u00020\u0005H\u0002J\u0010\u0010G\u001a\u00020\u000f2\u0006\u0010H\u001a\u00020IH\u0002J(\u0010J\u001a\u00020\u001b2\u0006\u0010K\u001a\u0002052\u0006\u0010L\u001a\u00020\u000f2\u0006\u0010M\u001a\u00020\u000f2\u0006\u00109\u001a\u00020\u0005H\u0002J\u0018\u0010N\u001a\u00020\u001b2\u0006\u0010O\u001a\u00020\u000f2\u0006\u0010P\u001a\u00020\u0005H\u0016J\u0010\u0010Q\u001a\u00020\u001b2\u0006\u0010O\u001a\u00020\u000fH\u0002J\b\u0010R\u001a\u00020\u001bH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0017\u001a\n \u0019*\u0004\u0018\u00010\u00180\u0018X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006U"}, d2 = {"Lru/mrlargha/feature/rewards_screen/RewardsScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "layout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/feature/rewards_screen/databinding/RewardsLayoutBinding;", MailCardAdapter.PAYLOAD_TIMER, "Landroid/os/CountDownTimer;", "path", "", "setsPage", "Lru/mrlargha/feature/rewards_screen/RewardSetsPage;", "poster", "Lru/mrlargha/feature/rewards_screen/databinding/RewardsPosterBinding;", "posterTitleSize", "", "descriptionSize", "defaultTitleTypeface", "Landroid/graphics/Typeface;", "kotlin.jvm.PlatformType", "setVisibility", "", "visible", "", "initPoster", "fitPosterCard", "width", "height", "fitPosterTitle", "title", "fitDescription", "showPoster", "resetContent", "resetItem", "itemBinding", "Lru/mrlargha/feature/rewards_screen/databinding/RewardsLayoutItemBinding;", "clearImage", "imageView", "Landroid/widget/ImageView;", "setRewardScreenInfo", "info", "Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion$RewardScreenInfo;", "setPosterInfo", "startButtonTimer", "button", "Landroid/view/View;", "buttonText", "Landroid/widget/TextView;", "seconds", "buttonName", "parseColorOrNull", "color", "(Ljava/lang/String;)Ljava/lang/Integer;", "applyRewardsLayout", "Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;", "count", "applyButtonColors", "colors", "", "gradientBackground", "Landroid/graphics/drawable/GradientDrawable;", "radius", "setItemReward", "rewardItem", "Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion$RewardItem;", "formatTime", "millisUntilFinished", "", "colorizeTextView", "textView", "fullString", "subString", "onBackendMessageHandled", "data", "subId", "showSetsPage", "hideSetsPage", "Companion", "Spawner", "rewards-screen"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class RewardsScreen extends SAMPUIElement {
     private static final int CLICK_BUY_SET = 2;
     private static final int CLICK_CLOSE = 0;
     public static final Companion Companion = new Companion(null);
     private static final int MAX_REWARDS = 4;
+    private static final float MIN_DESCRIPTION_SCALE = 0.65f;
     private static final float MIN_POSTER_SCALE = 0.3f;
     private static final float MIN_POSTER_TITLE_SCALE = 0.5f;
     public static final String PATH = "systems/reward_banner/";
@@ -75,6 +79,7 @@ public final class RewardsScreen extends SAMPUIElement {
     private static final int TYPE_PIXEL = 7;
     private final RewardsLayoutBinding binding;
     private final Typeface defaultTitleTypeface;
+    private final float descriptionSize;
     private final ConstraintLayout layout;
     private final String path;
     private final RewardsPosterBinding poster;
@@ -114,6 +119,7 @@ public final class RewardsScreen extends SAMPUIElement {
         Intrinsics.checkNotNullExpressionValue(poster, "poster");
         this.poster = poster;
         this.posterTitleSize = poster.posterTitle.getTextSize();
+        this.descriptionSize = bind.description.getTextSize();
         this.defaultTitleTypeface = bind.title.getTypeface();
         constraintLayout.setClickable(true);
         SAMPUIElement.addViewToConstraintLayout$default(this, constraintLayout, -1, -1, false, 8, null);
@@ -231,7 +237,7 @@ public final class RewardsScreen extends SAMPUIElement {
             return;
         }
         float dimension = 2.0f * getTargetActivity().getResources().getDimension(ru.mrlargha.commonui.R.dimen._8sdp);
-        float coerceAtLeast = RangesKt.coerceAtLeast(Math.min(1.0f, Math.min((i - dimension) / f, (i2 - dimension) / f2)), (float) MIN_POSTER_SCALE);
+        float coerceAtLeast = RangesKt.coerceAtLeast(Math.min(1.0f, Math.min((i - dimension) / f, (i2 - dimension) / f2)), 0.3f);
         posterCard.setScaleX(coerceAtLeast);
         posterCard.setScaleY(coerceAtLeast);
     }
@@ -263,6 +269,51 @@ public final class RewardsScreen extends SAMPUIElement {
         throw new NoSuchElementException();
     }
 
+    private final void fitDescription() {
+        final TextView textView = this.binding.description;
+        textView.setTextSize(0, this.descriptionSize);
+        Intrinsics.checkNotNull(textView);
+        textView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+                Intrinsics.checkNotNullParameter(view, "view");
+                view.removeOnLayoutChangeListener(this);
+                Intrinsics.checkNotNull(textView);
+                final TextView textView2 = textView;
+                final TextView textView3 = textView;
+                final RewardsScreen rewardsScreen = this;
+                Intrinsics.checkNotNullExpressionValue(OneShotPreDrawListener.add(textView2, new Runnable() {
+                    @Override
+                    public final void run() {
+                        float f;
+                        float f2;
+                        int fitDescription$lambda$0$0$0$textHeight;
+                        if (textView3.getWidth() > 0) {
+                            TextPaint textPaint = new TextPaint(textView3.getPaint());
+                            f = rewardsScreen.descriptionSize;
+                            float f3 = f * 0.65f;
+                            f2 = rewardsScreen.descriptionSize;
+                            while (f2 > f3) {
+                                fitDescription$lambda$0$0$0$textHeight = RewardsScreen.fitDescription$lambda$0$0$0$textHeight(textPaint, textView3, f2);
+                                if (fitDescription$lambda$0$0$0$textHeight <= textView3.getHeight()) {
+                                    break;
+                                }
+                                f2 = RangesKt.coerceAtLeast(f2 - 1.0f, f3);
+                            }
+                            textView3.setTextSize(0, f2);
+                        }
+                    }
+                }), "add(...)");
+            }
+        });
+        textView.requestLayout();
+    }
+
+    public static final int fitDescription$lambda$0$0$0$textHeight(TextPaint textPaint, TextView textView, float f) {
+        textPaint.setTextSize(f);
+        return StaticLayout.Builder.obtain(textView.getText(), 0, textView.getText().length(), textPaint, textView.getWidth()).build().getHeight();
+    }
+
     private final void showPoster(boolean z) {
         ConstraintLayout classicContent = this.binding.classicContent;
         Intrinsics.checkNotNullExpressionValue(classicContent, "classicContent");
@@ -277,7 +328,7 @@ public final class RewardsScreen extends SAMPUIElement {
         CountDownTimer countDownTimer = this.timer;
         if (countDownTimer != null) {
             if (countDownTimer == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("timer");
+                Intrinsics.throwUninitializedPropertyAccessException(MailCardAdapter.PAYLOAD_TIMER);
                 countDownTimer = null;
             }
             countDownTimer.cancel();
@@ -328,7 +379,7 @@ public final class RewardsScreen extends SAMPUIElement {
     */
     private final void setRewardScreenInfo(ru.mrlargha.feature.rewards_screen.RewardsScreen.Companion.RewardScreenInfo r21) {
         /*
-            Method dump skipped, instructions count: 503
+            Method dump skipped, instructions count: 510
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.feature.rewards_screen.RewardsScreen.setRewardScreenInfo(ru.mrlargha.feature.rewards_screen.RewardsScreen$Companion$RewardScreenInfo):void");
@@ -400,7 +451,7 @@ public final class RewardsScreen extends SAMPUIElement {
 
     private final Integer parseColorOrNull(String str) {
         String obj;
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         if (str == null || (obj = StringsKt.trim((CharSequence) str).toString()) == null) {
             return null;
         }
@@ -414,12 +465,12 @@ public final class RewardsScreen extends SAMPUIElement {
             try {
                 Result.Companion companion = Result.Companion;
                 RewardsScreen rewardsScreen = this;
-                m9975constructorimpl = Result.m9975constructorimpl(Integer.valueOf(Color.parseColor(obj)));
+                m9987constructorimpl = Result.m9987constructorimpl(Integer.valueOf(Color.parseColor(obj)));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+            return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
         }
         return null;
     }
@@ -578,21 +629,21 @@ public final class RewardsScreen extends SAMPUIElement {
             r5 = r0
         L32:
             ru.mrlargha.feature.rewards_screen.RewardSetsPageInfo r5 = (ru.mrlargha.feature.rewards_screen.RewardSetsPageInfo) r5     // Catch: java.lang.Throwable -> L39
-            java.lang.Object r5 = kotlin.Result.m9975constructorimpl(r5)     // Catch: java.lang.Throwable -> L39
+            java.lang.Object r5 = kotlin.Result.m9987constructorimpl(r5)     // Catch: java.lang.Throwable -> L39
             goto L44
         L39:
             r5 = move-exception
             kotlin.Result$Companion r1 = kotlin.Result.Companion
             java.lang.Object r5 = kotlin.ResultKt.createFailure(r5)
-            java.lang.Object r5 = kotlin.Result.m9975constructorimpl(r5)
+            java.lang.Object r5 = kotlin.Result.m9987constructorimpl(r5)
         L44:
-            java.lang.Throwable r1 = kotlin.Result.m9978exceptionOrNullimpl(r5)
+            java.lang.Throwable r1 = kotlin.Result.m9990exceptionOrNullimpl(r5)
             java.lang.String r2 = "RewardsScreen"
             if (r1 == 0) goto L51
             java.lang.String r3 = "Invalid sets page payload"
             android.util.Log.w(r2, r3, r1)
         L51:
-            boolean r1 = kotlin.Result.m9981isFailureimpl(r5)
+            boolean r1 = kotlin.Result.m9993isFailureimpl(r5)
             if (r1 == 0) goto L58
             goto L59
         L58:
@@ -636,7 +687,7 @@ public final class RewardsScreen extends SAMPUIElement {
         this.setsPage.hide();
     }
 
-    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\r\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0002\u0019\u001aB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001b"}, d2 = {"Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion;", "", "<init>", "()V", "PATH", "", "TAG", "SUB_BANNER", "", "SUB_SETS_PAGE", "CLICK_CLOSE", "CLICK_BUY_SET", "MAX_REWARDS", "SHORT_REWARD_WIDTH_PERCENT", "", "SINGLE_REWARD_WIDTH_PERCENT", "TYPE_PIXEL", "SDP_PER_DESIGN_PX", "POSTER_BORDER_DESIGN_PX", "POSTER_TITLE_LINE_HEIGHT", "POSTER_TITLE_FIT_STEP", "MIN_POSTER_TITLE_SCALE", "POSTER_DESCRIPTION_LINE_HEIGHT", "POSTER_PARAGRAPH_SPACING", "MIN_POSTER_SCALE", "RewardScreenInfo", "RewardItem", "rewards-screen"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u000e\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0002\u001a\u001bB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001c"}, d2 = {"Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion;", "", "<init>", "()V", "PATH", "", "TAG", "SUB_BANNER", "", "SUB_SETS_PAGE", "CLICK_CLOSE", "CLICK_BUY_SET", "MAX_REWARDS", "SHORT_REWARD_WIDTH_PERCENT", "", "SINGLE_REWARD_WIDTH_PERCENT", "TYPE_PIXEL", "MIN_DESCRIPTION_SCALE", "SDP_PER_DESIGN_PX", "POSTER_BORDER_DESIGN_PX", "POSTER_TITLE_LINE_HEIGHT", "POSTER_TITLE_FIT_STEP", "MIN_POSTER_TITLE_SCALE", "POSTER_DESCRIPTION_LINE_HEIGHT", "POSTER_PARAGRAPH_SPACING", "MIN_POSTER_SCALE", "RewardScreenInfo", "RewardItem", "rewards-screen"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -645,7 +696,7 @@ public final class RewardsScreen extends SAMPUIElement {
         private Companion() {
         }
 
-        @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b$\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B§\u0001\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\u0005\u0012\u0012\b\u0002\u0010\f\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0018\u00010\r\u0012\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u0005\u0012\u0012\b\u0002\u0010\u0011\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0005\u0018\u00010\r¢\u0006\u0004\b\u0012\u0010\u0013J\u0010\u0010$\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u0015J\u000b\u0010%\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010&\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010'\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010(\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010)\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u0010\u0010*\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u0015J\u000b\u0010+\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u0013\u0010,\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0018\u00010\rHÆ\u0003J\u000b\u0010-\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010.\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u0013\u0010/\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0005\u0018\u00010\rHÆ\u0003J®\u0001\u00100\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\u00052\u0012\b\u0002\u0010\f\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0018\u00010\r2\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u00052\u0012\b\u0002\u0010\u0011\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0005\u0018\u00010\rHÆ\u0001¢\u0006\u0002\u00101J\u0014\u00102\u001a\u0002032\b\u00104\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u00105\u001a\u00020\u0003HÖ\u0081\u0004J\n\u00106\u001a\u00020\u0005HÖ\u0081\u0004R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u0016\u001a\u0004\b\u0014\u0010\u0015R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0018R\u0013\u0010\u0007\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0018R\u0013\u0010\b\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0018R\u0013\u0010\t\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0018R\u0015\u0010\n\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u0016\u001a\u0004\b\u001d\u0010\u0015R\u0013\u0010\u000b\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0018R\u001b\u0010\f\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0018\u00010\r¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010 R\u0013\u0010\u000f\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u0018R\u0013\u0010\u0010\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u0018R\u001b\u0010\u0011\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0005\u0018\u00010\r¢\u0006\b\n\u0000\u001a\u0004\b#\u0010 ¨\u00067"}, d2 = {"Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion$RewardScreenInfo;", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", M2.g, "", "title", "titleHeaders", "buttonName", "description", "time", "color", "rewards", "", "Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion$RewardItem;", "endDateText", "titleBadge", "buttonColors", "<init>", "(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V", "getType", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBackground", "()Ljava/lang/String;", "getTitle", "getTitleHeaders", "getButtonName", "getDescription", "getTime", "getColor", "getRewards", "()Ljava/util/List;", "getEndDateText", "getTitleBadge", "getButtonColors", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "component12", "copy", "(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion$RewardScreenInfo;", "equals", "", "other", "hashCode", "toString", "rewards-screen"}, k = 1, mv = {2, 4, 0}, xi = 48)
+        @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b$\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B§\u0001\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\u0005\u0012\u0012\b\u0002\u0010\f\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0018\u00010\r\u0012\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u0005\u0012\u0012\b\u0002\u0010\u0011\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0005\u0018\u00010\r¢\u0006\u0004\b\u0012\u0010\u0013J\u0010\u0010$\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u0015J\u000b\u0010%\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010&\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010'\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010(\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010)\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u0010\u0010*\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u0015J\u000b\u0010+\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u0013\u0010,\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0018\u00010\rHÆ\u0003J\u000b\u0010-\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010.\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u0013\u0010/\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0005\u0018\u00010\rHÆ\u0003J®\u0001\u00100\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\u00052\u0012\b\u0002\u0010\f\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0018\u00010\r2\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u00052\u0012\b\u0002\u0010\u0011\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0005\u0018\u00010\rHÆ\u0001¢\u0006\u0002\u00101J\u0014\u00102\u001a\u0002032\b\u00104\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u00105\u001a\u00020\u0003HÖ\u0081\u0004J\n\u00106\u001a\u00020\u0005HÖ\u0081\u0004R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u0016\u001a\u0004\b\u0014\u0010\u0015R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0018R\u0013\u0010\u0007\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0018R\u0013\u0010\b\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0018R\u0013\u0010\t\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0018R\u0015\u0010\n\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u0016\u001a\u0004\b\u001d\u0010\u0015R\u0013\u0010\u000b\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0018R\u001b\u0010\f\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0018\u00010\r¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010 R\u0013\u0010\u000f\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u0018R\u0013\u0010\u0010\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u0018R\u001b\u0010\u0011\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0005\u0018\u00010\r¢\u0006\b\n\u0000\u001a\u0004\b#\u0010 ¨\u00067"}, d2 = {"Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion$RewardScreenInfo;", "", "type", "", M2.g, "", "title", "titleHeaders", "buttonName", "description", AshInspectionProtocol.REASON_TIME, "color", "rewards", "", "Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion$RewardItem;", "endDateText", "titleBadge", "buttonColors", "<init>", "(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V", "getType", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBackground", "()Ljava/lang/String;", "getTitle", "getTitleHeaders", "getButtonName", "getDescription", "getTime", "getColor", "getRewards", "()Ljava/util/List;", "getEndDateText", "getTitleBadge", "getButtonColors", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "component12", "copy", "(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lru/mrlargha/feature/rewards_screen/RewardsScreen$Companion$RewardScreenInfo;", "equals", "", "other", "hashCode", "toString", "rewards-screen"}, k = 1, mv = {2, 4, 0}, xi = 48)
         public static final class RewardScreenInfo {
             private final String background;
             private final List<String> buttonColors;

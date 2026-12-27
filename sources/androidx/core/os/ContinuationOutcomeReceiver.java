@@ -24,7 +24,7 @@ final class ContinuationOutcomeReceiver<R, E extends Throwable> extends AtomicBo
         if (compareAndSet(false, true)) {
             Continuation<R> continuation = this.continuation;
             Result.Companion companion = Result.Companion;
-            continuation.resumeWith(Result.m9975constructorimpl(r));
+            continuation.resumeWith(Result.m9987constructorimpl(r));
         }
     }
 
@@ -34,7 +34,7 @@ final class ContinuationOutcomeReceiver<R, E extends Throwable> extends AtomicBo
         if (compareAndSet(false, true)) {
             Continuation<R> continuation = this.continuation;
             Result.Companion companion = Result.Companion;
-            continuation.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(error)));
+            continuation.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(error)));
         }
     }
 

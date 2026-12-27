@@ -3,7 +3,7 @@ package io.appmetrica.analytics.impl;
 import android.content.Context;
 import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
 public final class C0202dn {
-    public final Context f954a;
+    public final Context f957a;
     public final String b;
     public final Bm c;
     public final C0304hm d;
@@ -18,7 +18,7 @@ public final class C0202dn {
     public final Vd m;
 
     public C0202dn(Context context, String str, Bm bm, C0304hm c0304hm) {
-        this.f954a = context;
+        this.f957a = context;
         this.b = str;
         this.c = bm;
         this.d = c0304hm;

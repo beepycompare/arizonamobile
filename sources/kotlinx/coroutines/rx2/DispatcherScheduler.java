@@ -1,6 +1,5 @@
 package kotlinx.coroutines.rx2;
 
-import com.google.android.gms.measurement.api.AppMeasurementSdk;
 import io.reactivex.Scheduler;
 import io.reactivex.disposables.Disposable;
 import java.util.concurrent.CancellationException;
@@ -182,7 +181,7 @@ final class DispatcherScheduler extends Scheduler {
         }
 
         public String toString() {
-            return this.dispatcher + " (worker " + this.counter + ", " + (isDisposed() ? "disposed" : AppMeasurementSdk.ConditionalUserProperty.ACTIVE) + ')';
+            return this.dispatcher + " (worker " + this.counter + ", " + (isDisposed() ? "disposed" : "active") + ')';
         }
     }
 

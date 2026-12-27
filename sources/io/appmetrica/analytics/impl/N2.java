@@ -1,6 +1,6 @@
 package io.appmetrica.analytics.impl;
 public final class N2 {
-    public final C0307i f679a;
+    public final C0307i f682a;
     public final C0306ho b = new C0306ho(new Ce("Config"));
     public final C0306ho c = new C0306ho(new Ce("Activity"));
     public final C0306ho d = new C0306ho(new Ce("Intent"));
@@ -28,7 +28,7 @@ public final class N2 {
     public final C0306ho z;
 
     public N2(B0 b0) {
-        this.f679a = new C0307i(b0);
+        this.f682a = new C0307i(b0);
         new C0306ho(new Ce("Unhandled exception"));
         this.u = new C0306ho(new Ce("Throwable"));
         this.v = new C0306ho(new Ce("User profile"));

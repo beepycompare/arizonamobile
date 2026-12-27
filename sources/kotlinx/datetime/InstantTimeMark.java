@@ -37,27 +37,27 @@ final class InstantTimeMark implements ComparableTimeMark {
     }
 
     @Override
-    public long mo11340elapsedNowUwyO8pc() {
-        return m11594saturatingDiff3nIYWDw(this.clock.now(), this.instant);
+    public long mo11352elapsedNowUwyO8pc() {
+        return m11606saturatingDiff3nIYWDw(this.clock.now(), this.instant);
     }
 
     @Override
-    public ComparableTimeMark mo11343plusLRDsOJo(long j) {
-        return new InstantTimeMark(m11593saturatingAddHG0u8IE(this.instant, j), this.clock);
+    public ComparableTimeMark mo11355plusLRDsOJo(long j) {
+        return new InstantTimeMark(m11605saturatingAddHG0u8IE(this.instant, j), this.clock);
     }
 
     @Override
-    public ComparableTimeMark mo11341minusLRDsOJo(long j) {
-        return new InstantTimeMark(m11593saturatingAddHG0u8IE(this.instant, Duration.m11396unaryMinusUwyO8pc(j)), this.clock);
+    public ComparableTimeMark mo11353minusLRDsOJo(long j) {
+        return new InstantTimeMark(m11605saturatingAddHG0u8IE(this.instant, Duration.m11408unaryMinusUwyO8pc(j)), this.clock);
     }
 
     @Override
-    public long mo11342minusUwyO8pc(ComparableTimeMark other) {
+    public long mo11354minusUwyO8pc(ComparableTimeMark other) {
         Intrinsics.checkNotNullParameter(other, "other");
         if (other instanceof InstantTimeMark) {
             InstantTimeMark instantTimeMark = (InstantTimeMark) other;
             if (Intrinsics.areEqual(instantTimeMark.clock, this.clock)) {
-                return m11594saturatingDiff3nIYWDw(this.instant, instantTimeMark.instant);
+                return m11606saturatingDiff3nIYWDw(this.instant, instantTimeMark.instant);
             }
         }
         throw new IllegalArgumentException("Subtracting or comparing time marks from different time sources is not possible: " + this + " and " + other);
@@ -83,34 +83,34 @@ final class InstantTimeMark implements ComparableTimeMark {
 
     private final boolean isSaturated(Instant instant) {
         Duration.Companion companion = Duration.Companion;
-        if (!Intrinsics.areEqual(instant.m11457plusLRDsOJo(DurationKt.toDuration(1, DurationUnit.SECONDS)), instant)) {
+        if (!Intrinsics.areEqual(instant.m11469plusLRDsOJo(DurationKt.toDuration(1, DurationUnit.SECONDS)), instant)) {
             Duration.Companion companion2 = Duration.Companion;
-            if (!Intrinsics.areEqual(instant.m11457plusLRDsOJo(DurationKt.toDuration(-1, DurationUnit.SECONDS)), instant)) {
+            if (!Intrinsics.areEqual(instant.m11469plusLRDsOJo(DurationKt.toDuration(-1, DurationUnit.SECONDS)), instant)) {
                 return false;
             }
         }
         return true;
     }
 
-    private final Instant m11593saturatingAddHG0u8IE(Instant instant, long j) {
+    private final Instant m11605saturatingAddHG0u8IE(Instant instant, long j) {
         if (isSaturated(instant)) {
-            if (Duration.m11377isInfiniteimpl(j)) {
-                if (Duration.m11379isPositiveimpl(j) != (instant.compareTo(Instant.Companion.getDISTANT_FUTURE()) >= 0)) {
+            if (Duration.m11389isInfiniteimpl(j)) {
+                if (Duration.m11391isPositiveimpl(j) != (instant.compareTo(Instant.Companion.getDISTANT_FUTURE()) >= 0)) {
                     throw new IllegalArgumentException("Summing infinities of different signs");
                 }
             }
             return instant;
         }
-        return instant.m11457plusLRDsOJo(j);
+        return instant.m11469plusLRDsOJo(j);
     }
 
-    private final long m11594saturatingDiff3nIYWDw(Instant instant, Instant instant2) {
+    private final long m11606saturatingDiff3nIYWDw(Instant instant, Instant instant2) {
         if (Intrinsics.areEqual(instant, instant2)) {
-            return Duration.Companion.m11447getZEROUwyO8pc();
+            return Duration.Companion.m11459getZEROUwyO8pc();
         }
         if (isSaturated(instant) || isSaturated(instant2)) {
-            return Duration.m11382timesUwyO8pc(instant.m11456minusUwyO8pc(instant2), Double.POSITIVE_INFINITY);
+            return Duration.m11394timesUwyO8pc(instant.m11468minusUwyO8pc(instant2), Double.POSITIVE_INFINITY);
         }
-        return instant.m11456minusUwyO8pc(instant2);
+        return instant.m11468minusUwyO8pc(instant2);
     }
 }

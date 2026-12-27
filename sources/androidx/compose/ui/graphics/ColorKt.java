@@ -87,11 +87,11 @@ public final class ColorKt {
     }
 
     public static final long Color(int i) {
-        return Color.m5344constructorimpl(ULong.m10155constructorimpl(ULong.m10155constructorimpl(i) << 32));
+        return Color.m5344constructorimpl(ULong.m10167constructorimpl(ULong.m10167constructorimpl(i) << 32));
     }
 
     public static final long Color(long j) {
-        return Color.m5344constructorimpl(ULong.m10155constructorimpl(j << 32));
+        return Color.m5344constructorimpl(ULong.m10167constructorimpl(j << 32));
     }
 
     public static long Color$default(int i, int i2, int i3, int i4, int i5, Object obj) {
@@ -158,7 +158,7 @@ public final class ColorKt {
     }
 
     public static final int m5402toArgb8_81llA(long j) {
-        return (int) ULong.m10155constructorimpl(Color.m5345convertvNxB06k(j, ColorSpaces.INSTANCE.getSrgb()) >>> 32);
+        return (int) ULong.m10167constructorimpl(Color.m5345convertvNxB06k(j, ColorSpaces.INSTANCE.getSrgb()) >>> 32);
     }
 
     public static final long m5401takeOrElseDxMtmZc(long j, Function0<Color> function0) {

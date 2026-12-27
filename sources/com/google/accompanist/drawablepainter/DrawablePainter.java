@@ -83,11 +83,11 @@ public final class DrawablePainter extends Painter implements RememberObserver {
         this.drawInvalidateTick$delegate.setValue(Integer.valueOf(i));
     }
 
-    private final long m9544getDrawableIntrinsicSizeNHjbRc() {
+    private final long m9553getDrawableIntrinsicSizeNHjbRc() {
         return ((Size) this.drawableIntrinsicSize$delegate.getValue()).m5177unboximpl();
     }
 
-    public final void m9545setDrawableIntrinsicSizeuvyYCjk(long j) {
+    public final void m9554setDrawableIntrinsicSizeuvyYCjk(long j) {
         this.drawableIntrinsicSize$delegate.setValue(Size.m5160boximpl(j));
     }
 
@@ -106,7 +106,7 @@ public final class DrawablePainter extends Painter implements RememberObserver {
                 DrawablePainter.this.setDrawInvalidateTick(drawInvalidateTick + 1);
                 DrawablePainter drawablePainter2 = DrawablePainter.this;
                 intrinsicSize = DrawablePainterKt.getIntrinsicSize(drawablePainter2.getDrawable());
-                drawablePainter2.m9545setDrawableIntrinsicSizeuvyYCjk(intrinsicSize);
+                drawablePainter2.m9554setDrawableIntrinsicSizeuvyYCjk(intrinsicSize);
             }
 
             @Override
@@ -182,7 +182,7 @@ public final class DrawablePainter extends Painter implements RememberObserver {
 
     @Override
     public long mo6042getIntrinsicSizeNHjbRc() {
-        return m9544getDrawableIntrinsicSizeNHjbRc();
+        return m9553getDrawableIntrinsicSizeNHjbRc();
     }
 
     @Override

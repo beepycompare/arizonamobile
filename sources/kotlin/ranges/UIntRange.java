@@ -15,7 +15,7 @@ public final class UIntRange extends UIntProgression implements ClosedRange<UInt
     }
 
     @Deprecated(message = "Can throw an exception when it's impossible to represent the value with UInt type, for example, when the range includes MAX_VALUE. It's recommended to use 'endInclusive' property that doesn't throw.")
-    public static void m11243getEndExclusivepVg5ArA$annotations() {
+    public static void m11255getEndExclusivepVg5ArA$annotations() {
     }
 
     private UIntRange(int i, int i2) {
@@ -24,45 +24,45 @@ public final class UIntRange extends UIntProgression implements ClosedRange<UInt
 
     @Override
     public boolean contains(UInt uInt) {
-        return m11244containsWZ4Q5Ns(uInt.m10128unboximpl());
+        return m11256containsWZ4Q5Ns(uInt.m10140unboximpl());
     }
 
     @Override
     public UInt getEndExclusive() {
-        return UInt.m10070boximpl(m11245getEndExclusivepVg5ArA());
+        return UInt.m10082boximpl(m11257getEndExclusivepVg5ArA());
     }
 
     @Override
     public UInt getEndInclusive() {
-        return UInt.m10070boximpl(m11246getEndInclusivepVg5ArA());
+        return UInt.m10082boximpl(m11258getEndInclusivepVg5ArA());
     }
 
     @Override
     public UInt getStart() {
-        return UInt.m10070boximpl(m11247getStartpVg5ArA());
+        return UInt.m10082boximpl(m11259getStartpVg5ArA());
     }
 
-    public int m11247getStartpVg5ArA() {
-        return m11239getFirstpVg5ArA();
+    public int m11259getStartpVg5ArA() {
+        return m11251getFirstpVg5ArA();
     }
 
-    public int m11246getEndInclusivepVg5ArA() {
-        return m11240getLastpVg5ArA();
+    public int m11258getEndInclusivepVg5ArA() {
+        return m11252getLastpVg5ArA();
     }
 
-    public int m11245getEndExclusivepVg5ArA() {
-        if (m11240getLastpVg5ArA() == -1) {
+    public int m11257getEndExclusivepVg5ArA() {
+        if (m11252getLastpVg5ArA() == -1) {
             throw new IllegalStateException("Cannot return the exclusive upper bound of a range that includes MAX_VALUE.".toString());
         }
-        return UInt.m10076constructorimpl(m11240getLastpVg5ArA() + 1);
+        return UInt.m10088constructorimpl(m11252getLastpVg5ArA() + 1);
     }
 
-    public boolean m11244containsWZ4Q5Ns(int i) {
+    public boolean m11256containsWZ4Q5Ns(int i) {
         int compare;
         int compare2;
-        compare = Integer.compare(m11239getFirstpVg5ArA() ^ Integer.MIN_VALUE, i ^ Integer.MIN_VALUE);
+        compare = Integer.compare(m11251getFirstpVg5ArA() ^ Integer.MIN_VALUE, i ^ Integer.MIN_VALUE);
         if (compare <= 0) {
-            compare2 = Integer.compare(i ^ Integer.MIN_VALUE, m11240getLastpVg5ArA() ^ Integer.MIN_VALUE);
+            compare2 = Integer.compare(i ^ Integer.MIN_VALUE, m11252getLastpVg5ArA() ^ Integer.MIN_VALUE);
             return compare2 <= 0;
         }
         return false;
@@ -71,7 +71,7 @@ public final class UIntRange extends UIntProgression implements ClosedRange<UInt
     @Override
     public boolean isEmpty() {
         int compare;
-        compare = Integer.compare(m11239getFirstpVg5ArA() ^ Integer.MIN_VALUE, m11240getLastpVg5ArA() ^ Integer.MIN_VALUE);
+        compare = Integer.compare(m11251getFirstpVg5ArA() ^ Integer.MIN_VALUE, m11252getLastpVg5ArA() ^ Integer.MIN_VALUE);
         return compare > 0;
     }
 
@@ -82,7 +82,7 @@ public final class UIntRange extends UIntProgression implements ClosedRange<UInt
                 return true;
             }
             UIntRange uIntRange = (UIntRange) obj;
-            return m11239getFirstpVg5ArA() == uIntRange.m11239getFirstpVg5ArA() && m11240getLastpVg5ArA() == uIntRange.m11240getLastpVg5ArA();
+            return m11251getFirstpVg5ArA() == uIntRange.m11251getFirstpVg5ArA() && m11252getLastpVg5ArA() == uIntRange.m11252getLastpVg5ArA();
         }
         return false;
     }
@@ -92,12 +92,12 @@ public final class UIntRange extends UIntProgression implements ClosedRange<UInt
         if (isEmpty()) {
             return -1;
         }
-        return (m11239getFirstpVg5ArA() * 31) + m11240getLastpVg5ArA();
+        return (m11251getFirstpVg5ArA() * 31) + m11252getLastpVg5ArA();
     }
 
     @Override
     public String toString() {
-        return ((Object) UInt.m10122toStringimpl(m11239getFirstpVg5ArA())) + ".." + ((Object) UInt.m10122toStringimpl(m11240getLastpVg5ArA()));
+        return ((Object) UInt.m10134toStringimpl(m11251getFirstpVg5ArA())) + ".." + ((Object) UInt.m10134toStringimpl(m11252getLastpVg5ArA()));
     }
 
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003R\u0015\u0010\u0004\u001a\u00020\u0005X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lkotlin/ranges/UIntRange$Companion;", "", "<init>", "()V", "EMPTY", "Lkotlin/ranges/UIntRange;", "getEMPTY", "()Lkotlin/ranges/UIntRange;", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)

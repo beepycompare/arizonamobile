@@ -94,22 +94,22 @@ public final class Challenge {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "scheme", imports = {}))
-    public final String m11726deprecated_scheme() {
+    public final String m11738deprecated_scheme() {
         return this.scheme;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "authParams", imports = {}))
-    public final Map<String, String> m11723deprecated_authParams() {
+    public final Map<String, String> m11735deprecated_authParams() {
         return this.authParams;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "realm", imports = {}))
-    public final String m11725deprecated_realm() {
+    public final String m11737deprecated_realm() {
         return realm();
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "charset", imports = {}))
-    public final Charset m11724deprecated_charset() {
+    public final Charset m11736deprecated_charset() {
         return charset();
     }
 

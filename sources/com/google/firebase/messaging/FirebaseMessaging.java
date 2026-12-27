@@ -145,14 +145,14 @@ public class FirebaseMessaging {
             firebaseInstanceIdInternal.addNewTokenListener(new FirebaseInstanceIdInternal.NewTokenListener() {
                 @Override
                 public final void onNewToken(String str) {
-                    FirebaseMessaging.this.m9795lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(str);
+                    FirebaseMessaging.this.m9804lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(str);
                 }
             });
         }
         executor2.execute(new Runnable() {
             @Override
             public final void run() {
-                FirebaseMessaging.this.m9796lambda$new$2$comgooglefirebasemessagingFirebaseMessaging();
+                FirebaseMessaging.this.m9805lambda$new$2$comgooglefirebasemessagingFirebaseMessaging();
             }
         });
         Task<TopicsSubscriber> createInstance = TopicsSubscriber.createInstance(this, metadata, gmsRpc, applicationContext, FcmExecutors.newTopicsSyncExecutor());
@@ -160,30 +160,30 @@ public class FirebaseMessaging {
         createInstance.addOnSuccessListener(executor2, new OnSuccessListener() {
             @Override
             public final void onSuccess(Object obj) {
-                FirebaseMessaging.this.m9797lambda$new$3$comgooglefirebasemessagingFirebaseMessaging((TopicsSubscriber) obj);
+                FirebaseMessaging.this.m9806lambda$new$3$comgooglefirebasemessagingFirebaseMessaging((TopicsSubscriber) obj);
             }
         });
         executor2.execute(new Runnable() {
             @Override
             public final void run() {
-                FirebaseMessaging.this.m9798lambda$new$4$comgooglefirebasemessagingFirebaseMessaging();
+                FirebaseMessaging.this.m9807lambda$new$4$comgooglefirebasemessagingFirebaseMessaging();
             }
         });
     }
 
-    void m9796lambda$new$2$comgooglefirebasemessagingFirebaseMessaging() {
+    void m9805lambda$new$2$comgooglefirebasemessagingFirebaseMessaging() {
         if (isAutoInitEnabled()) {
             startSyncIfNecessary();
         }
     }
 
-    void m9797lambda$new$3$comgooglefirebasemessagingFirebaseMessaging(TopicsSubscriber topicsSubscriber) {
+    void m9806lambda$new$3$comgooglefirebasemessagingFirebaseMessaging(TopicsSubscriber topicsSubscriber) {
         if (isAutoInitEnabled()) {
             topicsSubscriber.startTopicsSyncIfNecessary();
         }
     }
 
-    public void m9798lambda$new$4$comgooglefirebasemessagingFirebaseMessaging() {
+    public void m9807lambda$new$4$comgooglefirebasemessagingFirebaseMessaging() {
         ProxyNotificationInitializer.initialize(this.context);
         ProxyNotificationPreferences.setProxyRetention(this.context, this.gmsRpc, shouldRetainProxyNotifications());
         if (shouldRetainProxyNotifications()) {
@@ -206,12 +206,12 @@ public class FirebaseMessaging {
         this.gmsRpc.getProxyNotificationData().addOnSuccessListener(this.initExecutor, new OnSuccessListener() {
             @Override
             public final void onSuccess(Object obj) {
-                FirebaseMessaging.this.m9794x8ede5a30((CloudMessage) obj);
+                FirebaseMessaging.this.m9803x8ede5a30((CloudMessage) obj);
             }
         });
     }
 
-    void m9794x8ede5a30(CloudMessage cloudMessage) {
+    void m9803x8ede5a30(CloudMessage cloudMessage) {
         if (cloudMessage != null) {
             MessagingAnalytics.logNotificationReceived(cloudMessage.getIntent());
             handleProxiedNotificationData();
@@ -243,12 +243,12 @@ public class FirebaseMessaging {
         return ProxyNotificationInitializer.setEnableProxyNotification(this.initExecutor, this.context, z).addOnSuccessListener(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new OnSuccessListener() {
             @Override
             public final void onSuccess(Object obj) {
-                FirebaseMessaging.this.m9799x6495830d((Void) obj);
+                FirebaseMessaging.this.m9808x6495830d((Void) obj);
             }
         });
     }
 
-    void m9799x6495830d(Void r2) {
+    void m9808x6495830d(Void r2) {
         ProxyNotificationPreferences.setProxyRetention(this.context, this.gmsRpc, shouldRetainProxyNotifications());
     }
 
@@ -261,13 +261,13 @@ public class FirebaseMessaging {
         this.initExecutor.execute(new Runnable() {
             @Override
             public final void run() {
-                FirebaseMessaging.this.m9793x6a533e85(taskCompletionSource);
+                FirebaseMessaging.this.m9802x6a533e85(taskCompletionSource);
             }
         });
         return taskCompletionSource.getTask();
     }
 
-    void m9793x6a533e85(TaskCompletionSource taskCompletionSource) {
+    void m9802x6a533e85(TaskCompletionSource taskCompletionSource) {
         try {
             taskCompletionSource.setResult(blockingGetToken());
         } catch (Exception e) {
@@ -281,7 +281,7 @@ public class FirebaseMessaging {
             this.initExecutor.execute(new Runnable() {
                 @Override
                 public final void run() {
-                    FirebaseMessaging.this.m9791xd5738b77(taskCompletionSource);
+                    FirebaseMessaging.this.m9800xd5738b77(taskCompletionSource);
                 }
             });
             return taskCompletionSource.getTask();
@@ -292,14 +292,14 @@ public class FirebaseMessaging {
             FcmExecutors.newNetworkIOExecutor().execute(new Runnable() {
                 @Override
                 public final void run() {
-                    FirebaseMessaging.this.m9792xd4fd2578(taskCompletionSource2);
+                    FirebaseMessaging.this.m9801xd4fd2578(taskCompletionSource2);
                 }
             });
             return taskCompletionSource2.getTask();
         }
     }
 
-    void m9791xd5738b77(TaskCompletionSource taskCompletionSource) {
+    void m9800xd5738b77(TaskCompletionSource taskCompletionSource) {
         try {
             this.iid.deleteToken(Metadata.getDefaultSenderId(this.firebaseApp), INSTANCE_ID_SCOPE);
             taskCompletionSource.setResult(null);
@@ -308,7 +308,7 @@ public class FirebaseMessaging {
         }
     }
 
-    void m9792xd4fd2578(TaskCompletionSource taskCompletionSource) {
+    void m9801xd4fd2578(TaskCompletionSource taskCompletionSource) {
         try {
             Tasks.await(this.gmsRpc.deleteToken());
             getStore(this.context).deleteToken(getSubtype(), Metadata.getDefaultSenderId(this.firebaseApp));
@@ -434,7 +434,7 @@ public class FirebaseMessaging {
             return (String) Tasks.await(this.requestDeduplicator.getOrStartGetTokenRequest(defaultSenderId, new RequestDeduplicator.GetTokenRequest() {
                 @Override
                 public final Task start() {
-                    return FirebaseMessaging.this.m9790xb7d2b1c4(defaultSenderId, tokenWithoutTriggeringSync);
+                    return FirebaseMessaging.this.m9799xb7d2b1c4(defaultSenderId, tokenWithoutTriggeringSync);
                 }
             }));
         } catch (InterruptedException | ExecutionException e2) {
@@ -442,19 +442,19 @@ public class FirebaseMessaging {
         }
     }
 
-    Task m9790xb7d2b1c4(final String str, final Store.Token token) {
+    Task m9799xb7d2b1c4(final String str, final Store.Token token) {
         return this.gmsRpc.getToken().onSuccessTask(this.fileExecutor, new SuccessContinuation() {
             @Override
             public final Task then(Object obj) {
-                return FirebaseMessaging.this.m9789xb84917c3(str, token, (String) obj);
+                return FirebaseMessaging.this.m9798xb84917c3(str, token, (String) obj);
             }
         });
     }
 
-    Task m9789xb84917c3(String str, Store.Token token, String str2) throws Exception {
+    Task m9798xb84917c3(String str, Store.Token token, String str2) throws Exception {
         getStore(this.context).saveToken(getSubtype(), str, str2, this.metadata.getAppVersionCode());
         if (token == null || !str2.equals(token.token)) {
-            m9795lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(str2);
+            m9804lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(str2);
         }
         return Tasks.forResult(str2);
     }
@@ -470,7 +470,7 @@ public class FirebaseMessaging {
         return token == null || token.needsRefresh(this.metadata.getAppVersionCode());
     }
 
-    public void m9795lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(String str) {
+    public void m9804lambda$new$1$comgooglefirebasemessagingFirebaseMessaging(String str) {
         if (FirebaseApp.DEFAULT_APP_NAME.equals(this.firebaseApp.getName())) {
             if (Log.isLoggable("FirebaseMessaging", 3)) {
                 Log.d("FirebaseMessaging", "Invoking onNewToken for app: " + this.firebaseApp.getName());
@@ -504,7 +504,7 @@ public class FirebaseMessaging {
                 EventHandler<DataCollectionDefaultChange> eventHandler = new EventHandler() {
                     @Override
                     public final void handle(Event event) {
-                        FirebaseMessaging.AutoInit.this.m9800x1061f0b8(event);
+                        FirebaseMessaging.AutoInit.this.m9809x1061f0b8(event);
                     }
                 };
                 this.dataCollectionDefaultChangeEventHandler = eventHandler;
@@ -513,7 +513,7 @@ public class FirebaseMessaging {
             this.initialized = true;
         }
 
-        void m9800x1061f0b8(Event event) {
+        void m9809x1061f0b8(Event event) {
             if (isEnabled()) {
                 FirebaseMessaging.this.startSyncIfNecessary();
             }

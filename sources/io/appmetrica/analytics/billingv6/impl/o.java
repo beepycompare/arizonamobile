@@ -4,7 +4,7 @@ import io.appmetrica.analytics.billinginterface.internal.update.UpdatePolicy;
 import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class o implements UpdatePolicy {
-    public final SystemTimeProvider f304a;
+    public final SystemTimeProvider f307a;
 
     public o() {
         this(null, 1, null);
@@ -34,7 +34,7 @@ public final class o implements UpdatePolicy {
             if (r3 != r4) goto L42
             boolean r3 = r12.isFirstInappCheckOccurred()
             if (r3 != 0) goto L42
-            io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider r3 = r9.f304a
+            io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider r3 = r9.f307a
             long r3 = r3.currentTimeMillis()
             long r5 = r2.purchaseTime
             long r3 = r3 - r5
@@ -54,7 +54,7 @@ public final class o implements UpdatePolicy {
             boolean r4 = kotlin.jvm.internal.Intrinsics.areEqual(r4, r5)
             if (r4 != 0) goto L72
         L54:
-            io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider r4 = r9.f304a
+            io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider r4 = r9.f307a
             long r4 = r4.currentTimeMillis()
             long r6 = r2.purchaseTime
             long r4 = r4 - r6
@@ -75,7 +75,7 @@ public final class o implements UpdatePolicy {
             io.appmetrica.analytics.billinginterface.internal.ProductType r2 = r2.type
             io.appmetrica.analytics.billinginterface.internal.ProductType r4 = io.appmetrica.analytics.billinginterface.internal.ProductType.SUBS
             if (r2 != r4) goto Ld
-            io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider r2 = r9.f304a
+            io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider r2 = r9.f307a
             long r4 = r2.currentTimeMillis()
             long r2 = r3.sendTime
             long r4 = r4 - r2
@@ -97,7 +97,7 @@ public final class o implements UpdatePolicy {
     }
 
     public o(SystemTimeProvider systemTimeProvider) {
-        this.f304a = systemTimeProvider;
+        this.f307a = systemTimeProvider;
     }
 
     public o(SystemTimeProvider systemTimeProvider, int i, DefaultConstructorMarker defaultConstructorMarker) {

@@ -14,7 +14,7 @@ public final class LayoutCornersKt {
 
     private static final float getProgressRadius(LayoutCorner layoutCorner, float f) {
         boolean isFixed = layoutCorner.isFixed();
-        float m9535getRadiusD9Ej5fM = layoutCorner.m9535getRadiusD9Ej5fM();
-        return isFixed ? m9535getRadiusD9Ej5fM : Dp.m8160constructorimpl(m9535getRadiusD9Ej5fM * f);
+        float m9544getRadiusD9Ej5fM = layoutCorner.m9544getRadiusD9Ej5fM();
+        return isFixed ? m9544getRadiusD9Ej5fM : Dp.m8160constructorimpl(m9544getRadiusD9Ej5fM * f);
     }
 }

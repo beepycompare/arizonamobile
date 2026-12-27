@@ -16,7 +16,7 @@ import kotlinx.coroutines.internal.ThreadSafeHeapNode;
 public class ThreadSafeHeap<T extends ThreadSafeHeapNode & Comparable<? super T>> {
     private static final AtomicIntegerFieldUpdater _size$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(ThreadSafeHeap.class, "_size$volatile");
     private volatile int _size$volatile;
-    private T[] f1435a;
+    private T[] f1438a;
 
     private final int get_size$volatile() {
         return this._size$volatile;
@@ -39,7 +39,7 @@ public class ThreadSafeHeap<T extends ThreadSafeHeapNode & Comparable<? super T>
     }
 
     public final T firstImpl() {
-        T[] tArr = this.f1435a;
+        T[] tArr = this.f1438a;
         if (tArr != null) {
             return tArr[0];
         }
@@ -48,7 +48,7 @@ public class ThreadSafeHeap<T extends ThreadSafeHeapNode & Comparable<? super T>
 
     public final T removeAtImpl(int i) {
         if (!DebugKt.getASSERTIONS_ENABLED() || getSize() > 0) {
-            T[] tArr = this.f1435a;
+            T[] tArr = this.f1438a;
             Intrinsics.checkNotNull(tArr);
             setSize(getSize() - 1);
             if (i < getSize()) {
@@ -94,7 +94,7 @@ public class ThreadSafeHeap<T extends ThreadSafeHeapNode & Comparable<? super T>
 
     private final void siftUpFrom(int i) {
         while (i > 0) {
-            T[] tArr = this.f1435a;
+            T[] tArr = this.f1438a;
             Intrinsics.checkNotNull(tArr);
             int i2 = (i - 1) / 2;
             T t = tArr[i2];
@@ -123,7 +123,7 @@ public class ThreadSafeHeap<T extends ThreadSafeHeapNode & Comparable<? super T>
             if (r1 < r2) goto Lb
             goto L3e
         Lb:
-            T extends kotlinx.coroutines.internal.ThreadSafeHeapNode & java.lang.Comparable<? super T>[] r2 = r5.f1435a
+            T extends kotlinx.coroutines.internal.ThreadSafeHeapNode & java.lang.Comparable<? super T>[] r2 = r5.f1438a
             kotlin.jvm.internal.Intrinsics.checkNotNull(r2)
             int r0 = r0 + 2
             int r3 = r5.getSize()
@@ -157,16 +157,16 @@ public class ThreadSafeHeap<T extends ThreadSafeHeapNode & Comparable<? super T>
     }
 
     private final T[] realloc() {
-        T[] tArr = this.f1435a;
+        T[] tArr = this.f1438a;
         if (tArr == null) {
             T[] tArr2 = (T[]) new ThreadSafeHeapNode[4];
-            this.f1435a = tArr2;
+            this.f1438a = tArr2;
             return tArr2;
         } else if (getSize() >= tArr.length) {
             Object[] copyOf = Arrays.copyOf(tArr, getSize() * 2);
             Intrinsics.checkNotNullExpressionValue(copyOf, "copyOf(...)");
             T[] tArr3 = (T[]) ((ThreadSafeHeapNode[]) copyOf);
-            this.f1435a = tArr3;
+            this.f1438a = tArr3;
             return tArr3;
         } else {
             return tArr;
@@ -174,7 +174,7 @@ public class ThreadSafeHeap<T extends ThreadSafeHeapNode & Comparable<? super T>
     }
 
     private final void swap(int i, int i2) {
-        T[] tArr = this.f1435a;
+        T[] tArr = this.f1438a;
         Intrinsics.checkNotNull(tArr);
         T t = tArr[i2];
         Intrinsics.checkNotNull(t);
@@ -195,7 +195,7 @@ public class ThreadSafeHeap<T extends ThreadSafeHeapNode & Comparable<? super T>
                 if (i >= size) {
                     break;
                 }
-                T[] tArr = this.f1435a;
+                T[] tArr = this.f1438a;
                 t = tArr != null ? tArr[i] : null;
                 Intrinsics.checkNotNull(t);
                 if (function1.invoke(t).booleanValue()) {

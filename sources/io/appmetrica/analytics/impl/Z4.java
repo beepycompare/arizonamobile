@@ -2,16 +2,15 @@ package io.appmetrica.analytics.impl;
 
 import android.database.Cursor;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import io.appmetrica.analytics.coreapi.internal.db.DatabaseScript;
 public final class Z4 extends DatabaseScript {
-    public final String f870a = "sessions";
+    public final String f873a = "sessions";
     public final int b = 200;
     public final String c = TtmlNode.ATTR_ID;
     public final String d = "start_time";
     public final String e = "report_request_parameters";
     public final String f = "server_time_offset";
-    public final String g = ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY;
+    public final String g = "type";
     public final String h = "obtained_before_first_sync";
     public final K7 i = new K7(null, 1, null);
 
@@ -50,7 +49,7 @@ public final class Z4 extends DatabaseScript {
             java.util.ArrayList r0 = new java.util.ArrayList
             r0.<init>()
             r1 = 0
-            java.lang.String r3 = r11.f870a     // Catch: java.lang.Throwable -> L5a
+            java.lang.String r3 = r11.f873a     // Catch: java.lang.Throwable -> L5a
             int r2 = r11.b     // Catch: java.lang.Throwable -> L5a
             java.lang.String r10 = java.lang.String.valueOf(r2)     // Catch: java.lang.Throwable -> L5a
             r4 = 0
@@ -66,7 +65,7 @@ public final class Z4 extends DatabaseScript {
             if (r3 == 0) goto L5e
             io.appmetrica.analytics.impl.J7 r3 = r11.a(r12)     // Catch: java.lang.Throwable -> L5c
             if (r3 == 0) goto L19
-            java.lang.Long r4 = r3.f612a     // Catch: java.lang.Throwable -> L5c
+            java.lang.Long r4 = r3.f615a     // Catch: java.lang.Throwable -> L5c
             if (r4 == 0) goto L19
             long r4 = r4.longValue()     // Catch: java.lang.Throwable -> L5c
             r6 = 0
@@ -81,7 +80,7 @@ public final class Z4 extends DatabaseScript {
             goto L19
         L42:
             io.appmetrica.analytics.impl.I7 r4 = r3.d     // Catch: java.lang.Throwable -> L5c
-            java.lang.Long r4 = r4.f594a     // Catch: java.lang.Throwable -> L5c
+            java.lang.Long r4 = r4.f597a     // Catch: java.lang.Throwable -> L5c
             if (r4 == 0) goto L19
             long r4 = r4.longValue()     // Catch: java.lang.Throwable -> L5c
             int r4 = (r4 > r6 ? 1 : (r4 == r6 ? 0 : -1))
@@ -102,7 +101,7 @@ public final class Z4 extends DatabaseScript {
             java.lang.StringBuilder r12 = new java.lang.StringBuilder
             java.lang.String r3 = "DROP TABLE IF EXISTS "
             r12.<init>(r3)
-            java.lang.String r11 = r11.f870a
+            java.lang.String r11 = r11.f873a
             java.lang.StringBuilder r11 = r12.append(r11)
             java.lang.String r11 = r11.toString()
             r2.execSQL(r11)

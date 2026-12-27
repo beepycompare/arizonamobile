@@ -12,6 +12,8 @@ import com.arizonagames.feature.arizona.cars.ActionsListAdapter;
 import com.arizonagames.feature.arizona.cars.CarInfoListAdapter;
 import com.arizonagames.feature.arizona.cars.ToggleSwitchListAdapter;
 import com.arizonagames.feature.arizona.cars.databinding.CarsLayoutBinding;
+import com.arizonagames.feature.arizona.cars.databinding.CarsSortOptionBinding;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import com.google.gson.JsonParseException;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -23,6 +25,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.collections.SetsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
@@ -35,7 +38,8 @@ import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.ui.ArizonaRetrofit;
-@Metadata(d1 = {"\u0000´\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001:\u0001LB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0018\u00102\u001a\u0002032\u0006\u00104\u001a\u0002012\u0006\u00105\u001a\u00020\u0005H\u0016J\u0010\u00106\u001a\u0002032\u0006\u00104\u001a\u000207H\u0002J\u0010\u00108\u001a\u0002032\u0006\u00109\u001a\u00020:H\u0002J\u0010\u0010;\u001a\u0002032\u0006\u0010<\u001a\u00020\u0005H\u0002J\b\u0010=\u001a\u000203H\u0002J\u0016\u0010>\u001a\u0002032\f\u0010?\u001a\b\u0012\u0004\u0012\u00020\u001a0,H\u0002J\u0018\u0010@\u001a\u0002032\u0006\u0010A\u001a\u00020\u00052\u0006\u0010B\u001a\u00020\u0005H\u0002J\u0016\u0010C\u001a\u0002032\f\u0010D\u001a\b\u0012\u0004\u0012\u00020\u001c0,H\u0002J\u0016\u0010E\u001a\u0002032\f\u0010D\u001a\b\u0012\u0004\u0012\u00020\u001e0,H\u0002J\u0016\u0010F\u001a\u0002032\f\u0010D\u001a\b\u0012\u0004\u0012\u00020 0,H\u0002J\u0016\u0010G\u001a\u0002032\f\u0010D\u001a\b\u0012\u0004\u0012\u00020\"0,H\u0002J\u0016\u0010H\u001a\u0002032\f\u0010D\u001a\b\u0012\u0004\u0012\u00020$0,H\u0002J\u0010\u0010I\u001a\u0002032\u0006\u0010J\u001a\u00020KH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001c0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001e0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020 0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010!\u001a\b\u0012\u0004\u0012\u00020\"0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010#\u001a\b\u0012\u0004\u0012\u00020$0\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010%\u001a\u00020&¢\u0006\b\n\u0000\u001a\u0004\b'\u0010(R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010+\u001a\b\u0012\u0004\u0012\u00020-0,X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010.\u001a\b\u0012\u0004\u0012\u00020/0,X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00100\u001a\b\u0012\u0004\u0012\u0002010,X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006M"}, d2 = {"Lcom/arizonagames/feature/arizona/cars/CarsScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "layout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lcom/arizonagames/feature/arizona/cars/databinding/CarsLayoutBinding;", "carInfoListAdapter", "Lcom/arizonagames/feature/arizona/cars/CarInfoListAdapter;", "toggleSwitchListAdapter", "Lcom/arizonagames/feature/arizona/cars/ToggleSwitchListAdapter;", "actionsListAdapter", "Lcom/arizonagames/feature/arizona/cars/ActionsListAdapter;", "circleProgressbarListAdapter", "Lcom/arizonagames/feature/arizona/cars/CircleProgressbarListAdapter;", "carInfoSecondScreenListAdapter", "Lcom/arizonagames/feature/arizona/cars/CarInfoSecondScreenListAdapter;", "textListAdapter", "Lcom/arizonagames/feature/arizona/cars/TextListAdapter;", "carsItemList", "", "Lcom/arizonagames/feature/arizona/cars/CarInfoListItem;", "toggleSwitchItemList", "Lcom/arizonagames/feature/arizona/cars/ToggleSwitchInfo;", "actionButtonItemList", "Lcom/arizonagames/feature/arizona/cars/ActionButtonInfo;", "circleProgressBarItemList", "Lcom/arizonagames/feature/arizona/cars/CircleProgressBarInfo;", "textInfoItemList", "Lcom/arizonagames/feature/arizona/cars/TextInfo;", "carInfoSecondScreen", "Lcom/arizonagames/feature/arizona/cars/CarInfoSecondScreen;", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/arizona/cars/CarsApi;", "qualityTypeList", "", "Lru/mrlargha/arizona/cars/QualityType;", "bonusType", "Lru/mrlargha/arizona/cars/BonusType;", "bonuses", "", "onBackendMessageHandled", "", "data", "subId", "updateFavorites", "Lcom/arizonagames/feature/arizona/cars/Favorite;", "setCarInfoArizona", "item", "Lcom/arizonagames/feature/arizona/cars/VehicleItem;", "onQuality", "rarity", "loadData", "setCarInfoList", "carInfoList", "setSlotsInfo", "slotsCount", "partCount", "setToggleSwitchInfo", "infoList", "setActionButtonsInfo", "setCircleProgressBarsInfo", "setTextInfo", "setCarInfoSecondScreen", "setCarRarity", "info", "Lcom/arizonagames/feature/arizona/cars/CarsRarity;", "Spawner", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)
+import ru.mrlargha.commonui.utils.ui.CustomCardView;
+@Metadata(d1 = {"\u0000Ú\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u0000 _2\u00020\u0001:\u0002_`B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u00106\u001a\u000207H\u0002J(\u00108\u001a\u000207*\u0002092\f\b\u0001\u0010:\u001a\u00020\u0005:\u0002\b;2\f\b\u0001\u0010<\u001a\u00020\u0005:\u0002\b=H\u0002J\u0010\u0010>\u001a\u0002072\u0006\u0010?\u001a\u000205H\u0002J\u0010\u0010@\u001a\u0002072\u0006\u0010A\u001a\u00020BH\u0002J\b\u0010C\u001a\u000207H\u0002J\u0014\u0010D\u001a\u000207*\u0002092\u0006\u0010E\u001a\u00020BH\u0002J\u0018\u0010F\u001a\u0002072\u0006\u0010G\u001a\u0002012\u0006\u0010H\u001a\u00020\u0005H\u0016J\u0010\u0010I\u001a\u0002072\u0006\u0010G\u001a\u00020JH\u0002J\u0010\u0010K\u001a\u0002072\u0006\u0010L\u001a\u00020MH\u0002J\u0010\u0010N\u001a\u0002072\u0006\u0010O\u001a\u00020\u0005H\u0002J\b\u0010P\u001a\u000207H\u0002J\u0016\u0010Q\u001a\u0002072\f\u0010R\u001a\b\u0012\u0004\u0012\u00020\u001a0,H\u0002J\u0018\u0010S\u001a\u0002072\u0006\u0010T\u001a\u00020\u00052\u0006\u0010U\u001a\u00020\u0005H\u0002J\u0016\u0010V\u001a\u0002072\f\u0010W\u001a\b\u0012\u0004\u0012\u00020\u001c0,H\u0002J\u0016\u0010X\u001a\u0002072\f\u0010W\u001a\b\u0012\u0004\u0012\u00020\u001e0,H\u0002J\u0016\u0010Y\u001a\u0002072\f\u0010W\u001a\b\u0012\u0004\u0012\u00020 0,H\u0002J\u0016\u0010Z\u001a\u0002072\f\u0010W\u001a\b\u0012\u0004\u0012\u00020\"0,H\u0002J\u0016\u0010[\u001a\u0002072\f\u0010W\u001a\b\u0012\u0004\u0012\u00020$0,H\u0002J\u0010\u0010\\\u001a\u0002072\u0006\u0010]\u001a\u00020^H\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001c0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001e0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020 0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010!\u001a\b\u0012\u0004\u0012\u00020\"0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010#\u001a\b\u0012\u0004\u0012\u00020$0\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010%\u001a\u00020&¢\u0006\b\n\u0000\u001a\u0004\b'\u0010(R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010+\u001a\b\u0012\u0004\u0012\u00020-0,X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010.\u001a\b\u0012\u0004\u0012\u00020/0,X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00100\u001a\b\u0012\u0004\u0012\u0002010,X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u000203X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006a"}, d2 = {"Lcom/arizonagames/feature/arizona/cars/CarsScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "layout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lcom/arizonagames/feature/arizona/cars/databinding/CarsLayoutBinding;", "carInfoListAdapter", "Lcom/arizonagames/feature/arizona/cars/CarInfoListAdapter;", "toggleSwitchListAdapter", "Lcom/arizonagames/feature/arizona/cars/ToggleSwitchListAdapter;", "actionsListAdapter", "Lcom/arizonagames/feature/arizona/cars/ActionsListAdapter;", "circleProgressbarListAdapter", "Lcom/arizonagames/feature/arizona/cars/CircleProgressbarListAdapter;", "carInfoSecondScreenListAdapter", "Lcom/arizonagames/feature/arizona/cars/CarInfoSecondScreenListAdapter;", "textListAdapter", "Lcom/arizonagames/feature/arizona/cars/TextListAdapter;", "carsItemList", "", "Lcom/arizonagames/feature/arizona/cars/CarInfoListItem;", "toggleSwitchItemList", "Lcom/arizonagames/feature/arizona/cars/ToggleSwitchInfo;", "actionButtonItemList", "Lcom/arizonagames/feature/arizona/cars/ActionButtonInfo;", "circleProgressBarItemList", "Lcom/arizonagames/feature/arizona/cars/CircleProgressBarInfo;", "textInfoItemList", "Lcom/arizonagames/feature/arizona/cars/TextInfo;", "carInfoSecondScreen", "Lcom/arizonagames/feature/arizona/cars/CarInfoSecondScreen;", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/arizona/cars/CarsApi;", "qualityTypeList", "", "Lru/mrlargha/arizona/cars/QualityType;", "bonusType", "Lru/mrlargha/arizona/cars/BonusType;", "bonuses", "", "sortStorage", "Lcom/arizonagames/feature/arizona/cars/CarsSortStorage;", "sortType", "Lcom/arizonagames/feature/arizona/cars/CarsSortType;", "setupSort", "", "bind", "Lcom/arizonagames/feature/arizona/cars/databinding/CarsSortOptionBinding;", "iconRes", "Landroidx/annotation/DrawableRes;", "titleRes", "Landroidx/annotation/StringRes;", "applySort", "type", "setSortPopupVisible", "visible", "", "renderSortState", "renderSelected", "selected", "onBackendMessageHandled", "data", "subId", "updateFavorites", "Lcom/arizonagames/feature/arizona/cars/Favorite;", "setCarInfoArizona", FishingGameProtocol.CATCH_TYPE_ITEM, "Lcom/arizonagames/feature/arizona/cars/VehicleItem;", "onQuality", "rarity", "loadData", "setCarInfoList", "carInfoList", "setSlotsInfo", "slotsCount", "partCount", "setToggleSwitchInfo", "infoList", "setActionButtonsInfo", "setCircleProgressBarsInfo", "setTextInfo", "setCarInfoSecondScreen", "setCarRarity", "info", "Lcom/arizonagames/feature/arizona/cars/CarsRarity;", "Companion", "Spawner", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class CarsScreen extends SAMPUIElement {
     private final List<ActionButtonInfo> actionButtonItemList;
     private final ActionsListAdapter actionsListAdapter;
@@ -52,10 +56,17 @@ public final class CarsScreen extends SAMPUIElement {
     private final ArizonaRetrofit client;
     private final ConstraintLayout layout;
     private List<QualityType> qualityTypeList;
+    private final CarsSortStorage sortStorage;
+    private CarsSortType sortType;
     private final List<TextInfo> textInfoItemList;
     private final TextListAdapter textListAdapter;
     private final List<ToggleSwitchInfo> toggleSwitchItemList;
     private final ToggleSwitchListAdapter toggleSwitchListAdapter;
+    private static final Companion Companion = new Companion(null);
+    private static final int SORT_OPTION_COLOR = Color.parseColor("#292929");
+    private static final int SORT_SELECTED_TEXT_COLOR = Color.parseColor("#131516");
+    private static final int SORT_ACTIVE_START_COLOR = Color.parseColor("#364B84");
+    private static final int SORT_ACTIVE_END_COLOR = Color.parseColor("#CC3048");
 
     public CarsScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
@@ -101,6 +112,9 @@ public final class CarsScreen extends SAMPUIElement {
         this.qualityTypeList = CollectionsKt.emptyList();
         this.bonusType = CollectionsKt.emptyList();
         this.bonuses = CollectionsKt.emptyList();
+        CarsSortStorage carsSortStorage = new CarsSortStorage(targetActivity);
+        this.sortStorage = carsSortStorage;
+        this.sortType = carsSortStorage.load();
         SAMPUIElement.addViewToConstraintLayout$default(this, constraintLayout, -1, -1, false, 8, null);
         loadData();
         bind.mainPageCarsRc.setAdapter(carInfoListAdapter);
@@ -205,6 +219,7 @@ public final class CarsScreen extends SAMPUIElement {
                 SAMPUIElement.notifyClick$default(CarsScreen.this, 0, 9, null, 4, null);
             }
         });
+        setupSort();
     }
 
     static final Unit carInfoListAdapter$lambda$0(CarsScreen carsScreen, int i) {
@@ -241,6 +256,140 @@ public final class CarsScreen extends SAMPUIElement {
         carsScreen.binding.cardInfo.setVisibility(8);
     }
 
+    private final void setupSort() {
+        this.carInfoListAdapter.setSortType(this.sortType);
+        CarsLayoutBinding carsLayoutBinding = this.binding;
+        CarsSortOptionBinding sortOptionName = carsLayoutBinding.sortOptionName;
+        Intrinsics.checkNotNullExpressionValue(sortOptionName, "sortOptionName");
+        bind(sortOptionName, R.drawable.cars_sort_name_ic, R.string.cars_sort_by_name);
+        CarsSortOptionBinding sortOptionDate = carsLayoutBinding.sortOptionDate;
+        Intrinsics.checkNotNullExpressionValue(sortOptionDate, "sortOptionDate");
+        bind(sortOptionDate, R.drawable.cars_sort_date_ic, R.string.cars_sort_by_date);
+        CarsSortOptionBinding sortOptionQuality = carsLayoutBinding.sortOptionQuality;
+        Intrinsics.checkNotNullExpressionValue(sortOptionQuality, "sortOptionQuality");
+        bind(sortOptionQuality, R.drawable.cars_sort_quality_ic, R.string.cars_sort_by_quality);
+        CarsSortOptionBinding sortOptionReset = carsLayoutBinding.sortOptionReset;
+        Intrinsics.checkNotNullExpressionValue(sortOptionReset, "sortOptionReset");
+        bind(sortOptionReset, R.drawable.cars_sort_reset_ic, R.string.cars_sort_reset);
+        EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
+        CustomCardView sortBnt = carsLayoutBinding.sortBnt;
+        Intrinsics.checkNotNullExpressionValue(sortBnt, "sortBnt");
+        EasyAnimation.animateClick$default(easyAnimation, sortBnt, 0L, null, new Function0() {
+            @Override
+            public final Object invoke() {
+                Unit unit;
+                unit = CarsScreen.setupSort$lambda$0$0(CarsScreen.this);
+                return unit;
+            }
+        }, 3, null);
+        carsLayoutBinding.sortOverlay.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                CarsScreen.this.setSortPopupVisible(false);
+            }
+        });
+        carsLayoutBinding.sortOptionName.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                CarsScreen.setupSort$lambda$0$2(CarsScreen.this, view);
+            }
+        });
+        carsLayoutBinding.sortOptionDate.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                CarsScreen.setupSort$lambda$0$3(CarsScreen.this, view);
+            }
+        });
+        carsLayoutBinding.sortOptionQuality.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                CarsScreen.setupSort$lambda$0$4(CarsScreen.this, view);
+            }
+        });
+        carsLayoutBinding.sortOptionReset.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                CarsScreen.setupSort$lambda$0$5(CarsScreen.this, view);
+            }
+        });
+        renderSortState();
+    }
+
+    public static final Unit setupSort$lambda$0$0(CarsScreen carsScreen) {
+        carsScreen.setSortPopupVisible(true);
+        return Unit.INSTANCE;
+    }
+
+    public static final void setupSort$lambda$0$2(CarsScreen carsScreen, View view) {
+        carsScreen.applySort(CarsSortType.NAME);
+    }
+
+    public static final void setupSort$lambda$0$3(CarsScreen carsScreen, View view) {
+        carsScreen.applySort(CarsSortType.RECEIVED_DATE);
+    }
+
+    public static final void setupSort$lambda$0$4(CarsScreen carsScreen, View view) {
+        carsScreen.applySort(CarsSortType.QUALITY);
+    }
+
+    public static final void setupSort$lambda$0$5(CarsScreen carsScreen, View view) {
+        carsScreen.applySort(CarsSortType.DEFAULT);
+    }
+
+    private final void bind(CarsSortOptionBinding carsSortOptionBinding, int i, int i2) {
+        carsSortOptionBinding.sortOptionIcon.setImageResource(i);
+        carsSortOptionBinding.sortOptionTitle.setText(i2);
+    }
+
+    private final void applySort(CarsSortType carsSortType) {
+        this.sortType = carsSortType;
+        this.sortStorage.save(carsSortType);
+        this.carInfoListAdapter.setSortType(carsSortType);
+        this.binding.mainPageCarsRc.scrollToPosition(0);
+        renderSortState();
+        setSortPopupVisible(false);
+    }
+
+    public final void setSortPopupVisible(boolean z) {
+        int i = z ? 0 : 8;
+        this.binding.sortPopup.setVisibility(i);
+        this.binding.sortOverlay.setVisibility(i);
+    }
+
+    private final void renderSortState() {
+        CarsLayoutBinding carsLayoutBinding = this.binding;
+        CarsSortOptionBinding sortOptionName = carsLayoutBinding.sortOptionName;
+        Intrinsics.checkNotNullExpressionValue(sortOptionName, "sortOptionName");
+        renderSelected(sortOptionName, this.sortType == CarsSortType.NAME);
+        CarsSortOptionBinding sortOptionDate = carsLayoutBinding.sortOptionDate;
+        Intrinsics.checkNotNullExpressionValue(sortOptionDate, "sortOptionDate");
+        renderSelected(sortOptionDate, this.sortType == CarsSortType.RECEIVED_DATE);
+        CarsSortOptionBinding sortOptionQuality = carsLayoutBinding.sortOptionQuality;
+        Intrinsics.checkNotNullExpressionValue(sortOptionQuality, "sortOptionQuality");
+        renderSelected(sortOptionQuality, this.sortType == CarsSortType.QUALITY);
+        CarsSortOptionBinding sortOptionReset = carsLayoutBinding.sortOptionReset;
+        Intrinsics.checkNotNullExpressionValue(sortOptionReset, "sortOptionReset");
+        renderSelected(sortOptionReset, false);
+        if (this.sortType == CarsSortType.DEFAULT) {
+            carsLayoutBinding.sortBnt.setBackground(SORT_OPTION_COLOR);
+            carsLayoutBinding.sortBntIcon.setImageResource(R.drawable.cars_sort_ic);
+            return;
+        }
+        CustomCardView sortBnt = carsLayoutBinding.sortBnt;
+        Intrinsics.checkNotNullExpressionValue(sortBnt, "sortBnt");
+        CustomCardView.setBackground$default(sortBnt, SORT_ACTIVE_START_COLOR, SORT_ACTIVE_END_COLOR, null, null, 12, null);
+        carsLayoutBinding.sortBntIcon.setImageResource(R.drawable.cars_sort_active_ic);
+    }
+
+    private final void renderSelected(CarsSortOptionBinding carsSortOptionBinding, boolean z) {
+        int i = z ? SORT_SELECTED_TEXT_COLOR : -1;
+        carsSortOptionBinding.sortOptionCard.setBackground(z ? -1 : SORT_OPTION_COLOR);
+        carsSortOptionBinding.sortOptionTitle.setTextColor(i);
+        carsSortOptionBinding.sortOptionIcon.setColorFilter(i);
+        carsSortOptionBinding.sortOptionCheck.setColorFilter(i);
+        carsSortOptionBinding.sortOptionCheck.setVisibility(z ? 0 : 8);
+    }
+
     @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
@@ -273,6 +422,7 @@ public final class CarsScreen extends SAMPUIElement {
                 this.binding.carName.setText(data);
                 return;
             case 9:
+                setSortPopupVisible(false);
                 CarsLayoutBinding carsLayoutBinding = this.binding;
                 carsLayoutBinding.mainPage.setVisibility(8);
                 carsLayoutBinding.secondPage.setVisibility(0);
@@ -378,6 +528,11 @@ public final class CarsScreen extends SAMPUIElement {
                     carInfoListItem2.setLabels(carInfoListItem.getLabels());
                     carInfoListItem2.setStatusButton(carInfoListItem.getStatusButton());
                     carInfoListItem2.setNameButton(carInfoListItem.getNameButton());
+                    Long receivedDate = carInfoListItem.getReceivedDate();
+                    if (receivedDate == null) {
+                        receivedDate = carInfoListItem2.getReceivedDate();
+                    }
+                    carInfoListItem2.setReceivedDate(receivedDate);
                     z = true;
                 }
             }
@@ -410,7 +565,7 @@ public final class CarsScreen extends SAMPUIElement {
         List<CarInfoListItem> list = this.carsItemList;
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
         for (CarInfoListItem carInfoListItem : list) {
-            arrayList.add(CarInfoListItem.copy$default(carInfoListItem, 0, null, null, 0, null, null, null, null, null, null, null, 2047, null));
+            arrayList.add(CarInfoListItem.copy$default(carInfoListItem, 0, null, null, 0, null, null, null, null, null, null, null, null, 4095, null));
         }
         carInfoListAdapter.addAllItems(arrayList);
         this.binding.mainPageCarsRc.smoothScrollToPosition(0);
@@ -521,6 +676,32 @@ public final class CarsScreen extends SAMPUIElement {
     private final void setCarRarity(CarsRarity carsRarity) {
         this.carInfoSecondScreen.add(new CarInfoSecondScreen(null, null, carsRarity, 3, null));
         this.carInfoSecondScreenListAdapter.submitList(CollectionsKt.toList(this.carInfoSecondScreen));
+    }
+
+    @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\t\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0007R\u0011\u0010\n\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\u0007R\u0011\u0010\f\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u0007¨\u0006\u000e"}, d2 = {"Lcom/arizonagames/feature/arizona/cars/CarsScreen$Companion;", "", "<init>", "()V", "SORT_OPTION_COLOR", "", "getSORT_OPTION_COLOR", "()I", "SORT_SELECTED_TEXT_COLOR", "getSORT_SELECTED_TEXT_COLOR", "SORT_ACTIVE_START_COLOR", "getSORT_ACTIVE_START_COLOR", "SORT_ACTIVE_END_COLOR", "getSORT_ACTIVE_END_COLOR", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    private static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
+
+        public final int getSORT_OPTION_COLOR() {
+            return CarsScreen.SORT_OPTION_COLOR;
+        }
+
+        public final int getSORT_SELECTED_TEXT_COLOR() {
+            return CarsScreen.SORT_SELECTED_TEXT_COLOR;
+        }
+
+        public final int getSORT_ACTIVE_START_COLOR() {
+            return CarsScreen.SORT_ACTIVE_START_COLOR;
+        }
+
+        public final int getSORT_ACTIVE_END_COLOR() {
+            return CarsScreen.SORT_ACTIVE_END_COLOR;
+        }
     }
 
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lcom/arizonagames/feature/arizona/cars/CarsScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)

@@ -29,12 +29,12 @@ import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.internal.Intrinsics;
 public final class Zk implements InterfaceC0528qd, Mm, AskForPermissionStrategyModuleProvider {
-    public final String f878a = "rp";
+    public final String f881a = "rp";
     public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
     public volatile AskForPermissionStrategyModuleProvider c = new S7();
 
     public static void a(String str, String str2, Throwable th) {
-        C0535qk c0535qk = Oj.f710a;
+        C0535qk c0535qk = Oj.f713a;
         Map mapOf = MapsKt.mapOf(TuplesKt.to(str, MapsKt.mapOf(TuplesKt.to(str2, ExceptionsKt.stackTraceToString(th)))));
         c0535qk.getClass();
         c0535qk.a(new C0509pk("service_module_errors", mapOf));
@@ -260,7 +260,7 @@ public final class Zk implements InterfaceC0528qd, Mm, AskForPermissionStrategyM
 
     public final void a(ModuleServiceEntryPoint<Object> moduleServiceEntryPoint) {
         this.b.add(moduleServiceEntryPoint);
-        if (Intrinsics.areEqual(this.f878a, moduleServiceEntryPoint.getIdentifier()) && (moduleServiceEntryPoint instanceof AskForPermissionStrategyModuleProvider)) {
+        if (Intrinsics.areEqual(this.f881a, moduleServiceEntryPoint.getIdentifier()) && (moduleServiceEntryPoint instanceof AskForPermissionStrategyModuleProvider)) {
             this.c = (AskForPermissionStrategyModuleProvider) moduleServiceEntryPoint;
         }
     }
@@ -268,7 +268,7 @@ public final class Zk implements InterfaceC0528qd, Mm, AskForPermissionStrategyM
     @Override
     public final void a(Hm hm) {
         HashSet hashSet = new HashSet();
-        SdkIdentifiers sdkIdentifiers = new SdkIdentifiers(hm.d, hm.f586a, hm.b);
+        SdkIdentifiers sdkIdentifiers = new SdkIdentifiers(hm.d, hm.f589a, hm.b);
         C0118ah c0118ah = new C0118ah(hm.v, hm.u);
         Iterator it = this.b.iterator();
         while (it.hasNext()) {
@@ -292,13 +292,13 @@ public final class Zk implements InterfaceC0528qd, Mm, AskForPermissionStrategyM
         while (it.hasNext()) {
             ModuleServiceEntryPoint moduleServiceEntryPoint = (ModuleServiceEntryPoint) it.next();
             try {
-                moduleServiceEntryPoint.initServiceSide(serviceContext, new Wk(new SdkIdentifiers(hm.d, hm.f586a, hm.b), new C0118ah(hm.v, hm.u), hm.A.get(moduleServiceEntryPoint.getIdentifier())));
+                moduleServiceEntryPoint.initServiceSide(serviceContext, new Wk(new SdkIdentifiers(hm.d, hm.f589a, hm.b), new C0118ah(hm.v, hm.u), hm.A.get(moduleServiceEntryPoint.getIdentifier())));
                 ModuleEventServiceHandlerFactory moduleEventServiceHandlerFactory = moduleServiceEntryPoint.getModuleEventServiceHandlerFactory();
                 if (moduleEventServiceHandlerFactory != null) {
                     C0631ud c0631ud = Na.I.t;
                     String identifier = moduleServiceEntryPoint.getIdentifier();
                     synchronized (c0631ud) {
-                        c0631ud.f1235a.put(identifier, moduleEventServiceHandlerFactory);
+                        c0631ud.f1238a.put(identifier, moduleEventServiceHandlerFactory);
                     }
                 }
             } catch (Throwable th) {

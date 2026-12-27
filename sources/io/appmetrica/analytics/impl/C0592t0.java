@@ -4,7 +4,7 @@ import android.content.Context;
 import io.appmetrica.analytics.coreutils.internal.AndroidUtils;
 import io.appmetrica.analytics.logger.appmetrica.internal.ImportantLogger;
 public final class C0592t0 {
-    public final Ao f1209a;
+    public final Ao f1212a;
     public volatile Boolean b;
     public InterfaceC0190db c;
     public InterfaceC0215eb d;
@@ -25,7 +25,7 @@ public final class C0592t0 {
     }
 
     public C0592t0(Ao ao) {
-        this.f1209a = ao;
+        this.f1212a = ao;
     }
 
     public final boolean a(Context context) {
@@ -34,7 +34,7 @@ public final class C0592t0 {
             synchronized (this) {
                 bool = this.b;
                 if (bool == null) {
-                    this.f1209a.getClass();
+                    this.f1212a.getClass();
                     Boolean valueOf = Boolean.valueOf(AndroidUtils.isApiAchieved(24) && !Ao.a(context));
                     this.b = valueOf;
                     if (valueOf.booleanValue()) {

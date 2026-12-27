@@ -6,14 +6,14 @@ import io.appmetrica.analytics.coreapi.internal.lifecycle.ActivityLifecycleListe
 import java.util.HashSet;
 import java.util.Iterator;
 public final class C0410m implements ActivityLifecycleListener {
-    public final HashSet f1090a = new HashSet();
+    public final HashSet f1093a = new HashSet();
 
     public C0410m(C0462o c0462o) {
         c0462o.registerListener(this, new ActivityEvent[0]);
     }
 
     public final synchronized void a(InterfaceC0384l interfaceC0384l) {
-        this.f1090a.add(interfaceC0384l);
+        this.f1093a.add(interfaceC0384l);
     }
 
     @Override
@@ -24,7 +24,7 @@ public final class C0410m implements ActivityLifecycleListener {
     public final void a(Activity activity) {
         HashSet hashSet;
         synchronized (this) {
-            hashSet = new HashSet(this.f1090a);
+            hashSet = new HashSet(this.f1093a);
         }
         Iterator it = hashSet.iterator();
         while (it.hasNext()) {

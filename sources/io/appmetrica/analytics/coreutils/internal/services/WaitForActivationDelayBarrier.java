@@ -6,11 +6,11 @@ import io.appmetrica.analytics.coreapi.internal.servicecomponents.ActivationBarr
 import io.appmetrica.analytics.coreutils.impl.m;
 import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
 public class WaitForActivationDelayBarrier implements ActivationBarrier {
-    private long f377a;
+    private long f380a;
     private final SystemTimeProvider b;
 
     public static class ActivationBarrierHelper {
-        private boolean f378a = false;
+        private boolean f381a = false;
         private final a b;
         private final WaitForActivationDelayBarrier c;
 
@@ -20,7 +20,7 @@ public class WaitForActivationDelayBarrier implements ActivationBarrier {
         }
 
         public void subscribeIfNeeded(long j, ICommonExecutor iCommonExecutor) {
-            if (!this.f378a) {
+            if (!this.f381a) {
                 this.c.subscribe(j, iCommonExecutor, this.b);
             } else {
                 iCommonExecutor.execute(new b(this));
@@ -33,12 +33,12 @@ public class WaitForActivationDelayBarrier implements ActivationBarrier {
     }
 
     public void activate() {
-        this.f377a = this.b.currentTimeMillis();
+        this.f380a = this.b.currentTimeMillis();
     }
 
     @Override
     public void subscribe(long j, ICommonExecutor iCommonExecutor, ActivationBarrierCallback activationBarrierCallback) {
-        iCommonExecutor.executeDelayed(new m(activationBarrierCallback), Math.max(j - (this.b.currentTimeMillis() - this.f377a), 0L));
+        iCommonExecutor.executeDelayed(new m(activationBarrierCallback), Math.max(j - (this.b.currentTimeMillis() - this.f380a), 0L));
     }
 
     WaitForActivationDelayBarrier(SystemTimeProvider systemTimeProvider) {

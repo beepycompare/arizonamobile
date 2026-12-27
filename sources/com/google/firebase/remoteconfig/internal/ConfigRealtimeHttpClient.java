@@ -200,12 +200,12 @@ public class ConfigRealtimeHttpClient {
         return Tasks.whenAllComplete(token, id).continueWithTask(this.scheduledExecutorService, new Continuation() {
             @Override
             public final Object then(Task task) {
-                return ConfigRealtimeHttpClient.this.m9818xad28ecdf(token, id, task);
+                return ConfigRealtimeHttpClient.this.m9827xad28ecdf(token, id, task);
             }
         });
     }
 
-    Task m9818xad28ecdf(Task task, Task task2, Task task3) throws Exception {
+    Task m9827xad28ecdf(Task task, Task task2, Task task3) throws Exception {
         if (!task.isSuccessful()) {
             return Tasks.forException(new FirebaseRemoteConfigClientException("Firebase Installations failed to get installation auth token for config update listener connection.", task.getException()));
         }
@@ -320,7 +320,7 @@ public class ConfigRealtimeHttpClient {
             Tasks.whenAllComplete(createRealtimeConnection).continueWith(this.scheduledExecutorService, new Continuation() {
                 @Override
                 public final Object then(Task task) {
-                    return ConfigRealtimeHttpClient.this.m9817x5fb1dc1(createRealtimeConnection, task);
+                    return ConfigRealtimeHttpClient.this.m9826x5fb1dc1(createRealtimeConnection, task);
                 }
             });
         }
@@ -330,12 +330,12 @@ public class ConfigRealtimeHttpClient {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    com.google.android.gms.tasks.Task m9817x5fb1dc1(com.google.android.gms.tasks.Task r12, com.google.android.gms.tasks.Task r13) throws java.lang.Exception {
+    com.google.android.gms.tasks.Task m9826x5fb1dc1(com.google.android.gms.tasks.Task r12, com.google.android.gms.tasks.Task r13) throws java.lang.Exception {
         /*
             Method dump skipped, instructions count: 405
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.remoteconfig.internal.ConfigRealtimeHttpClient.m9817x5fb1dc1(com.google.android.gms.tasks.Task, com.google.android.gms.tasks.Task):com.google.android.gms.tasks.Task");
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.remoteconfig.internal.ConfigRealtimeHttpClient.m9826x5fb1dc1(com.google.android.gms.tasks.Task, com.google.android.gms.tasks.Task):com.google.android.gms.tasks.Task");
     }
 
     private void closeHttpConnectionInputStream(InputStream inputStream) {

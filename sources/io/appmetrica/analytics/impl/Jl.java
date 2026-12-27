@@ -3,7 +3,7 @@ package io.appmetrica.analytics.impl;
 import java.util.Collections;
 import java.util.List;
 public final class Jl implements InterfaceC0626u8 {
-    public final C0298hg f621a;
+    public final C0298hg f624a;
     public final C0738yg b;
 
     public Jl() {
@@ -14,14 +14,14 @@ public final class Jl implements InterfaceC0626u8 {
     public final List<Xi> fromModel(Il il) {
         Xi xi;
         N8 n8 = new N8();
-        n8.f684a = 3;
+        n8.f687a = 3;
         n8.d = new L8();
-        Xi fromModel = this.f621a.fromModel(il.f602a);
-        n8.d.f647a = (G8) fromModel.f843a;
+        Xi fromModel = this.f624a.fromModel(il.f605a);
+        n8.d.f650a = (G8) fromModel.f846a;
         Ng ng = il.b;
         if (ng != null) {
             xi = this.b.fromModel(ng);
-            n8.d.b = (I8) xi.f843a;
+            n8.d.b = (I8) xi.f846a;
         } else {
             xi = null;
         }
@@ -35,7 +35,7 @@ public final class Jl implements InterfaceC0626u8 {
     }
 
     public Jl(C0298hg c0298hg, C0738yg c0738yg) {
-        this.f621a = c0298hg;
+        this.f624a = c0298hg;
         this.b = c0738yg;
     }
 

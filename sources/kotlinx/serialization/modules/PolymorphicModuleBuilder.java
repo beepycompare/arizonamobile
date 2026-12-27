@@ -82,7 +82,7 @@ public final class PolymorphicModuleBuilder<Base> {
     }
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "Deprecated in favor of function with more precise name: defaultDeserializer", replaceWith = @ReplaceWith(expression = "defaultDeserializer(defaultSerializerProvider)", imports = {}))
-    public final void m11697default(Function1<? super String, ? extends DeserializationStrategy<? extends Base>> defaultSerializerProvider) {
+    public final void m11709default(Function1<? super String, ? extends DeserializationStrategy<? extends Base>> defaultSerializerProvider) {
         Intrinsics.checkNotNullParameter(defaultSerializerProvider, "defaultSerializerProvider");
         defaultDeserializer(defaultSerializerProvider);
     }

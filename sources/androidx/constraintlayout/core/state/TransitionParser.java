@@ -11,7 +11,6 @@ import androidx.constraintlayout.core.parser.CLNumber;
 import androidx.constraintlayout.core.parser.CLObject;
 import androidx.constraintlayout.core.parser.CLParsingException;
 import androidx.constraintlayout.core.state.Transition;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.arizona.launcher.UpdateActivity;
 import io.reactivex.annotations.SchedulerSupport;
 import java.lang.reflect.Array;
@@ -209,7 +208,7 @@ public class TransitionParser {
         String stringOrNull = cLObject.getStringOrNull(TypedValues.TransitionType.S_PATH_MOTION_ARC);
         String stringOrNull2 = cLObject.getStringOrNull("transitionEasing");
         String stringOrNull3 = cLObject.getStringOrNull("curveFit");
-        String stringOrNull4 = cLObject.getStringOrNull(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
+        String stringOrNull4 = cLObject.getStringOrNull("type");
         if (stringOrNull4 == null) {
             stringOrNull4 = "parentRelative";
         }

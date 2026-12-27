@@ -4,6 +4,7 @@ import android.graphics.Path;
 import android.util.Log;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import com.arizonagames.feature.arizona.newyeargifts.pages.NewYearGiftsOpenPage;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.ArrayList;
 public final class PathParser {
@@ -321,7 +322,7 @@ public final class PathParser {
                     i2 = 1;
                     break;
                 case 'L':
-                case 'M':
+                case NewYearGiftsOpenPage.CLOSED_BACKGROUND_ALPHA:
                 case 'T':
                 case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR:
                 case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY:

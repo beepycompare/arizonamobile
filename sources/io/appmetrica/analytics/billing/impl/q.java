@@ -7,7 +7,7 @@ import io.appmetrica.analytics.coreutils.internal.parsing.JsonUtils;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import org.json.JSONObject;
 public final class q implements JsonParser {
-    public final g f274a;
+    public final g f277a;
     public final f b;
 
     public q() {
@@ -17,7 +17,7 @@ public final class q implements JsonParser {
     @Override
     public final RemoteBillingConfig parse(JSONObject jSONObject) {
         s sVar;
-        g gVar = this.f274a;
+        g gVar = this.f277a;
         this.b.getClass();
         JSONObject optJSONObject = jSONObject.optJSONObject("auto_inapp_collecting");
         if (optJSONObject == null) {
@@ -26,7 +26,7 @@ public final class q implements JsonParser {
             s sVar2 = new s();
             Integer optIntOrNull = JsonUtils.optIntOrNull(optJSONObject, "send_frequency_seconds");
             if (optIntOrNull != null) {
-                sVar2.f276a = optIntOrNull.intValue();
+                sVar2.f279a = optIntOrNull.intValue();
             }
             Integer optIntOrNull2 = JsonUtils.optIntOrNull(optJSONObject, "first_collecting_inapp_max_age_seconds");
             if (optIntOrNull2 != null) {
@@ -35,7 +35,7 @@ public final class q implements JsonParser {
             sVar = sVar2;
         }
         gVar.getClass();
-        return new RemoteBillingConfig(true, new BillingConfig(sVar.f276a, sVar.b));
+        return new RemoteBillingConfig(true, new BillingConfig(sVar.f279a, sVar.b));
     }
 
     public final RemoteBillingConfig b(JSONObject jSONObject) {
@@ -48,7 +48,7 @@ public final class q implements JsonParser {
     }
 
     public q(g gVar, f fVar) {
-        this.f274a = gVar;
+        this.f277a = gVar;
         this.b = fVar;
     }
 

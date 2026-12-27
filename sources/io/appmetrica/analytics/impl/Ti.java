@@ -10,7 +10,7 @@ public final class Ti extends Q4 {
     @Override
     public final boolean a(C0236f6 c0236f6, L4 l4) {
         Bundle bundle = c0236f6.m;
-        this.f729a.a(bundle != null ? (ResultReceiver) bundle.getParcelable("io.appmetrica.analytics.impl.referrer.common.ReferrerResultReceiver") : null);
+        this.f732a.a(bundle != null ? (ResultReceiver) bundle.getParcelable("io.appmetrica.analytics.impl.referrer.common.ReferrerResultReceiver") : null);
         return false;
     }
 }

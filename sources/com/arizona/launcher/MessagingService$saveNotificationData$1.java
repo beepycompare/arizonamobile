@@ -48,7 +48,7 @@ final class MessagingService$saveNotificationData$1 extends SuspendLambda implem
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -79,14 +79,14 @@ final class MessagingService$saveNotificationData$1 extends SuspendLambda implem
                 CoroutineScope coroutineScope2 = (CoroutineScope) this.L$1;
                 ResultKt.throwOnFailure(obj);
             }
-            m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
+            m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            Log.w(MessagingService.TAG, "Failed to write notification history", m9978exceptionOrNullimpl);
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            Log.w(MessagingService.TAG, "Failed to write notification history", m9990exceptionOrNullimpl);
         }
         return Unit.INSTANCE;
     }

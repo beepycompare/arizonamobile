@@ -6,19 +6,19 @@ import io.appmetrica.analytics.coreapi.internal.system.PermissionExtractor;
 import io.appmetrica.analytics.coreutils.internal.services.ContextPermissionChecker;
 public final class Yl implements PermissionExtractor {
     public static final String b = "[SimplePermissionExtractor]";
-    public final PermissionStrategy f865a;
+    public final PermissionStrategy f868a;
 
     public Yl(PermissionStrategy permissionStrategy) {
-        this.f865a = permissionStrategy;
+        this.f868a = permissionStrategy;
     }
 
     public final PermissionStrategy a() {
-        return this.f865a;
+        return this.f868a;
     }
 
     @Override
     public final boolean hasPermission(Context context, String str) {
-        if (this.f865a.forbidUsePermission(str)) {
+        if (this.f868a.forbidUsePermission(str)) {
             return false;
         }
         return ContextPermissionChecker.hasPermission(context, str);

@@ -35,7 +35,7 @@ final class MissingMainCoroutineDispatcher extends MainCoroutineDispatcher imple
     }
 
     @Override
-    public void mo11572scheduleResumeAfterDelay(long j, CancellableContinuation cancellableContinuation) {
+    public void mo11584scheduleResumeAfterDelay(long j, CancellableContinuation cancellableContinuation) {
         scheduleResumeAfterDelay(j, (CancellableContinuation<? super Unit>) cancellableContinuation);
     }
 
@@ -63,7 +63,7 @@ final class MissingMainCoroutineDispatcher extends MainCoroutineDispatcher imple
     }
 
     @Override
-    public Void mo11571dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+    public Void mo11583dispatch(CoroutineContext coroutineContext, Runnable runnable) {
         missing();
         throw new KotlinNothingValueException();
     }

@@ -7,11 +7,11 @@ import io.appmetrica.analytics.coreapi.internal.system.PermissionExtractor;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiver;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiverProvider;
 public final class C0760zc implements LocationReceiverProvider {
-    public final String f1317a = "Location receiver stub";
+    public final String f1320a = "Location receiver stub";
 
     @Override
     public final String getIdentifier() {
-        return this.f1317a;
+        return this.f1320a;
     }
 
     @Override

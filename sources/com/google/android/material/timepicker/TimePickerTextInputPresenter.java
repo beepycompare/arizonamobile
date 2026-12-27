@@ -123,7 +123,7 @@ class TimePickerTextInputPresenter implements TimePickerView.OnSelectionChange, 
         View.OnClickListener onClickListener = new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                TimePickerTextInputPresenter.this.m9703x9cf2bb63(view);
+                TimePickerTextInputPresenter.this.m9712x9cf2bb63(view);
             }
         };
         chipTextInputComboView2.setOnClickListener(onClickListener);
@@ -152,7 +152,7 @@ class TimePickerTextInputPresenter implements TimePickerView.OnSelectionChange, 
         initialize();
     }
 
-    void m9703x9cf2bb63(View view) {
+    void m9712x9cf2bb63(View view) {
         onSelectionChanged(((Integer) view.getTag(R.id.selection_type)).intValue());
     }
 
@@ -267,14 +267,14 @@ class TimePickerTextInputPresenter implements TimePickerView.OnSelectionChange, 
         materialButtonToggleGroup.addOnButtonCheckedListener(new MaterialButtonToggleGroup.OnButtonCheckedListener() {
             @Override
             public final void onButtonChecked(MaterialButtonToggleGroup materialButtonToggleGroup2, int i, boolean z) {
-                TimePickerTextInputPresenter.this.m9704xe359ee16(materialButtonToggleGroup2, i, z);
+                TimePickerTextInputPresenter.this.m9713xe359ee16(materialButtonToggleGroup2, i, z);
             }
         });
         this.toggle.setVisibility(0);
         updateSelection();
     }
 
-    void m9704xe359ee16(MaterialButtonToggleGroup materialButtonToggleGroup, int i, boolean z) {
+    void m9713xe359ee16(MaterialButtonToggleGroup materialButtonToggleGroup, int i, boolean z) {
         if (z) {
             this.time.setPeriod(i == R.id.material_clock_period_pm_button ? 1 : 0);
         }

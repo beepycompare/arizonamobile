@@ -6,6 +6,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
+import android.content.res.TypedArray;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -20,6 +21,8 @@ import android.os.Messenger;
 import android.os.SystemClock;
 import android.support.v4.media.session.PlaybackStateCompat;
 import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
 import androidx.activity.ComponentActivity;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.compose.ComponentActivityKt;
@@ -33,12 +36,14 @@ import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import androidx.compose.runtime.CompositionLocalMap;
 import androidx.compose.runtime.Updater;
+import androidx.compose.runtime.internal.ComposableLambda;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
 import androidx.compose.ui.Alignment;
 import androidx.compose.ui.ComposedModifierKt;
 import androidx.compose.ui.Modifier;
 import androidx.compose.ui.layout.MeasurePolicy;
 import androidx.compose.ui.node.ComposeUiNode;
+import androidx.compose.ui.platform.ComposeView;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.splashscreen.SplashScreen;
@@ -51,7 +56,6 @@ import androidx.lifecycle.ViewModelLazy;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelStore;
 import androidx.lifecycle.viewmodel.CreationExtras;
-import androidx.media3.common.C;
 import androidx.media3.exoplayer.RendererCapabilities;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import androidx.preference.PreferenceManager;
@@ -82,9 +86,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.play.core.appupdate.AppUpdateInfo;
 import com.google.android.play.core.appupdate.AppUpdateManager;
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
-import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.Firebase;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
+import com.google.firebase.remoteconfig.RemoteConfigKt;
 import com.miami.game.core.app.root.nav.main.DialogMainState;
 import com.miami.game.core.app.root.nav.main.MainComponent;
 import com.miami.game.core.app.root.nav.main.MainExternalUiStateHolder;
@@ -96,6 +102,7 @@ import com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory
 import com.miami.game.core.firebase.notification.NotificationStatsTracker;
 import com.miami.game.core.privacy.privacyInteractor;
 import com.miami.game.core.settings.ChatFontSizePreferencesKt;
+import com.miami.game.core.settings.GameSeasonSettings;
 import com.miami.game.core.settings.SettingsMenuDefaults;
 import com.miami.game.feature.download.dialog.ui.connection.ConnectionHolder;
 import com.miami.game.feature.download.dialog.ui.connection.ServerModel;
@@ -121,6 +128,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CancellationException;
 import javax.inject.Inject;
 import kotlin.Lazy;
 import kotlin.LazyKt;
@@ -151,7 +159,7 @@ import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.metrics.MetricsFunsKt;
 import ru.mrlargha.huawei.CheckHuaweiVersionImpl;
 import ru.mrlargha.rustore.CheckRuStoreVersionImpl;
-@Metadata(d1 = {"\u0000\u0082\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u001f\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000*\u0002\u00ad\u0001\b\u0007\u0018\u0000 ¯\u00012\u00020\u0001:\u0006¯\u0001°\u0001±\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010?\u001a\u0002012\u0006\u0010@\u001a\u00020AH\u0014J*\u0010B\u001a\u0002012\b\u0010C\u001a\u0004\u0018\u00010DH\u0015b\u0016\bE\u0012\u0012\bF\u0012\u000e\b\fJ\u0004\b\b(GJ\u0004\b\b(HJ\u0010\u0010I\u001a\u0002012\u0006\u0010J\u001a\u00020DH\u0014J\u0010\u0010K\u001a\u0002012\u0006\u0010L\u001a\u00020MH\u0014J\b\u0010N\u001a\u000201H\u0014J\u0010\u0010O\u001a\u00020\"2\u0006\u0010P\u001a\u00020\u001bH\u0002J\u001e\u0010Q\u001a\u0002012\u0014\u0010R\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\"\u0012\u0004\u0012\u0002010SH\u0002J\b\u0010T\u001a\u000201H\u0002J\b\u0010U\u001a\u000201H\u0002J\b\u0010V\u001a\u000201H\u0002J\b\u0010W\u001a\u000201H\u0002J\b\u0010X\u001a\u000201H\u0002J\b\u0010Y\u001a\u000201H\u0002J\u0010\u0010Z\u001a\u00020\u00172\u0006\u0010[\u001a\u00020AH\u0002J\u0010\u0010\\\u001a\u0002012\u0006\u0010[\u001a\u00020AH\u0002J\b\u0010]\u001a\u000201H\u0002J\b\u0010^\u001a\u000201H\u0002J\b\u0010_\u001a\u000201H\u0002J\u0018\u0010`\u001a\u0002012\u0006\u0010a\u001a\u00020\"2\u0006\u0010b\u001a\u00020\"H\u0002J\b\u0010c\u001a\u000201H\u0002J\b\u0010d\u001a\u000201H\u0014J\b\u0010e\u001a\u000201H\u0014J\b\u0010f\u001a\u000201H\u0014J\b\u0010g\u001a\u000201H\u0002J\b\u0010h\u001a\u000201H\u0002J\b\u0010i\u001a\u00020\u0017H\u0002J\b\u0010j\u001a\u000201H\u0002J\u001c\u0010k\u001a\u0002012\u0012\u0010l\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u0002010SH\u0002J\u001e\u0010m\u001a\u0002012\u0014\u0010n\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u001b\u0012\u0004\u0012\u0002010SH\u0002J\u001c\u0010o\u001a\u0002012\u0012\u0010l\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u0002010SH\u0002J\u001c\u0010p\u001a\u0002012\u0012\u0010l\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u0002010SH\u0002JH\u0010q\u001a\u0002012\u0006\u0010r\u001a\u00020s26\u0010n\u001a2\u0012\u0013\u0012\u00110\u0017¢\u0006\f\b-\u0012\b\b.\u0012\u0004\b\b(/\u0012\u0013\u0012\u00110\u001b¢\u0006\f\b-\u0012\b\b.\u0012\u0004\b\b(0\u0012\u0004\u0012\u0002010,H\u0002J\u0010\u0010t\u001a\u0002012\u0006\u0010a\u001a\u00020uH\u0002J\b\u0010v\u001a\u000201H\u0002J\u000e\u0010w\u001a\u00020\u00172\u0006\u0010[\u001a\u00020AJ\u0010\u0010x\u001a\u0002012\u0006\u0010y\u001a\u00020\u0017H\u0002J\b\u0010z\u001a\u000201H\u0002J\u0016\u0010{\u001a\u0002012\f\u0010|\u001a\b\u0012\u0004\u0012\u0002010}H\u0002J\b\u0010~\u001a\u000201H\u0002J\b\u0010\u007f\u001a\u000201H\u0002J\t\u0010\u0080\u0001\u001a\u00020\u0017H\u0002J\t\u0010\u0081\u0001\u001a\u000201H\u0002J\t\u0010\u0082\u0001\u001a\u000201H\u0002J\u0013\u0010\u0083\u0001\u001a\u0002012\b\u0010\u0084\u0001\u001a\u00030\u0085\u0001H\u0002J\t\u0010\u0086\u0001\u001a\u000201H\u0002J,\u0010\u0087\u0001\u001a\u00030\u0088\u0001*\u00030\u0089\u00012\u0006\u0010b\u001a\u00020\"2\u0007\u0010\u008a\u0001\u001a\u00020s2\n\b\u0002\u0010\u008b\u0001\u001a\u00030\u008c\u0001H\u0002J\t\u0010\u008d\u0001\u001a\u000201H\u0002J!\u0010\u008e\u0001\u001a\u0002012\u0016\b\u0002\u0010\u008f\u0001\u001a\u000f\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0\u0090\u0001H\u0002J\u0013\u0010\u0091\u0001\u001a\u0002012\b\u0010C\u001a\u0004\u0018\u00010DH\u0002J\u0013\u0010\u0092\u0001\u001a\u0002012\b\u0010L\u001a\u0004\u0018\u00010MH\u0002J-\u0010\u0093\u0001\u001a\u0002012\u0014\u0010\u0094\u0001\u001a\u000f\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0\u0090\u00012\f\b\u0002\u0010\u0095\u0001\u001a\u0005\u0018\u00010\u0096\u0001H\u0002J\f\u0010\u0097\u0001\u001a\u0005\u0018\u00010\u0096\u0001H\u0002J\f\u0010\u0098\u0001\u001a\u0005\u0018\u00010\u0096\u0001H\u0002J\t\u0010\u0099\u0001\u001a\u000201H\u0002J\f\u0010\u009a\u0001\u001a\u0005\u0018\u00010\u0096\u0001H\u0002J\u0013\u0010\u009b\u0001\u001a\u0002012\b\u0010\u0095\u0001\u001a\u00030\u0096\u0001H\u0002J\t\u0010\u009c\u0001\u001a\u000201H\u0002J\f\u0010\u009d\u0001\u001a\u0005\u0018\u00010\u0096\u0001H\u0002J\u0013\u0010\u009e\u0001\u001a\u0002012\b\u0010\u0095\u0001\u001a\u00030\u0096\u0001H\u0002J\t\u0010\u009f\u0001\u001a\u000201H\u0002J\u0018\u0010 \u0001\u001a\u0004\u0018\u00010\u001b*\u0005\u0018\u00010¡\u0001H\u0002¢\u0006\u0003\u0010¢\u0001J\u0019\u0010£\u0001\u001a\u00020\u0017*\u00030\u0096\u00012\t\b\u0002\u0010¤\u0001\u001a\u00020\u001bH\u0002J \u0010¥\u0001\u001a\u000f\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0\u0090\u00012\b\u0010¦\u0001\u001a\u00030§\u0001H\u0002J \u0010¨\u0001\u001a\u000f\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0\u0090\u00012\b\u0010¦\u0001\u001a\u00030§\u0001H\u0002J\u000b\u0010©\u0001\u001a\u0004\u0018\u00010\"H\u0002J\u000b\u0010ª\u0001\u001a\u0004\u0018\u00010\"H\u0002J\t\u0010«\u0001\u001a\u000201H\u0002R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\t\u001a\u00020\n8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\r\u0010\u000e\u001a\u0004\b\u000b\u0010\fR\u001b\u0010\u000f\u001a\u00020\u00108BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0013\u0010\u000e\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\u001c\u001a\u00020\u001d8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b \u0010\u000e\u001a\u0004\b\u001e\u0010\u001fR\u0010\u0010!\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010#\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010$\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010%\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010&R\u0012\u0010'\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010&R\u000e\u0010(\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000RJ\u0010*\u001a>\u0012\u0004\u0012\u00020\u001b\u00124\u00122\u0012\u0013\u0012\u00110\u0017¢\u0006\f\b-\u0012\b\b.\u0012\u0004\b\b(/\u0012\u0013\u0012\u00110\u001b¢\u0006\f\b-\u0012\b\b.\u0012\u0004\b\b(0\u0012\u0004\u0012\u0002010,0+X\u0082\u0004¢\u0006\u0002\n\u0000R#\u00102\u001a\u0002038\u0006@\u0006X\u0087.\u0092\u0002\u0002\b8¢\u0006\u000e\n\u0000\u001a\u0004\b4\u00105\"\u0004\b6\u00107R#\u00109\u001a\u00020:8\u0006@\u0006X\u0087.\u0092\u0002\u0002\b8¢\u0006\u000e\n\u0000\u001a\u0004\b;\u0010<\"\u0004\b=\u0010>R\u0013\u0010¬\u0001\u001a\u00030\u00ad\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010®\u0001Ê\u0001\u0003\b³\u0001Ê\u0001\u000e\b´\u0001\u0012\t\bµ\u0001\u0012\u0004\b\u0003\u0010\u0000¨\u0006²\u0001"}, d2 = {"Lcom/arizona/launcher/MainEntrench;", "Landroidx/appcompat/app/AppCompatActivity;", "<init>", "()V", "mService", "Landroid/os/Messenger;", "mMessenger", "startupCheckGate", "Lcom/arizona/launcher/StartupCheckGate;", "mainViewModel", "Lcom/arizona/launcher/MainViewModel;", "getMainViewModel", "()Lcom/arizona/launcher/MainViewModel;", "mainViewModel$delegate", "Lkotlin/Lazy;", "notificationsViewModel", "Lcom/arizona/launcher/ui/notifications/NotificationsViewModel;", "getNotificationsViewModel", "()Lcom/arizona/launcher/ui/notifications/NotificationsViewModel;", "notificationsViewModel$delegate", "referrerClient", "Lcom/android/installreferrer/api/InstallReferrerClient;", "isStartApp", "", "didRunStartupDebugAutoConnect", "permissionAsk", "lastStartGameTime", "", "notificationStatsTracker", "Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "getNotificationStatsTracker", "()Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "notificationStatsTracker$delegate", "handledNotificationOpenKey", "", "notificationLaunchRef", "notificationLaunchSentAt", "notificationLaunchReceivedAtMillis", "Ljava/lang/Long;", "notificationLaunchOpenedAtMillis", "didReportNotificationGameLaunch", "nextViceCityRequestId", "pendingViceCityRequests", "", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", FirebaseAnalytics.Param.SUCCESS, "sizeBytes", "", "rootFactory", "Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;", "getRootFactory", "()Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;", "setRootFactory", "(Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;)V", "Ljavax/inject/Inject;", "notificationStateHolder", "Lcom/miami/game/feature/notifications/NotificationStateHolder;", "getNotificationStateHolder", "()Lcom/miami/game/feature/notifications/NotificationStateHolder;", "setNotificationStateHolder", "(Lcom/miami/game/feature/notifications/NotificationStateHolder;)V", "attachBaseContext", "newBase", "Landroid/content/Context;", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "Landroid/annotation/SuppressLint;", "value", "SourceLockedOrientationActivity", "SetTextI18n", "onSaveInstanceState", "outState", "onNewIntent", AccessibilityNodeInfoCompat.MathInfoCompat.MATH_ATTRIBUTE_INTENT, "Landroid/content/Intent;", "onStart", "convertBytesToHumanReadable", "bytes", "getCurrentToken", "callback", "Lkotlin/Function1;", "checkHuaweiUpdate", "checkRUStoreUpdate", "saveGameType", "getBuildType", "initTracking", "obtainReferrerDetails", "checkNotificationPermission", "context", "openNotificationSettings", "askPermission", "checkUpdate", "observeData", "createDialog", "message", ImagesContract.URL, "startApp", "onResume", "onPause", "onDestroy", "check", "checkLauncherUpdate", "getFirstOpen", "checkGameUpdate", "enableViceCity", "onComplete", "inspectViceCityBeforeDisable", "onResult", "keepViceCityContent", "deleteViceCityContent", "sendViceCityRequest", "messageCode", "", "resolveViceCityRequest", "Landroid/os/Message;", "failPendingViceCityRequests", "isOnline", "setProgressVisible", "visible", "showDialog", "showUpdateServerConnectionErrorDialog", "onRetry", "Lkotlin/Function0;", "hideDialog", "checkGame", "viceCityEnabledForGame", "connectToTestServer", "tryAutoConnectToSavedDebugServer", "syncConnectionHolderSettings", "sharedPreferences", "Landroid/content/SharedPreferences;", "shareLogs", "sendRequests", "Lkotlinx/coroutines/Job;", "Landroidx/activity/ComponentActivity;", "iterations", "queue", "Lcom/android/volley/RequestQueue;", "startGame", "launchGameActivity", "notificationMetadata", "", "restoreNotificationLaunchState", "handleNotificationIntent", "trackNotificationGameLaunchIfNeeded", TtmlNode.TAG_METADATA, "attribution", "Lcom/arizona/launcher/MainEntrench$NotificationLaunchAttribution;", "currentActiveNotificationLaunchAttribution", "currentNotificationLaunchAttribution", "restoreStoredNotificationLaunchAttribution", "activeStoredNotificationLaunchAttribution", "applyNotificationLaunchAttribution", "clearNotificationLaunchState", "readStoredNotificationLaunchAttribution", "saveNotificationLaunchAttribution", "clearStoredNotificationLaunchAttribution", "toLongOrNull", "", "(Ljava/lang/Object;)Ljava/lang/Long;", "isActive", "nowMillis", "notificationSelectedServerGameLaunchMetadata", "serverType", "Lcom/arizona/launcher/model/servers/ServerType;", "notificationTestServerGameLaunchMetadata", "getNotificationStatsNickname", "getSavedAuthorizationNickname", "flushPendingNotificationStats", "mConnection", "com/arizona/launcher/MainEntrench$mConnection$1", "Lcom/arizona/launcher/MainEntrench$mConnection$1;", "Companion", "IncomingHandler", "NotificationLaunchAttribution", "app", "Ldagger/hilt/android/AndroidEntryPoint;", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000\u008a\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\"\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000*\u0002º\u0001\b\u0007\u0018\u0000 ¼\u00012\u00020\u0001:\u0006¼\u0001½\u0001¾\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010E\u001a\u00020\u001b2\u0006\u0010F\u001a\u00020GH\u0014J*\u0010H\u001a\u00020\u001b2\b\u0010I\u001a\u0004\u0018\u00010JH\u0015b\u0016\bK\u0012\u0012\bL\u0012\u000e\b\fJ\u0004\b\b(MJ\u0004\b\b(NJ\u0010\u0010O\u001a\u00020\u001b2\u0006\u0010P\u001a\u00020JH\u0014J\u0010\u0010Q\u001a\u00020\u001b2\u0006\u0010R\u001a\u00020SH\u0014J\b\u0010T\u001a\u00020\u001bH\u0014J\b\u0010U\u001a\u00020\u001bH\u0014J\b\u0010V\u001a\u00020\u001bH\u0002J\b\u0010W\u001a\u00020\u001bH\u0002J\u0010\u0010X\u001a\u00020)2\u0006\u0010Y\u001a\u00020\"H\u0002J\u001e\u0010Z\u001a\u00020\u001b2\u0014\u0010[\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010)\u0012\u0004\u0012\u00020\u001b0\\H\u0002J\b\u0010]\u001a\u00020\u001bH\u0002J\b\u0010^\u001a\u00020\u001bH\u0002J\b\u0010_\u001a\u00020\u001bH\u0002J\b\u0010`\u001a\u00020\u001bH\u0002J\b\u0010a\u001a\u00020\u001bH\u0002J\b\u0010b\u001a\u00020\u001bH\u0002J\u0010\u0010c\u001a\u00020\u00172\u0006\u0010d\u001a\u00020GH\u0002J\u0010\u0010e\u001a\u00020\u001b2\u0006\u0010d\u001a\u00020GH\u0002J\b\u0010f\u001a\u00020\u001bH\u0002J\b\u0010g\u001a\u00020\u001bH\u0002J\b\u0010h\u001a\u00020\u001bH\u0002J\u0018\u0010i\u001a\u00020\u001b2\u0006\u0010j\u001a\u00020)2\u0006\u0010k\u001a\u00020)H\u0002J\b\u0010l\u001a\u00020\u001bH\u0002J\b\u0010m\u001a\u00020\u001bH\u0014J\b\u0010n\u001a\u00020\u001bH\u0014J\b\u0010o\u001a\u00020\u001bH\u0014J\b\u0010p\u001a\u00020\u001bH\u0002J\b\u0010q\u001a\u00020\u001bH\u0002J\b\u0010r\u001a\u00020\u0017H\u0002J\b\u0010s\u001a\u00020\u001bH\u0002J\u001c\u0010t\u001a\u00020\u001b2\u0012\u0010u\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u001b0\\H\u0002J$\u0010v\u001a\u00020\u001b2\u0006\u0010w\u001a\u00020)2\u0012\u0010u\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u001b0\\H\u0002J\b\u0010x\u001a\u00020\u001bH\u0002J\u001e\u0010y\u001a\u00020\u001b2\u0014\u0010z\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\"\u0012\u0004\u0012\u00020\u001b0\\H\u0002J\u001c\u0010{\u001a\u00020\u001b2\u0012\u0010u\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u001b0\\H\u0002J\u001c\u0010|\u001a\u00020\u001b2\u0012\u0010u\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u001b0\\H\u0002Je\u0010}\u001a\u00020\u001b2\u0006\u0010~\u001a\u00020\u007f2\u001b\b\u0002\u0010\u0080\u0001\u001a\u0014\u0012\u0004\u0012\u00020J\u0012\u0004\u0012\u00020\u001b0\\¢\u0006\u0003\b\u0081\u000126\u0010z\u001a2\u0012\u0013\u0012\u00110\u0017¢\u0006\f\b4\u0012\b\b5\u0012\u0004\b\b(6\u0012\u0013\u0012\u00110\"¢\u0006\f\b4\u0012\b\b5\u0012\u0004\b\b(7\u0012\u0004\u0012\u00020\u001b03H\u0002J\u0012\u0010\u0082\u0001\u001a\u00020\u001b2\u0007\u0010j\u001a\u00030\u0083\u0001H\u0002J\t\u0010\u0084\u0001\u001a\u00020\u001bH\u0002J\u000f\u0010\u0085\u0001\u001a\u00020\u00172\u0006\u0010d\u001a\u00020GJ\u0012\u0010\u0086\u0001\u001a\u00020\u001b2\u0007\u0010\u0087\u0001\u001a\u00020\u0017H\u0002J\t\u0010\u0088\u0001\u001a\u00020\u001bH\u0002J\u0018\u0010\u0089\u0001\u001a\u00020\u001b2\r\u0010\u008a\u0001\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aH\u0002J\t\u0010\u008b\u0001\u001a\u00020\u001bH\u0002J\t\u0010\u008c\u0001\u001a\u00020\u001bH\u0002J\t\u0010\u008d\u0001\u001a\u00020\u0017H\u0002J\t\u0010\u008e\u0001\u001a\u00020\u001bH\u0002J\t\u0010\u008f\u0001\u001a\u00020\u001bH\u0002J\u0013\u0010\u0090\u0001\u001a\u00020\u001b2\b\u0010\u0091\u0001\u001a\u00030\u0092\u0001H\u0002J\t\u0010\u0093\u0001\u001a\u00020\u001bH\u0002J,\u0010\u0094\u0001\u001a\u00030\u0095\u0001*\u00030\u0096\u00012\u0006\u0010k\u001a\u00020)2\u0007\u0010\u0097\u0001\u001a\u00020\u007f2\n\b\u0002\u0010\u0098\u0001\u001a\u00030\u0099\u0001H\u0002J\t\u0010\u009a\u0001\u001a\u00020\u001bH\u0002J!\u0010\u009b\u0001\u001a\u00020\u001b2\u0016\b\u0002\u0010\u009c\u0001\u001a\u000f\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020)0\u009d\u0001H\u0002J\u0013\u0010\u009e\u0001\u001a\u00020\u001b2\b\u0010I\u001a\u0004\u0018\u00010JH\u0002J\u0013\u0010\u009f\u0001\u001a\u00020\u001b2\b\u0010R\u001a\u0004\u0018\u00010SH\u0002J-\u0010 \u0001\u001a\u00020\u001b2\u0014\u0010¡\u0001\u001a\u000f\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020)0\u009d\u00012\f\b\u0002\u0010¢\u0001\u001a\u0005\u0018\u00010£\u0001H\u0002J\f\u0010¤\u0001\u001a\u0005\u0018\u00010£\u0001H\u0002J\f\u0010¥\u0001\u001a\u0005\u0018\u00010£\u0001H\u0002J\t\u0010¦\u0001\u001a\u00020\u001bH\u0002J\f\u0010§\u0001\u001a\u0005\u0018\u00010£\u0001H\u0002J\u0013\u0010¨\u0001\u001a\u00020\u001b2\b\u0010¢\u0001\u001a\u00030£\u0001H\u0002J\t\u0010©\u0001\u001a\u00020\u001bH\u0002J\f\u0010ª\u0001\u001a\u0005\u0018\u00010£\u0001H\u0002J\u0013\u0010«\u0001\u001a\u00020\u001b2\b\u0010¢\u0001\u001a\u00030£\u0001H\u0002J\t\u0010¬\u0001\u001a\u00020\u001bH\u0002J\u0018\u0010\u00ad\u0001\u001a\u0004\u0018\u00010\"*\u0005\u0018\u00010®\u0001H\u0002¢\u0006\u0003\u0010¯\u0001J\u0019\u0010°\u0001\u001a\u00020\u0017*\u00030£\u00012\t\b\u0002\u0010±\u0001\u001a\u00020\"H\u0002J \u0010²\u0001\u001a\u000f\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020)0\u009d\u00012\b\u0010³\u0001\u001a\u00030´\u0001H\u0002J \u0010µ\u0001\u001a\u000f\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020)0\u009d\u00012\b\u0010³\u0001\u001a\u00030´\u0001H\u0002J\u000b\u0010¶\u0001\u001a\u0004\u0018\u00010)H\u0002J\u000b\u0010·\u0001\u001a\u0004\u0018\u00010)H\u0002J\t\u0010¸\u0001\u001a\u00020\u001bH\u0002R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\t\u001a\u00020\n8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\r\u0010\u000e\u001a\u0004\b\u000b\u0010\fR\u001b\u0010\u000f\u001a\u00020\u00108BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0013\u0010\u000e\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\u0019\u001a\r\u0012\u0004\u0012\u00020\u001b0\u001a¢\u0006\u0002\b\u001cX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001dR\u000e\u0010\u001e\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010#\u001a\u00020$8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b'\u0010\u000e\u001a\u0004\b%\u0010&R\u0010\u0010(\u001a\u0004\u0018\u00010)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010*\u001a\u0004\u0018\u00010)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010+\u001a\u0004\u0018\u00010)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010,\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0004\n\u0002\u0010-R\u0012\u0010.\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0004\n\u0002\u0010-R\u000e\u0010/\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000RJ\u00101\u001a>\u0012\u0004\u0012\u00020\"\u00124\u00122\u0012\u0013\u0012\u00110\u0017¢\u0006\f\b4\u0012\b\b5\u0012\u0004\b\b(6\u0012\u0013\u0012\u00110\"¢\u0006\f\b4\u0012\b\b5\u0012\u0004\b\b(7\u0012\u0004\u0012\u00020\u001b0302X\u0082\u0004¢\u0006\u0002\n\u0000R#\u00108\u001a\u0002098\u0006@\u0006X\u0087.\u0092\u0002\u0002\b>¢\u0006\u000e\n\u0000\u001a\u0004\b:\u0010;\"\u0004\b<\u0010=R#\u0010?\u001a\u00020@8\u0006@\u0006X\u0087.\u0092\u0002\u0002\b>¢\u0006\u000e\n\u0000\u001a\u0004\bA\u0010B\"\u0004\bC\u0010DR\u0013\u0010¹\u0001\u001a\u00030º\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010»\u0001Ê\u0001\u0003\bÀ\u0001Ê\u0001\u000e\bÁ\u0001\u0012\t\bÂ\u0001\u0012\u0004\b\u0003\u0010\u0000¨\u0006¿\u0001"}, d2 = {"Lcom/arizona/launcher/MainEntrench;", "Landroidx/appcompat/app/AppCompatActivity;", "<init>", "()V", "mService", "Landroid/os/Messenger;", "mMessenger", "startupCheckGate", "Lcom/arizona/launcher/StartupCheckGate;", "mainViewModel", "Lcom/arizona/launcher/MainViewModel;", "getMainViewModel", "()Lcom/arizona/launcher/MainViewModel;", "mainViewModel$delegate", "Lkotlin/Lazy;", "notificationsViewModel", "Lcom/arizona/launcher/ui/notifications/NotificationsViewModel;", "getNotificationsViewModel", "()Lcom/arizona/launcher/ui/notifications/NotificationsViewModel;", "notificationsViewModel$delegate", "referrerClient", "Lcom/android/installreferrer/api/InstallReferrerClient;", "isStartApp", "", "didRunStartupDebugAutoConnect", "launcherContent", "Lkotlin/Function0;", "", "Landroidx/compose/runtime/Composable;", "Lkotlin/jvm/functions/Function2;", "isGameLaunched", "isLauncherUiReleased", "permissionAsk", "lastStartGameTime", "", "notificationStatsTracker", "Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "getNotificationStatsTracker", "()Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "notificationStatsTracker$delegate", "handledNotificationOpenKey", "", "notificationLaunchRef", "notificationLaunchSentAt", "notificationLaunchReceivedAtMillis", "Ljava/lang/Long;", "notificationLaunchOpenedAtMillis", "didReportNotificationGameLaunch", "nextViceCityRequestId", "pendingViceCityRequests", "", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "success", "sizeBytes", "rootFactory", "Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;", "getRootFactory", "()Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;", "setRootFactory", "(Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;)V", "Ljavax/inject/Inject;", "notificationStateHolder", "Lcom/miami/game/feature/notifications/NotificationStateHolder;", "getNotificationStateHolder", "()Lcom/miami/game/feature/notifications/NotificationStateHolder;", "setNotificationStateHolder", "(Lcom/miami/game/feature/notifications/NotificationStateHolder;)V", "attachBaseContext", "newBase", "Landroid/content/Context;", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "Landroid/annotation/SuppressLint;", "value", "SourceLockedOrientationActivity", "SetTextI18n", "onSaveInstanceState", "outState", "onNewIntent", AccessibilityNodeInfoCompat.MathInfoCompat.MATH_ATTRIBUTE_INTENT, "Landroid/content/Intent;", "onStart", "onStop", "releaseLauncherUi", "restoreLauncherUi", "convertBytesToHumanReadable", "bytes", "getCurrentToken", "callback", "Lkotlin/Function1;", "checkHuaweiUpdate", "checkRUStoreUpdate", "saveGameType", "getBuildType", "initTracking", "obtainReferrerDetails", "checkNotificationPermission", "context", "openNotificationSettings", "askPermission", "checkUpdate", "observeData", "createDialog", "message", ImagesContract.URL, "startApp", "onResume", "onPause", "onDestroy", "check", "checkLauncherUpdate", "getFirstOpen", "checkGameUpdate", "enableViceCity", "onComplete", "selectSeason", "seasonTag", "applySeasonRemoteConfig", "inspectViceCityBeforeDisable", "onResult", "keepViceCityContent", "deleteViceCityContent", "sendViceCityRequest", "messageCode", "", "extras", "Lkotlin/ExtensionFunctionType;", "resolveViceCityRequest", "Landroid/os/Message;", "failPendingViceCityRequests", "isOnline", "setProgressVisible", "visible", "showDialog", "showUpdateServerConnectionErrorDialog", "onRetry", "hideDialog", "checkGame", "viceCityEnabledForGame", "connectToTestServer", "tryAutoConnectToSavedDebugServer", "syncConnectionHolderSettings", "sharedPreferences", "Landroid/content/SharedPreferences;", "shareLogs", "sendRequests", "Lkotlinx/coroutines/Job;", "Landroidx/activity/ComponentActivity;", "iterations", "queue", "Lcom/android/volley/RequestQueue;", "startGame", "launchGameActivity", "notificationMetadata", "", "restoreNotificationLaunchState", "handleNotificationIntent", "trackNotificationGameLaunchIfNeeded", TtmlNode.TAG_METADATA, "attribution", "Lcom/arizona/launcher/MainEntrench$NotificationLaunchAttribution;", "currentActiveNotificationLaunchAttribution", "currentNotificationLaunchAttribution", "restoreStoredNotificationLaunchAttribution", "activeStoredNotificationLaunchAttribution", "applyNotificationLaunchAttribution", "clearNotificationLaunchState", "readStoredNotificationLaunchAttribution", "saveNotificationLaunchAttribution", "clearStoredNotificationLaunchAttribution", "toLongOrNull", "", "(Ljava/lang/Object;)Ljava/lang/Long;", "isActive", "nowMillis", "notificationSelectedServerGameLaunchMetadata", "serverType", "Lcom/arizona/launcher/model/servers/ServerType;", "notificationTestServerGameLaunchMetadata", "getNotificationStatsNickname", "getSavedAuthorizationNickname", "flushPendingNotificationStats", "mConnection", "com/arizona/launcher/MainEntrench$mConnection$1", "Lcom/arizona/launcher/MainEntrench$mConnection$1;", "Companion", "IncomingHandler", "NotificationLaunchAttribution", "app", "Ldagger/hilt/android/AndroidEntryPoint;", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 @AndroidEntryPoint
 public final class MainEntrench extends Hilt_MainEntrench {
     private static final String AUTH_PREFS_NAME = "UI_ELEMENTS_SP";
@@ -177,6 +185,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
     private boolean didReportNotificationGameLaunch;
     private boolean didRunStartupDebugAutoConnect;
     private String handledNotificationOpenKey;
+    private boolean isGameLaunched;
+    private boolean isLauncherUiReleased;
     private boolean isStartApp;
     private long lastStartGameTime;
     private Messenger mService;
@@ -196,6 +206,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
     public static final int $stable = 8;
     private final Messenger mMessenger = new Messenger(new IncomingHandler(this));
     private final StartupCheckGate startupCheckGate = new StartupCheckGate(new MainEntrench$startupCheckGate$1(this));
+    private Function2<? super Composer, ? super Integer, Unit> launcherContent = ComposableSingletons$MainEntrenchKt.INSTANCE.getLambda$1442657406$app();
     private final Lazy notificationStatsTracker$delegate = LazyKt.lazy(new Function0() {
         @Override
         public final Object invoke() {
@@ -427,12 +438,14 @@ public final class MainEntrench extends Hilt_MainEntrench {
         Context applicationContext3 = getApplicationContext();
         Intrinsics.checkNotNullExpressionValue(applicationContext3, "getApplicationContext(...)");
         gpuCapabilitiesProbe.start(applicationContext3);
-        ComponentActivityKt.setContent$default(mainEntrench, null, ComposableLambdaKt.composableLambdaInstance(1553775207, true, new Function2() {
+        ComposableLambda composableLambdaInstance = ComposableLambdaKt.composableLambdaInstance(-293606799, true, new Function2() {
             @Override
             public final Object invoke(Object obj, Object obj2) {
                 return MainEntrench.onCreate$lambda$5(MainComponent.this, this, (Composer) obj, ((Integer) obj2).intValue());
             }
-        }), 1, null);
+        });
+        this.launcherContent = composableLambdaInstance;
+        ComponentActivityKt.setContent$default(mainEntrench, null, composableLambdaInstance, 1, null);
         File externalFilesDir = getExternalFilesDir(null);
         File file = new File((externalFilesDir != null ? externalFilesDir.getPath() : null) + "/app-arizona-release.apk");
         if (file.exists()) {
@@ -486,14 +499,14 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     static final Unit onCreate$lambda$5(final MainComponent mainComponent, final MainEntrench mainEntrench, Composer composer, int i) {
-        ComposerKt.sourceInformation(composer, "C310@13105L435,310@13086L454:MainEntrench.kt#5ji0rp");
+        ComposerKt.sourceInformation(composer, "C320@13564L492,320@13545L511:MainEntrench.kt#5ji0rp");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
         } else {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(1553775207, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous> (MainEntrench.kt:310)");
+                ComposerKt.traceEventStart(-293606799, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous> (MainEntrench.kt:320)");
             }
-            ThemeKt.MyApplicationTheme(false, false, ComposableLambdaKt.rememberComposableLambda(783987227, true, new Function2() {
+            ThemeKt.MyApplicationTheme(false, false, ComposableLambdaKt.rememberComposableLambda(1740233277, true, new Function2() {
                 @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit onCreate$lambda$5$0;
@@ -509,12 +522,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     public static final Unit onCreate$lambda$5$0(MainComponent mainComponent, MainEntrench mainEntrench, Composer composer, int i) {
-        ComposerKt.sourceInformation(composer, "C311@13123L403:MainEntrench.kt#5ji0rp");
+        ComposerKt.sourceInformation(composer, "C321@13582L460:MainEntrench.kt#5ji0rp");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
         } else {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(783987227, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous>.<anonymous> (MainEntrench.kt:311)");
+                ComposerKt.traceEventStart(1740233277, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous>.<anonymous> (MainEntrench.kt:321)");
             }
             ComposerKt.sourceInformationMarkerStart(composer, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
             MeasurePolicy columnMeasurePolicy = ColumnKt.columnMeasurePolicy(Arrangement.INSTANCE.getTop(), Alignment.Companion.getStart(), composer, 0);
@@ -541,8 +554,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
             Updater.m4475setimpl(m4467constructorimpl, materializeModifier, ComposeUiNode.Companion.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
-            ComposerKt.sourceInformationMarkerStart(composer, 1707300654, "C314@13248L16,315@13323L30,316@13396L21,317@13462L23,312@13152L356:MainEntrench.kt#5ji0rp");
-            ComposerKt.sourceInformationMarkerStart(composer, -1607491039, "CC(remember):MainEntrench.kt#9igjgp");
+            ComposerKt.sourceInformationMarkerStart(composer, 1333584607, "C324@13707L16,325@13782L30,326@13855L21,327@13921L23,328@13987L14,322@13611L413:MainEntrench.kt#5ji0rp");
+            ComposerKt.sourceInformationMarkerStart(composer, 1982684183, "CC(remember):MainEntrench.kt#9igjgp");
             boolean changedInstance = composer.changedInstance(mainEntrench);
             MainEntrench$onCreate$8$1$1$1$1 rememberedValue = composer.rememberedValue();
             if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
@@ -551,7 +564,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
             Function1 function1 = (Function1) ((KFunction) rememberedValue);
-            ComposerKt.sourceInformationMarkerStart(composer, -1607488625, "CC(remember):MainEntrench.kt#9igjgp");
+            ComposerKt.sourceInformationMarkerStart(composer, 1982686597, "CC(remember):MainEntrench.kt#9igjgp");
             boolean changedInstance2 = composer.changedInstance(mainEntrench);
             MainEntrench$onCreate$8$1$1$2$1 rememberedValue2 = composer.rememberedValue();
             if (changedInstance2 || rememberedValue2 == Composer.Companion.getEmpty()) {
@@ -560,7 +573,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
             Function1 function12 = (Function1) ((KFunction) rememberedValue2);
-            ComposerKt.sourceInformationMarkerStart(composer, -1607486298, "CC(remember):MainEntrench.kt#9igjgp");
+            ComposerKt.sourceInformationMarkerStart(composer, 1982688924, "CC(remember):MainEntrench.kt#9igjgp");
             boolean changedInstance3 = composer.changedInstance(mainEntrench);
             MainEntrench$onCreate$8$1$1$3$1 rememberedValue3 = composer.rememberedValue();
             if (changedInstance3 || rememberedValue3 == Composer.Companion.getEmpty()) {
@@ -569,7 +582,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
             Function1 function13 = (Function1) ((KFunction) rememberedValue3);
-            ComposerKt.sourceInformationMarkerStart(composer, -1607484184, "CC(remember):MainEntrench.kt#9igjgp");
+            ComposerKt.sourceInformationMarkerStart(composer, 1982691038, "CC(remember):MainEntrench.kt#9igjgp");
             boolean changedInstance4 = composer.changedInstance(mainEntrench);
             MainEntrench$onCreate$8$1$1$4$1 rememberedValue4 = composer.rememberedValue();
             if (changedInstance4 || rememberedValue4 == Composer.Companion.getEmpty()) {
@@ -577,7 +590,16 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 composer.updateRememberedValue(rememberedValue4);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            MainRouteKt.MainRoute(mainComponent, function1, function12, function13, (Function1) ((KFunction) rememberedValue4), composer, MainComponent.$stable);
+            Function1 function14 = (Function1) ((KFunction) rememberedValue4);
+            ComposerKt.sourceInformationMarkerStart(composer, 1982693141, "CC(remember):MainEntrench.kt#9igjgp");
+            boolean changedInstance5 = composer.changedInstance(mainEntrench);
+            MainEntrench$onCreate$8$1$1$5$1 rememberedValue5 = composer.rememberedValue();
+            if (changedInstance5 || rememberedValue5 == Composer.Companion.getEmpty()) {
+                rememberedValue5 = new MainEntrench$onCreate$8$1$1$5$1(mainEntrench);
+                composer.updateRememberedValue(rememberedValue5);
+            }
+            ComposerKt.sourceInformationMarkerEnd(composer);
+            MainRouteKt.MainRoute(mainComponent, function1, function12, function13, function14, (Function2) ((KFunction) rememberedValue5), composer, MainComponent.$stable);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -622,7 +644,48 @@ public final class MainEntrench extends Hilt_MainEntrench {
     protected void onStart() {
         super.onStart();
         Log.d(TAG, "onStart: ");
+        restoreLauncherUi();
         flushPendingNotificationStats();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (this.isGameLaunched) {
+            releaseLauncherUi();
+        }
+    }
+
+    private final void releaseLauncherUi() {
+        if (this.isLauncherUiReleased) {
+            return;
+        }
+        this.isLauncherUiReleased = true;
+        ViewGroup viewGroup = (ViewGroup) findViewById(16908290);
+        View childAt = viewGroup.getChildAt(0);
+        ComposeView composeView = childAt instanceof ComposeView ? (ComposeView) childAt : null;
+        if (composeView != null) {
+            composeView.disposeComposition();
+            viewGroup.removeView(composeView);
+        }
+        getWindow().setBackgroundDrawable(null);
+    }
+
+    private final void restoreLauncherUi() {
+        if (this.isLauncherUiReleased) {
+            this.isLauncherUiReleased = false;
+            this.isGameLaunched = false;
+            TypedArray obtainStyledAttributes = obtainStyledAttributes(new int[]{16842836});
+            Intrinsics.checkNotNullExpressionValue(obtainStyledAttributes, "obtainStyledAttributes(...)");
+            try {
+                getWindow().setBackgroundDrawable(obtainStyledAttributes.getDrawable(0));
+                obtainStyledAttributes.recycle();
+                ComponentActivityKt.setContent$default(this, null, this.launcherContent, 1, null);
+            } catch (Throwable th) {
+                obtainStyledAttributes.recycle();
+                throw th;
+            }
+        }
     }
 
     public final String convertBytesToHumanReadable(long j) {
@@ -1175,12 +1238,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
         final HomeExternalUiState value = homeStateStore.getValue();
         final HomeExternalUiState copy$default = HomeExternalUiState.copy$default(value, false, null, null, true, false, false, 7, null);
         homeStateStore.setValue(copy$default);
-        sendViceCityRequest(14, new Function2() {
+        sendViceCityRequest$default(this, 14, null, new Function2() {
             @Override
             public final Object invoke(Object obj, Object obj2) {
                 return MainEntrench.enableViceCity$lambda$0(MutableStateFlow.this, copy$default, value, function1, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
             }
-        });
+        }, 2, null);
     }
 
     static final Unit enableViceCity$lambda$0(MutableStateFlow mutableStateFlow, HomeExternalUiState homeExternalUiState, HomeExternalUiState homeExternalUiState2, Function1 function1, boolean z, long j) {
@@ -1191,13 +1254,62 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
+    public final void selectSeason(final String str, final Function1<? super Boolean, Unit> function1) {
+        final MutableStateFlow<HomeExternalUiState> homeStateStore = HomeExternalUiStateHolder.INSTANCE.getHomeStateStore();
+        final HomeExternalUiState value = homeStateStore.getValue();
+        final HomeExternalUiState copy$default = HomeExternalUiState.copy$default(value, false, null, null, true, false, false, 7, null);
+        homeStateStore.setValue(copy$default);
+        sendViceCityRequest(15, new Function1() {
+            @Override
+            public final Object invoke(Object obj) {
+                return MainEntrench.selectSeason$lambda$0(str, (Bundle) obj);
+            }
+        }, new Function2() {
+            @Override
+            public final Object invoke(Object obj, Object obj2) {
+                return MainEntrench.selectSeason$lambda$1(MutableStateFlow.this, copy$default, value, function1, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
+            }
+        });
+    }
+
+    static final Unit selectSeason$lambda$0(String str, Bundle sendViceCityRequest) {
+        Intrinsics.checkNotNullParameter(sendViceCityRequest, "$this$sendViceCityRequest");
+        sendViceCityRequest.putString("season", str);
+        return Unit.INSTANCE;
+    }
+
+    static final Unit selectSeason$lambda$1(MutableStateFlow mutableStateFlow, HomeExternalUiState homeExternalUiState, HomeExternalUiState homeExternalUiState2, Function1 function1, boolean z, long j) {
+        if (!z) {
+            mutableStateFlow.compareAndSet(homeExternalUiState, homeExternalUiState2);
+        }
+        function1.invoke(Boolean.valueOf(z));
+        return Unit.INSTANCE;
+    }
+
+    public final void applySeasonRemoteConfig() {
+        try {
+            FirebaseRemoteConfig remoteConfig = RemoteConfigKt.getRemoteConfig(Firebase.INSTANCE);
+            GameSeasonSettings gameSeasonSettings = GameSeasonSettings.INSTANCE;
+            SharedPreferences prefs = SettingsMenuDefaults.prefs(this);
+            String string = remoteConfig.getString(GameSeasonSettings.REMOTE_CONFIG_DEFAULT);
+            Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
+            String string2 = remoteConfig.getString(GameSeasonSettings.REMOTE_CONFIG_SWITCH_VISIBLE);
+            Intrinsics.checkNotNullExpressionValue(string2, "getString(...)");
+            gameSeasonSettings.applyRemoteConfig(prefs, string, string2);
+        } catch (CancellationException e) {
+            throw e;
+        } catch (Exception e2) {
+            Log.w(TAG, "Season Remote Config is unavailable; keeping saved values", e2);
+        }
+    }
+
     public final void inspectViceCityBeforeDisable(final Function1<? super Long, Unit> function1) {
-        sendViceCityRequest(11, new Function2() {
+        sendViceCityRequest$default(this, 11, null, new Function2() {
             @Override
             public final Object invoke(Object obj, Object obj2) {
                 return MainEntrench.inspectViceCityBeforeDisable$lambda$0(Function1.this, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
             }
-        });
+        }, 2, null);
     }
 
     static final Unit inspectViceCityBeforeDisable$lambda$0(Function1 function1, boolean z, long j) {
@@ -1211,12 +1323,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     public final void keepViceCityContent(final Function1<? super Boolean, Unit> function1) {
-        sendViceCityRequest(12, new Function2() {
+        sendViceCityRequest$default(this, 12, null, new Function2() {
             @Override
             public final Object invoke(Object obj, Object obj2) {
                 return MainEntrench.keepViceCityContent$lambda$0(Function1.this, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
             }
-        });
+        }, 2, null);
     }
 
     static final Unit keepViceCityContent$lambda$0(Function1 function1, boolean z, long j) {
@@ -1225,12 +1337,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     public final void deleteViceCityContent(final Function1<? super Boolean, Unit> function1) {
-        sendViceCityRequest(13, new Function2() {
+        sendViceCityRequest$default(this, 13, null, new Function2() {
             @Override
             public final Object invoke(Object obj, Object obj2) {
                 return MainEntrench.deleteViceCityContent$lambda$0(Function1.this, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
             }
-        });
+        }, 2, null);
     }
 
     static final Unit deleteViceCityContent$lambda$0(Function1 function1, boolean z, long j) {
@@ -1238,7 +1350,24 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    private final void sendViceCityRequest(int i, Function2<? super Boolean, ? super Long, Unit> function2) {
+    static void sendViceCityRequest$default(MainEntrench mainEntrench, int i, Function1 function1, Function2 function2, int i2, Object obj) {
+        if ((i2 & 2) != 0) {
+            function1 = new Function1() {
+                @Override
+                public final Object invoke(Object obj2) {
+                    return MainEntrench.sendViceCityRequest$lambda$0((Bundle) obj2);
+                }
+            };
+        }
+        mainEntrench.sendViceCityRequest(i, function1, function2);
+    }
+
+    static final Unit sendViceCityRequest$lambda$0(Bundle bundle) {
+        Intrinsics.checkNotNullParameter(bundle, "<this>");
+        return Unit.INSTANCE;
+    }
+
+    private final void sendViceCityRequest(int i, Function1<? super Bundle, Unit> function1, Function2<? super Boolean, ? super Long, Unit> function2) {
         Messenger messenger = this.mService;
         if (messenger == null) {
             function2.invoke(false, 0L);
@@ -1249,6 +1378,9 @@ public final class MainEntrench extends Hilt_MainEntrench {
         this.pendingViceCityRequests.put(Long.valueOf(j), function2);
         Message obtain = Message.obtain((Handler) null, i);
         obtain.getData().putLong(UpdateServiceContract.BundleKey.REQUEST_ID, j);
+        Bundle data = obtain.getData();
+        Intrinsics.checkNotNullExpressionValue(data, "getData(...)");
+        function1.invoke(data);
         obtain.replyTo = this.mMessenger;
         try {
             messenger.send(obtain);
@@ -1429,6 +1561,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
                     case 12:
                     case 13:
                     case 14:
+                    case 15:
                         mainEntrench.resolveViceCityRequest(msg);
                         return;
                     default:
@@ -1603,7 +1736,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         SharedPreferences.Editor edit;
         SharedPreferences.Editor putInt;
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.lastStartGameTime < C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS) {
+        if (elapsedRealtime - this.lastStartGameTime < 3000) {
             return;
         }
         this.lastStartGameTime = elapsedRealtime;
@@ -1705,7 +1838,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             return;
         }
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.lastStartGameTime < C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS) {
+        if (elapsedRealtime - this.lastStartGameTime < 3000) {
             return;
         }
         this.lastStartGameTime = elapsedRealtime;
@@ -1784,6 +1917,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
         trackNotificationGameLaunchIfNeeded(map, currentActiveNotificationLaunchAttribution);
         startActivity(intent);
+        this.isGameLaunched = true;
     }
 
     /*
@@ -2000,7 +2134,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final NotificationLaunchAttribution readStoredNotificationLaunchAttribution() {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         Map<String, ?> all;
         String str;
         Long longOrNull;
@@ -2012,7 +2146,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             str = obj instanceof String ? (String) obj : null;
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
         if (str == null) {
             return null;
@@ -2028,16 +2162,16 @@ public final class MainEntrench extends Hilt_MainEntrench {
         Long longOrNull2 = toLongOrNull(all.get(PREF_NOTIFICATION_RECEIVED_AT_MILLIS));
         Object obj4 = all.get(PREF_NOTIFICATION_DID_REPORT_GAME_LAUNCH);
         Boolean bool = obj4 instanceof Boolean ? (Boolean) obj4 : null;
-        m9975constructorimpl = Result.m9975constructorimpl(new NotificationLaunchAttribution(str, str2, str3, longOrNull2, longValue, bool != null ? bool.booleanValue() : false));
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to read notification launch attribution", m9978exceptionOrNullimpl);
+        m9987constructorimpl = Result.m9987constructorimpl(new NotificationLaunchAttribution(str, str2, str3, longOrNull2, longValue, bool != null ? bool.booleanValue() : false));
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to read notification launch attribution", m9990exceptionOrNullimpl);
         }
-        return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+        return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
     }
 
     private final void saveNotificationLaunchAttribution(NotificationLaunchAttribution notificationLaunchAttribution) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             MainEntrench mainEntrench = this;
@@ -2047,31 +2181,31 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 putBoolean.remove(PREF_NOTIFICATION_RECEIVED_AT_MILLIS);
             }
             putBoolean.apply();
-            m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
+            m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to save notification launch attribution", m9978exceptionOrNullimpl);
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to save notification launch attribution", m9990exceptionOrNullimpl);
         }
     }
 
     private final void clearStoredNotificationLaunchAttribution() {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             MainEntrench mainEntrench = this;
             getSharedPreferences(NOTIFICATION_ATTRIBUTION_PREFS_NAME, 0).edit().clear().apply();
-            m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
+            m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to clear notification launch attribution", m9978exceptionOrNullimpl);
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to clear notification launch attribution", m9990exceptionOrNullimpl);
         }
     }
 
@@ -2293,7 +2427,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final String getSavedAuthorizationNickname() {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         SharedPreferences sharedPreferences;
         Object obj;
         String obj2;
@@ -2305,7 +2439,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             obj = sharedPreferences.getAll().get(AUTH_SERVER_ID_KEY);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
         if (obj != null && (obj2 = obj.toString()) != null) {
             if (StringsKt.isBlank(obj2)) {
@@ -2321,12 +2455,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 if (optJSONObject == null || (str = optJSONObject.optString("username")) == null || StringsKt.isBlank(str)) {
                     str = null;
                 }
-                m9975constructorimpl = Result.m9975constructorimpl(str);
-                Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-                if (m9978exceptionOrNullimpl != null) {
-                    Log.w(TAG, "Failed to read saved authorization nickname", m9978exceptionOrNullimpl);
+                m9987constructorimpl = Result.m9987constructorimpl(str);
+                Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+                if (m9990exceptionOrNullimpl != null) {
+                    Log.w(TAG, "Failed to read saved authorization nickname", m9990exceptionOrNullimpl);
                 }
-                return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+                return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
             }
         }
         return null;

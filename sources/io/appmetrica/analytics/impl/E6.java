@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import android.content.Context;
 public final class E6 {
-    public final C0680wa f526a;
+    public final C0680wa f529a;
     public final C0650v6 b;
     public final Context c;
     public final C0654va d;
@@ -41,11 +41,11 @@ public final class E6 {
             if (r1 == 0) goto Lb2
         L2d:
             io.appmetrica.analytics.impl.Zh r1 = r7.e
-            io.appmetrica.analytics.impl.cg r1 = r1.f854a
-            android.content.ContentValues r2 = r1.f932a
+            io.appmetrica.analytics.impl.cg r1 = r1.f857a
+            android.content.ContentValues r2 = r1.f935a
             java.lang.String r3 = "PROCESS_CFG_PROCESS_ID"
             java.lang.Integer r2 = r2.getAsInteger(r3)
-            android.content.ContentValues r1 = r1.f932a
+            android.content.ContentValues r1 = r1.f935a
             java.lang.String r3 = "PROCESS_CFG_PROCESS_SESSION_ID"
             java.lang.String r1 = r1.getAsString(r3)
             java.lang.StringBuilder r3 = new java.lang.StringBuilder
@@ -57,11 +57,11 @@ public final class E6 {
             java.lang.String r1 = r1.toString()
             io.appmetrica.analytics.impl.va r2 = r6.d
             io.appmetrica.analytics.impl.R9 r2 = r2.b(r1)
-            java.util.concurrent.locks.ReentrantLock r3 = r2.f746a     // Catch: java.lang.Throwable -> La6
+            java.util.concurrent.locks.ReentrantLock r3 = r2.f749a     // Catch: java.lang.Throwable -> La6
             r3.lock()     // Catch: java.lang.Throwable -> La6
             io.appmetrica.analytics.impl.ua r3 = r2.b     // Catch: java.lang.Throwable -> La6
             r3.a()     // Catch: java.lang.Throwable -> La6
-            io.appmetrica.analytics.impl.wa r3 = r6.f526a     // Catch: java.lang.Throwable -> La6
+            io.appmetrica.analytics.impl.wa r3 = r6.f529a     // Catch: java.lang.Throwable -> La6
             r3.getClass()     // Catch: java.lang.Throwable -> La6
             java.io.File r3 = new java.io.File     // Catch: java.lang.Throwable -> La6
             r3.<init>(r0, r1)     // Catch: java.lang.Throwable -> La6
@@ -72,7 +72,7 @@ public final class E6 {
             r4.<init>(r5)     // Catch: java.lang.Throwable -> La6
             r0.<init>(r4)     // Catch: java.lang.Throwable -> La6
             io.appmetrica.analytics.impl.Lb r3 = new io.appmetrica.analytics.impl.Lb     // Catch: java.lang.Throwable -> La7
-            io.appmetrica.analytics.impl.f6 r4 = r7.f722a     // Catch: java.lang.Throwable -> La7
+            io.appmetrica.analytics.impl.f6 r4 = r7.f725a     // Catch: java.lang.Throwable -> La7
             io.appmetrica.analytics.impl.Zh r5 = r7.e     // Catch: java.lang.Throwable -> La7
             java.util.HashMap r7 = r7.d     // Catch: java.lang.Throwable -> La7
             r3.<init>(r4, r5, r7)     // Catch: java.lang.Throwable -> La7
@@ -105,7 +105,7 @@ public final class E6 {
 
     public E6(Context context, C0680wa c0680wa, C0650v6 c0650v6, C0654va c0654va) {
         this.c = context;
-        this.f526a = c0680wa;
+        this.f529a = c0680wa;
         this.b = c0650v6;
         this.d = c0654va;
     }

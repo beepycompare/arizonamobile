@@ -2,11 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import android.content.Context;
 public final class C0378kj implements Hg {
-    public final Context f1072a;
+    public final Context f1075a;
     public final String b = "rustore";
 
     public C0378kj(Context context) {
-        this.f1072a = context;
+        this.f1075a = context;
     }
 
     @Override
@@ -16,6 +16,6 @@ public final class C0378kj implements Hg {
 
     @Override
     public final void a(Dg dg) {
-        new C0456nj(this.f1072a).a(dg);
+        new C0456nj(this.f1075a).a(dg);
     }
 }

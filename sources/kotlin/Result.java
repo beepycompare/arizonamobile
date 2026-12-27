@@ -1,7 +1,7 @@
 package kotlin;
 
 import androidx.exifinterface.media.ExifInterface;
-import com.google.firebase.analytics.FirebaseAnalytics;
+import com.arizonagames.feature.minigames.fishcutting.FishCuttingProtocol;
 import java.io.Serializable;
 import kotlin.jvm.JvmInline;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -12,26 +12,26 @@ public final class Result<T> implements Serializable {
     public static final Companion Companion = new Companion(null);
     private final Object value;
 
-    public static final Result m9974boximpl(Object obj) {
+    public static final Result m9986boximpl(Object obj) {
         return new Result(obj);
     }
 
-    public static <T> Object m9975constructorimpl(Object obj) {
+    public static <T> Object m9987constructorimpl(Object obj) {
         return obj;
     }
 
-    public static boolean m9976equalsimpl(Object obj, Object obj2) {
-        return (obj2 instanceof Result) && Intrinsics.areEqual(obj, ((Result) obj2).m9984unboximpl());
+    public static boolean m9988equalsimpl(Object obj, Object obj2) {
+        return (obj2 instanceof Result) && Intrinsics.areEqual(obj, ((Result) obj2).m9996unboximpl());
     }
 
-    public static final boolean m9977equalsimpl0(Object obj, Object obj2) {
+    public static final boolean m9989equalsimpl0(Object obj, Object obj2) {
         return Intrinsics.areEqual(obj, obj2);
     }
 
     public static void getValue$annotations() {
     }
 
-    public static int m9980hashCodeimpl(Object obj) {
+    public static int m9992hashCodeimpl(Object obj) {
         if (obj == null) {
             return 0;
         }
@@ -39,14 +39,14 @@ public final class Result<T> implements Serializable {
     }
 
     public boolean equals(Object obj) {
-        return m9976equalsimpl(this.value, obj);
+        return m9988equalsimpl(this.value, obj);
     }
 
     public int hashCode() {
-        return m9980hashCodeimpl(this.value);
+        return m9992hashCodeimpl(this.value);
     }
 
-    public final Object m9984unboximpl() {
+    public final Object m9996unboximpl() {
         return this.value;
     }
 
@@ -54,22 +54,22 @@ public final class Result<T> implements Serializable {
         this.value = obj;
     }
 
-    public static final boolean m9982isSuccessimpl(Object obj) {
+    public static final boolean m9994isSuccessimpl(Object obj) {
         return !(obj instanceof Failure);
     }
 
-    public static final boolean m9981isFailureimpl(Object obj) {
+    public static final boolean m9993isFailureimpl(Object obj) {
         return obj instanceof Failure;
     }
 
-    private static final T m9979getOrNullimpl(Object obj) {
-        if (m9981isFailureimpl(obj)) {
+    private static final T m9991getOrNullimpl(Object obj) {
+        if (m9993isFailureimpl(obj)) {
             return null;
         }
         return obj;
     }
 
-    public static final Throwable m9978exceptionOrNullimpl(Object obj) {
+    public static final Throwable m9990exceptionOrNullimpl(Object obj) {
         if (obj instanceof Failure) {
             return ((Failure) obj).exception;
         }
@@ -77,14 +77,14 @@ public final class Result<T> implements Serializable {
     }
 
     public String toString() {
-        return m9983toStringimpl(this.value);
+        return m9995toStringimpl(this.value);
     }
 
-    public static String m9983toStringimpl(Object obj) {
+    public static String m9995toStringimpl(Object obj) {
         return obj instanceof Failure ? ((Failure) obj).toString() : "Success(" + obj + ')';
     }
 
-    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0003\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003J5\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\u0004\b\u0001\u0010\u00062\u0006\u0010\u0007\u001a\u0002H\u0006H\u0087\u0088\u0004b\u0002\b\tb\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\u0004¢\u0006\u0002\u0010\bJ5\u0010\f\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\u0004\b\u0001\u0010\u00062\u0006\u0010\r\u001a\u00020\u000eH\u0087\u0088\u0004b\u0002\b\tb\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f¢\u0006\u0002\u0010\u000f¨\u0006\u0010"}, d2 = {"Lkotlin/Result$Companion;", "", "<init>", "()V", FirebaseAnalytics.Param.SUCCESS, "Lkotlin/Result;", ExifInterface.GPS_DIRECTION_TRUE, "value", "(Ljava/lang/Object;)Ljava/lang/Object;", "Lkotlin/internal/InlineOnly;", "Lkotlin/jvm/JvmName;", "name", "failure", "exception", "", "(Ljava/lang/Throwable;)Ljava/lang/Object;", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0003\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003J5\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\u0004\b\u0001\u0010\u00062\u0006\u0010\u0007\u001a\u0002H\u0006H\u0087\u0088\u0004b\u0002\b\tb\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\u0004¢\u0006\u0002\u0010\bJ5\u0010\f\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\u0004\b\u0001\u0010\u00062\u0006\u0010\r\u001a\u00020\u000eH\u0087\u0088\u0004b\u0002\b\tb\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f¢\u0006\u0002\u0010\u000f¨\u0006\u0010"}, d2 = {"Lkotlin/Result$Companion;", "", "<init>", "()V", "success", "Lkotlin/Result;", ExifInterface.GPS_DIRECTION_TRUE, "value", "(Ljava/lang/Object;)Ljava/lang/Object;", "Lkotlin/internal/InlineOnly;", "Lkotlin/jvm/JvmName;", "name", FishCuttingProtocol.RESULT_FAILURE, "exception", "", "(Ljava/lang/Throwable;)Ljava/lang/Object;", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -94,12 +94,12 @@ public final class Result<T> implements Serializable {
         }
 
         private final <T> Object success(T t) {
-            return Result.m9975constructorimpl(t);
+            return Result.m9987constructorimpl(t);
         }
 
         private final <T> Object failure(Throwable exception) {
             Intrinsics.checkNotNullParameter(exception, "exception");
-            return Result.m9975constructorimpl(ResultKt.createFailure(exception));
+            return Result.m9987constructorimpl(ResultKt.createFailure(exception));
         }
     }
 

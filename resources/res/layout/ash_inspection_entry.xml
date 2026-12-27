@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_8sdp">
+    <ImageView android:id="@+id/ash_entry_icon" android:layout_width="@dimen/_7sdp" android:layout_height="@dimen/_7sdp" android:scaleType="fitCenter" android:importantForAccessibility="no"/>
+    <TextView android:textSize="@dimen/_6sdp" android:textStyle="italic" android:textColor="#2e4e78" android:id="@+id/ash_entry_label" android:layout_width="0dp" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:layout_weight="1" android:fontFamily="@font/heading_now_64_regular" android:layout_marginStart="@dimen/_4sdp"/>
+    <ImageView android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" android:src="@drawable/ash_inspection_ic_check" android:importantForAccessibility="no"/>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ru.mrlargha.commonui.utils.ui.CustomCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/card" android:layout_width="@dimen/_80sdp" android:layout_height="@dimen/_80sdp" app:backgroundMainColor="#363a44" app:backgroundSecondColor="#1d1f26" app:borderMainColor="#2effffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_8sdp" app:gradientAngle="90">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/new_year_gifts_closed_cell_pattern" android:scaleType="fitXY"/>
+    <TextView android:textSize="@dimen/_20sdp" android:textColor="#8cffffff" android:layout_gravity="center" android:id="@+id/tv_question" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="?" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="bottom|center_horizontal" android:id="@+id/rarity_bar" android:layout_width="@dimen/_14sdp" android:layout_height="@dimen/_2sdp" android:layout_marginBottom="@dimen/_4sdp" app:backgroundMainColor="#59ffffff" app:corners="@dimen/_1sdp"/>
+</ru.mrlargha.commonui.utils.ui.CustomCardView>

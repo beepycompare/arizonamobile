@@ -6,7 +6,7 @@ import io.appmetrica.analytics.billinginterface.internal.library.UtilsProvider;
 import java.util.List;
 import kotlin.jvm.functions.Function0;
 public final class k implements PurchasesResponseListener {
-    public final UtilsProvider f303a;
+    public final UtilsProvider f306a;
     public final Function0 b;
     public final List c;
     public final List d;
@@ -14,7 +14,7 @@ public final class k implements PurchasesResponseListener {
     public final n f;
 
     public k(UtilsProvider utilsProvider, Function0 function0, List list, List list2, d dVar, n nVar) {
-        this.f303a = utilsProvider;
+        this.f306a = utilsProvider;
         this.b = function0;
         this.c = list;
         this.d = list2;
@@ -23,6 +23,6 @@ public final class k implements PurchasesResponseListener {
     }
 
     public final void onQueryPurchasesResponse(BillingResult billingResult, List list) {
-        this.f303a.getWorkerExecutor().execute(new j(this, billingResult, list));
+        this.f306a.getWorkerExecutor().execute(new j(this, billingResult, list));
     }
 }

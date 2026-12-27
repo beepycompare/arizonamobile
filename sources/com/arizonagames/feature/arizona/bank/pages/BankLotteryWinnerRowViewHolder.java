@@ -54,7 +54,7 @@ final class BankLotteryWinnerRowViewHolder extends RecyclerView.ViewHolder {
     */
     public final void bind(com.arizonagames.feature.arizona.bank.BankLotteryRewardInfo r13, int r14) {
         /*
-            Method dump skipped, instructions count: 288
+            Method dump skipped, instructions count: 287
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.arizonagames.feature.arizona.bank.pages.BankLotteryWinnerRowViewHolder.bind(com.arizonagames.feature.arizona.bank.BankLotteryRewardInfo, int):void");

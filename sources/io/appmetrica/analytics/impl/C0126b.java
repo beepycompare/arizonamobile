@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import android.util.Base64;
 import io.appmetrica.analytics.coreutils.internal.encryption.AESEncrypter;
 public final class C0126b implements InterfaceC0110a9 {
-    public final AESEncrypter f899a;
+    public final AESEncrypter f902a;
 
     public C0126b() {
         this(new C0100a(Na.k().g()));
@@ -17,7 +17,7 @@ public final class C0126b implements InterfaceC0110a9 {
         String value = c0236f6.getValue();
         if (!TextUtils.isEmpty(value)) {
             try {
-                encrypt = this.f899a.encrypt(value.getBytes("UTF-8"));
+                encrypt = this.f902a.encrypt(value.getBytes("UTF-8"));
             } catch (Throwable unused) {
             }
             if (encrypt != null) {
@@ -36,7 +36,7 @@ public final class C0126b implements InterfaceC0110a9 {
     }
 
     public C0126b(AESEncrypter aESEncrypter) {
-        this.f899a = aESEncrypter;
+        this.f902a = aESEncrypter;
     }
 
     @Override
@@ -44,7 +44,7 @@ public final class C0126b implements InterfaceC0110a9 {
         byte[] bArr2 = new byte[0];
         if (bArr != null && bArr.length > 0) {
             try {
-                return this.f899a.decrypt(Base64.decode(bArr, 0));
+                return this.f902a.decrypt(Base64.decode(bArr, 0));
             } catch (Throwable unused) {
             }
         }

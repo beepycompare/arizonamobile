@@ -1,10 +1,10 @@
 package io.appmetrica.analytics.impl;
 public final class C0717xl {
-    public final InterfaceC0487oo f1285a;
+    public final InterfaceC0487oo f1288a;
     public final InterfaceC0500pb b;
 
     public C0717xl(C0492p3 c0492p3, C0535qk c0535qk) {
-        this.f1285a = c0492p3;
+        this.f1288a = c0492p3;
         this.b = c0535qk;
     }
 

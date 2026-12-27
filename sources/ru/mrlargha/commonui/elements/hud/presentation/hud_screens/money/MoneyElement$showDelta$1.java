@@ -1,7 +1,6 @@
 package ru.mrlargha.commonui.elements.hud.presentation.hud_screens.money;
 
 import android.widget.LinearLayout;
-import androidx.media3.common.C;
 import androidx.media3.extractor.ts.TsExtractor;
 import kotlin.Metadata;
 import kotlin.ResultKt;
@@ -42,7 +41,7 @@ final class MoneyElement$showDelta$1 extends SuspendLambda implements Function2<
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             this.label = 1;
-            if (DelayKt.delay(C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS, this) == coroutine_suspended) {
+            if (DelayKt.delay(3000L, this) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else if (i != 1) {

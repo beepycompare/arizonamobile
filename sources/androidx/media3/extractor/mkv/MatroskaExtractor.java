@@ -313,7 +313,7 @@ public class MatroskaExtractor implements Extractor {
             case ID_BLOCK_DURATION:
             case ID_CHANNELS:
             case ID_PIXEL_WIDTH:
-            case ID_CUE_TIME:
+            case 179:
             case ID_PIXEL_HEIGHT:
             case ID_TRACK_NUMBER:
             case ID_TIME_CODE:
@@ -830,7 +830,7 @@ public class MatroskaExtractor implements Extractor {
                 case ID_PIXEL_WIDTH:
                     getCurrentTrack(i).width = (int) j;
                     return;
-                case ID_CUE_TIME:
+                case 179:
                     if (this.sentSeekMap) {
                         return;
                     }

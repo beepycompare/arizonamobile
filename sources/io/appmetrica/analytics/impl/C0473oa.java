@@ -8,7 +8,7 @@ import java.util.List;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.internal.Intrinsics;
 public final class C0473oa {
-    public final C0666vm f1132a = new C0666vm();
+    public final C0666vm f1135a = new C0666vm();
     public C0525qa b = new C0525qa();
 
     public final synchronized void a(C0525qa c0525qa) {
@@ -20,7 +20,7 @@ public final class C0473oa {
         String str;
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            if (Intrinsics.areEqual((String) it.next(), "appmetrica_lib_ssl_enabled") && (bool = this.b.f1167a) != null) {
+            if (Intrinsics.areEqual((String) it.next(), "appmetrica_lib_ssl_enabled") && (bool = this.b.f1170a) != null) {
                 boolean booleanValue = bool.booleanValue();
                 C0525qa c0525qa = this.b;
                 IdentifierStatus identifierStatus = c0525qa.b;
@@ -32,7 +32,7 @@ public final class C0473oa {
                 } else {
                     throw new NoWhenBranchMatchedException();
                 }
-                hashMap.put("appmetrica_lib_ssl_enabled", this.f1132a.a(new IdentifiersResult(str, identifierStatus, str2)));
+                hashMap.put("appmetrica_lib_ssl_enabled", this.f1135a.a(new IdentifiersResult(str, identifierStatus, str2)));
             }
         }
     }

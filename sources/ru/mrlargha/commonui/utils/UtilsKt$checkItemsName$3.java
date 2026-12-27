@@ -9,7 +9,7 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import ru.mrlargha.commonui.elements.inventory.domain.InventoryApi;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.utils.UtilsKt$checkItemsName$3", f = "Utils.kt", i = {1, 2, 2}, l = {560, 562, 569}, m = "invokeSuspend", n = {"exception", "result", "loadedCatalog"}, nl = {561, 563, 574}, s = {"L$0", "L$0", "L$1"}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.utils.UtilsKt$checkItemsName$3", f = "Utils.kt", i = {1, 2, 2}, l = {566, 568, 575}, m = "invokeSuspend", n = {"exception", "result", "loadedCatalog"}, nl = {567, 569, 580}, s = {"L$0", "L$0", "L$1"}, v = 2)
 final class UtilsKt$checkItemsName$3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final InventoryApi $api;
     final String $key;
@@ -90,14 +90,14 @@ final class UtilsKt$checkItemsName$3 extends SuspendLambda implements Function2<
         L4e:
             java.util.List r9 = (java.util.List) r9     // Catch: java.lang.Throwable -> L33 java.util.concurrent.CancellationException -> L35
             java.util.List r9 = ru.mrlargha.commonui.elements.inventory.domain.InventoryCatalogKt.normalizeInventoryCatalog(r9)     // Catch: java.lang.Throwable -> L33 java.util.concurrent.CancellationException -> L35
-            java.lang.Object r9 = kotlin.Result.m9975constructorimpl(r9)     // Catch: java.lang.Throwable -> L33 java.util.concurrent.CancellationException -> L35
+            java.lang.Object r9 = kotlin.Result.m9987constructorimpl(r9)     // Catch: java.lang.Throwable -> L33 java.util.concurrent.CancellationException -> L35
             goto L63
         L59:
             kotlin.Result$Companion r1 = kotlin.Result.Companion
             java.lang.Object r9 = kotlin.ResultKt.createFailure(r9)
-            java.lang.Object r9 = kotlin.Result.m9975constructorimpl(r9)
+            java.lang.Object r9 = kotlin.Result.m9987constructorimpl(r9)
         L63:
-            boolean r1 = kotlin.Result.m9981isFailureimpl(r9)
+            boolean r1 = kotlin.Result.m9993isFailureimpl(r9)
             if (r1 == 0) goto L6a
             goto L6b
         L6a:
@@ -120,7 +120,7 @@ final class UtilsKt$checkItemsName$3 extends SuspendLambda implements Function2<
         L86:
             r0 = r9
         L87:
-            java.lang.Throwable r9 = kotlin.Result.m9978exceptionOrNullimpl(r0)
+            java.lang.Throwable r9 = kotlin.Result.m9990exceptionOrNullimpl(r0)
             if (r9 == 0) goto La9
             java.lang.String r8 = r8.$key
             java.lang.StringBuilder r0 = new java.lang.StringBuilder

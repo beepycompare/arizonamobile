@@ -55,7 +55,7 @@ public abstract class AbstractC0396lb {
             r2 = r1
             r4 = r2
         L49:
-            io.appmetrica.analytics.impl.qk r3 = io.appmetrica.analytics.impl.Oj.f710a     // Catch: java.lang.Throwable -> L62
+            io.appmetrica.analytics.impl.qk r3 = io.appmetrica.analytics.impl.Oj.f713a     // Catch: java.lang.Throwable -> L62
             java.lang.String r5 = "error_during_file_reading"
             r3.getClass()     // Catch: java.lang.Throwable -> L62
             io.appmetrica.analytics.impl.Pj r6 = new io.appmetrica.analytics.impl.Pj     // Catch: java.lang.Throwable -> L62

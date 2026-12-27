@@ -15,7 +15,7 @@ final class DualShock4UsbInput extends SonyUsbInput {
 
     @Override
     float touchMaxY() {
-        return 941.0f;
+        return TOUCH_MAX_Y;
     }
 
     DualShock4UsbInput() {

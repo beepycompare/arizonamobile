@@ -70,8 +70,8 @@ final class TouchpadJitterFilter {
             float f9 = this.robustX - this.x;
             float f10 = this.robustY - this.y;
             float sqrt2 = (float) Math.sqrt((f9 * f9) + (f10 * f10));
-            if (sqrt2 > RADIUS) {
-                float f11 = (sqrt2 - RADIUS) / sqrt2;
+            if (sqrt2 > 5.0f) {
+                float f11 = (sqrt2 - 5.0f) / sqrt2;
                 this.x += f9 * f11;
                 this.y += f10 * f11;
             }

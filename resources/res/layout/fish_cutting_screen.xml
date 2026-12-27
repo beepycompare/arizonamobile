@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/fish_cutting_root" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="match_parent" android:layout_height="@dimen/_81sdp" app:backgroundMainColor="#cc131516" app:backgroundSecondColor="#00131516" app:gradientAngle="90"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_81sdp" android:layout_height="match_parent" app:backgroundMainColor="#cc131516" app:backgroundSecondColor="#00131516" app:gradientAngle="0"/>
+    <TextView android:textSize="@dimen/_12sdp" android:textColor="#ffffff" android:id="@+id/fish_cutting_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_22sdp" android:text="@string/fish_cutting_title" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_18sdp"/>
+    <TextView android:textSize="@dimen/_8sdp" android:textColor="#ffffff" android:id="@+id/fish_cutting_instruction" android:layout_width="@dimen/_300sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_22sdp" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular" android:layout_marginStart="@dimen/_143sdp"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="end|top" android:id="@+id/fish_cutting_close" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_marginTop="@dimen/_10sdp" android:layout_marginEnd="@dimen/_18sdp" app:backgroundMainColor="#ffffff" app:corners="@dimen/_7sdp">
+        <ImageView android:layout_gravity="center" android:layout_width="@dimen/_6sdp" android:layout_height="@dimen/_6sdp" android:src="@drawable/fish_cutting_ic_close" android:importantForAccessibility="no"/>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_48sdp" android:minWidth="@dimen/_75sdp" android:layout_marginStart="@dimen/_18sdp" app:backgroundMainColor="#ba080c0b" app:borderMainColor="#1fe3ece3" app:borderWidth="@dimen/_0_28sdp" app:corners="@dimen/_3sdp">
+        <LinearLayout android:orientation="vertical" android:paddingTop="@dimen/_5sdp" android:paddingBottom="@dimen/_5sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/_7sdp" android:paddingEnd="@dimen/_7sdp">
+            <TextView android:textSize="@dimen/_6sdp" android:textColor="#c6d1c4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fish_cutting_fish" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+            <TextView android:textSize="@dimen/_13sdp" android:textColor="#ffffff" android:ellipsize="end" android:id="@+id/fish_cutting_fish_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:maxWidth="@dimen/_130sdp" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+            <TextView android:textSize="@dimen/_6sdp" android:textColor="#c6d1c4" android:id="@+id/fish_cutting_fish_jars" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="top|center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_46sdp" app:backgroundMainColor="#ba080c0b" app:borderMainColor="#1fe3ece3" app:borderWidth="@dimen/_0_28sdp" app:corners="@dimen/_4sdp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="@dimen/_7sdp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:id="@+id/fish_cutting_stage_label" style="@style/FishCuttingMetricLabel"/>
+                <TextView android:id="@+id/fish_cutting_stage_value" android:textAllCaps="true" style="@style/FishCuttingMetricValue"/>
+                <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp">
+                    <FrameLayout android:background="#38ffffff" android:layout_width="@dimen/_14sdp" android:layout_height="@dimen/_1sdp">
+                        <View android:id="@+id/fish_cutting_step1" android:background="#77ff30" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleX="0"/>
+                    </FrameLayout>
+                    <FrameLayout android:background="#38ffffff" android:layout_width="@dimen/_14sdp" android:layout_height="@dimen/_1sdp" android:layout_marginStart="@dimen/_2sdp">
+                        <View android:id="@+id/fish_cutting_step2" android:background="#77ff30" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleX="0"/>
+                    </FrameLayout>
+                    <FrameLayout android:background="#38ffffff" android:layout_width="@dimen/_14sdp" android:layout_height="@dimen/_1sdp" android:layout_marginStart="@dimen/_2sdp">
+                        <View android:id="@+id/fish_cutting_step3" android:background="#77ff30" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleX="0"/>
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <View android:background="#4dffffff" android:layout_width="@dimen/_0_28sdp" android:layout_height="@dimen/_17sdp" android:layout_marginStart="@dimen/_7sdp"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/_35sdp" android:layout_marginStart="@dimen/_7sdp">
+                <TextView android:text="@string/fish_cutting_time" style="@style/FishCuttingMetricLabel"/>
+                <TextView android:id="@+id/fish_cutting_time_value" style="@style/FishCuttingMetricValue"/>
+                <Space android:layout_width="0dp" android:layout_height="@dimen/_3sdp"/>
+            </LinearLayout>
+            <View android:background="#4dffffff" android:layout_width="@dimen/_0_28sdp" android:layout_height="@dimen/_17sdp" android:layout_marginStart="@dimen/_7sdp"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_7sdp">
+                <TextView android:text="@string/fish_cutting_quality" style="@style/FishCuttingMetricLabel"/>
+                <TextView android:textColor="#77ff30" android:id="@+id/fish_cutting_quality_value" style="@style/FishCuttingMetricValue"/>
+                <FrameLayout android:background="#59c2cbc4" android:layout_width="@dimen/_45sdp" android:layout_height="@dimen/_1sdp" android:layout_marginTop="@dimen/_2sdp">
+                    <View android:id="@+id/fish_cutting_quality_level" android:background="#84ff3a" android:layout_width="match_parent" android:layout_height="match_parent" android:transformPivotX="0dp"/>
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <com.arizonagames.feature.minigames.fishcutting.ui.FishBoardView android:layout_gravity="top|center_horizontal" android:id="@+id/fish_cutting_board" android:layout_width="@dimen/_403sdp" android:layout_height="@dimen/_194sdp" android:layout_marginTop="@dimen/_92sdp"/>
+    <FrameLayout android:id="@+id/fish_cutting_modal_layer" android:background="#75010403" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:id="@+id/fish_cutting_modal" android:layout_width="@dimen/_237sdp" android:layout_height="wrap_content">
+            <FrameLayout android:background="#131516" android:layout_width="match_parent" android:layout_height="@dimen/_20sdp">
+                <TextView android:textSize="@dimen/_7sdp" android:textColor="#ffffff" android:layout_gravity="start|center_vertical" android:id="@+id/fish_cutting_modal_header" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fish_cutting_result_header" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_7sdp"/>
+                <ImageView android:layout_gravity="end|center_vertical" android:id="@+id/fish_cutting_modal_close" android:padding="@dimen/_6sdp" android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp" android:src="@drawable/fish_cutting_ic_modal_close" android:contentDescription="@null"/>
+            </FrameLayout>
+            <FrameLayout android:background="#0b0d0d" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/fish_cutting_modal_tint" android:layout_width="match_parent" android:layout_height="match_parent" app:backgroundMainColor="#dba111" app:backgroundSecondColor="#00dba111" app:gradientAngle="90"/>
+                <com.arizonagames.feature.minigames.fishcutting.ui.CuttingRaysView android:id="@+id/fish_cutting_modal_rays" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0.22" android:importantForAccessibility="no"/>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/fish_cutting_modal_glow" android:layout_width="match_parent" android:layout_height="match_parent" app:backgroundMainColor="#80dba111" app:backgroundSecondColor="#00dba111" app:gradientType="radial"/>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:padding="@dimen/_11sdp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="@dimen/_16sdp" android:textColor="#ffffff" android:gravity="center" android:id="@+id/fish_cutting_result_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+                    <TextView android:textSize="@dimen/_7sdp" android:textColor="#ffffff" android:id="@+id/fish_cutting_result_description" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:lineSpacingMultiplier="1.3" android:fontFamily="@font/heading_now_64_regular"/>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/fish_cutting_result_tag" android:layout_width="wrap_content" android:layout_height="@dimen/_14sdp" android:layout_marginTop="@dimen/_5sdp" app:backgroundMainColor="#ffd02f" app:corners="@dimen/_3sdp">
+                        <TextView android:textSize="@dimen/_6sdp" android:textColor="#080a0b" android:layout_gravity="center" android:id="@+id/fish_cutting_result_tag_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                    <ImageView android:id="@+id/fish_cutting_result_image" android:layout_width="@dimen/_87sdp" android:layout_height="@dimen/_87sdp" android:layout_marginTop="@dimen/_5sdp" android:scaleType="fitCenter" android:importantForAccessibility="no"/>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/fish_cutting_result_fish_card" android:layout_width="match_parent" android:layout_height="@dimen/_23sdp" android:layout_marginTop="@dimen/_5sdp" app:backgroundMainColor="#4d000000" app:corners="@dimen/_4sdp">
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/fish_cutting_result_fish_row" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_4sdp" android:paddingEnd="@dimen/_4sdp">
+                            <ImageView android:id="@+id/fish_cutting_result_fish_icon" android:layout_width="@dimen/_18sdp" android:layout_height="@dimen/_18sdp" android:src="@drawable/fish_cutting_dressed_fish" android:scaleType="fitCenter" android:importantForAccessibility="no" android:layout_marginEnd="@dimen/_4sdp"/>
+                            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <TextView android:textSize="@dimen/_5sdp" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fish_cutting_dressed_fish" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+                                <ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView android:textSize="@dimen/_8sdp" android:id="@+id/fish_cutting_result_fish_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_1sdp" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" app:endColor="#db9f11" app:startColor="#ffd95a" app:textGradientDirection="vertical"/>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                    <LinearLayout android:orientation="horizontal" android:id="@+id/fish_cutting_failure_stats" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp">
+                        <include android:id="@+id/fish_cutting_failure_stage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" layout="@layout/fish_cutting_stat_cell"/>
+                        <Space android:layout_width="@dimen/_4sdp" android:layout_height="0dp"/>
+                        <include android:id="@+id/fish_cutting_failure_errors" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" layout="@layout/fish_cutting_stat_cell"/>
+                        <Space android:layout_width="@dimen/_4sdp" android:layout_height="0dp"/>
+                        <include android:id="@+id/fish_cutting_failure_time" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" layout="@layout/fish_cutting_stat_cell"/>
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:id="@+id/fish_cutting_result_stats" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp">
+                        <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="@dimen/_27sdp" android:layout_weight="1" app:backgroundMainColor="#80000000" app:borderMainColor="#33ffffff" app:borderWidth="@dimen/_0_28sdp" app:corners="@dimen/_4sdp">
+                            <LinearLayout android:gravity="center_horizontal" android:layout_gravity="bottom" android:orientation="vertical" android:padding="@dimen/_5sdp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                                <TextView android:text="@string/fish_cutting_jars" style="@style/FishCuttingStatLabel"/>
+                                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp">
+                                    <ImageView android:id="@+id/fish_cutting_result_jar_icon" android:layout_width="@dimen/_9sdp" android:layout_height="@dimen/_9sdp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:layout_marginEnd="@dimen/_2sdp"/>
+                                    <TextView android:id="@+id/fish_cutting_result_jars" style="@style/FishCuttingStatValue"/>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                        <Space android:layout_width="@dimen/_4sdp" android:layout_height="0dp"/>
+                        <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="@dimen/_27sdp" android:layout_weight="1" app:backgroundMainColor="#80000000" app:borderMainColor="#33ffffff" app:borderWidth="@dimen/_0_28sdp" app:corners="@dimen/_4sdp">
+                            <LinearLayout android:gravity="center_horizontal" android:layout_gravity="bottom" android:orientation="vertical" android:padding="@dimen/_5sdp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                                <TextView android:text="@string/fish_cutting_quality" style="@style/FishCuttingStatLabel"/>
+                                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp">
+                                    <TextView android:textColor="#84ff3a" android:id="@+id/fish_cutting_result_quality" style="@style/FishCuttingStatValue"/>
+                                    <TextView android:textSize="@dimen/_5sdp" android:textColor="#84ff3a" android:id="@+id/fish_cutting_result_clean" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fish_cutting_clean_work" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_4sdp"/>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                    </LinearLayout>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/fish_cutting_modal_button" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="@dimen/_18sdp" android:layout_marginTop="@dimen/_5sdp" app:backgroundMainColor="#ffffff" app:corners="@dimen/_4sdp">
+                        <TextView android:textSize="@dimen/_6sdp" android:textColor="#d9000000" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fish_cutting_continue" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

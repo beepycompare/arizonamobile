@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Set;
 import kotlin.collections.CollectionsKt;
 public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
-    public final Context f1113a;
+    public final Context f1116a;
     public final C0261g5 b;
     public final C0685wf c;
     public final C0763zf d;
@@ -46,11 +46,11 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
     public final boolean B() {
         Hm hm;
         Tf tf = this.s;
-        tf.h.a(tf.f1013a);
+        tf.h.a(tf.f1016a);
         boolean z = ((Qf) tf.c()).d;
         C0273gh c0273gh = this.k;
         synchronized (c0273gh) {
-            hm = c0273gh.c.f906a;
+            hm = c0273gh.c.f909a;
         }
         return !(z && hm.q);
     }
@@ -67,15 +67,15 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
         synchronized (c0411m0) {
             if (a2.b > c0685wf.d().b) {
                 c0685wf.a(a2);
-                this.m.info("Save new app environment for %s. Value: %s", this.b, a2.f1063a);
+                this.m.info("Save new app environment for %s. Value: %s", this.b, a2.f1066a);
             }
         }
     }
 
     @Override
     public final void c() {
-        bp bpVar = this.t.f898a;
-        bp.a(bpVar.f918a);
+        bp bpVar = this.t.f901a;
+        bp.a(bpVar.f921a);
         bp.a(bpVar.b);
         this.e.j.b.flushAsync();
     }
@@ -83,7 +83,7 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
     public final void d() {
         C0385l0 c0385l0 = this.h;
         synchronized (c0385l0) {
-            c0385l0.f1076a = new C0269gd();
+            c0385l0.f1079a = new C0269gd();
         }
         this.i.a(this.h.a(), this.c);
     }
@@ -102,7 +102,7 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
 
     @Override
     public final Context getContext() {
-        return this.f1113a;
+        return this.f1116a;
     }
 
     public final C0685wf h() {
@@ -157,7 +157,7 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
         Hm hm;
         C0273gh c0273gh = this.k;
         synchronized (c0273gh) {
-            hm = c0273gh.c.f906a;
+            hm = c0273gh.c.f909a;
         }
         return hm;
     }
@@ -170,7 +170,7 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
         E9 e9 = this.n;
         int i = e9.j;
         e9.l = i;
-        e9.f529a.a(i);
+        e9.f532a.a(i);
     }
 
     public final void w() {
@@ -178,7 +178,7 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
         int libraryApiLevel = AppMetrica.getLibraryApiLevel();
         ap apVar = this.t;
         synchronized (apVar) {
-            optInt = apVar.f898a.a().optInt("last_migration_api_level", 0);
+            optInt = apVar.f901a.a().optInt("last_migration_api_level", 0);
         }
         Integer valueOf = Integer.valueOf(optInt);
         if (valueOf.intValue() < libraryApiLevel) {
@@ -205,7 +205,7 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
     public final void z() {
         C0273gh c0273gh = this.k;
         synchronized (c0273gh) {
-            c0273gh.f525a = null;
+            c0273gh.f528a = null;
         }
     }
 
@@ -257,7 +257,7 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
         }
         if (z) {
             c2.a(c2.e);
-            c2.f489a.a(c2.e);
+            c2.f492a.a(c2.e);
         }
         if (z2) {
             this.k.e();
@@ -265,7 +265,7 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
     }
 
     public C0442n5(Context context, C0261g5 c0261g5, C0411m0 c0411m0, TimePassedChecker timePassedChecker, C0571s5 c0571s5, F4 f4) {
-        this.f1113a = context.getApplicationContext();
+        this.f1116a = context.getApplicationContext();
         this.b = c0261g5;
         this.i = c0411m0;
         this.r = timePassedChecker;
@@ -290,7 +290,7 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
         w();
         C0665vl a6 = C0571s5.a(this, f, new C0416m5(this));
         this.j = a6;
-        a4.info("Read app environment for component %s. Value: %s", c0261g5.toString(), a5.a().f1063a);
+        a4.info("Read app environment for component %s. Value: %s", c0261g5.toString(), a5.a().f1066a);
         C0432ml c = c0571s5.c();
         this.u = c;
         this.n = c0571s5.a(a2, f, a6, b, a5, c, d);
@@ -313,6 +313,6 @@ public class C0442n5 implements InterfaceC0448nb, InterfaceC0267gb, Dh {
     }
 
     public final void a(String str) {
-        this.c.j(str).f1283a.flushAsync();
+        this.c.j(str).f1286a.flushAsync();
     }
 }

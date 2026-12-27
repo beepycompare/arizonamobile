@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class C0323ig {
-    public final String f1037a;
+    public final String f1040a;
     public final String b;
     public final List c;
     public final Map d;
@@ -19,11 +19,11 @@ public final class C0323ig {
     }
 
     public final String toString() {
-        return "ProductWrapper{sku='" + this.f1037a + "', name='" + this.b + "', categoriesPath=" + this.c + ", payload=" + this.d + ", actualPrice=" + this.e + ", originalPrice=" + this.f + ", promocodes=" + this.g + AbstractJsonLexerKt.END_OBJ;
+        return "ProductWrapper{sku='" + this.f1040a + "', name='" + this.b + "', categoriesPath=" + this.c + ", payload=" + this.d + ", actualPrice=" + this.e + ", originalPrice=" + this.f + ", promocodes=" + this.g + AbstractJsonLexerKt.END_OBJ;
     }
 
     public C0323ig(String str, String str2, List list, Map map, C0117ag c0117ag, C0117ag c0117ag2, List list2) {
-        this.f1037a = str;
+        this.f1040a = str;
         this.b = str2;
         this.c = list;
         this.d = map;

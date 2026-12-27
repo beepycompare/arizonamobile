@@ -18,12 +18,12 @@ import kotlin.TuplesKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 public final class C0493p4 {
-    public final C0467o4 f1145a = new C0467o4();
+    public final C0467o4 f1148a = new C0467o4();
     public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
     public X5 c;
 
     public static void a(String str, String str2, Throwable th) {
-        C0535qk c0535qk = Oj.f710a;
+        C0535qk c0535qk = Oj.f713a;
         Map mapOf = MapsKt.mapOf(TuplesKt.to(str, MapsKt.mapOf(TuplesKt.to(str2, ExceptionsKt.stackTraceToString(th)))));
         c0535qk.getClass();
         c0535qk.a(new C0509pk("client_module_errors", mapOf));
@@ -35,7 +35,7 @@ public final class C0493p4 {
         if (x5 == null || (c0107a6 = ((C0131b4) x5).b) == null) {
             return null;
         }
-        return c0107a6.f886a;
+        return c0107a6.f889a;
     }
 
     public final void c() {
@@ -106,7 +106,7 @@ public final class C0493p4 {
                 ServiceConfigExtensionConfiguration serviceConfigExtensionConfiguration = moduleClientEntryPoint.getServiceConfigExtensionConfiguration();
                 if (serviceConfigExtensionConfiguration != null) {
                     ServiceConfigUpdateListener serviceConfigUpdateListener = serviceConfigExtensionConfiguration.getServiceConfigUpdateListener();
-                    C0467o4 c0467o4 = this.f1145a;
+                    C0467o4 c0467o4 = this.f1148a;
                     String identifier = moduleClientEntryPoint.getIdentifier();
                     c0467o4.getClass();
                     Bundle bundle2 = bundle.getBundle(identifier);

@@ -6,7 +6,7 @@ import java.util.Arrays;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 public final class C0573s7 implements ProtobufConverter {
-    public final Me f1198a;
+    public final Me f1201a;
     public final A7 b;
 
     public C0573s7() {
@@ -16,9 +16,9 @@ public final class C0573s7 implements ProtobufConverter {
     @Override
     public final D7 fromModel(C0625u7 c0625u7) {
         D7 d7 = new D7();
-        Integer num = c0625u7.f1231a;
+        Integer num = c0625u7.f1234a;
         if (num != null) {
-            d7.f512a = num.intValue();
+            d7.f515a = num.intValue();
         }
         String str = c0625u7.b;
         if (str != null) {
@@ -62,7 +62,7 @@ public final class C0573s7 implements ProtobufConverter {
         }
         EnumC0162c9 enumC0162c9 = c0625u7.l;
         if (enumC0162c9 != null) {
-            d7.l = enumC0162c9.f927a;
+            d7.l = enumC0162c9.f930a;
         }
         String str6 = c0625u7.m;
         if (str6 != null) {
@@ -70,15 +70,15 @@ public final class C0573s7 implements ProtobufConverter {
         }
         Aa aa = c0625u7.n;
         if (aa != null) {
-            d7.n = aa.f460a;
+            d7.n = aa.f463a;
         }
         G9 g9 = c0625u7.o;
         if (g9 != null) {
-            d7.o = g9.f566a;
+            d7.o = g9.f569a;
         }
         Boolean bool = c0625u7.p;
         if (bool != null) {
-            d7.p = this.f1198a.fromModel(Boolean.valueOf(bool.booleanValue())).intValue();
+            d7.p = this.f1201a.fromModel(Boolean.valueOf(bool.booleanValue())).intValue();
         }
         Integer num4 = c0625u7.q;
         if (num4 != null) {
@@ -92,7 +92,7 @@ public final class C0573s7 implements ProtobufConverter {
     }
 
     public C0573s7(Me me2, A7 a7) {
-        this.f1198a = me2;
+        this.f1201a = me2;
         this.b = a7;
     }
 
@@ -105,8 +105,8 @@ public final class C0573s7 implements ProtobufConverter {
         Long l;
         G9 g9;
         D7 d72 = new D7();
-        Integer valueOf = Integer.valueOf(d7.f512a);
-        Integer num = valueOf.intValue() != d72.f512a ? valueOf : null;
+        Integer valueOf = Integer.valueOf(d7.f515a);
+        Integer num = valueOf.intValue() != d72.f515a ? valueOf : null;
         String str = d7.b;
         String str2 = !Intrinsics.areEqual(str, d72.b) ? str : null;
         String str3 = d7.c;
@@ -153,7 +153,7 @@ public final class C0573s7 implements ProtobufConverter {
                 if (i < length) {
                     g9 = values[i];
                     l = valueOf3;
-                    if (g9.f566a == intValue) {
+                    if (g9.f569a == intValue) {
                         break;
                     }
                     i++;
@@ -168,7 +168,7 @@ public final class C0573s7 implements ProtobufConverter {
             l = valueOf3;
             g9 = null;
         }
-        Boolean a4 = this.f1198a.a(d7.p);
+        Boolean a4 = this.f1201a.a(d7.p);
         Integer valueOf9 = Integer.valueOf(d7.q);
         Integer num4 = valueOf9.intValue() != d72.q ? valueOf9 : null;
         byte[] bArr = d7.r;

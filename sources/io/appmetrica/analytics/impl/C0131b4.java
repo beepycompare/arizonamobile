@@ -9,7 +9,7 @@ import io.appmetrica.analytics.modulesapi.internal.client.ProcessDetector;
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenueContext;
 import io.appmetrica.analytics.modulesapi.internal.common.InternalClientModuleFacade;
 public final class C0131b4 implements X5 {
-    public final Context f904a;
+    public final Context f907a;
     public final C0107a6 b = new C0107a6(new C0727y5());
     public final C0622u4 c = new C0622u4(C0570s4.l().b(getContext()));
     public final Cb d = new Cb();
@@ -19,7 +19,7 @@ public final class C0131b4 implements X5 {
     public final C0105a4 h = new C0105a4();
 
     public C0131b4(Context context) {
-        this.f904a = context;
+        this.f907a = context;
     }
 
     @Override
@@ -44,7 +44,7 @@ public final class C0131b4 implements X5 {
 
     @Override
     public final Context getContext() {
-        return this.f904a;
+        return this.f907a;
     }
 
     @Override

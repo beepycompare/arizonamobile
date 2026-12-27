@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class C0521q6 extends MessageNano {
     public static volatile C0521q6[] g;
-    public String f1165a;
+    public String f1168a;
     public int b;
     public long c;
     public String d;
@@ -32,7 +32,7 @@ public final class C0521q6 extends MessageNano {
     }
 
     public final C0521q6 a() {
-        this.f1165a = "";
+        this.f1168a = "";
         this.b = 0;
         this.c = 0L;
         this.d = "";
@@ -44,7 +44,7 @@ public final class C0521q6 extends MessageNano {
 
     @Override
     public final int computeSerializedSize() {
-        int computeSInt64Size = CodedOutputByteBufferNano.computeSInt64Size(3, this.c) + CodedOutputByteBufferNano.computeSInt32Size(2, this.b) + CodedOutputByteBufferNano.computeStringSize(1, this.f1165a) + super.computeSerializedSize();
+        int computeSInt64Size = CodedOutputByteBufferNano.computeSInt64Size(3, this.c) + CodedOutputByteBufferNano.computeSInt32Size(2, this.b) + CodedOutputByteBufferNano.computeStringSize(1, this.f1168a) + super.computeSerializedSize();
         if (!this.d.equals("")) {
             computeSInt64Size += CodedOutputByteBufferNano.computeStringSize(4, this.d);
         }
@@ -72,7 +72,7 @@ public final class C0521q6 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeString(1, this.f1165a);
+        codedOutputByteBufferNano.writeString(1, this.f1168a);
         codedOutputByteBufferNano.writeSInt32(2, this.b);
         codedOutputByteBufferNano.writeSInt64(3, this.c);
         if (!this.d.equals("")) {
@@ -107,7 +107,7 @@ public final class C0521q6 extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f1165a = codedInputByteBufferNano.readString();
+                this.f1168a = codedInputByteBufferNano.readString();
             } else if (readTag == 16) {
                 this.b = codedInputByteBufferNano.readSInt32();
             } else if (readTag == 24) {

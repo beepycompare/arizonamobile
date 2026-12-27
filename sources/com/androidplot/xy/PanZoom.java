@@ -158,7 +158,7 @@ public class PanZoom implements View.OnTouchListener {
             } else if (action != 2) {
                 if (action == 5) {
                     setFingersRect(fingerDistance(motionEvent));
-                    if (getFingersRect().width() > MIN_DIST_2_FING || getFingersRect().width() < -5.0f) {
+                    if (getFingersRect().width() > 5.0f || getFingersRect().width() < -5.0f) {
                         this.dragState = DragState.TWO_FINGERS;
                     }
                 } else if (action == 6) {

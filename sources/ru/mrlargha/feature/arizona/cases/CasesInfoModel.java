@@ -199,7 +199,7 @@ public final class CasesInfoModel {
         return CasesResponseKt.caseTimeConverter(valueOf.longValue());
     }
 
-    public final String m11989getCost() {
+    public final String m12008getCost() {
         if (this.countLeft > 0) {
             String string = CasesResponseKt.getAppContext().getString(R.string.cases_open);
             Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
@@ -227,7 +227,7 @@ public final class CasesInfoModel {
         }
     }
 
-    public final String m11990getCountLeft() {
+    public final String m12009getCountLeft() {
         String string = CasesResponseKt.getAppContext().getString(R.string.cases_count_left, Integer.valueOf(this.countLeft));
         Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
         return string;
@@ -238,7 +238,7 @@ public final class CasesInfoModel {
         return i + "/" + this.maxDiamond;
     }
 
-    public final CasesCurrencyType m11991getCurrency() {
+    public final CasesCurrencyType m12010getCurrency() {
         Object obj;
         Iterator<E> it = CasesCurrencyType.getEntries().iterator();
         while (true) {

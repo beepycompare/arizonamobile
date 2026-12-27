@@ -4,17 +4,17 @@ public enum Aa {
     FIRST_OCCURRENCE(1),
     NON_FIRST_OCCURENCE(2);
 
-    public final int f460a;
+    public final int f463a;
 
     Aa(int i) {
-        this.f460a = i;
+        this.f463a = i;
     }
 
     public static Aa a(Integer num) {
         Aa[] values;
         if (num != null) {
             for (Aa aa : values()) {
-                if (aa.f460a == num.intValue()) {
+                if (aa.f463a == num.intValue()) {
                     return aa;
                 }
             }

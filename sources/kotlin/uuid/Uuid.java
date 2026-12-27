@@ -59,7 +59,7 @@ public final class Uuid implements Comparable<Uuid>, Serializable {
 
     private final <T> T toULongs(Function2<? super ULong, ? super ULong, ? extends T> action) {
         Intrinsics.checkNotNullParameter(action, "action");
-        return action.invoke(ULong.m10149boximpl(ULong.m10155constructorimpl(getMostSignificantBits())), ULong.m10149boximpl(ULong.m10155constructorimpl(getLeastSignificantBits())));
+        return action.invoke(ULong.m10161boximpl(ULong.m10167constructorimpl(getMostSignificantBits())), ULong.m10161boximpl(ULong.m10167constructorimpl(getLeastSignificantBits())));
     }
 
     public String toString() {
@@ -94,8 +94,8 @@ public final class Uuid implements Comparable<Uuid>, Serializable {
         return bArr;
     }
 
-    public final byte[] m11493toUByteArrayTcUX1vc() {
-        return UByteArray.m10052constructorimpl(toByteArray());
+    public final byte[] m11505toUByteArrayTcUX1vc() {
+        return UByteArray.m10064constructorimpl(toByteArray());
     }
 
     public boolean equals(Object obj) {
@@ -116,10 +116,10 @@ public final class Uuid implements Comparable<Uuid>, Serializable {
         Intrinsics.checkNotNullParameter(other, "other");
         long j = this.mostSignificantBits;
         if (j != other.mostSignificantBits) {
-            compare2 = Long.compare(ULong.m10155constructorimpl(j) ^ Long.MIN_VALUE, ULong.m10155constructorimpl(other.mostSignificantBits) ^ Long.MIN_VALUE);
+            compare2 = Long.compare(ULong.m10167constructorimpl(j) ^ Long.MIN_VALUE, ULong.m10167constructorimpl(other.mostSignificantBits) ^ Long.MIN_VALUE);
             return compare2;
         }
-        compare = Long.compare(ULong.m10155constructorimpl(this.leastSignificantBits) ^ Long.MIN_VALUE, ULong.m10155constructorimpl(other.leastSignificantBits) ^ Long.MIN_VALUE);
+        compare = Long.compare(ULong.m10167constructorimpl(this.leastSignificantBits) ^ Long.MIN_VALUE, ULong.m10167constructorimpl(other.leastSignificantBits) ^ Long.MIN_VALUE);
         return compare;
     }
 
@@ -160,7 +160,7 @@ public final class Uuid implements Comparable<Uuid>, Serializable {
             return new Uuid(j, j2, null);
         }
 
-        public final Uuid m11495fromULongseb3DHEI(long j, long j2) {
+        public final Uuid m11507fromULongseb3DHEI(long j, long j2) {
             return fromLongs(j, j2);
         }
 
@@ -175,7 +175,7 @@ public final class Uuid implements Comparable<Uuid>, Serializable {
             return fromLongs(UuidKt.getLongAt(byteArray, 0), UuidKt.getLongAt(byteArray, 8));
         }
 
-        public final Uuid m11494fromUByteArrayGBYM_sE(byte[] ubyteArray) {
+        public final Uuid m11506fromUByteArrayGBYM_sE(byte[] ubyteArray) {
             Intrinsics.checkNotNullParameter(ubyteArray, "ubyteArray");
             return fromByteArray(ubyteArray);
         }

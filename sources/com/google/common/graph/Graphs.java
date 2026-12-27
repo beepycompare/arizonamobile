@@ -210,12 +210,12 @@ public final class Graphs extends GraphsBridgeMethods {
                 return Iterators.transform(TransposedGraph.this.delegate().incidentEdges(this.node).iterator(), new Function() {
                     @Override
                     public final Object apply(Object obj) {
-                        return Graphs.TransposedGraph.AnonymousClass1.this.m9721x5749e417((EndpointPair) obj);
+                        return Graphs.TransposedGraph.AnonymousClass1.this.m9730x5749e417((EndpointPair) obj);
                     }
                 });
             }
 
-            EndpointPair m9721x5749e417(EndpointPair endpointPair) {
+            EndpointPair m9730x5749e417(EndpointPair endpointPair) {
                 return EndpointPair.of((Graph<?>) TransposedGraph.this.delegate(), endpointPair.nodeV(), endpointPair.nodeU());
             }
         }

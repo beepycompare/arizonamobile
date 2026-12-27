@@ -96,7 +96,7 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard, Clien
         long longValue = ((Long) inTransaction(new Function() {
             @Override
             public final Object apply(Object obj) {
-                return SQLiteEventStore.this.m9567x42ac2bf1(eventInternal, transportContext, (SQLiteDatabase) obj);
+                return SQLiteEventStore.this.m9576x42ac2bf1(eventInternal, transportContext, (SQLiteDatabase) obj);
             }
         })).longValue();
         if (longValue < 1) {
@@ -105,7 +105,7 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard, Clien
         return PersistedEvent.create(longValue, transportContext, eventInternal);
     }
 
-    Long m9567x42ac2bf1(EventInternal eventInternal, TransportContext transportContext, SQLiteDatabase sQLiteDatabase) {
+    Long m9576x42ac2bf1(EventInternal eventInternal, TransportContext transportContext, SQLiteDatabase sQLiteDatabase) {
         if (isStorageAtLimit()) {
             recordLogEventDropped(1L, LogEventDropped.Reason.CACHE_FULL, eventInternal.getTransportName());
             return -1L;
@@ -196,25 +196,25 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard, Clien
             inTransaction(new Function() {
                 @Override
                 public final Object apply(Object obj) {
-                    return SQLiteEventStore.this.m9569x9f560649(str, r3, (SQLiteDatabase) obj);
+                    return SQLiteEventStore.this.m9578x9f560649(str, r3, (SQLiteDatabase) obj);
                 }
             });
         }
     }
 
-    Object m9569x9f560649(String str, String str2, SQLiteDatabase sQLiteDatabase) {
+    Object m9578x9f560649(String str, String str2, SQLiteDatabase sQLiteDatabase) {
         sQLiteDatabase.compileStatement(str).execute();
         tryWithCursor(sQLiteDatabase.rawQuery(str2, null), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return SQLiteEventStore.this.m9568x70a49c2a((Cursor) obj);
+                return SQLiteEventStore.this.m9577x70a49c2a((Cursor) obj);
             }
         });
         sQLiteDatabase.compileStatement("DELETE FROM events WHERE num_attempts >= 16").execute();
         return null;
     }
 
-    Object m9568x70a49c2a(Cursor cursor) {
+    Object m9577x70a49c2a(Cursor cursor) {
         while (cursor.moveToNext()) {
             int i = cursor.getInt(0);
             recordLogEventDropped(i, LogEventDropped.Reason.MAX_RETRIES_REACHED, cursor.getString(1));
@@ -264,12 +264,12 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard, Clien
         return ((Boolean) inTransaction(new Function() {
             @Override
             public final Object apply(Object obj) {
-                return SQLiteEventStore.this.m9562xca7e02ad(transportContext, (SQLiteDatabase) obj);
+                return SQLiteEventStore.this.m9571xca7e02ad(transportContext, (SQLiteDatabase) obj);
             }
         })).booleanValue();
     }
 
-    Boolean m9562xca7e02ad(TransportContext transportContext, SQLiteDatabase sQLiteDatabase) {
+    Boolean m9571xca7e02ad(TransportContext transportContext, SQLiteDatabase sQLiteDatabase) {
         Long transportContextId = getTransportContextId(sQLiteDatabase, transportContext);
         if (transportContextId == null) {
             return false;
@@ -308,12 +308,12 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard, Clien
         return (Iterable) inTransaction(new Function() {
             @Override
             public final Object apply(Object obj) {
-                return SQLiteEventStore.this.m9563x21bf8b6a(transportContext, (SQLiteDatabase) obj);
+                return SQLiteEventStore.this.m9572x21bf8b6a(transportContext, (SQLiteDatabase) obj);
             }
         });
     }
 
-    List m9563x21bf8b6a(TransportContext transportContext, SQLiteDatabase sQLiteDatabase) {
+    List m9572x21bf8b6a(TransportContext transportContext, SQLiteDatabase sQLiteDatabase) {
         Priority[] values;
         List<PersistedEvent> loadEvents = loadEvents(sQLiteDatabase, transportContext, this.config.getLoadBatchSize());
         for (Priority priority : Priority.values()) {
@@ -361,23 +361,23 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard, Clien
         return ((Integer) inTransaction(new Function() {
             @Override
             public final Object apply(Object obj) {
-                return SQLiteEventStore.this.m9561xf6f3aef7(time, (SQLiteDatabase) obj);
+                return SQLiteEventStore.this.m9570xf6f3aef7(time, (SQLiteDatabase) obj);
             }
         })).intValue();
     }
 
-    Integer m9561xf6f3aef7(long j, SQLiteDatabase sQLiteDatabase) {
+    Integer m9570xf6f3aef7(long j, SQLiteDatabase sQLiteDatabase) {
         String[] strArr = {String.valueOf(j)};
         tryWithCursor(sQLiteDatabase.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE timestamp_ms < ? GROUP BY transport_name", strArr), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return SQLiteEventStore.this.m9560xc84244d8((Cursor) obj);
+                return SQLiteEventStore.this.m9569xc84244d8((Cursor) obj);
             }
         });
         return Integer.valueOf(sQLiteDatabase.delete(NotificationStatsStore.KEY_EVENTS, "timestamp_ms < ?", strArr));
     }
 
-    Object m9560xc84244d8(Cursor cursor) {
+    Object m9569xc84244d8(Cursor cursor) {
         while (cursor.moveToNext()) {
             int i = cursor.getInt(0);
             recordLogEventDropped(i, LogEventDropped.Reason.MESSAGE_TOO_OLD, cursor.getString(1));
@@ -421,13 +421,13 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard, Clien
         tryWithCursor(sQLiteDatabase.query(NotificationStatsStore.KEY_EVENTS, new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline", FirebaseAnalytics.Param.PRODUCT_ID, "pseudonymous_id", "experiment_ids_clear_blob", "experiment_ids_encrypted_blob"}, "context_id = ?", new String[]{transportContextId.toString()}, null, null, null, String.valueOf(i)), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return SQLiteEventStore.this.m9566x1b337a6a(arrayList, transportContext, (Cursor) obj);
+                return SQLiteEventStore.this.m9575x1b337a6a(arrayList, transportContext, (Cursor) obj);
             }
         });
         return arrayList;
     }
 
-    Object m9566x1b337a6a(List list, TransportContext transportContext, Cursor cursor) {
+    Object m9575x1b337a6a(List list, TransportContext transportContext, Cursor cursor) {
         while (cursor.moveToNext()) {
             long j = cursor.getLong(0);
             boolean z = cursor.getInt(7) != 0;
@@ -616,21 +616,21 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard, Clien
         return (ClientMetrics) inTransaction(new Function() {
             @Override
             public final Object apply(Object obj) {
-                return SQLiteEventStore.this.m9565xdd9aea28(r2, hashMap, newBuilder, (SQLiteDatabase) obj);
+                return SQLiteEventStore.this.m9574xdd9aea28(r2, hashMap, newBuilder, (SQLiteDatabase) obj);
             }
         });
     }
 
-    ClientMetrics m9565xdd9aea28(String str, final Map map, final ClientMetrics.Builder builder, SQLiteDatabase sQLiteDatabase) {
+    ClientMetrics m9574xdd9aea28(String str, final Map map, final ClientMetrics.Builder builder, SQLiteDatabase sQLiteDatabase) {
         return (ClientMetrics) tryWithCursor(sQLiteDatabase.rawQuery(str, new String[0]), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return SQLiteEventStore.this.m9564xda5bcb7e(map, builder, (Cursor) obj);
+                return SQLiteEventStore.this.m9573xda5bcb7e(map, builder, (Cursor) obj);
             }
         });
     }
 
-    ClientMetrics m9564xda5bcb7e(Map map, ClientMetrics.Builder builder, Cursor cursor) {
+    ClientMetrics m9573xda5bcb7e(Map map, ClientMetrics.Builder builder, Cursor cursor) {
         while (cursor.moveToNext()) {
             String string = cursor.getString(0);
             LogEventDropped.Reason convertToReason = convertToReason(cursor.getInt(1));
@@ -683,12 +683,12 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard, Clien
         inTransaction(new Function() {
             @Override
             public final Object apply(Object obj) {
-                return SQLiteEventStore.this.m9570x18ea3bd6((SQLiteDatabase) obj);
+                return SQLiteEventStore.this.m9579x18ea3bd6((SQLiteDatabase) obj);
             }
         });
     }
 
-    Object m9570x18ea3bd6(SQLiteDatabase sQLiteDatabase) {
+    Object m9579x18ea3bd6(SQLiteDatabase sQLiteDatabase) {
         sQLiteDatabase.compileStatement("DELETE FROM log_event_dropped").execute();
         sQLiteDatabase.compileStatement("UPDATE global_log_event_state SET last_metrics_upload_ms=" + this.wallClock.getTime()).execute();
         return null;

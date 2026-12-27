@@ -12,7 +12,7 @@ public final class ModuleAdType {
     public static final ModuleAdType NATIVE;
     public static final ModuleAdType OTHER;
     public static final ModuleAdType REWARDED;
-    private static final ModuleAdType[] f1361a;
+    private static final ModuleAdType[] f1364a;
     private static final EnumEntries b;
 
     static {
@@ -31,7 +31,7 @@ public final class ModuleAdType {
         ModuleAdType moduleAdType7 = new ModuleAdType("OTHER", 6);
         OTHER = moduleAdType7;
         ModuleAdType[] moduleAdTypeArr = {moduleAdType, moduleAdType2, moduleAdType3, moduleAdType4, moduleAdType5, moduleAdType6, moduleAdType7};
-        f1361a = moduleAdTypeArr;
+        f1364a = moduleAdTypeArr;
         b = EnumEntriesKt.enumEntries(moduleAdTypeArr);
     }
 
@@ -47,6 +47,6 @@ public final class ModuleAdType {
     }
 
     public static ModuleAdType[] values() {
-        return (ModuleAdType[]) f1361a.clone();
+        return (ModuleAdType[]) f1364a.clone();
     }
 }

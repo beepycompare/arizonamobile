@@ -13,17 +13,17 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 public final class C0347je implements NativeCrashHandler {
-    public final Function1 f1053a;
+    public final Function1 f1056a;
     public final IHandlerExecutor b = Na.k().w().f();
     public final C0425me c;
 
     public C0347je(Context context, C0324ih c0324ih, Function1<? super String, Unit> function1, InterfaceC0580se interfaceC0580se, Db db, String str, InterfaceC0503pe interfaceC0503pe) {
-        this.f1053a = function1;
+        this.f1056a = function1;
         this.c = new C0425me(context, c0324ih, interfaceC0580se, db, interfaceC0503pe);
     }
 
     public static final void a(C0347je c0347je, NativeCrash nativeCrash, File file) {
-        c0347je.f1053a.invoke(nativeCrash.getUuid());
+        c0347je.f1056a.invoke(nativeCrash.getUuid());
     }
 
     @Override
@@ -43,7 +43,7 @@ public final class C0347je implements NativeCrashHandler {
             i0 = null;
         }
         if (i0 != null) {
-            LoggerStorage.getOrCreatePublicLogger(i0.f.f606a).info("Detected native crash with uuid = " + i0.c, new Object[0]);
+            LoggerStorage.getOrCreatePublicLogger(i0.f.f609a).info("Detected native crash with uuid = " + i0.c, new Object[0]);
             IHandlerExecutor iHandlerExecutor = this.b;
             C0425me c0425me = this.c;
             Consumer consumer = new Consumer() {
@@ -53,13 +53,13 @@ public final class C0347je implements NativeCrashHandler {
                 }
             };
             c0425me.getClass();
-            C0244fe c0244fe = new C0244fe(new C0296he(i0.f589a, i0.b), c0425me.g);
+            C0244fe c0244fe = new C0244fe(new C0296he(i0.f592a, i0.b), c0425me.g);
             C0167ce c0167ce = new C0167ce(c0425me.b, i0.f, new C0399le(i0, c0425me.d, c0425me.e));
             C0680wa c0680wa = c0425me.f;
             String str = i0.d;
             c0680wa.getClass();
             File file = new File(str);
-            Context context = c0425me.f1100a;
+            Context context = c0425me.f1103a;
             if (C0654va.c == null) {
                 synchronized (Reflection.getOrCreateKotlinClass(C0654va.class)) {
                     if (C0654va.c == null) {
@@ -78,6 +78,6 @@ public final class C0347je implements NativeCrashHandler {
             iHandlerExecutor.execute(new RunnableC0634ug(file, c0244fe, consumer, c0167ce, c0654va, c0425me.c.a(i0)));
             return;
         }
-        this.f1053a.invoke(nativeCrash.getUuid());
+        this.f1056a.invoke(nativeCrash.getUuid());
     }
 }

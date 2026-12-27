@@ -15,7 +15,7 @@ import kotlin.ranges.RangesKt;
 import org.json.JSONArray;
 import org.json.JSONObject;
 public final class Ed implements InterfaceC0612tk {
-    public final Zl f532a;
+    public final Zl f535a;
     public final String b;
     public final SystemTimeProvider c;
     public final List d;
@@ -23,7 +23,7 @@ public final class Ed implements InterfaceC0612tk {
     public final long f;
 
     public Ed(Zl zl, String str, SystemTimeProvider systemTimeProvider, List<Bd> list) {
-        this.f532a = zl;
+        this.f535a = zl;
         this.b = str;
         this.c = systemTimeProvider;
         this.d = list;
@@ -37,7 +37,7 @@ public final class Ed implements InterfaceC0612tk {
             return null;
         }
         List sortedWith = CollectionsKt.sortedWith(this.d, new Dd());
-        String a2 = ((Yd) this.f532a).a(this.e, (String) null);
+        String a2 = ((Yd) this.f535a).a(this.e, (String) null);
         if (a2 != null) {
             try {
                 JSONObject jSONObject = new JSONObject(a2);
@@ -57,9 +57,9 @@ public final class Ed implements InterfaceC0612tk {
             td = null;
         }
         long currentTimeMillis = this.c.currentTimeMillis();
-        if (td == null || currentTimeMillis - td.b > this.f || !Intrinsics.areEqual(sortedWith, td.f780a)) {
+        if (td == null || currentTimeMillis - td.b > this.f || !Intrinsics.areEqual(sortedWith, td.f783a)) {
             Td td2 = new Td(sortedWith, currentTimeMillis);
-            Zl zl = this.f532a;
+            Zl zl = this.f535a;
             Yd yd = (Yd) zl;
             yd.d(yd.g(this.e), td2.a());
             return new C0586sk(this.b + "_status", td2.a());

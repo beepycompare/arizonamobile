@@ -255,12 +255,12 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         this.liftOnScrollColorUpdateListener = new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                AppBarLayout.this.m9571x91f594d8(colorStateList, materialShapeDrawable, colorOrNull, valueAnimator);
+                AppBarLayout.this.m9580x91f594d8(colorStateList, materialShapeDrawable, colorOrNull, valueAnimator);
             }
         };
     }
 
-    void m9571x91f594d8(ColorStateList colorStateList, MaterialShapeDrawable materialShapeDrawable, Integer num, ValueAnimator valueAnimator) {
+    void m9580x91f594d8(ColorStateList colorStateList, MaterialShapeDrawable materialShapeDrawable, Integer num, ValueAnimator valueAnimator) {
         Integer num2;
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         int layer = MaterialColors.layer(this.backgroundOriginalColor, colorStateList.getDefaultColor(), floatValue);
@@ -289,12 +289,12 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
         this.liftOnScrollColorUpdateListener = new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                AppBarLayout.this.m9572x84b6053(materialShapeDrawable, valueAnimator);
+                AppBarLayout.this.m9581x84b6053(materialShapeDrawable, valueAnimator);
             }
         };
     }
 
-    void m9572x84b6053(MaterialShapeDrawable materialShapeDrawable, ValueAnimator valueAnimator) {
+    void m9581x84b6053(MaterialShapeDrawable materialShapeDrawable, ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         materialShapeDrawable.setElevation(floatValue);
         Drawable drawable = this.statusBarForeground;
@@ -2040,7 +2040,7 @@ public class AppBarLayout extends LinearLayout implements CoordinatorLayout.Atta
             float abs = this.relativeRect.top - Math.abs(f);
             if (abs <= 0.0f) {
                 float clamp = 1.0f - MathUtils.clamp(Math.abs(abs / this.relativeRect.height()), 0.0f, 1.0f);
-                float height = (-abs) - ((this.relativeRect.height() * COMPRESS_DISTANCE_FACTOR) * (1.0f - (clamp * clamp)));
+                float height = (-abs) - ((this.relativeRect.height() * 0.3f) * (1.0f - (clamp * clamp)));
                 view.setTranslationY(height);
                 view.getDrawingRect(this.ghostRect);
                 this.ghostRect.offset(0, (int) (-height));

@@ -5,7 +5,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.UpdateService", f = "UpdateService.kt", i = {0, 0}, l = {567}, m = "runPrimaryGameCheckPreflight", n = {"operationToken", "startedAtElapsedMs"}, nl = {568}, s = {"J$0", "J$1"}, v = 2)
+@DebugMetadata(c = "com.arizona.launcher.UpdateService", f = "UpdateService.kt", i = {0, 0}, l = {572}, m = "runPrimaryGameCheckPreflight", n = {"operationToken", "startedAtElapsedMs"}, nl = {573}, s = {"J$0", "J$1"}, v = 2)
 final class UpdateService$runPrimaryGameCheckPreflight$1 extends ContinuationImpl {
     long J$0;
     long J$1;

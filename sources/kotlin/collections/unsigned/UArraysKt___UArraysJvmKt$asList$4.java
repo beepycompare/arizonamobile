@@ -18,20 +18,20 @@ public final class UArraysKt___UArraysJvmKt$asList$4 extends AbstractList<UShort
     @Override
     public final boolean contains(Object obj) {
         if (obj instanceof UShort) {
-            return m10504containsxj2QHRw(((UShort) obj).m10312unboximpl());
+            return m10516containsxj2QHRw(((UShort) obj).m10324unboximpl());
         }
         return false;
     }
 
     @Override
     public Object get(int i) {
-        return UShort.m10256boximpl(m10505getMh2AYeg(i));
+        return UShort.m10268boximpl(m10517getMh2AYeg(i));
     }
 
     @Override
     public final int indexOf(Object obj) {
         if (obj instanceof UShort) {
-            return m10506indexOfxj2QHRw(((UShort) obj).m10312unboximpl());
+            return m10518indexOfxj2QHRw(((UShort) obj).m10324unboximpl());
         }
         return -1;
     }
@@ -39,34 +39,34 @@ public final class UArraysKt___UArraysJvmKt$asList$4 extends AbstractList<UShort
     @Override
     public final int lastIndexOf(Object obj) {
         if (obj instanceof UShort) {
-            return m10507lastIndexOfxj2QHRw(((UShort) obj).m10312unboximpl());
+            return m10519lastIndexOfxj2QHRw(((UShort) obj).m10324unboximpl());
         }
         return -1;
     }
 
     @Override
     public int getSize() {
-        return UShortArray.m10321getSizeimpl(this.$this_asList);
+        return UShortArray.m10333getSizeimpl(this.$this_asList);
     }
 
     @Override
     public boolean isEmpty() {
-        return UShortArray.m10323isEmptyimpl(this.$this_asList);
+        return UShortArray.m10335isEmptyimpl(this.$this_asList);
     }
 
-    public boolean m10504containsxj2QHRw(short s) {
-        return UShortArray.m10316containsxj2QHRw(this.$this_asList, s);
+    public boolean m10516containsxj2QHRw(short s) {
+        return UShortArray.m10328containsxj2QHRw(this.$this_asList, s);
     }
 
-    public short m10505getMh2AYeg(int i) {
-        return UShortArray.m10320getMh2AYeg(this.$this_asList, i);
+    public short m10517getMh2AYeg(int i) {
+        return UShortArray.m10332getMh2AYeg(this.$this_asList, i);
     }
 
-    public int m10506indexOfxj2QHRw(short s) {
+    public int m10518indexOfxj2QHRw(short s) {
         return ArraysKt.indexOf(this.$this_asList, s);
     }
 
-    public int m10507lastIndexOfxj2QHRw(short s) {
+    public int m10519lastIndexOfxj2QHRw(short s) {
         return ArraysKt.lastIndexOf(this.$this_asList, s);
     }
 }

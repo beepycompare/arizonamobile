@@ -13,7 +13,7 @@ public final class y extends MessageNano {
     public static final int g = 1;
     public static final int h = 2;
     public static volatile y[] i;
-    public byte[] f282a;
+    public byte[] f285a;
     public long b;
     public int c;
     public byte[] d;
@@ -36,7 +36,7 @@ public final class y extends MessageNano {
 
     public final y a() {
         byte[] bArr = WireFormatNano.EMPTY_BYTES;
-        this.f282a = bArr;
+        this.f285a = bArr;
         this.b = 0L;
         this.c = 0;
         this.d = bArr;
@@ -48,10 +48,10 @@ public final class y extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        byte[] bArr = this.f282a;
+        byte[] bArr = this.f285a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f282a);
+            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f285a);
         }
         long j = this.b;
         if (j != 0) {
@@ -70,10 +70,10 @@ public final class y extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        byte[] bArr = this.f282a;
+        byte[] bArr = this.f285a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f282a);
+            codedOutputByteBufferNano.writeBytes(1, this.f285a);
         }
         long j = this.b;
         if (j != 0) {
@@ -100,7 +100,7 @@ public final class y extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f282a = codedInputByteBufferNano.readBytes();
+                this.f285a = codedInputByteBufferNano.readBytes();
             } else if (readTag == 16) {
                 this.b = codedInputByteBufferNano.readUInt64();
             } else if (readTag == 24) {

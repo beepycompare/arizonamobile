@@ -13,7 +13,7 @@ public final class Nf extends MessageNano {
     public static final int e = 2;
     public static final int f = 3;
     public static volatile Nf[] g;
-    public Lf f689a;
+    public Lf f692a;
     public Mf[] b;
 
     public Nf() {
@@ -32,7 +32,7 @@ public final class Nf extends MessageNano {
     }
 
     public final Nf a() {
-        this.f689a = null;
+        this.f692a = null;
         this.b = Mf.b();
         this.cachedSize = -1;
         return this;
@@ -41,7 +41,7 @@ public final class Nf extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        Lf lf = this.f689a;
+        Lf lf = this.f692a;
         if (lf != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, lf);
         }
@@ -65,7 +65,7 @@ public final class Nf extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        Lf lf = this.f689a;
+        Lf lf = this.f692a;
         if (lf != null) {
             codedOutputByteBufferNano.writeMessage(1, lf);
         }
@@ -94,10 +94,10 @@ public final class Nf extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                if (this.f689a == null) {
-                    this.f689a = new Lf();
+                if (this.f692a == null) {
+                    this.f692a = new Lf();
                 }
-                codedInputByteBufferNano.readMessage(this.f689a);
+                codedInputByteBufferNano.readMessage(this.f692a);
             } else if (readTag != 18) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

@@ -9,6 +9,7 @@ import android.util.Log;
 import android.util.Xml;
 import java.io.IOException;
 import org.xmlpull.v1.XmlPullParserException;
+import ru.mrlargha.commonui.elements.tuningAuto.presentation.TuningAutoScreen;
 public final class ComplexColorCompat {
     private static final String LOG_TAG = "ComplexColorCompat";
     private int mColor;
@@ -95,7 +96,7 @@ public final class ComplexColorCompat {
         }
         String name = xml.getName();
         name.hashCode();
-        if (name.equals("gradient")) {
+        if (name.equals(TuningAutoScreen.TYPE_GRADIENT)) {
             return from(GradientColorInflaterCompat.createFromXmlInner(resources, xml, asAttributeSet, theme));
         }
         if (name.equals("selector")) {

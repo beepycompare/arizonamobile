@@ -59,14 +59,14 @@ class SequencesKt___SequencesJvmKt extends SequencesKt__SequencesKt {
 
     @Deprecated(message = "Use maxOrNull instead.", replaceWith = @ReplaceWith(expression = "this.maxOrNull()", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
-    public static final Double m11289max(Sequence sequence) {
+    public static final Double m11301max(Sequence sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         return SequencesKt.maxOrNull((Sequence<? extends Double>) sequence);
     }
 
     @Deprecated(message = "Use maxOrNull instead.", replaceWith = @ReplaceWith(expression = "this.maxOrNull()", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
-    public static final Float m11290max(Sequence sequence) {
+    public static final Float m11302max(Sequence sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         return SequencesKt.maxOrNull((Sequence<? extends Float>) sequence);
     }
@@ -88,14 +88,14 @@ class SequencesKt___SequencesJvmKt extends SequencesKt__SequencesKt {
 
     @Deprecated(message = "Use minOrNull instead.", replaceWith = @ReplaceWith(expression = "this.minOrNull()", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
-    public static final Double m11291min(Sequence sequence) {
+    public static final Double m11303min(Sequence sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         return SequencesKt.minOrNull((Sequence<? extends Double>) sequence);
     }
 
     @Deprecated(message = "Use minOrNull instead.", replaceWith = @ReplaceWith(expression = "this.minOrNull()", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
-    public static final Float m11292min(Sequence sequence) {
+    public static final Float m11304min(Sequence sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         return SequencesKt.minOrNull((Sequence<? extends Float>) sequence);
     }

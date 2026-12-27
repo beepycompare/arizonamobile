@@ -2,7 +2,7 @@ package io.appmetrica.analytics.idsync.impl;
 
 import java.util.Map;
 public final class D {
-    public final String f419a;
+    public final String f422a;
     public final boolean b;
     public final String c;
     public final boolean d;
@@ -11,7 +11,7 @@ public final class D {
     public final Map g;
 
     public D(String str, boolean z, String str2, boolean z2, int i, byte[] bArr, Map map) {
-        this.f419a = str;
+        this.f422a = str;
         this.b = z;
         this.c = str2;
         this.d = z2;
@@ -21,6 +21,6 @@ public final class D {
     }
 
     public final String toString() {
-        return "RequestResult(type='" + this.f419a + "', isCompleted=" + this.b + ", url=" + this.c + ", responseCodeIsValid=" + this.d + ", responseCode=" + this.e + ", responseBody=" + this.f + ", responseHeaders=" + this.g + ')';
+        return "RequestResult(type='" + this.f422a + "', isCompleted=" + this.b + ", url=" + this.c + ", responseCodeIsValid=" + this.d + ", responseCode=" + this.e + ", responseBody=" + this.f + ", responseHeaders=" + this.g + ')';
     }
 }

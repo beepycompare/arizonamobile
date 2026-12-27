@@ -4,16 +4,16 @@ import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
 import io.appmetrica.analytics.coreutils.internal.time.TimeProvider;
 import java.util.concurrent.TimeUnit;
 public final class C0768zk {
-    public volatile long f1324a;
+    public volatile long f1327a;
     public C0763zf b;
     public TimeProvider c;
 
     public static C0768zk c() {
-        return AbstractC0742yk.f1303a;
+        return AbstractC0742yk.f1306a;
     }
 
     public final synchronized long a() {
-        return (System.currentTimeMillis() / 1000) + this.f1324a;
+        return (System.currentTimeMillis() / 1000) + this.f1327a;
     }
 
     public final synchronized void b() {
@@ -21,7 +21,7 @@ public final class C0768zk {
     }
 
     public final synchronized long d() {
-        return this.f1324a;
+        return this.f1327a;
     }
 
     public final synchronized void e() {
@@ -33,7 +33,7 @@ public final class C0768zk {
     }
 
     public final synchronized void a(long j, Long l) {
-        this.f1324a = (j - this.c.currentTimeMillis()) / 1000;
+        this.f1327a = (j - this.c.currentTimeMillis()) / 1000;
         boolean z = true;
         if (this.b.b(true)) {
             if (l != null) {
@@ -47,12 +47,12 @@ public final class C0768zk {
                 this.b.d(false);
             }
         }
-        this.b.b(this.f1324a);
+        this.b.b(this.f1327a);
     }
 
     public final void a(C0763zf c0763zf, TimeProvider timeProvider) {
         this.b = c0763zf;
-        this.f1324a = c0763zf.a(0);
+        this.f1327a = c0763zf.a(0);
         this.c = timeProvider;
     }
 }

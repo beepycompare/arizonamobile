@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#1f2329"/>
-    <corners android:topLeftRadius="@dimen/_8sdp" android:topRightRadius="@dimen/_8sdp" android:bottomRightRadius="@dimen/_8sdp"/>
-    <stroke android:width="@dimen/_1sdp" android:color="#1affffff"/>
+    <solid android:color="@color/event_tooltip_bg"/>
+    <corners android:topLeftRadius="@dimen/_6sdp" android:topRightRadius="@dimen/_6sdp" android:bottomRightRadius="@dimen/_6sdp"/>
+    <stroke android:width="@dimen/_1sdp" android:color="@color/event_panel_border"/>
 </shape>

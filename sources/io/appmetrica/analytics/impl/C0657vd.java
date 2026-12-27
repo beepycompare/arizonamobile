@@ -3,13 +3,13 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.coreapi.internal.event.CounterReportApi;
 import io.appmetrica.analytics.modulesapi.internal.service.event.ModuleEventServiceHandlerReporter;
 public final class C0657vd implements ModuleEventServiceHandlerReporter {
-    public final String f1252a;
+    public final String f1255a;
     public final boolean b;
     public final E9 c;
     public final C0236f6 d;
 
     public C0657vd(String str, boolean z, E9 e9, C0236f6 c0236f6) {
-        this.f1252a = str;
+        this.f1255a = str;
         this.b = z;
         this.c = e9;
         this.d = c0236f6;
@@ -17,7 +17,7 @@ public final class C0657vd implements ModuleEventServiceHandlerReporter {
 
     @Override
     public final String getApiKey() {
-        return this.f1252a;
+        return this.f1255a;
     }
 
     @Override

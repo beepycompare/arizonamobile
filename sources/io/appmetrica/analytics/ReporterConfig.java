@@ -20,7 +20,7 @@ public class ReporterConfig {
 
     public static class Builder {
         private static final C0306ho l = new C0306ho(new C0333j0());
-        private final D5 f223a;
+        private final D5 f226a;
         private final String b;
         private Integer c;
         private Boolean d;
@@ -71,7 +71,7 @@ public class ReporterConfig {
         }
 
         public Builder withMaxReportsInDatabaseCount(int i) {
-            this.f = Integer.valueOf(this.f223a.a(i));
+            this.f = Integer.valueOf(this.f226a.a(i));
             return this;
         }
 
@@ -89,7 +89,7 @@ public class ReporterConfig {
             this.j = new HashMap();
             this.k = new HashMap();
             l.a(str);
-            this.f223a = new D5(str);
+            this.f226a = new D5(str);
             this.b = str;
         }
     }

@@ -31,12 +31,12 @@ public class RolloutsStateSubscriptionsHandler {
         task.addOnSuccessListener(this.executor, new OnSuccessListener() {
             @Override
             public final void onSuccess(Object obj) {
-                RolloutsStateSubscriptionsHandler.this.m9819x4e3578e1(task, rolloutsStateSubscriber, (ConfigContainer) obj);
+                RolloutsStateSubscriptionsHandler.this.m9828x4e3578e1(task, rolloutsStateSubscriber, (ConfigContainer) obj);
             }
         });
     }
 
-    void m9819x4e3578e1(Task task, final RolloutsStateSubscriber rolloutsStateSubscriber, ConfigContainer configContainer) {
+    void m9828x4e3578e1(Task task, final RolloutsStateSubscriber rolloutsStateSubscriber, ConfigContainer configContainer) {
         try {
             ConfigContainer configContainer2 = (ConfigContainer) task.getResult();
             if (configContainer2 != null) {

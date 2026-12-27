@@ -6,6 +6,6 @@ public final class Vg extends AbstractC0390l5 {
 
     @Override
     public final <C extends InterfaceC0267gb> InterfaceC0433mm a() {
-        return new Yg(this.f1078a);
+        return new Yg(this.f1081a);
     }
 }

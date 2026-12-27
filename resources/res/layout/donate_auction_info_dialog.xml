@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ru.mrlargha.commonui.utils.ui.CustomCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_380sdp" android:layout_height="@dimen/_210sdp" app:borderMainColor="#1fffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_8sdp" app:gradientAngle="90" app:gradientList="#1E2124, #131517">
+    <LinearLayout android:orientation="vertical" android:padding="@dimen/_9sdp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <include android:id="@+id/info_counter_chip" layout="@layout/donate_auction_chip"/>
+            <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/info_title" android:layout_width="0dp" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:layout_weight="1" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_5sdp"/>
+            <include android:id="@+id/info_close" layout="@layout/donate_auction_dialog_close"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/_7sdp" android:layout_weight="1">
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_130sdp" android:layout_height="match_parent" app:backgroundMainColor="#0e1012" app:borderMainColor="#14ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_6sdp">
+                <ImageView android:id="@+id/info_image" android:padding="@dimen/_6sdp" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null"/>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <ScrollView android:scrollbarSize="@dimen/_2sdp" android:scrollbarThumbVertical="@drawable/donate_scrollbar_thumb" android:scrollbarStyle="outsideOverlay" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:fadeScrollbars="false" android:paddingEnd="@dimen/_4sdp" android:layout_marginStart="@dimen/_8sdp">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:id="@+id/info_about_title" android:text="@string/donate_auction_about" style="@style/DonateAuctionSectionTitle"/>
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="#ccffffff" android:id="@+id/info_about" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:includeFontPadding="false" android:lineSpacingExtra="@dimen/_1sdp" android:fontFamily="@font/heading_now_64_regular"/>
+                    <TextView android:id="@+id/info_specs_title" android:layout_marginTop="@dimen/_7sdp" android:text="@string/donate_auction_specs" style="@style/DonateAuctionSectionTitle"/>
+                    <LinearLayout android:orientation="vertical" android:id="@+id/info_specs" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <TextView android:id="@+id/info_bonuses_title" android:layout_marginTop="@dimen/_7sdp" android:text="@string/donate_auction_bonuses" style="@style/DonateAuctionSectionTitle"/>
+                    <LinearLayout android:orientation="vertical" android:id="@+id/info_bonuses" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <TextView android:textColor="#ff4a4f" android:id="@+id/info_warning_title" android:layout_marginTop="@dimen/_7sdp" android:text="@string/donate_auction_important" style="@style/DonateAuctionSectionTitle"/>
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="#ff4a4f" android:id="@+id/info_warning" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:includeFontPadding="false" android:lineSpacingExtra="@dimen/_1sdp" android:fontFamily="@font/heading_now_64_regular"/>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</ru.mrlargha.commonui.utils.ui.CustomCardView>

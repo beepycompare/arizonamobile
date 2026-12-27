@@ -13,6 +13,7 @@ import com.arizonagames.feature.arizona.bank.databinding.BankTaxPayAllItemBindin
 import com.arizonagames.feature.arizona.bank.databinding.BankTaxTransportItemBinding;
 import com.arizonagames.feature.arizona.bank.ui.BankClickAnimationKt;
 import com.arizonagames.feature.arizona.bank.ui.BankUiFormatterKt;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.Unit;
@@ -105,7 +106,7 @@ public final class BankTaxesAdapter extends RecyclerView.Adapter<RecyclerView.Vi
         return getHasPayAllButton() && i == this.items.size();
     }
 
-    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\"\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\u00070\u000bR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/adapters/BankTaxesAdapter$BankTaxViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lcom/arizonagames/feature/arizona/bank/databinding/BankTaxTransportItemBinding;", "<init>", "(Lcom/arizonagames/feature/arizona/bank/databinding/BankTaxTransportItemBinding;)V", "bind", "", "item", "Lcom/arizonagames/feature/arizona/bank/BankTaxInfo;", "onClick", "Lkotlin/Function1;", "", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\"\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\u00070\u000bR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/adapters/BankTaxesAdapter$BankTaxViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lcom/arizonagames/feature/arizona/bank/databinding/BankTaxTransportItemBinding;", "<init>", "(Lcom/arizonagames/feature/arizona/bank/databinding/BankTaxTransportItemBinding;)V", "bind", "", FishingGameProtocol.CATCH_TYPE_ITEM, "Lcom/arizonagames/feature/arizona/bank/BankTaxInfo;", "onClick", "Lkotlin/Function1;", "", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class BankTaxViewHolder extends RecyclerView.ViewHolder {
         private final BankTaxTransportItemBinding binding;
 

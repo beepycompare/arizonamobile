@@ -18,7 +18,7 @@ public final class Gh extends AbstractC0299hh {
     @Override
     public final boolean a(C0236f6 c0236f6) {
         C0236f6 a2;
-        C0442n5 c0442n5 = this.f1021a;
+        C0442n5 c0442n5 = this.f1024a;
         if (!this.c.d()) {
             if (((Eh) c0442n5.k.a()).e) {
                 a2 = C0236f6.a(c0236f6, Db.EVENT_TYPE_APP_UPDATE);
@@ -27,9 +27,9 @@ public final class Gh extends AbstractC0299hh {
             }
             JSONObject jSONObject = new JSONObject();
             try {
-                jSONObject.put("appInstaller", (String) WrapUtils.getOrDefault(this.d.getInstallerPackageName(c0442n5.f1113a, c0442n5.b.f997a), ""));
+                jSONObject.put("appInstaller", (String) WrapUtils.getOrDefault(this.d.getInstallerPackageName(c0442n5.f1116a, c0442n5.b.f1000a), ""));
                 Tf tf = this.b;
-                tf.h.a(tf.f1013a);
+                tf.h.a(tf.f1016a);
                 jSONObject.put("preloadInfo", ((Qf) tf.c()).b());
             } catch (Throwable unused) {
             }
@@ -38,12 +38,12 @@ public final class Gh extends AbstractC0299hh {
             e9.a(a2, C0665vl.a(e9.c.b(a2), a2.i));
             ap apVar = this.c;
             synchronized (apVar) {
-                JSONObject a3 = apVar.f898a.a();
+                JSONObject a3 = apVar.f901a.a();
                 if (!a3.optBoolean("init_event_done", false)) {
-                    apVar.f898a.a(a3.put("init_event_done", true));
+                    apVar.f901a.a(a3.put("init_event_done", true));
                 }
-                bp bpVar = apVar.f898a;
-                bp.a(bpVar.f918a);
+                bp bpVar = apVar.f901a;
+                bp.a(bpVar.f921a);
                 bp.a(bpVar.b);
             }
             this.c.a(this.e.currentTimeMillis());

@@ -8,11 +8,11 @@ import java.util.Arrays;
 import java.util.Iterator;
 import kotlin.collections.CollectionsKt;
 public final class C0727y5 implements ModuleAdRevenueProcessor, ModuleAdRevenueProcessorsHolder {
-    public final ArrayList f1292a = new ArrayList();
+    public final ArrayList f1295a = new ArrayList();
 
     @Override
     public final String getDescription() {
-        return CollectionsKt.joinToString$default(this.f1292a, null, "Composite processor with " + this.f1292a.size() + " children: [", "]", 0, null, C0701x5.f1279a, 25, null);
+        return CollectionsKt.joinToString$default(this.f1295a, null, "Composite processor with " + this.f1295a.size() + " children: [", "]", 0, null, C0701x5.f1282a, 25, null);
     }
 
     @Override
@@ -20,7 +20,7 @@ public final class C0727y5 implements ModuleAdRevenueProcessor, ModuleAdRevenueP
         Object obj;
         boolean process;
         LoggerStorage.getMainPublicOrAnonymousLogger().info("Processing Ad Revenue for " + Arrays.toString(objArr), new Object[0]);
-        Iterator it = this.f1292a.iterator();
+        Iterator it = this.f1295a.iterator();
         while (true) {
             if (!it.hasNext()) {
                 obj = null;
@@ -49,6 +49,6 @@ public final class C0727y5 implements ModuleAdRevenueProcessor, ModuleAdRevenueP
 
     @Override
     public final void register(ModuleAdRevenueProcessor moduleAdRevenueProcessor) {
-        this.f1292a.add(moduleAdRevenueProcessor);
+        this.f1295a.add(moduleAdRevenueProcessor);
     }
 }

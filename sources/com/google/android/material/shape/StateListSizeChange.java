@@ -8,11 +8,11 @@ import android.util.AttributeSet;
 import android.util.StateSet;
 import android.util.TypedValue;
 import android.util.Xml;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import com.google.android.material.R;
 import java.io.IOException;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes4.dex */
 public class StateListSizeChange {
     private static final int INITIAL_CAPACITY = 10;
     private SizeChange defaultSizeChange;
@@ -20,7 +20,6 @@ public class StateListSizeChange {
     int[][] stateSpecs = new int[10];
     SizeChange[] sizeChanges = new SizeChange[10];
 
-    /* loaded from: classes4.dex */
     public enum SizeChangeType {
         PERCENT,
         PIXELS
@@ -110,7 +109,7 @@ public class StateListSizeChange {
             if (depth2 < depth && next == 3) {
                 return;
             }
-            if (next == 2 && depth2 <= depth && xmlPullParser.getName().equals("item")) {
+            if (next == 2 && depth2 <= depth && xmlPullParser.getName().equals(FishingGameProtocol.CATCH_TYPE_ITEM)) {
                 Resources resources = context.getResources();
                 if (theme == null) {
                     obtainStyledAttributes = resources.obtainAttributes(attributeSet, R.styleable.StateListSizeChange);
@@ -175,7 +174,6 @@ public class StateListSizeChange {
         this.sizeChanges = sizeChangeArr;
     }
 
-    /* loaded from: classes4.dex */
     public static class SizeChange {
         public SizeChangeAmount widthChange;
 
@@ -188,7 +186,6 @@ public class StateListSizeChange {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class SizeChangeAmount {
         float amount;
         SizeChangeType type;

@@ -61,12 +61,12 @@ public class Uploader {
         this.executor.execute(new Runnable() {
             @Override
             public final void run() {
-                Uploader.this.m9557x80c37673(transportContext, i, runnable);
+                Uploader.this.m9566x80c37673(transportContext, i, runnable);
             }
         });
     }
 
-    void m9557x80c37673(final TransportContext transportContext, final int i, Runnable runnable) {
+    void m9566x80c37673(final TransportContext transportContext, final int i, Runnable runnable) {
         try {
             SynchronizationGuard synchronizationGuard = this.guard;
             final EventStore eventStore = this.eventStore;
@@ -81,7 +81,7 @@ public class Uploader {
                 this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
                     @Override
                     public final Object execute() {
-                        return Uploader.this.m9556x3eac4914(transportContext, i);
+                        return Uploader.this.m9565x3eac4914(transportContext, i);
                     }
                 });
             } else {
@@ -94,7 +94,7 @@ public class Uploader {
         }
     }
 
-    Object m9556x3eac4914(TransportContext transportContext, int i) {
+    Object m9565x3eac4914(TransportContext transportContext, int i) {
         this.workScheduler.schedule(transportContext, i + 1);
         return null;
     }
@@ -108,7 +108,7 @@ public class Uploader {
             boolean booleanValue = ((Boolean) this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
                 @Override
                 public final Object execute() {
-                    return Uploader.this.m9549x65f78bd8(transportContext);
+                    return Uploader.this.m9558x65f78bd8(transportContext);
                 }
             })).booleanValue();
             SynchronizationGuard synchronizationGuard = this.guard;
@@ -116,7 +116,7 @@ public class Uploader {
                 final Iterable<PersistedEvent> iterable = (Iterable) synchronizationGuard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
                     @Override
                     public final Object execute() {
-                        return Uploader.this.m9550xa80eb937(transportContext);
+                        return Uploader.this.m9559xa80eb937(transportContext);
                     }
                 });
                 if (!iterable.iterator().hasNext()) {
@@ -145,7 +145,7 @@ public class Uploader {
                     synchronizationGuard2.runCriticalSection(new SynchronizationGuard.CriticalSection() {
                         @Override
                         public final Object execute() {
-                            return Uploader.this.m9551xea25e696(iterable, transportContext2, j);
+                            return Uploader.this.m9560xea25e696(iterable, transportContext2, j);
                         }
                     });
                     uploader.workScheduler.schedule(transportContext2, i + 1, true);
@@ -156,7 +156,7 @@ public class Uploader {
                 synchronizationGuard2.runCriticalSection(new SynchronizationGuard.CriticalSection() {
                     @Override
                     public final Object execute() {
-                        return Uploader.this.m9552x2c3d13f5(iterable);
+                        return Uploader.this.m9561x2c3d13f5(iterable);
                     }
                 });
                 if (ok.getStatus() == BackendResponse.Status.OK) {
@@ -165,7 +165,7 @@ public class Uploader {
                         uploader2.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
                             @Override
                             public final Object execute() {
-                                return Uploader.this.m9553x6e544154();
+                                return Uploader.this.m9562x6e544154();
                             }
                         });
                     }
@@ -183,7 +183,7 @@ public class Uploader {
                     uploader2.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
                         @Override
                         public final Object execute() {
-                            return Uploader.this.m9554xb06b6eb3(hashMap);
+                            return Uploader.this.m9563xb06b6eb3(hashMap);
                         }
                     });
                 }
@@ -195,7 +195,7 @@ public class Uploader {
                 synchronizationGuard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
                     @Override
                     public final Object execute() {
-                        return Uploader.this.m9555xf2829c12(transportContext4, j);
+                        return Uploader.this.m9564xf2829c12(transportContext4, j);
                     }
                 });
                 return ok;
@@ -203,38 +203,38 @@ public class Uploader {
         }
     }
 
-    Boolean m9549x65f78bd8(TransportContext transportContext) {
+    Boolean m9558x65f78bd8(TransportContext transportContext) {
         return Boolean.valueOf(this.eventStore.hasPendingEventsFor(transportContext));
     }
 
-    Iterable m9550xa80eb937(TransportContext transportContext) {
+    Iterable m9559xa80eb937(TransportContext transportContext) {
         return this.eventStore.loadBatch(transportContext);
     }
 
-    Object m9551xea25e696(Iterable iterable, TransportContext transportContext, long j) {
+    Object m9560xea25e696(Iterable iterable, TransportContext transportContext, long j) {
         this.eventStore.recordFailure(iterable);
         this.eventStore.recordNextCallTime(transportContext, this.clock.getTime() + j);
         return null;
     }
 
-    Object m9552x2c3d13f5(Iterable iterable) {
+    Object m9561x2c3d13f5(Iterable iterable) {
         this.eventStore.recordSuccess(iterable);
         return null;
     }
 
-    Object m9553x6e544154() {
+    Object m9562x6e544154() {
         this.clientHealthMetricsStore.resetClientMetrics();
         return null;
     }
 
-    Object m9554xb06b6eb3(Map map) {
+    Object m9563xb06b6eb3(Map map) {
         for (Map.Entry entry : map.entrySet()) {
             this.clientHealthMetricsStore.recordLogEventDropped(((Integer) entry.getValue()).intValue(), LogEventDropped.Reason.INVALID_PAYLOD, (String) entry.getKey());
         }
         return null;
     }
 
-    Object m9555xf2829c12(TransportContext transportContext, long j) {
+    Object m9564xf2829c12(TransportContext transportContext, long j) {
         this.eventStore.recordNextCallTime(transportContext, this.clock.getTime() + j);
         return null;
     }

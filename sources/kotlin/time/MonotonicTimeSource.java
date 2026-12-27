@@ -13,12 +13,12 @@ public final class MonotonicTimeSource implements TimeSource.WithComparableMarks
 
     @Override
     public ComparableTimeMark markNow() {
-        return TimeSource.Monotonic.ValueTimeMark.m11470boximpl(m11464markNowz9LOYto());
+        return TimeSource.Monotonic.ValueTimeMark.m11482boximpl(m11476markNowz9LOYto());
     }
 
     @Override
     public TimeMark markNow() {
-        return TimeSource.Monotonic.ValueTimeMark.m11470boximpl(m11464markNowz9LOYto());
+        return TimeSource.Monotonic.ValueTimeMark.m11482boximpl(m11476markNowz9LOYto());
     }
 
     private final long read() {
@@ -29,19 +29,19 @@ public final class MonotonicTimeSource implements TimeSource.WithComparableMarks
         return "TimeSource(System.nanoTime())";
     }
 
-    public long m11464markNowz9LOYto() {
-        return TimeSource.Monotonic.ValueTimeMark.m11473constructorimpl(read());
+    public long m11476markNowz9LOYto() {
+        return TimeSource.Monotonic.ValueTimeMark.m11485constructorimpl(read());
     }
 
-    public final long m11463elapsedFrom6eNON_k(long j) {
+    public final long m11475elapsedFrom6eNON_k(long j) {
         return LongSaturatedMathKt.saturatingDiff(read(), j, DurationUnit.NANOSECONDS);
     }
 
-    public final long m11462differenceBetweenfRLX17w(long j, long j2) {
+    public final long m11474differenceBetweenfRLX17w(long j, long j2) {
         return LongSaturatedMathKt.saturatingOriginsDiff(j, j2, DurationUnit.NANOSECONDS);
     }
 
-    public final long m11461adjustReading6QKq23U(long j, long j2) {
-        return TimeSource.Monotonic.ValueTimeMark.m11473constructorimpl(LongSaturatedMathKt.m11459saturatingAddNuflL3o(j, DurationUnit.NANOSECONDS, j2));
+    public final long m11473adjustReading6QKq23U(long j, long j2) {
+        return TimeSource.Monotonic.ValueTimeMark.m11485constructorimpl(LongSaturatedMathKt.m11471saturatingAddNuflL3o(j, DurationUnit.NANOSECONDS, j2));
     }
 }

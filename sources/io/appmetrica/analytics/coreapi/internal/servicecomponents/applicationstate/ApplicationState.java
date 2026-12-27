@@ -6,17 +6,17 @@ public enum ApplicationState {
     BACKGROUND(M2.g),
     VISIBLE("visible");
 
-    private final String f336a;
+    private final String f339a;
 
     ApplicationState(String str) {
-        this.f336a = str;
+        this.f339a = str;
     }
 
     public static ApplicationState fromString(String str) {
         ApplicationState[] values;
         ApplicationState applicationState = UNKNOWN;
         for (ApplicationState applicationState2 : values()) {
-            if (applicationState2.f336a.equals(str)) {
+            if (applicationState2.f339a.equals(str)) {
                 return applicationState2;
             }
         }
@@ -24,6 +24,6 @@ public enum ApplicationState {
     }
 
     public String getStringValue() {
-        return this.f336a;
+        return this.f339a;
     }
 }

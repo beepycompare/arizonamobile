@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+    <ImageView android:id="@+id/placeEmblem" android:layout_width="@dimen/_28sdp" android:layout_height="@dimen/_28sdp" android:scaleType="fitCenter"/>
+    <TextView android:textSize="@dimen/_5sdp" android:textColor="@color/media_accent" android:id="@+id/placeTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:textAllCaps="true" android:fontFamily="@font/heading_now_65_medium"/>
+    <TextView android:textSize="@dimen/_5sdp" android:textColor="@android:color/white" android:id="@+id/placeName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:fontFamily="@font/heading_now_64_regular"/>
+</LinearLayout>

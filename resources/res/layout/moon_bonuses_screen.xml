@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/moon_bonuses_root" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:layout_gravity="end|top" android:id="@+id/moon_bonuses_panel" android:paddingTop="@dimen/_15sdp" android:paddingBottom="@dimen/_11sdp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_156sdp" android:layout_height="@dimen/_67sdp" android:layout_marginTop="@dimen/_66sdp" android:paddingStart="@dimen/_14sdp" android:paddingEnd="@dimen/_14sdp" android:layout_marginEnd="@dimen/_4sdp">
+        <LinearLayout android:orientation="vertical" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="horizontal" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <include android:id="@+id/moon_bonus_card_double" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" layout="@layout/moon_bonus_card"/>
+                <include android:id="@+id/moon_bonus_card_fast" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/_2sdp" layout="@layout/moon_bonus_card"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/_2sdp" android:layout_weight="1">
+                <include android:id="@+id/moon_bonus_card_magnet" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" layout="@layout/moon_bonus_card"/>
+                <include android:id="@+id/moon_bonus_card_barrier" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/_2sdp" layout="@layout/moon_bonus_card"/>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

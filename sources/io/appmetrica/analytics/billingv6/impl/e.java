@@ -7,19 +7,19 @@ import io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable;
 import java.util.List;
 import kotlin.jvm.functions.Function0;
 public final class e extends SafeRunnable {
-    public final f f297a;
+    public final f f300a;
     public final BillingResult b;
     public final List c;
 
     public e(f fVar, BillingResult billingResult, List list) {
-        this.f297a = fVar;
+        this.f300a = fVar;
         this.b = billingResult;
         this.c = list;
     }
 
     @Override
     public final void runSafety() {
-        f fVar = this.f297a;
+        f fVar = this.f300a;
         BillingResult billingResult = this.b;
         List list = this.c;
         fVar.getClass();
@@ -31,7 +31,7 @@ public final class e extends SafeRunnable {
             k kVar = new k(utilsProvider, function0, list2, list, dVar, fVar.g);
             dVar.b.add(kVar);
             if (fVar.b.isReady()) {
-                fVar.b.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(fVar.f298a).build(), kVar);
+                fVar.b.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(fVar.f301a).build(), kVar);
             } else {
                 fVar.f.a(kVar);
                 fVar.g.onUpdateFinished();
@@ -39,7 +39,7 @@ public final class e extends SafeRunnable {
         } else {
             fVar.g.onUpdateFinished();
         }
-        f fVar2 = this.f297a;
+        f fVar2 = this.f300a;
         fVar2.f.a(fVar2);
     }
 }

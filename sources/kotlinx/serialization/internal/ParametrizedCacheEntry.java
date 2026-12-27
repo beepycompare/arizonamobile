@@ -16,8 +16,8 @@ import kotlinx.serialization.KSerializer;
 final class ParametrizedCacheEntry<T> {
     private final ConcurrentHashMap<List<KTypeWrapper>, Result<KSerializer<T>>> serializers = new ConcurrentHashMap<>();
 
-    public final Object m11657computeIfAbsentgIAlus(List<? extends KType> types, Function0<? extends KSerializer<T>> producer) {
-        Object m9975constructorimpl;
+    public final Object m11669computeIfAbsentgIAlus(List<? extends KType> types, Function0<? extends KSerializer<T>> producer) {
+        Object m9987constructorimpl;
         Intrinsics.checkNotNullParameter(types, "types");
         Intrinsics.checkNotNullParameter(producer, "producer");
         List<? extends KType> list = types;
@@ -31,18 +31,18 @@ final class ParametrizedCacheEntry<T> {
         if (obj == null) {
             try {
                 Result.Companion companion = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(producer.invoke());
+                m9987constructorimpl = Result.m9987constructorimpl(producer.invoke());
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            obj = Result.m9974boximpl(m9975constructorimpl);
+            obj = Result.m9986boximpl(m9987constructorimpl);
             Object putIfAbsent = concurrentHashMap.putIfAbsent(arrayList2, obj);
             if (putIfAbsent != null) {
                 obj = putIfAbsent;
             }
         }
         Intrinsics.checkNotNullExpressionValue(obj, "getOrPut(...)");
-        return ((Result) obj).m9984unboximpl();
+        return ((Result) obj).m9996unboximpl();
     }
 }

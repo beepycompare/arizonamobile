@@ -1,6 +1,7 @@
 package ru.mrlargha.feature.battlepassWinter2025;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.text.SpannableString;
@@ -37,23 +38,25 @@ import ru.mrlargha.feature.battlepassWinter2025.data.ArizonaPremiumFeature;
 import ru.mrlargha.feature.battlepassWinter2025.data.ArizonaPremiumPrize;
 @Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\r\n\u0002\b\t\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0000\u0018\u0000 C2\u00020\u0001:\u0001CB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0018\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002J\u0010\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\n\u001a\u00020\u000bH\u0002J\u0010\u0010$\u001a\u00020%2\u0006\u0010\b\u001a\u00020\tH\u0002J\b\u0010&\u001a\u00020%H\u0002J\u0018\u0010'\u001a\u00020%2\u0006\u0010(\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020\u000bH\u0002J2\u0010*\u001a\u00020%2\u000e\u0010+\u001a\n\u0012\u0004\u0012\u00020,\u0018\u00010\u00112\u0006\u0010-\u001a\u00020\u000b2\u0012\u0010.\u001a\u000e\u0012\u0004\u0012\u000200\u0012\u0004\u0012\u00020%0/J\u0010\u00101\u001a\u00020,2\u0006\u00102\u001a\u00020\u000bH\u0002J&\u00103\u001a\u00020%2\u0006\u0010\b\u001a\u00020\t2\f\u00104\u001a\b\u0012\u0004\u0012\u0002050\u00112\u0006\u0010-\u001a\u00020\u000bH\u0002J(\u00106\u001a\u0002072\u0006\u00108\u001a\u0002052\u0006\u0010-\u001a\u00020\u000b2\u0006\u00109\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002J2\u0010:\u001a\u00020%2\u0006\u0010\b\u001a\u00020\t2\f\u0010;\u001a\b\u0012\u0004\u0012\u0002000\u00112\u0012\u0010.\u001a\u000e\u0012\u0004\u0012\u000200\u0012\u0004\u0012\u00020%0/H\u0002J\u001e\u0010<\u001a\u00020%2\u0006\u0010\b\u001a\u00020\t2\f\u0010=\u001a\b\u0012\u0004\u0012\u00020\u000b0\u0011H\u0002J\u0018\u0010>\u001a\u00020\u00032\u0006\u0010\b\u001a\u00020\t2\u0006\u00102\u001a\u00020\u000bH\u0002J\u0019\u0010?\u001a\u0004\u0018\u00010\u000b2\b\u0010@\u001a\u0004\u0018\u00010AH\u0002¢\u0006\u0002\u0010BR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0017\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\t0\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0017\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u000f0\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0013R\u0011\u0010\u0016\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u001a\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0019R\u0011\u0010\u001c\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0019R\u0011\u0010\u001e\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u0019R\u0011\u0010 \u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u0019R\u000e\u0010\"\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006D"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightPremiumPageViews;", "", "root", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "getRoot", "()Landroid/view/View;", "offer", "Lru/mrlargha/feature/battlepassWinter2025/WildNightPremiumOfferViews;", TtmlNode.ATTR_ID, "", "light", "", "option", "Lru/mrlargha/feature/battlepassWinter2025/WildNightPremiumOptionViews;", "offerViews", "", "getOfferViews", "()Ljava/util/List;", "optionViews", "getOptionViews", "paidPriceText", "Landroid/widget/TextView;", "getPaidPriceText", "()Landroid/widget/TextView;", "repeatDiscountText", "getRepeatDiscountText", "personalDiscountText", "getPersonalDiscountText", "remainingLevelsText", "getRemainingLevelsText", "optionLockedHintText", "getOptionLockedHintText", M2.g, "Landroid/widget/ImageView;", "stylePlusOffer", "", "applyBackgroundImageTransform", "setBackgroundImageMatrix", "width", "height", "renderCards", "cards", "Lru/mrlargha/feature/battlepassWinter2025/data/ArizonaPremiumCard;", "selectedLevels", "onPrizeClick", "Lkotlin/Function1;", "Lru/mrlargha/feature/battlepassWinter2025/data/ArizonaPremiumPrize;", "fallbackCard", FirebaseAnalytics.Param.INDEX, "renderFeatures", "features", "Lru/mrlargha/feature/battlepassWinter2025/data/ArizonaPremiumFeature;", "featureText", "", "feature", "accentColor", "renderPrizes", "prizes", "renderFallbackPrizes", "images", "addPrizeTile", "prizeStyleColor", "style", "", "(Ljava/lang/String;)Ljava/lang/Integer;", "Companion", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class WildNightPremiumPageViews {
+    @Deprecated
+    public static final int BUTTON_GRADIENT_ANGLE = 90;
     private static final Companion Companion = new Companion(null);
     @Deprecated
-    public static final float FIGMA_BACKGROUND_HEIGHT = 1304.0f;
+    public static final float FIGMA_BACKGROUND_HEIGHT = 1080.0f;
     @Deprecated
-    public static final float FIGMA_BACKGROUND_WIDTH = 2830.0f;
+    public static final float FIGMA_BACKGROUND_WIDTH = 2344.0f;
     @Deprecated
-    public static final float FIGMA_BACKGROUND_X = -12.0f;
+    public static final float FIGMA_BACKGROUND_X = 0.0f;
     @Deprecated
-    public static final float FIGMA_BACKGROUND_Y = -218.0f;
+    public static final float FIGMA_BACKGROUND_Y = 0.0f;
     @Deprecated
     public static final float FIGMA_PAGE_HEIGHT = 1080.0f;
     @Deprecated
     public static final float FIGMA_PAGE_WIDTH = 2344.0f;
     @Deprecated
-    public static final float FIGMA_SOURCE_HEIGHT = 1536.0f;
+    public static final float FIGMA_SOURCE_HEIGHT = 1080.0f;
     @Deprecated
-    public static final float FIGMA_SOURCE_WIDTH = 3334.0f;
+    public static final float FIGMA_SOURCE_WIDTH = 2344.0f;
     private final ImageView background;
     private final List<WildNightPremiumOfferViews> offerViews;
     private final TextView optionLockedHintText;
@@ -190,28 +193,19 @@ public final class WildNightPremiumPageViews {
 
     private final void stylePlusOffer(WildNightPremiumOfferViews wildNightPremiumOfferViews) {
         Context context = this.root.getContext();
-        int color = ContextCompat.getColor(context, R.color.wild_night_premium_plus_text);
-        int color2 = ContextCompat.getColor(context, R.color.wild_night_action);
-        wildNightPremiumOfferViews.getTitleText().setTextColor(color);
-        wildNightPremiumOfferViews.getPriceText().setTextColor(color);
-        wildNightPremiumOfferViews.getBasePriceText().setTextColor(color);
-        wildNightPremiumOfferViews.getBasePriceText().setAlpha(1.0f);
+        int color = ContextCompat.getColor(context, R.color.wild_night_text);
+        wildNightPremiumOfferViews.getTitleText().setTextColor(ContextCompat.getColor(context, R.color.wild_night_gold));
         wildNightPremiumOfferViews.getPriceBox().setBackgroundResource(R.drawable.wild_night_price_box_dark);
-        View discountChip = wildNightPremiumOfferViews.getDiscountChip();
-        CustomCardView customCardView = discountChip instanceof CustomCardView ? (CustomCardView) discountChip : null;
-        if (customCardView != null) {
-            customCardView.setBackground(color2);
-        }
-        wildNightPremiumOfferViews.getDiscountText().setTextColor(ContextCompat.getColor(context, R.color.wild_night_premium_buy_text));
         View buyButton = wildNightPremiumOfferViews.getBuyButton();
-        CustomCardView customCardView2 = buyButton instanceof CustomCardView ? (CustomCardView) buyButton : null;
-        if (customCardView2 != null) {
-            customCardView2.setBackground(color2);
+        CustomCardView customCardView = buyButton instanceof CustomCardView ? (CustomCardView) buyButton : null;
+        if (customCardView != null) {
+            CustomCardView.setBackground$default(customCardView, ContextCompat.getColor(context, R.color.wild_night_action_start), ContextCompat.getColor(context, R.color.wild_night_action_end), 90, null, 8, null);
         }
-        View giftButton = wildNightPremiumOfferViews.getGiftButton();
-        CustomCardView customCardView3 = giftButton instanceof CustomCardView ? (CustomCardView) giftButton : null;
-        if (customCardView3 != null) {
-            customCardView3.setBackground(color2);
+        wildNightPremiumOfferViews.getBuyText().setTextColor(color);
+        View ownedIcon = wildNightPremiumOfferViews.getOwnedIcon();
+        ImageView imageView = ownedIcon instanceof ImageView ? (ImageView) ownedIcon : null;
+        if (imageView != null) {
+            imageView.setImageTintList(ColorStateList.valueOf(color));
         }
     }
 
@@ -237,12 +231,13 @@ public final class WildNightPremiumPageViews {
         }
         float f = i / 2344.0f;
         Matrix matrix = new Matrix();
-        matrix.setScale(0.8488302f * f, 0.8489583f * f);
-        matrix.postTranslate(f * (-12.0f), (i2 / 1080.0f) * (-218.0f));
+        float f2 = 1.0f * f;
+        matrix.setScale(f2, f2);
+        matrix.postTranslate(f * 0.0f, (i2 / 1080.0f) * 0.0f);
         this.background.setImageMatrix(matrix);
     }
 
-    @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\b\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightPremiumPageViews$Companion;", "", "<init>", "()V", "FIGMA_PAGE_WIDTH", "", "FIGMA_PAGE_HEIGHT", "FIGMA_SOURCE_WIDTH", "FIGMA_SOURCE_HEIGHT", "FIGMA_BACKGROUND_WIDTH", "FIGMA_BACKGROUND_HEIGHT", "FIGMA_BACKGROUND_X", "FIGMA_BACKGROUND_Y", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\b\n\u0002\u0010\b\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0086T¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightPremiumPageViews$Companion;", "", "<init>", "()V", "FIGMA_PAGE_WIDTH", "", "FIGMA_PAGE_HEIGHT", "FIGMA_SOURCE_WIDTH", "FIGMA_SOURCE_HEIGHT", "FIGMA_BACKGROUND_WIDTH", "FIGMA_BACKGROUND_HEIGHT", "FIGMA_BACKGROUND_X", "FIGMA_BACKGROUND_Y", "BUTTON_GRADIENT_ANGLE", "", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -353,7 +348,7 @@ public final class WildNightPremiumPageViews {
         Context context = this.root.getContext();
         LayoutInflater from = LayoutInflater.from(context);
         int color = ContextCompat.getColor(context, wildNightPremiumOfferViews.getLight() ? R.color.wild_night_premium_plus_text : R.color.wild_night_text);
-        int color2 = ContextCompat.getColor(context, R.color.wild_night_action);
+        int color2 = ContextCompat.getColor(context, R.color.wild_night_gold);
         wildNightPremiumOfferViews.getFeatures().removeAllViews();
         ArrayList arrayList = new ArrayList();
         Iterator<T> it = list.iterator();

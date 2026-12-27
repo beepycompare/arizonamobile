@@ -10,7 +10,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class C0653v9 extends MessageNano {
     public static volatile C0653v9[] n;
-    public String f1250a;
+    public String f1253a;
     public String b;
     public String c;
     public int d;
@@ -40,7 +40,7 @@ public final class C0653v9 extends MessageNano {
     }
 
     public final C0653v9 a() {
-        this.f1250a = "";
+        this.f1253a = "";
         this.b = "";
         this.c = "";
         this.d = 0;
@@ -60,8 +60,8 @@ public final class C0653v9 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f1250a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f1250a);
+        if (!this.f1253a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f1253a);
         }
         if (!this.b.equals("")) {
             computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(2, this.b);
@@ -117,8 +117,8 @@ public final class C0653v9 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f1250a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f1250a);
+        if (!this.f1253a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f1253a);
         }
         if (!this.b.equals("")) {
             codedOutputByteBufferNano.writeString(2, this.b);
@@ -187,7 +187,7 @@ public final class C0653v9 extends MessageNano {
                 case 0:
                     break;
                 case 10:
-                    this.f1250a = codedInputByteBufferNano.readString();
+                    this.f1253a = codedInputByteBufferNano.readString();
                     break;
                 case 18:
                     this.b = codedInputByteBufferNano.readString();

@@ -319,7 +319,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
                 return;
             }
             if (next == 2 && depth2 <= depth) {
-                if (xmlPullParser.getName().equals(ELEMENT_ITEM)) {
+                if (xmlPullParser.getName().equals("item")) {
                     parseItem(context, resources, xmlPullParser, attributeSet, theme);
                 } else if (xmlPullParser.getName().equals(ELEMENT_TRANSITION)) {
                     parseTransition(context, resources, xmlPullParser, attributeSet, theme);

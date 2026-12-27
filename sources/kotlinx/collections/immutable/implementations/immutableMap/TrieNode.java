@@ -366,10 +366,10 @@ public final class TrieNode<K, V> {
     }
 
     private final TrieNode<K, V> mutableCollisionPutAll(TrieNode<K, V> trieNode, DeltaCounter deltaCounter, MutabilityOwnership mutabilityOwnership) {
-        CommonFunctionsKt.m11496assert(this.nodeMap == 0);
-        CommonFunctionsKt.m11496assert(this.dataMap == 0);
-        CommonFunctionsKt.m11496assert(trieNode.nodeMap == 0);
-        CommonFunctionsKt.m11496assert(trieNode.dataMap == 0);
+        CommonFunctionsKt.m11508assert(this.nodeMap == 0);
+        CommonFunctionsKt.m11508assert(this.dataMap == 0);
+        CommonFunctionsKt.m11508assert(trieNode.nodeMap == 0);
+        CommonFunctionsKt.m11508assert(trieNode.dataMap == 0);
         Object[] objArr = this.buffer;
         Object[] copyOf = Arrays.copyOf(objArr, objArr.length + trieNode.buffer.length);
         Intrinsics.checkNotNullExpressionValue(copyOf, "copyOf(...)");

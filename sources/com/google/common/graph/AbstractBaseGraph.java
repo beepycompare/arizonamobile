@@ -81,32 +81,32 @@ abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
                 return Iterators.unmodifiableIterator(Iterators.concat(Iterators.transform(this.graph.predecessors((BaseGraph<N>) this.node).iterator(), new Function() {
                     @Override
                     public final Object apply(Object obj) {
-                        return AbstractBaseGraph.AnonymousClass2.this.m9714lambda$iterator$0$comgooglecommongraphAbstractBaseGraph$2(obj);
+                        return AbstractBaseGraph.AnonymousClass2.this.m9723lambda$iterator$0$comgooglecommongraphAbstractBaseGraph$2(obj);
                     }
                 }), Iterators.transform(Sets.difference(this.graph.successors((BaseGraph<N>) this.node), ImmutableSet.of(this.node)).iterator(), new Function() {
                     @Override
                     public final Object apply(Object obj) {
-                        return AbstractBaseGraph.AnonymousClass2.this.m9715lambda$iterator$1$comgooglecommongraphAbstractBaseGraph$2(obj);
+                        return AbstractBaseGraph.AnonymousClass2.this.m9724lambda$iterator$1$comgooglecommongraphAbstractBaseGraph$2(obj);
                     }
                 })));
             }
             return Iterators.unmodifiableIterator(Iterators.transform(this.graph.adjacentNodes(this.node).iterator(), new Function() {
                 @Override
                 public final Object apply(Object obj) {
-                    return AbstractBaseGraph.AnonymousClass2.this.m9716lambda$iterator$2$comgooglecommongraphAbstractBaseGraph$2(obj);
+                    return AbstractBaseGraph.AnonymousClass2.this.m9725lambda$iterator$2$comgooglecommongraphAbstractBaseGraph$2(obj);
                 }
             }));
         }
 
-        EndpointPair m9714lambda$iterator$0$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
+        EndpointPair m9723lambda$iterator$0$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
             return EndpointPair.ordered(obj, this.node);
         }
 
-        EndpointPair m9715lambda$iterator$1$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
+        EndpointPair m9724lambda$iterator$1$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
             return EndpointPair.ordered(this.node, obj);
         }
 
-        EndpointPair m9716lambda$iterator$2$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
+        EndpointPair m9725lambda$iterator$2$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
             return EndpointPair.unordered(this.node, obj);
         }
     }
@@ -160,7 +160,7 @@ abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
         return InvalidatableSet.of((Set) set, (Supplier<Boolean>) new Supplier() {
             @Override
             public final Object get() {
-                return AbstractBaseGraph.this.m9712xbbd68347(node);
+                return AbstractBaseGraph.this.m9721xbbd68347(node);
             }
         }, (Supplier<String>) new Supplier() {
             @Override
@@ -172,7 +172,7 @@ abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
         });
     }
 
-    Boolean m9712xbbd68347(Object obj) {
+    Boolean m9721xbbd68347(Object obj) {
         return Boolean.valueOf(nodes().contains(obj));
     }
 
@@ -180,7 +180,7 @@ abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
         return InvalidatableSet.of((Set) set, (Supplier<Boolean>) new Supplier() {
             @Override
             public final Object get() {
-                return AbstractBaseGraph.this.m9713xe4abd43(nodeU, nodeV);
+                return AbstractBaseGraph.this.m9722xe4abd43(nodeU, nodeV);
             }
         }, (Supplier<String>) new Supplier() {
             @Override
@@ -192,7 +192,7 @@ abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
         });
     }
 
-    Boolean m9713xe4abd43(Object obj, Object obj2) {
+    Boolean m9722xe4abd43(Object obj, Object obj2) {
         return Boolean.valueOf(nodes().contains(obj) && nodes().contains(obj2));
     }
 }

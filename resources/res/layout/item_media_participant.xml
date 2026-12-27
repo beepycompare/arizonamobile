@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="@dimen/_16sdp">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/participantHighlight" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:backgroundMainColor="#33fdcf28" app:backgroundSecondColor="#08fdcf28" app:gradientAngle="0"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="center_vertical" android:id="@+id/participantMarker" android:visibility="gone" android:layout_width="@dimen/_1sdp" android:layout_height="@dimen/_10sdp" app:backgroundMainColor="@color/media_accent" app:corners="@dimen/_0_28sdp"/>
+    <ImageView android:layout_gravity="center_vertical" android:id="@+id/participantCrown" android:visibility="gone" android:layout_width="@dimen/_6sdp" android:layout_height="@dimen/_6sdp" android:src="@drawable/media_ic_crown" android:layout_marginStart="@dimen/_1sdp"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_9sdp" android:paddingEnd="@dimen/_3sdp">
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="@dimen/_5sdp" android:textColor="@android:color/white" android:ellipsize="end" android:id="@+id/participantName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium"/>
+            <TextView android:textSize="@dimen/_4sdp" android:textColor="@color/media_text_secondary" android:id="@+id/participantId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_1sdp" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+        </LinearLayout>
+        <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:id="@+id/participantScore" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/heading_now_65_medium"/>
+    </LinearLayout>
+</FrameLayout>

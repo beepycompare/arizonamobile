@@ -101,7 +101,7 @@ public final class LocalDateJvmKt {
         return new DatePeriod(until, (int) plusMonths.until(value$kotlinx_datetime2, ChronoUnit.DAYS));
     }
 
-    public static final long m11599until(LocalDate localDate, LocalDate other, DateTimeUnit.DateBased unit) {
+    public static final long m11611until(LocalDate localDate, LocalDate other, DateTimeUnit.DateBased unit) {
         Intrinsics.checkNotNullParameter(localDate, "<this>");
         Intrinsics.checkNotNullParameter(other, "other");
         Intrinsics.checkNotNullParameter(unit, "unit");
@@ -118,7 +118,7 @@ public final class LocalDateJvmKt {
         Intrinsics.checkNotNullParameter(localDate, "<this>");
         Intrinsics.checkNotNullParameter(other, "other");
         Intrinsics.checkNotNullParameter(unit, "unit");
-        return MathKt.clampToInt(m11599until(localDate, other, unit));
+        return MathKt.clampToInt(m11611until(localDate, other, unit));
     }
 
     public static final int daysUntil(LocalDate localDate, LocalDate other) {

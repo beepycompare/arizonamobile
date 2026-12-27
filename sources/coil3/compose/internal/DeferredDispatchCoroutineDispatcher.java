@@ -46,8 +46,8 @@ final class DeferredDispatchCoroutineDispatcher extends CoroutineDispatcher {
     }
 
     @Override
-    public void mo11571dispatch(CoroutineContext coroutineContext, Runnable runnable) {
-        getCurrentDispatcher().mo11571dispatch(coroutineContext, runnable);
+    public void mo11583dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+        getCurrentDispatcher().mo11583dispatch(coroutineContext, runnable);
     }
 
     @Override

@@ -1,6 +1,5 @@
 package ru.mrlargha.feature.battlepassWinter2025;
 
-import androidx.compose.material3.ProgressIndicatorKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
@@ -10,7 +9,7 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import ru.mrlargha.feature.battlepassWinter2025.databinding.WinterBattlepassWelcomeLayoutBinding;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$setWelcomeScreen$1$4", f = "Winter2025BattlePass.kt", i = {}, l = {1749, ProgressIndicatorKt.LinearAnimationDuration, 1751}, m = "invokeSuspend", n = {}, nl = {ProgressIndicatorKt.LinearAnimationDuration, 1751, 1752}, s = {}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$setWelcomeScreen$1$4", f = "Winter2025BattlePass.kt", i = {}, l = {1768, 1769, 1770}, m = "invokeSuspend", n = {}, nl = {1769, 1770, 1771}, s = {}, v = 2)
 final class Winter2025BattlePassScreen$setWelcomeScreen$1$4 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final WinterBattlepassWelcomeLayoutBinding $this_apply;
     int label;

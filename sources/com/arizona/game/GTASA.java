@@ -23,7 +23,6 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.emoji.bundled.BundledEmojiCompatConfig;
 import androidx.emoji.text.EmojiCompat;
 import androidx.preference.PreferenceManager;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
@@ -72,6 +71,7 @@ import ru.mrlargha.commonui.elements.InputStorage;
 import ru.mrlargha.commonui.elements.authorization.domain.controller.RegistrationServerResponse;
 import ru.mrlargha.commonui.elements.azvoice.AzVoiceUserSettings;
 import ru.mrlargha.commonui.elements.azvoice.SoundSliderData;
+import ru.mrlargha.commonui.elements.binder.BinderPlacement;
 import ru.mrlargha.commonui.elements.binder.CommandBinder;
 import ru.mrlargha.commonui.elements.dialogs.AbstractDialog;
 import ru.mrlargha.commonui.elements.dialogs.DialogFactory;
@@ -89,16 +89,18 @@ import ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.KeyboardKeeper;
 import ru.mrlargha.commonui.elements.settingsMenu.SettingsMenuScreen;
 import ru.mrlargha.commonui.elements.video.StreamVideo;
 import ru.mrlargha.commonui.utils.ConstantsKt;
+import ru.mrlargha.commonui.utils.HiddenUiMemory;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.metrics.MetricsFunsKt;
 import ru.mrlargha.feature.common_factory.CommonElementsFactory;
-public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKeyboard.InputListener, CommandBinder.BinderListener, IBackendNotifier, IAutocompleteStateProvider, ArizonaSnackbar.SnackBarListener, HudListener, ItemScene {
+public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKeyboard.InputListener, CommandBinder.BinderListener, BinderPlacement.Host, IBackendNotifier, IAutocompleteStateProvider, ArizonaSnackbar.SnackBarListener, HudListener, ItemScene {
     private static final String BROKEN_ANDROID_ID = "9774d56d682e549c";
     private static final int GUN_WORKSHOP_INVENTORY_TYPE = 28;
     private static final int STANDARD_WORKSHOP_INVENTORY_TYPE = 5;
     private static final String TAG = "GTASAMainClass";
     private static GTASA _instance;
     private boolean _isSimple;
+    private int binderPins;
     private CrashReportingController crashReportingController;
     private OnBackInvokedCallback gameBackCallback;
     private ModsOverlayController modsOverlayController;
@@ -110,6 +112,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
     private volatile String resourceOverlayConfig = "{}";
     private InputPopup inputPopup = null;
     private InputStorage inputStorage = null;
+    private final BinderPlacement binderPlacement = new BinderPlacement(this, this);
     private RequestQueue preflightRequestQueue = null;
     private boolean full_screen = true;
     private boolean isKeyboardInstalled = false;
@@ -149,10 +152,10 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
 
     public native int getModificationSources();
 
-    static void lambda$OnPlayerState$47() {
+    static void lambda$OnPlayerState$48() {
     }
 
-    static void lambda$PlayVibration$44() {
+    static void lambda$PlayVibration$45() {
     }
 
     private native void onDialogResponse(int dialogID, int responseButtonID, int listItemID, byte[] inputText);
@@ -188,9 +191,15 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
 
     native void SetHudScale(float hud, float speedometer);
 
-    public native void lambda$hudSetTimer$65(int seconds);
+    public native void lambda$hudSetTimer$66(int seconds);
 
-    public native void lambda$hudSetTimer2$66(int seconds, int maxTime, int type);
+    public native void lambda$hudSetTimer2$67(int seconds, int maxTime, int type);
+
+    @Override
+    public native void beginBinderPlacement(int slot);
+
+    @Override
+    public native void cancelBinderPlacement();
 
     @Override
     protected boolean deferGameSurfaceCreation() {
@@ -349,7 +358,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         FirebaseCrashlytics.getInstance().setCustomKeys(new CustomKeysAndValues.Builder().putString("Version:", BuildConfig.VERSION_NAME).putString("Package:", BuildConfig.APPLICATION_ID).build());
         this.uiElements.put(Integer.valueOf(UIElementID.INVENTORY.getId()), new EmptyScreen(this, UIElementID.INVENTORY.getId()));
         this.gameTestBackendHarness = GameTestBackendHarnessController.create(this);
-        getWindow().getDecorView().post(new GTASA$$ExternalSyntheticLambda26(this));
+        getWindow().getDecorView().post(new GTASA$$ExternalSyntheticLambda27(this));
         if (Build.VERSION.SDK_INT >= 33) {
             this.gameBackCallback = new OnBackInvokedCallback() {
                 public final void onBackInvoked() {
@@ -414,6 +423,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
 
     @Override
     protected void onDestroy() {
+        this.binderPlacement.cancel();
         CrashReportingController crashReportingController = this.crashReportingController;
         if (crashReportingController != null) {
             crashReportingController.destroy();
@@ -472,6 +482,9 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
     }
 
     public void handleGameBack() {
+        if (this.binderPlacement.cancel()) {
+            return;
+        }
         ModsOverlayController modsOverlayController = this.modsOverlayController;
         if ((modsOverlayController == null || !modsOverlayController.isModalOpen()) && this.isKeyboardInstalled && this.isInGameKeyboard) {
             CloseAll();
@@ -485,7 +498,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
     }
 
     public String GetAbstractionVersion() {
-        return "(release) 2.1 - v18.0.0";
+        return "(release) 2.1 - v18.0.6";
     }
 
     public void hideSystemUI() {
@@ -705,7 +718,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
             String str = Build.MANUFACTURER + StringUtils.PROCESS_POSTFIX_DELIMITER + Build.MODEL + StringUtils.PROCESS_POSTFIX_DELIMITER + getUniqueID() + StringUtils.PROCESS_POSTFIX_DELIMITER + (this.notifyChecker.isNotificationEnabled() ? "notify_on" : "notify_off");
             String hwidSourceId = getHwidSourceId();
             String string = PreferenceManager.getDefaultSharedPreferences(this).getString("token", "");
-            Log.i("InitSettingWrapper", "InitSetting called with the following arguments:\n1. Utf8 support: false\n2. Version: (release) 2.1 - v18.0.0\n3. Last element ID: " + UIElementID.getLastUIElementID() + "\n4. Device name: " + str + "\n5. Token: " + string + "\n6. Channels state: " + channelsState);
+            Log.i("InitSettingWrapper", "InitSetting called with the following arguments:\n1. Utf8 support: false\n2. Version: (release) 2.1 - v18.0.6\n3. Last element ID: " + UIElementID.getLastUIElementID() + "\n4. Device name: " + str + "\n5. Token: " + string + "\n6. Channels state: " + channelsState);
             InitSetting(false, UIElementID.getLastUIElementID(), str, string, channelsState, hwidSourceId);
             FirebaseCrashlytics.getInstance().setUserId(getUniqueID());
         } catch (LinkageError e) {
@@ -956,12 +969,13 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         this.uiElementStore.onHostResumed();
         if (this.isInit) {
             hideSystemUI();
-            getWindow().getDecorView().post(new GTASA$$ExternalSyntheticLambda26(this));
+            getWindow().getDecorView().post(new GTASA$$ExternalSyntheticLambda27(this));
         }
     }
 
     @Override
     public void onPause() {
+        this.binderPlacement.cancel();
         CrashReportingController crashReportingController = this.crashReportingController;
         if (crashReportingController != null) {
             crashReportingController.onPause();
@@ -984,6 +998,8 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
             gameTestBackendHarnessController.stop();
         }
         super.onStop();
+        this.uiElementStore.trimHiddenElements();
+        HiddenUiMemory.INSTANCE.release(this);
     }
 
     public void armDebugGameTestHarness() {
@@ -1221,51 +1237,101 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         this.isInit = true;
     }
 
-    public void setBinderState(final int index_binder, final boolean state) {
-        runOnUiThread(new Runnable() {
-            @Override
-            public final void run() {
-                GTASA.this.lambda$setBinderState$33(index_binder, state);
-            }
-        });
+    @Override
+    public int b_getBinderPins() {
+        return this.binderPins;
     }
 
-    public void lambda$setBinderState$33(int i, boolean z) {
+    @Override
+    public void b_editBinder(int index) {
+        SAMPUIElement sAMPUIElement;
         if (this.uiElementStore.isHostActive()) {
-            this.inputStorage.setBinderState(i, z);
             if (this.isInGameKeyboard) {
-                Keyboard keyboard = (Keyboard) this.uiElementStore.getForBackendMessage(UIElementID.IN_GAME_KEYBOARD);
-                if (keyboard != null) {
-                    keyboard.setBinderState(i, z);
-                    return;
-                }
-                return;
+                sAMPUIElement = this.uiElementStore.getExisting(UIElementID.IN_GAME_KEYBOARD);
+            } else {
+                sAMPUIElement = this.uiElements.get(Integer.valueOf(UIElementID.COMMAND_BINDER.getId()));
             }
-            ((CommandBinder) Objects.requireNonNull(this.uiElements.get(Integer.valueOf(UIElementID.COMMAND_BINDER.getId())))).setBinderState(i, z);
+            this.binderPlacement.start(index, sAMPUIElement, this.isInGameKeyboard ? null : this.uiElements.get(Integer.valueOf(UIElementID.INPUT_LAYOUT.getId())));
         }
     }
 
-    public void setBinderName(final int index_binder, final byte[] name) {
+    public void onBinderPinsChanged(final int mask, final boolean finished, final boolean failed) {
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$setBinderName$34(index_binder, name);
+                GTASA.this.lambda$onBinderPinsChanged$33(finished, failed, mask);
             }
         });
     }
 
-    public void lambda$setBinderName$34(int i, byte[] bArr) {
+    public void lambda$onBinderPinsChanged$33(boolean z, boolean z2, int i) {
+        if (z) {
+            this.binderPlacement.close(z2);
+        }
+        if (this.binderPins == i) {
+            return;
+        }
+        this.binderPins = i;
         if (this.uiElementStore.isHostActive()) {
-            this.inputStorage.setBinderName(i, new String(bArr));
-            if (this.isInGameKeyboard) {
-                Keyboard keyboard = (Keyboard) this.uiElementStore.getForBackendMessage(UIElementID.IN_GAME_KEYBOARD);
-                if (keyboard != null) {
-                    keyboard.setBinderName(i, new String(bArr));
-                    return;
-                }
-                return;
+            SAMPUIElement sAMPUIElement = this.uiElements.get(Integer.valueOf(UIElementID.COMMAND_BINDER.getId()));
+            if (sAMPUIElement instanceof CommandBinder) {
+                ((CommandBinder) sAMPUIElement).refreshPins();
             }
-            ((CommandBinder) Objects.requireNonNull(this.uiElements.get(Integer.valueOf(UIElementID.COMMAND_BINDER.getId())))).setBinderName(i, new String(bArr));
+            SAMPUIElement existing = this.uiElementStore.getExisting(UIElementID.IN_GAME_KEYBOARD);
+            if (existing instanceof Keyboard) {
+                ((Keyboard) existing).refreshPins();
+            }
+        }
+    }
+
+    private void refreshBinder(int index, boolean nameChanged) {
+        SAMPUIElement existing;
+        CommandBinder commandBinder = (CommandBinder) this.uiElements.get(Integer.valueOf(UIElementID.COMMAND_BINDER.getId()));
+        if (commandBinder != null) {
+            commandBinder.refreshBinder(index);
+        }
+        boolean z = this.isInGameKeyboard;
+        UIElementStore uIElementStore = this.uiElementStore;
+        if (z) {
+            existing = uIElementStore.getForBackendMessage(UIElementID.IN_GAME_KEYBOARD);
+        } else {
+            existing = uIElementStore.getExisting(UIElementID.IN_GAME_KEYBOARD);
+        }
+        Keyboard keyboard = (Keyboard) existing;
+        if (keyboard != null) {
+            keyboard.refreshBinder(index, nameChanged);
+        }
+    }
+
+    public void setBinderState(final int index, final boolean state) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public final void run() {
+                GTASA.this.lambda$setBinderState$34(index, state);
+            }
+        });
+    }
+
+    public void lambda$setBinderState$34(int i, boolean z) {
+        if (this.uiElementStore.isHostActive()) {
+            this.inputStorage.setBinderState(i, z);
+            refreshBinder(i, false);
+        }
+    }
+
+    public void setBinderName(final int index, final byte[] name) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public final void run() {
+                GTASA.this.lambda$setBinderName$35(index, name);
+            }
+        });
+    }
+
+    public void lambda$setBinderName$35(int i, byte[] bArr) {
+        if (this.uiElementStore.isHostActive()) {
+            this.inputStorage.setBinderName(i, new String(bArr, StandardCharsets.UTF_8));
+            refreshBinder(i, true);
         }
     }
 
@@ -1273,12 +1339,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$ShowMobileToolTip$35(name, type);
+                GTASA.this.lambda$ShowMobileToolTip$36(name, type);
             }
         });
     }
 
-    public void lambda$ShowMobileToolTip$35(byte[] bArr, int i) {
+    public void lambda$ShowMobileToolTip$36(byte[] bArr, int i) {
         Toast.makeText(this, new String(bArr), i).show();
     }
 
@@ -1286,12 +1352,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$addKeyboardHistory$36(str);
+                GTASA.this.lambda$addKeyboardHistory$37(str);
             }
         });
     }
 
-    public void lambda$addKeyboardHistory$36(byte[] bArr) {
+    public void lambda$addKeyboardHistory$37(byte[] bArr) {
         this.inputStorage.AddKeyboardHistory(new String(bArr));
     }
 
@@ -1330,12 +1396,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$b_setBinderLayout$37();
+                GTASA.this.lambda$b_setBinderLayout$38();
             }
         });
     }
 
-    public void lambda$b_setBinderLayout$37() {
+    public void lambda$b_setBinderLayout$38() {
         if (this.uiElementStore.isHostActive() && this.isKeyboardInstalled) {
             SAMPUIElement sAMPUIElement = this.uiElements.get(Integer.valueOf(UIElementID.INPUT_LAYOUT.getId()));
             if (!this.isInGameKeyboard && (sAMPUIElement instanceof CustomKeyboard)) {
@@ -1350,12 +1416,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$hudUpdateMoney$38(money);
+                GTASA.this.lambda$hudUpdateMoney$39(money);
             }
         });
     }
 
-    public void lambda$hudUpdateMoney$38(long j) {
+    public void lambda$hudUpdateMoney$39(long j) {
         if (this.uiElementStore.isHostActive()) {
             Log.d("OnUpdateData", "Money was updated to " + j);
             SAMPUIElement sAMPUIElement = this.uiElements.get(Integer.valueOf(UIElementID.INVENTORY.getId()));
@@ -1397,16 +1463,19 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$setUIElementVisible$39(elementId, visibility);
+                GTASA.this.lambda$setUIElementVisible$40(elementId, visibility);
             }
         });
     }
 
-    public void lambda$setUIElementVisible$39(int i, boolean z) {
+    public void lambda$setUIElementVisible$40(int i, boolean z) {
         SAMPUIElement existing;
         if (this.uiElementStore.isHostActive()) {
             UIElementID uIElementID = UIElementID.getUIElementID(i, FlavorUtilKt.getProjectType());
             if (this.isInGameKeyboard && uIElementID == UIElementID.COMMAND_BINDER) {
+                return;
+            }
+            if (this.binderPlacement.setMenuVisibility(i, z && this.isKeyboardInstalled)) {
                 return;
             }
             GameTestBackendHarnessController gameTestBackendHarnessController = this.gameTestBackendHarness;
@@ -1497,12 +1566,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$SwitchStreamerState$40(state);
+                GTASA.this.lambda$SwitchStreamerState$41(state);
             }
         });
     }
 
-    public void lambda$SwitchStreamerState$40(boolean z) {
+    public void lambda$SwitchStreamerState$41(boolean z) {
         Hud hud = (Hud) this.uiElementStore.getForBackendMessage(UIElementID.HUD);
         if (hud != null) {
             hud.switchStreamerState(z);
@@ -1513,12 +1582,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$SwitchKeyboardType$41(type);
+                GTASA.this.lambda$SwitchKeyboardType$42(type);
             }
         });
     }
 
-    public void lambda$SwitchKeyboardType$41(boolean z) {
+    public void lambda$SwitchKeyboardType$42(boolean z) {
         this.isInGameKeyboard = z;
         KeyboardKeeper.INSTANCE.setInGameKeyboard(this.isInGameKeyboard);
         KeyboardKeeper.INSTANCE.setNotifier(new WeakReference<>(this));
@@ -1533,12 +1602,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$InstallHud$42(playerId, serverId, serverType, str);
+                GTASA.this.lambda$InstallHud$43(playerId, serverId, serverType, str);
             }
         });
     }
 
-    public void lambda$InstallHud$42(int i, int i2, int i3, String str) {
+    public void lambda$InstallHud$43(int i, int i2, int i3, String str) {
         Hud hud = (Hud) this.uiElementStore.getForBackendMessage(UIElementID.HUD);
         if (hud == null) {
             return;
@@ -1550,12 +1619,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$updateHudLayout$43(left, bottom, width);
+                GTASA.this.lambda$updateHudLayout$44(left, bottom, width);
             }
         });
     }
 
-    public void lambda$updateHudLayout$43(float f, float f2, float f3) {
+    public void lambda$updateHudLayout$44(float f, float f2, float f3) {
         Hud hud = (Hud) this.uiElementStore.getExisting(UIElementID.HUD);
         if (hud != null) {
             hud.updateNativeHudLayout(f, f2, f3);
@@ -1572,7 +1641,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.lambda$PlayVibration$44();
+                GTASA.lambda$PlayVibration$45();
             }
         });
     }
@@ -1581,12 +1650,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$InstallAuthorization$45();
+                GTASA.this.lambda$InstallAuthorization$46();
             }
         });
     }
 
-    public void lambda$InstallAuthorization$45() {
+    public void lambda$InstallAuthorization$46() {
         SAMPUIElement forBackendMessage = this.uiElementStore.getForBackendMessage(UIElementID.AUTHORIZATION);
         if (forBackendMessage != null) {
             forBackendMessage.onBackendMessage(FlavorUtilKt.isArizona() ? "arizona" : "rodina", 9);
@@ -1597,12 +1666,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$UpdateOnline$46(currentOnline);
+                GTASA.this.lambda$UpdateOnline$47(currentOnline);
             }
         });
     }
 
-    public void lambda$UpdateOnline$46(int i) {
+    public void lambda$UpdateOnline$47(int i) {
         Hud hud = (Hud) this.uiElementStore.getForBackendMessage(UIElementID.HUD);
         if (hud == null) {
             return;
@@ -1614,7 +1683,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.lambda$OnPlayerState$47();
+                GTASA.lambda$OnPlayerState$48();
             }
         });
     }
@@ -1623,12 +1692,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$UpdateMoney$48(money);
+                GTASA.this.lambda$UpdateMoney$49(money);
             }
         });
     }
 
-    public void lambda$UpdateMoney$48(int i) {
+    public void lambda$UpdateMoney$49(int i) {
         Hud hud;
         if (FlavorUtilKt.isArizona() || (hud = (Hud) this.uiElementStore.getForBackendMessage(UIElementID.HUD)) == null) {
             return;
@@ -1640,19 +1709,19 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$SetAuthAwaitText$49(text);
+                GTASA.this.lambda$SetAuthAwaitText$50(text);
             }
         });
     }
 
-    public void lambda$SetAuthAwaitText$49(String str) {
+    public void lambda$SetAuthAwaitText$50(String str) {
         SAMPUIElement forPassiveBackendMessage = this.uiElementStore.getForPassiveBackendMessage(UIElementID.AUTHORIZATION);
         if (forPassiveBackendMessage != null) {
             forPassiveBackendMessage.onBackendMessage(str, RegistrationServerResponse.AUTH_AWAIT_TEXT.getId());
         }
     }
 
-    public void lambda$setAutocompleteState$50(boolean z) {
+    public void lambda$setAutocompleteState$51(boolean z) {
         this.isAutocompleteEnabled = z;
     }
 
@@ -1660,7 +1729,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$setAutocompleteState$50(state);
+                GTASA.this.lambda$setAutocompleteState$51(state);
             }
         });
     }
@@ -1669,12 +1738,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$removeAllSlidersFormPlayersVoiceSettings$51();
+                GTASA.this.lambda$removeAllSlidersFormPlayersVoiceSettings$52();
             }
         });
     }
 
-    public void lambda$removeAllSlidersFormPlayersVoiceSettings$51() {
+    public void lambda$removeAllSlidersFormPlayersVoiceSettings$52() {
         AzVoiceUserSettings azVoiceUserSettings = (AzVoiceUserSettings) this.uiElementStore.getForBackendMessage(UIElementID.VOICE_PLAYERS_SETTINGS);
         if (azVoiceUserSettings != null) {
             azVoiceUserSettings.clearSliders();
@@ -1685,12 +1754,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$addSliderToAzVoicePlayersSettings$52(playerName, maxValue, minValue, currentValue, playerId);
+                GTASA.this.lambda$addSliderToAzVoicePlayersSettings$53(playerName, maxValue, minValue, currentValue, playerId);
             }
         });
     }
 
-    public void lambda$addSliderToAzVoicePlayersSettings$52(byte[] bArr, int i, int i2, int i3, int i4) {
+    public void lambda$addSliderToAzVoicePlayersSettings$53(byte[] bArr, int i, int i2, int i3, int i4) {
         AzVoiceUserSettings azVoiceUserSettings = (AzVoiceUserSettings) this.uiElementStore.getForBackendMessage(UIElementID.VOICE_PLAYERS_SETTINGS);
         if (azVoiceUserSettings != null) {
             azVoiceUserSettings.addSlider(new SoundSliderData(new String(bArr), i, i2, i3, i4, -1));
@@ -1705,12 +1774,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$showMessageFromNotification$53(notificationId);
+                GTASA.this.lambda$showMessageFromNotification$54(notificationId);
             }
         });
     }
 
-    public void lambda$showMessageFromNotification$53(Integer num) {
+    public void lambda$showMessageFromNotification$54(Integer num) {
         SAMPUIElement forBackendMessage = this.uiElementStore.getForBackendMessage(UIElementID.ARIZONA_MOBILE_PHONE);
         if (forBackendMessage != null) {
             forBackendMessage.onBackendMessage(num.toString(), 50);
@@ -1721,12 +1790,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$showPlayerDialog$54(sampDialogID, style, caption, infoText, leftButton, rightButton, placeholder);
+                GTASA.this.lambda$showPlayerDialog$55(sampDialogID, style, caption, infoText, leftButton, rightButton, placeholder);
             }
         });
     }
 
-    public void lambda$showPlayerDialog$54(int i, int i2, byte[] bArr, byte[] bArr2, byte[] bArr3, byte[] bArr4, byte[] bArr5) {
+    public void lambda$showPlayerDialog$55(int i, int i2, byte[] bArr, byte[] bArr2, byte[] bArr3, byte[] bArr4, byte[] bArr5) {
         if (this.uiElementStore.isHostActive()) {
             destroyDialog();
             this.uiElements.put(Integer.valueOf(UIElementID.DIALOG.getId()), DialogFactory.INSTANCE.createDialog(this, i, i2, new String(bArr), new String(bArr2), new String(bArr3), new String(bArr4), UIElementID.DIALOG.getId(), new String(bArr5), this));
@@ -1738,12 +1807,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$removeMainScreen$55();
+                GTASA.this.lambda$removeMainScreen$56();
             }
         });
     }
 
-    public void lambda$removeMainScreen$55() {
+    public void lambda$removeMainScreen$56() {
         if (this.uiElementStore.isHostActive()) {
             this.uiElementStore.removeElement(UIElementID.MAIN_BATTLE_PASS);
         }
@@ -1759,12 +1828,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$disableTypeAndBindersInGameKeyboard$56(enableType, text);
+                GTASA.this.lambda$disableTypeAndBindersInGameKeyboard$57(enableType, text);
             }
         });
     }
 
-    public void lambda$disableTypeAndBindersInGameKeyboard$56(boolean z, String str) {
+    public void lambda$disableTypeAndBindersInGameKeyboard$57(boolean z, String str) {
         Keyboard keyboard = (Keyboard) this.uiElementStore.getForBackendMessage(UIElementID.IN_GAME_KEYBOARD);
         if (keyboard != null) {
             keyboard.disableTypeAndBinders(z, str);
@@ -1776,12 +1845,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$enableTypeAndBindersInGameKeyboard$57();
+                GTASA.this.lambda$enableTypeAndBindersInGameKeyboard$58();
             }
         });
     }
 
-    public void lambda$enableTypeAndBindersInGameKeyboard$57() {
+    public void lambda$enableTypeAndBindersInGameKeyboard$58() {
         Keyboard keyboard = (Keyboard) this.uiElementStore.getForBackendMessage(UIElementID.IN_GAME_KEYBOARD);
         if (keyboard != null) {
             keyboard.enableTypeAndBinders();
@@ -1793,12 +1862,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$setKeyboardInputListener$58(listener);
+                GTASA.this.lambda$setKeyboardInputListener$59(listener);
             }
         });
     }
 
-    public void lambda$setKeyboardInputListener$58(Keyboard.KeyboardInputListener keyboardInputListener) {
+    public void lambda$setKeyboardInputListener$59(Keyboard.KeyboardInputListener keyboardInputListener) {
         Keyboard keyboard = (Keyboard) this.uiElementStore.getForBackendMessage(UIElementID.IN_GAME_KEYBOARD);
         if (keyboard != null) {
             keyboard.setInputListener(keyboardInputListener);
@@ -1817,7 +1886,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
     private boolean isInventoryMessageType(int subID, String message, int inventoryType) {
         if (subID == 0 || subID == 2) {
             try {
-                return new JSONObject(message).optInt(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, -1) == inventoryType;
+                return new JSONObject(message).optInt("type", -1) == inventoryType;
             } catch (JSONException unused) {
                 return false;
             }
@@ -1833,12 +1902,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$dispatchFrontendMessageInternal$59(frontendID, subID, message, allowDebugLoginStart, recordTrace);
+                GTASA.this.lambda$dispatchFrontendMessageInternal$60(frontendID, subID, message, allowDebugLoginStart, recordTrace);
             }
         });
     }
 
-    public void lambda$dispatchFrontendMessageInternal$59(int i, int i2, String str, boolean z, boolean z2) {
+    public void lambda$dispatchFrontendMessageInternal$60(int i, int i2, String str, boolean z, boolean z2) {
         boolean deliverBackendMessage;
         GameTestBackendHarnessController gameTestBackendHarnessController;
         if (this.uiElementStore.isHostActive()) {
@@ -1923,12 +1992,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$setupScene$60(positionModelCentered);
+                GTASA.this.lambda$setupScene$61(positionModelCentered);
             }
         });
     }
 
-    public void lambda$setupScene$60(Position position) {
+    public void lambda$setupScene$61(Position position) {
         Cef3DSetupScene(position.getX(), position.getY(), position.getW(), position.getH(), 60, (byte) 0, (byte) 0, (byte) 0);
     }
 
@@ -1938,12 +2007,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$setCarModel$61(id, isSimple, isCar, wear, mainColor, secondColor, bgPath, bg);
+                GTASA.this.lambda$setCarModel$62(id, isSimple, isCar, wear, mainColor, secondColor, bgPath, bg);
             }
         });
     }
 
-    public void lambda$setCarModel$61(int i, boolean z, boolean z2, int i2, int i3, int i4, String str, String str2) {
+    public void lambda$setCarModel$62(int i, boolean z, boolean z2, int i2, int i3, int i4, String str, String str2) {
         Cef3DRemoveModels();
         Cef3DAddModel(i, z);
         if (z2) {
@@ -1969,12 +2038,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$rotateModel$62(id, x, y, z);
+                GTASA.this.lambda$rotateModel$63(id, x, y, z);
             }
         });
     }
 
-    public void lambda$rotateModel$62(int i, float f, float f2, float f3) {
+    public void lambda$rotateModel$63(int i, float f, float f2, float f3) {
         Cef3DRotateModel(i, this._isSimple, f, f2, f3);
     }
 
@@ -1983,12 +2052,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$scaleModel$63(id, scale);
+                GTASA.this.lambda$scaleModel$64(id, scale);
             }
         });
     }
 
-    public void lambda$scaleModel$63(int i, float f) {
+    public void lambda$scaleModel$64(int i, float f) {
         Cef3DScaleModel(i, this._isSimple, f);
     }
 
@@ -1997,12 +2066,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$setCarModule$64(id, module, isSimple);
+                GTASA.this.lambda$setCarModule$65(id, module, isSimple);
             }
         });
     }
 
-    public void lambda$setCarModule$64(int i, int i2, boolean z) {
+    public void lambda$setCarModule$65(int i, int i2, boolean z) {
         Cef3DSetVehicleComponent(i, i2, z, false);
     }
 
@@ -2016,7 +2085,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$hudSetTimer$65(seconds);
+                GTASA.this.lambda$hudSetTimer$66(seconds);
             }
         });
     }
@@ -2026,7 +2095,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$hudSetTimer2$66(seconds, maxTime, type);
+                GTASA.this.lambda$hudSetTimer2$67(seconds, maxTime, type);
             }
         });
     }
@@ -2036,12 +2105,12 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                GTASA.this.lambda$hudScale$67(scale);
+                GTASA.this.lambda$hudScale$68(scale);
             }
         });
     }
 
-    public void lambda$hudScale$67(float f) {
+    public void lambda$hudScale$68(float f) {
         SetHudScale(f, f);
     }
 
@@ -2055,6 +2124,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
     }
 
     private void CloseAll() {
+        this.binderPlacement.cancel();
         if (!this.uiElementStore.isHostActive()) {
             this.isKeyboardInstalled = false;
             return;

@@ -8,7 +8,7 @@ import io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.AdRevenueCollector;
 import java.util.concurrent.atomic.AtomicBoolean;
 public class IronSourceV9ClientModuleEntryPoint extends ModuleClientEntryPoint<Object> {
-    private ClientContext f238a = null;
+    private ClientContext f241a = null;
     private final AtomicBoolean b = new AtomicBoolean(false);
 
     @Override
@@ -23,13 +23,13 @@ public class IronSourceV9ClientModuleEntryPoint extends ModuleClientEntryPoint<O
 
     @Override
     public void initClientSide(ClientContext clientContext) {
-        this.f238a = clientContext;
+        this.f241a = clientContext;
     }
 
     @Override
     public void onActivated() {
         ClientContext clientContext;
-        if (!ReflectionUtils.detectClassExists("com.unity3d.mediation.LevelPlay") || (clientContext = this.f238a) == null) {
+        if (!ReflectionUtils.detectClassExists("com.unity3d.mediation.LevelPlay") || (clientContext = this.f241a) == null) {
             return;
         }
         LevelPlay.addImpressionDataListener(new c(clientContext));

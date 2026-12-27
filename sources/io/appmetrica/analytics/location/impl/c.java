@@ -8,10 +8,10 @@ import io.appmetrica.analytics.coreutils.internal.permission.SinglePermissionStr
 import io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractor;
 import io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractorProvider;
 public final class c implements LastKnownLocationExtractorProvider {
-    public final String f1335a;
+    public final String f1338a;
 
     public c(String str) {
-        this.f1335a = str;
+        this.f1338a = str;
     }
 
     @Override
@@ -21,6 +21,6 @@ public final class c implements LastKnownLocationExtractorProvider {
 
     @Override
     public final String getIdentifier() {
-        return this.f1335a;
+        return this.f1338a;
     }
 }

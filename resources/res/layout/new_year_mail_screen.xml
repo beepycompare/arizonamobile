@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/new_year_mail_root" android:background="#ff061c2e" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/new_year_mail_background" android:scaleType="centerCrop"/>
+    <View android:background="#80061c2e" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <com.arizonagames.feature.arizona.newyearmail.ui.MailSnowView android:id="@+id/snow" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_15sdp" android:paddingEnd="@dimen/_15sdp">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/_49sdp">
+            <ImageView android:id="@+id/iv_title" android:layout_width="@dimen/_133sdp" android:layout_height="@dimen/_27sdp" android:layout_marginTop="@dimen/_9sdp" android:src="@drawable/new_year_mail_title" android:scaleType="fitStart" android:contentDescription="@string/new_year_mail_title"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_19sdp" android:layout_marginStart="@dimen/_142sdp" android:layout_marginEnd="@dimen/_70sdp">
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/card_new_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" app:backgroundMainColor="#ffe8202a" app:corners="@dimen/_7sdp">
+                    <TextView android:textSize="@dimen/_7sdp" android:textColor="#ffffffff" android:id="@+id/tv_new_badge" android:paddingTop="@dimen/_2sdp" android:paddingBottom="@dimen/_2sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium" android:paddingStart="@dimen/_4sdp" android:paddingEnd="@dimen/_4sdp"/>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                <TextView android:textSize="@dimen/_6sdp" android:textColor="#b3fff6df" android:ellipsize="end" android:id="@+id/tv_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular" android:layout_marginStart="@dimen/_4sdp"/>
+            </LinearLayout>
+            <LinearLayout android:layout_gravity="end" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_11sdp">
+                <include android:id="@+id/btn_info" android:layout_width="@dimen/_27sdp" android:layout_height="@dimen/_27sdp" android:layout_marginEnd="@dimen/_7sdp" layout="@layout/new_year_mail_square_button"/>
+                <include android:id="@+id/btn_close" android:layout_width="@dimen/_27sdp" android:layout_height="@dimen/_27sdp" layout="@layout/new_year_mail_square_button"/>
+            </LinearLayout>
+        </FrameLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginBottom="@dimen/_8sdp" android:layout_weight="1">
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/panel_letters" android:layout_width="@dimen/_194sdp" android:layout_height="match_parent" app:backgroundMainColor="#ff1c362b" app:backgroundSecondColor="#ff0f1f18" app:borderMainColor="#24ffe7b4" app:borderWidth="@dimen/_0_28sdp" app:corners="@dimen/_10sdp" app:gradientAngle="90">
+                <LinearLayout android:orientation="vertical" android:padding="@dimen/_9sdp" android:layout_width="match_parent" android:layout_height="match_parent">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="@dimen/_8sdp" android:textColor="#fffff6df" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/new_year_mail_letters" android:includeFontPadding="false" android:layout_weight="1" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:letterSpacing="0.02"/>
+                        <TextView android:textSize="@dimen/_6sdp" android:textColor="#8cfff6df" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_year_mail_storage" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+                        <TextView android:textSize="@dimen/_6sdp" android:textColor="#fffff6df" android:id="@+id/tv_storage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium" android:layout_marginStart="@dimen/_3sdp"/>
+                    </LinearLayout>
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/_2sdp" android:layout_marginTop="@dimen/_4sdp">
+                        <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="match_parent" android:layout_height="match_parent" app:backgroundMainColor="#14ffffff" app:corners="@dimen/_1sdp"/>
+                        <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/storage_fill" android:layout_width="match_parent" android:layout_height="match_parent" app:backgroundMainColor="#ffdeb462" app:backgroundSecondColor="#ffffd68c" app:corners="@dimen/_1sdp"/>
+                    </FrameLayout>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/filters" android:layout_width="match_parent" android:layout_height="@dimen/_18sdp" android:layout_marginTop="@dimen/_7sdp" app:backgroundMainColor="#0fffffff" app:corners="@dimen/_5sdp">
+                        <LinearLayout android:orientation="horizontal" android:padding="@dimen/_2sdp" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <include android:id="@+id/tab_all" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" layout="@layout/new_year_mail_filter_tab"/>
+                            <include android:id="@+id/tab_new" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/_2sdp" layout="@layout/new_year_mail_filter_tab"/>
+                            <include android:id="@+id/tab_soon" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/_2sdp" layout="@layout/new_year_mail_filter_tab"/>
+                        </LinearLayout>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/_7sdp" android:layout_weight="1">
+                        <androidx.recyclerview.widget.RecyclerView android:scrollbarSize="@dimen/_1sdp" android:scrollbarThumbVertical="@drawable/new_year_mail_scroll_thumb" android:scrollbarStyle="outsideOverlay" android:id="@+id/rv_letters" android:paddingBottom="@dimen/_12sdp" android:scrollbars="vertical" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:fadeScrollbars="false" android:overScrollMode="never" android:paddingEnd="@dimen/_4sdp"/>
+                        <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="bottom" android:id="@+id/list_fade" android:layout_width="match_parent" android:layout_height="@dimen/_20sdp" app:backgroundMainColor="#0010211a" app:backgroundSecondColor="#ff10211a" app:gradientAngle="90"/>
+                        <TextView android:textSize="@dimen/_6sdp" android:textColor="#99fff6df" android:gravity="center" android:layout_gravity="center" android:id="@+id/tv_filter_empty" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/new_year_mail_filter_empty" android:fontFamily="@font/heading_now_64_regular"/>
+                        <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:id="@+id/list_empty" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                            <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_57sdp" android:layout_height="@dimen/_57sdp" app:backgroundMainColor="#1afff6df" app:backgroundSecondColor="#00fff6df" app:corners="@dimen/_28sdp" app:gradientType="radial" app:radialGradientRadius="@dimen/_28sdp">
+                                <ImageView android:layout_gravity="center" android:layout_width="@dimen/_48sdp" android:layout_height="@dimen/_48sdp" android:src="@drawable/new_year_mail_envelope" android:alpha="0.55"/>
+                            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="#fffff6df" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp" android:text="@string/new_year_mail_list_empty_title" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+                            <TextView android:textSize="@dimen/_6sdp" android:textColor="#99fff6df" android:gravity="center" android:layout_width="@dimen/_130sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:text="@string/new_year_mail_list_empty_text" android:lineSpacingMultiplier="1.15" android:fontFamily="@font/heading_now_64_regular"/>
+                        </LinearLayout>
+                    </FrameLayout>
+                    <View android:background="#1fffe7b4" android:layout_width="match_parent" android:layout_height="@dimen/_0_28sdp" android:layout_marginTop="@dimen/_6sdp"/>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/btn_take_all" android:layout_width="match_parent" android:layout_height="@dimen/_23sdp" android:layout_marginTop="@dimen/_6sdp" app:backgroundMainColor="#fffff8e6" app:backgroundSecondColor="#fff0e0bc" app:corners="@dimen/_6sdp" app:gradientAngle="90">
+                        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent">
+                            <ImageView android:layout_width="@dimen/_9sdp" android:layout_height="@dimen/_9sdp" android:src="@drawable/new_year_mail_ic_gift" android:tint="#ff172c24"/>
+                            <TextView android:textSize="@dimen/_6sdp" android:textColor="#ff172c24" android:id="@+id/tv_take_all" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_year_mail_take_all" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_4sdp" android:letterSpacing="0.03"/>
+                            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/card_take_all_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp" app:backgroundMainColor="#ff172c24" app:corners="@dimen/_4sdp">
+                                <TextView android:textSize="@dimen/_5sdp" android:textColor="#fffff6df" android:id="@+id/tv_take_all_count" android:paddingTop="@dimen/_1sdp" android:paddingBottom="@dimen/_1sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium" android:paddingStart="@dimen/_3sdp" android:paddingEnd="@dimen/_3sdp"/>
+                            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                        </LinearLayout>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                </LinearLayout>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/panel_paper" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/_8sdp" app:backgroundMainColor="#fffffcf3" app:backgroundSecondColor="#fff2eddd" app:borderMainColor="#ffe5d5b3" app:borderWidth="@dimen/_0_28sdp" app:corners="@dimen/_9sdp" app:gradientAngle="90">
+                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/new_year_mail_fibers" android:scaleType="fitXY"/>
+                <ImageView android:id="@+id/iv_folds" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/new_year_mail_folds" android:scaleType="fitXY" android:alpha="0.45"/>
+                <include android:id="@+id/letter_page" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/new_year_mail_letter_page"/>
+                <include android:id="@+id/empty_page" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/new_year_mail_empty_page"/>
+                <com.arizonagames.feature.arizona.newyearmail.ui.MailTileStripView android:id="@+id/garland" android:layout_width="match_parent" android:layout_height="@dimen/_11sdp"/>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

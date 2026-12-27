@@ -29,7 +29,7 @@ public final class SkySnapshot {
         this(i, f, f2, f3, f4, progressiveDirection, f5, f6, easing, j);
     }
 
-    public static SkySnapshot m9933copyfnh65Uc$default(SkySnapshot skySnapshot, int i, float f, float f2, float f3, float f4, ProgressiveDirection progressiveDirection, float f5, float f6, Easing easing, long j, int i2, Object obj) {
+    public static SkySnapshot m9945copyfnh65Uc$default(SkySnapshot skySnapshot, int i, float f, float f2, float f3, float f4, ProgressiveDirection progressiveDirection, float f5, float f6, Easing easing, long j, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = skySnapshot.radius;
         }
@@ -67,14 +67,14 @@ public final class SkySnapshot {
         float f8 = f5;
         float f9 = f4;
         float f10 = f2;
-        return skySnapshot.m9935copyfnh65Uc(i, f, f10, f3, f9, progressiveDirection2, f8, f7, easing2, j2);
+        return skySnapshot.m9947copyfnh65Uc(i, f, f10, f3, f9, progressiveDirection2, f8, f7, easing2, j2);
     }
 
     public final int component1() {
         return this.radius;
     }
 
-    public final long m9934component100d7_KjU() {
+    public final long m9946component100d7_KjU() {
         return this.tintColor;
     }
 
@@ -110,7 +110,7 @@ public final class SkySnapshot {
         return this.easing;
     }
 
-    public final SkySnapshot m9935copyfnh65Uc(int i, float f, float f2, float f3, float f4, ProgressiveDirection direction, float f5, float f6, Easing easing, long j) {
+    public final SkySnapshot m9947copyfnh65Uc(int i, float f, float f2, float f3, float f4, ProgressiveDirection direction, float f5, float f6, Easing easing, long j) {
         Intrinsics.checkNotNullParameter(direction, "direction");
         Intrinsics.checkNotNullParameter(easing, "easing");
         return new SkySnapshot(i, f, f2, f3, f4, direction, f5, f6, easing, j, null);
@@ -186,7 +186,7 @@ public final class SkySnapshot {
         return this.easing;
     }
 
-    public final long m9936getTintColor0d7_KjU() {
+    public final long m9948getTintColor0d7_KjU() {
         return this.tintColor;
     }
 
@@ -234,7 +234,7 @@ public final class SkySnapshot {
         private Companion() {
         }
 
-        public final SkySnapshot m9937fromProgressivePE3pjmc(int i, float f, float f2, float f3, float f4, CloudyProgressive progressive, long j) {
+        public final SkySnapshot m9949fromProgressivePE3pjmc(int i, float f, float f2, float f3, float f4, CloudyProgressive progressive, long j) {
             ProgressiveParams progressiveParams;
             ProgressiveParams progressiveParams2;
             Intrinsics.checkNotNullParameter(progressive, "progressive");

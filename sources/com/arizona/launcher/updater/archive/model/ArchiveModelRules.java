@@ -91,7 +91,7 @@ public final class ArchiveModelRules {
     }
 
     public final void requirePackageUrl(String value) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         String host;
         Intrinsics.checkNotNullParameter(value, "value");
         String str = value;
@@ -109,16 +109,16 @@ public final class ArchiveModelRules {
                 try {
                     Result.Companion companion = Result.Companion;
                     ArchiveModelRules archiveModelRules = this;
-                    m9975constructorimpl = Result.m9975constructorimpl(new URI(value));
+                    m9987constructorimpl = Result.m9987constructorimpl(new URI(value));
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                    m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
                 }
-                Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-                if (m9978exceptionOrNullimpl != null) {
-                    throw new IllegalArgumentException("package URL is malformed", m9978exceptionOrNullimpl);
+                Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+                if (m9990exceptionOrNullimpl != null) {
+                    throw new IllegalArgumentException("package URL is malformed", m9990exceptionOrNullimpl);
                 }
-                URI uri = (URI) m9975constructorimpl;
+                URI uri = (URI) m9987constructorimpl;
                 if (uri.getFragment() != null) {
                     throw new IllegalArgumentException("package URL must not contain a fragment".toString());
                 }

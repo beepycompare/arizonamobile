@@ -19,6 +19,7 @@ import android.util.AttributeSet;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -60,7 +61,7 @@ import kotlin.text.StringsKt;
 import ru.mrlargha.commonui.minigames.Minigame;
 import ru.mrlargha.commonui.utils.MinigameSoundPlayer;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-@Metadata(d1 = {"\u0000Ä\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0010\u0007\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u001e\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\t\n\u0002\b\u000b\u0018\u0000 ¹\u00012\u00020\u00012\u00020\u0002:\f´\u0001µ\u0001¶\u0001·\u0001¸\u0001¹\u0001B7\b\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n\u001a\u0002\b\r¢\u0006\u0004\b\u000b\u0010\fJ\b\u0010^\u001a\u00020\u0015H\u0016J\b\u0010_\u001a\u00020\u0015H\u0016J\b\u0010`\u001a\u00020\u0015H\u0016J\b\u0010a\u001a\u00020\u0015H\u0014J\b\u0010b\u001a\u00020\u0015H\u0014J\u0010\u0010c\u001a\u00020\u00152\u0006\u0010d\u001a\u00020;H\u0014J\u0018\u0010e\u001a\u00020\u00152\u0006\u0010f\u001a\u00020\u000f2\u0006\u0010d\u001a\u00020;H\u0014J\u0010\u0010g\u001a\u00020\u00142\u0006\u0010h\u001a\u00020iH\u0016J\u0018\u0010j\u001a\u00020\u00152\u0006\u0010k\u001a\u00020;2\u0006\u0010l\u001a\u00020;H\u0014J \u0010m\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010n\u001a\u00020;2\u0006\u0010o\u001a\u00020;H\u0002J(\u0010p\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010q\u001a\u00020D2\u0006\u0010n\u001a\u00020D2\u0006\u0010o\u001a\u00020DH\u0002J\u0010\u0010r\u001a\u00020\u00152\u0006\u0010q\u001a\u00020DH\u0002J\u0018\u0010s\u001a\u00020\u00152\u0006\u0010q\u001a\u00020D2\u0006\u0010t\u001a\u00020DH\u0002J9\u0010u\u001a\u00020D2\u0006\u0010\u000e\u001a\u00020*2\u0006\u0010q\u001a\u00020D2\u0006\u0010v\u001a\u00020D2\u0006\u0010w\u001a\u00020D2\n\b\u0002\u0010x\u001a\u0004\u0018\u00010DH\u0002¢\u0006\u0002\u0010yJ\u0018\u0010z\u001a\u00020\u00152\u0006\u0010n\u001a\u00020;2\u0006\u0010q\u001a\u00020DH\u0002J1\u0010{\u001a\u00020\u00152\u0006\u0010|\u001a\u00020\u00142\u0006\u0010}\u001a\u00020;2\u0006\u0010~\u001a\u00020;2\u0006\u0010\u007f\u001a\u00020;2\u0007\u0010\u0080\u0001\u001a\u00020;H\u0014J\u0011\u0010\u0081\u0001\u001a\u00020\u00152\u0006\u0010q\u001a\u00020DH\u0002J\u0012\u0010\u0082\u0001\u001a\u00020*2\u0007\u0010\u0083\u0001\u001a\u00020\u0014H\u0002J\u0016\u0010\u0084\u0001\u001a\u00020\u0015*\u00020*2\u0007\u0010\u0085\u0001\u001a\u00020DH\u0002J\t\u0010\u0086\u0001\u001a\u00020DH\u0002J\u001a\u0010\u0087\u0001\u001a\u00030\u0088\u00012\u0006\u0010n\u001a\u00020;2\u0006\u0010o\u001a\u00020;H\u0002J\u0012\u0010\u0089\u0001\u001a\u00020;2\u0007\u0010\u008a\u0001\u001a\u00020;H\u0002JY\u0010\u008b\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010\u008c\u0001\u001a\u00020D2\u0007\u0010\u008d\u0001\u001a\u00020D2\u0006\u0010q\u001a\u00020D2\u0007\u0010\u008e\u0001\u001a\u00020D2\u0007\u0010\u008f\u0001\u001a\u00020D2\u0006\u0010n\u001a\u00020D2\u0006\u0010o\u001a\u00020D2\n\b\u0002\u0010\u0090\u0001\u001a\u00030\u0091\u0001H\u0002JM\u0010\u0092\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010\u0093\u0001\u001a\u00020;2\u0007\u0010\u0094\u0001\u001a\u00020;2\u0006\u0010q\u001a\u00020D2\u0007\u0010\u0095\u0001\u001a\u00020D2\u0007\u0010\u008f\u0001\u001a\u00020D2\u0006\u0010n\u001a\u00020D2\u0006\u0010o\u001a\u00020DH\u0002J4\u0010\u0096\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0097\u0001\u001a\u00030\u0088\u00012\u0006\u0010q\u001a\u00020D2\u0006\u0010v\u001a\u00020D2\u0007\u0010\u0098\u0001\u001a\u00020DH\u0002J\u001a\u0010\u0099\u0001\u001a\u00020;2\u0007\u0010\u009a\u0001\u001a\u00020D2\u0006\u0010q\u001a\u00020DH\u0002J\t\u0010\u009b\u0001\u001a\u00020\u0015H\u0002J\u001b\u0010\u009c\u0001\u001a\u00020\u00152\u0007\u0010\u009d\u0001\u001a\u00020;2\u0007\u0010\u009e\u0001\u001a\u00020;H\u0002J\u0013\u0010\u009f\u0001\u001a\u00020\u00152\b\u0010 \u0001\u001a\u00030¡\u0001H\u0002J\t\u0010¢\u0001\u001a\u00020\u0015H\u0002J\t\u0010£\u0001\u001a\u00020\u0015H\u0002J\t\u0010¤\u0001\u001a\u00020\u0015H\u0002J\t\u0010¥\u0001\u001a\u00020\u0015H\u0002J\t\u0010¦\u0001\u001a\u00020\u0015H\u0002J\t\u0010§\u0001\u001a\u00020\u0015H\u0002J\t\u0010¨\u0001\u001a\u00020\u0015H\u0002J\t\u0010©\u0001\u001a\u00020\u0014H\u0002J\t\u0010ª\u0001\u001a\u00020\u0015H\u0002JI\u0010«\u0001\u001a\u00020\u00152\u0007\u0010¬\u0001\u001a\u00020D2\u0007\u0010\u00ad\u0001\u001a\u00020D2\b\u0010®\u0001\u001a\u00030¯\u00012\u0013\u0010°\u0001\u001a\u000e\u0012\u0004\u0012\u00020D\u0012\u0004\u0012\u00020\u00150\u00132\r\u0010±\u0001\u001a\b\u0012\u0004\u0012\u00020\u00150\u001bH\u0002J\t\u0010²\u0001\u001a\u00020\u0015H\u0002J\u001b\u0010³\u0001\u001a\u00020\u00142\u0007\u0010\u009d\u0001\u001a\u00020;2\u0007\u0010\u009e\u0001\u001a\u00020;H\u0002R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000e\u001a\u00020\u000f8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011R(\u0010\u0012\u001a\u0010\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u0015\u0018\u00010\u0013X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019R\"\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\u0015\u0018\u00010\u001bX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR\u000e\u0010 \u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010$\u001a\u0004\u0018\u00010%X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010&\u001a\u0004\u0018\u00010%X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010'\u001a\u00060(R\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020,X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u000204X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u00020,X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00107\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00108\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010:\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010<\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010>\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010?\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010@\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010A\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010B\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010C\u001a\u00020DX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010E\u001a\u00020DX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010F\u001a\u00020DX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010G\u001a\u00020DX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010H\u001a\u00020DX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010I\u001a\u00020DX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010J\u001a\u00020DX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010K\u001a\u00020DX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010L\u001a\u00020DX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010M\u001a\u00020DX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010N\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010O\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010P\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Q\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010R\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010S\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010T\u001a\u0004\u0018\u00010UX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010V\u001a\u0004\u0018\u00010WX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010X\u001a\u00020;X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Y\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Z\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010[\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\\\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010]\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006º\u0001"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchView;", "Landroid/widget/FrameLayout;", "Lru/mrlargha/commonui/minigames/Minigame;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "config", "Lcom/arizonagames/feature/minigames/firematch/FireMatchConfig;", "sharedSoundPlayer", "Lru/mrlargha/commonui/utils/MinigameSoundPlayer;", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;Lcom/arizonagames/feature/minigames/firematch/FireMatchConfig;Lru/mrlargha/commonui/utils/MinigameSoundPlayer;)V", "Lkotlin/jvm/JvmOverloads;", "view", "Landroid/view/View;", "getView", "()Landroid/view/View;", "onFinished", "Lkotlin/Function1;", "", "", "getOnFinished", "()Lkotlin/jvm/functions/Function1;", "setOnFinished", "(Lkotlin/jvm/functions/Function1;)V", "onCloseRequested", "Lkotlin/Function0;", "getOnCloseRequested", "()Lkotlin/jvm/functions/Function0;", "setOnCloseRequested", "(Lkotlin/jvm/functions/Function0;)V", "boardLogic", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic;", "backgroundImage", "Landroid/widget/ImageView;", "headingTypeface", "Landroid/graphics/Typeface;", "regularTypeface", "boardView", "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$FireMatchBoardView;", "titleView", "Landroid/widget/TextView;", "instructionCard", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "instructionText", "instructionIcon", "noticeView", "scoreLabel", "scoreView", "scoreIcon", "scoreProgress", "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$ScoreProgressView;", "controlHintCard", "controlHintIcon", "controlHintView", "closeGroup", "closeButton", "safeInsetLeft", "", "safeInsetTop", "safeInsetRight", "safeInsetBottom", "boardLeftPx", "boardTopPx", "boardWidthPx", "boardHeightPx", "titleWidthDesign", "", "titleHeightDesign", "instructionTopDesign", "instructionTextHeightDesign", "instructionCardHeightDesign", "scoreLabelHeightDesign", "scoreHeightDesign", "scoreTextWidthDesign", "controlHintTextHeightDesign", "controlHintCardHeightDesign", FirebaseAnalytics.Param.SCORE, "paused", "finished", "completionPending", "callbackSent", "generation", "activeAnimator", "Landroid/animation/ValueAnimator;", "noticeRunnable", "Ljava/lang/Runnable;", "cascadeSteps", "lifecycleReady", "attachedToWindow", "windowVisible", "manuallyPaused", "soundPlayer", "restart", "pauseGame", "resumeGame", "onAttachedToWindow", "onDetachedFromWindow", "onWindowVisibilityChanged", "visibility", "onVisibilityChanged", "changedView", "dispatchKeyEvent", "event", "Landroid/view/KeyEvent;", "onMeasure", "widthMeasureSpec", "heightMeasureSpec", "measureExact", "width", "height", "measureDesign", "scale", "measureInstruction", "measureChromeTypography", "availableChromeWidthDesign", "measureNaturalHeight", "widthDesign", "minHeightDesign", "maxHeightDesign", "(Landroid/widget/TextView;FFFLjava/lang/Float;)F", "updateScoreMetrics", "onLayout", "changed", TtmlNode.LEFT, "top", TtmlNode.RIGHT, "bottom", "configureTypography", "styledText", "heading", "setTextSizePx", "size", "titleTextSizePx", "calculateBoardRect", "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$BoardRect;", "accentWithAlpha", "alpha", "layoutDesign", "originX", "originY", "x", "y", "parent", "Landroid/view/ViewGroup;", "layoutViewportRight", "viewportWidth", "safeRight", "rightMarginDesign", "layoutCenteredOnBoard", "boardRect", "heightDesign", "scaled", "value", "updateScore", "beginSwap", "first", "second", "beginMatch", "matches", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$MatchResult;", "continueCascade", "endCascadeAfterBound", "finishAttempt", "settleWithoutAnimation", "showNoMovesNotice", "cancelNotice", "refreshLifecycleState", "canDeliverCompletion", "pauseForLifecycle", "animate", "from", TypedValues.TransitionType.S_TO, TypedValues.TransitionType.S_DURATION, "", "onUpdate", "onEnd", "cancelAnimator", "areAdjacent", "BoardRect", "Phase", "ScorePopup", "FireMatchBoardView", "ScoreProgressView", "Companion", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000Ö\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u0007\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u001e\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\t\n\u0002\b\u000b\u0018\u0000 Ä\u00012\u00020\u00012\u00020\u0002:\f¿\u0001À\u0001Á\u0001Â\u0001Ã\u0001Ä\u0001BC\b\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n\u0012\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\f\u001a\u0002\b\u000f¢\u0006\u0004\b\r\u0010\u000eJ\b\u0010h\u001a\u00020\u0017H\u0016J\b\u0010i\u001a\u00020\u0017H\u0016J\b\u0010j\u001a\u00020\u0017H\u0016J\b\u0010k\u001a\u00020\u0017H\u0014J\b\u0010l\u001a\u00020\u0017H\u0014J\u0010\u0010m\u001a\u00020\u00172\u0006\u0010n\u001a\u00020\fH\u0014J\u0018\u0010o\u001a\u00020\u00172\u0006\u0010p\u001a\u00020\u00112\u0006\u0010n\u001a\u00020\fH\u0014J\u0010\u0010q\u001a\u00020\u00162\u0006\u0010r\u001a\u00020sH\u0016J\u0018\u0010t\u001a\u00020\u00172\u0006\u0010u\u001a\u00020\f2\u0006\u0010v\u001a\u00020\fH\u0014J \u0010w\u001a\u00020\u00172\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010x\u001a\u00020\f2\u0006\u0010y\u001a\u00020\fH\u0002J(\u0010z\u001a\u00020\u00172\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010{\u001a\u00020N2\u0006\u0010x\u001a\u00020N2\u0006\u0010y\u001a\u00020NH\u0002J\u0010\u0010|\u001a\u00020\u00172\u0006\u0010{\u001a\u00020NH\u0002J\u0018\u0010}\u001a\u00020\u00172\u0006\u0010{\u001a\u00020N2\u0006\u0010~\u001a\u00020NH\u0002J=\u0010\u007f\u001a\u00020N2\u0006\u0010\u0010\u001a\u0002052\u0006\u0010{\u001a\u00020N2\u0007\u0010\u0080\u0001\u001a\u00020N2\u0007\u0010\u0081\u0001\u001a\u00020N2\u000b\b\u0002\u0010\u0082\u0001\u001a\u0004\u0018\u00010NH\u0002¢\u0006\u0003\u0010\u0083\u0001J\u0019\u0010\u0084\u0001\u001a\u00020\u00172\u0006\u0010x\u001a\u00020\f2\u0006\u0010{\u001a\u00020NH\u0002J6\u0010\u0085\u0001\u001a\u00020\u00172\u0007\u0010\u0086\u0001\u001a\u00020\u00162\u0007\u0010\u0087\u0001\u001a\u00020\f2\u0007\u0010\u0088\u0001\u001a\u00020\f2\u0007\u0010\u0089\u0001\u001a\u00020\f2\u0007\u0010\u008a\u0001\u001a\u00020\fH\u0014J\u0011\u0010\u008b\u0001\u001a\u00020\u00172\u0006\u0010{\u001a\u00020NH\u0002J\u0012\u0010\u008c\u0001\u001a\u0002052\u0007\u0010\u008d\u0001\u001a\u00020\u0016H\u0002J\u0016\u0010\u008e\u0001\u001a\u00020\u0017*\u0002052\u0007\u0010\u008f\u0001\u001a\u00020NH\u0002J\t\u0010\u0090\u0001\u001a\u00020NH\u0002J\u001a\u0010\u0091\u0001\u001a\u00030\u0092\u00012\u0006\u0010x\u001a\u00020\f2\u0006\u0010y\u001a\u00020\fH\u0002J\u0012\u0010\u0093\u0001\u001a\u00020\f2\u0007\u0010\u0094\u0001\u001a\u00020\fH\u0002JY\u0010\u0095\u0001\u001a\u00020\u00172\u0006\u0010\u0010\u001a\u00020\u00112\u0007\u0010\u0096\u0001\u001a\u00020N2\u0007\u0010\u0097\u0001\u001a\u00020N2\u0006\u0010{\u001a\u00020N2\u0007\u0010\u0098\u0001\u001a\u00020N2\u0007\u0010\u0099\u0001\u001a\u00020N2\u0006\u0010x\u001a\u00020N2\u0006\u0010y\u001a\u00020N2\n\b\u0002\u0010\u009a\u0001\u001a\u00030\u009b\u0001H\u0002JM\u0010\u009c\u0001\u001a\u00020\u00172\u0006\u0010\u0010\u001a\u00020\u00112\u0007\u0010\u009d\u0001\u001a\u00020\f2\u0007\u0010\u009e\u0001\u001a\u00020\f2\u0006\u0010{\u001a\u00020N2\u0007\u0010\u009f\u0001\u001a\u00020N2\u0007\u0010\u0099\u0001\u001a\u00020N2\u0006\u0010x\u001a\u00020N2\u0006\u0010y\u001a\u00020NH\u0002J5\u0010 \u0001\u001a\u00020\u00172\u0006\u0010\u0010\u001a\u00020\u00112\b\u0010¡\u0001\u001a\u00030\u0092\u00012\u0006\u0010{\u001a\u00020N2\u0007\u0010\u0080\u0001\u001a\u00020N2\u0007\u0010¢\u0001\u001a\u00020NH\u0002J\u001a\u0010£\u0001\u001a\u00020\f2\u0007\u0010¤\u0001\u001a\u00020N2\u0006\u0010{\u001a\u00020NH\u0002J\t\u0010¥\u0001\u001a\u00020\u0017H\u0002J\u001b\u0010¦\u0001\u001a\u00020\u00172\u0007\u0010§\u0001\u001a\u00020\f2\u0007\u0010¨\u0001\u001a\u00020\fH\u0002J\u001b\u0010©\u0001\u001a\u00020\u00172\u0007\u0010§\u0001\u001a\u00020\f2\u0007\u0010¨\u0001\u001a\u00020\fH\u0002J\u0013\u0010ª\u0001\u001a\u00020\u00172\b\u0010«\u0001\u001a\u00030¬\u0001H\u0002J\t\u0010\u00ad\u0001\u001a\u00020\u0017H\u0002J\t\u0010®\u0001\u001a\u00020\u0017H\u0002J\t\u0010¯\u0001\u001a\u00020\u0017H\u0002J\t\u0010°\u0001\u001a\u00020\u0017H\u0002J\t\u0010±\u0001\u001a\u00020\u0017H\u0002J\t\u0010²\u0001\u001a\u00020\u0017H\u0002J\t\u0010³\u0001\u001a\u00020\u0017H\u0002J\t\u0010´\u0001\u001a\u00020\u0016H\u0002J\t\u0010µ\u0001\u001a\u00020\u0017H\u0002JI\u0010¶\u0001\u001a\u00020\u00172\u0007\u0010·\u0001\u001a\u00020N2\u0007\u0010¸\u0001\u001a\u00020N2\b\u0010¹\u0001\u001a\u00030º\u00012\u0013\u0010»\u0001\u001a\u000e\u0012\u0004\u0012\u00020N\u0012\u0004\u0012\u00020\u00170\u00152\r\u0010¼\u0001\u001a\b\u0012\u0004\u0012\u00020\u00170\u001dH\u0002J\t\u0010½\u0001\u001a\u00020\u0017H\u0002J\u001b\u0010¾\u0001\u001a\u00020\u00162\u0007\u0010§\u0001\u001a\u00020\f2\u0007\u0010¨\u0001\u001a\u00020\fH\u0002R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0010\u001a\u00020\u00118VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013R(\u0010\u0014\u001a\u0010\u0012\u0004\u0012\u00020\u0016\u0012\u0004\u0012\u00020\u0017\u0018\u00010\u0015X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\"\u0010\u001c\u001a\n\u0012\u0004\u0012\u00020\u0017\u0018\u00010\u001dX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\u000e\u0010\"\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010$\u001a\u00060%j\u0002`&X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010'\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b'\u0010(R\u0011\u0010)\u001a\u00020*8F¢\u0006\u0006\u001a\u0004\b+\u0010,R\u000e\u0010-\u001a\u00020.X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010/\u001a\u0004\u0018\u000100X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u00101\u001a\u0004\u0018\u000100X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u00102\u001a\u000603R\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u000207X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00108\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020.X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010:\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010<\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020.X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010>\u001a\u00020?X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010@\u001a\u000207X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010A\u001a\u00020.X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010B\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010C\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010D\u001a\u00020.X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010E\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010F\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010G\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010H\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010I\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010J\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010K\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010L\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010M\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010O\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010P\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Q\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010R\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010S\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010T\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010U\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010V\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010W\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010X\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Y\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Z\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010[\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\\\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010]\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010^\u001a\u0004\u0018\u00010_X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010`\u001a\u0004\u0018\u00010aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010c\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010d\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010e\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010f\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010g\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006Å\u0001"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchView;", "Landroid/widget/FrameLayout;", "Lru/mrlargha/commonui/minigames/Minigame;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "config", "Lcom/arizonagames/feature/minigames/firematch/FireMatchConfig;", "sharedSoundPlayer", "Lru/mrlargha/commonui/utils/MinigameSoundPlayer;", "seed", "", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;Lcom/arizonagames/feature/minigames/firematch/FireMatchConfig;Lru/mrlargha/commonui/utils/MinigameSoundPlayer;Ljava/lang/Integer;)V", "Lkotlin/jvm/JvmOverloads;", "view", "Landroid/view/View;", "getView", "()Landroid/view/View;", "onFinished", "Lkotlin/Function1;", "", "", "getOnFinished", "()Lkotlin/jvm/functions/Function1;", "setOnFinished", "(Lkotlin/jvm/functions/Function1;)V", "onCloseRequested", "Lkotlin/Function0;", "getOnCloseRequested", "()Lkotlin/jvm/functions/Function0;", "setOnCloseRequested", "(Lkotlin/jvm/functions/Function0;)V", "boardLogic", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic;", "moveLog", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "isSeeded", "()Z", "moves", "", "getMoves", "()Ljava/lang/String;", "backgroundImage", "Landroid/widget/ImageView;", "headingTypeface", "Landroid/graphics/Typeface;", "regularTypeface", "boardView", "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$FireMatchBoardView;", "titleView", "Landroid/widget/TextView;", "instructionCard", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "instructionText", "instructionIcon", "noticeView", "scoreLabel", "scoreView", "scoreIcon", "scoreProgress", "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$ScoreProgressView;", "controlHintCard", "controlHintIcon", "controlHintView", "closeGroup", "closeButton", "safeInsetLeft", "safeInsetTop", "safeInsetRight", "safeInsetBottom", "boardLeftPx", "boardTopPx", "boardWidthPx", "boardHeightPx", "titleWidthDesign", "", "titleHeightDesign", "instructionTopDesign", "instructionTextHeightDesign", "instructionCardHeightDesign", "scoreLabelHeightDesign", "scoreHeightDesign", "scoreTextWidthDesign", "controlHintTextHeightDesign", "controlHintCardHeightDesign", FirebaseAnalytics.Param.SCORE, "paused", "finished", "completionPending", "callbackSent", "generation", "activeAnimator", "Landroid/animation/ValueAnimator;", "noticeRunnable", "Ljava/lang/Runnable;", "cascadeSteps", "lifecycleReady", "attachedToWindow", "windowVisible", "manuallyPaused", "soundPlayer", "restart", "pauseGame", "resumeGame", "onAttachedToWindow", "onDetachedFromWindow", "onWindowVisibilityChanged", "visibility", "onVisibilityChanged", "changedView", "dispatchKeyEvent", "event", "Landroid/view/KeyEvent;", "onMeasure", "widthMeasureSpec", "heightMeasureSpec", "measureExact", "width", "height", "measureDesign", "scale", "measureInstruction", "measureChromeTypography", "availableChromeWidthDesign", "measureNaturalHeight", "widthDesign", "minHeightDesign", "maxHeightDesign", "(Landroid/widget/TextView;FFFLjava/lang/Float;)F", "updateScoreMetrics", "onLayout", "changed", TtmlNode.LEFT, "top", TtmlNode.RIGHT, "bottom", "configureTypography", "styledText", "heading", "setTextSizePx", "size", "titleTextSizePx", "calculateBoardRect", "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$BoardRect;", "accentWithAlpha", "alpha", "layoutDesign", "originX", "originY", "x", "y", "parent", "Landroid/view/ViewGroup;", "layoutViewportRight", "viewportWidth", "safeRight", "rightMarginDesign", "layoutCenteredOnBoard", "boardRect", "heightDesign", "scaled", "value", "updateScore", "beginSwap", "first", "second", "logMove", "beginMatch", "matches", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$MatchResult;", "continueCascade", "endCascadeAfterBound", "finishAttempt", "settleWithoutAnimation", "showNoMovesNotice", "cancelNotice", "refreshLifecycleState", "canDeliverCompletion", "pauseForLifecycle", "animate", "from", TypedValues.TransitionType.S_TO, TypedValues.TransitionType.S_DURATION, "", "onUpdate", "onEnd", "cancelAnimator", "areAdjacent", "BoardRect", "Phase", "ScorePopup", "FireMatchBoardView", "ScoreProgressView", "Companion", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class FireMatchView extends FrameLayout implements Minigame {
     private static final float BOARD_LAYOUT_SIZE = 1024.0f;
     private static final float BOARD_LAYOUT_X = 448.0f;
@@ -88,7 +89,6 @@ public final class FireMatchView extends FrameLayout implements Minigame {
     private static final float SCORE_TEXT_OFFSET_X = 88.0f;
     private static final float SCORE_TEXT_PADDING = 16.0f;
     private static final long SWAP_DURATION = 200;
-    private static final float SWIPE_THRESHOLD_PX = 20.0f;
     private static final float TITLE_DEFAULT_WIDTH = 320.0f;
     private static final float TITLE_LEFT_DESIGN = 48.0f;
     private static final float TITLE_SCORE_GAP = 32.0f;
@@ -124,8 +124,10 @@ public final class FireMatchView extends FrameLayout implements Minigame {
     private final TextView instructionText;
     private float instructionTextHeightDesign;
     private float instructionTopDesign;
+    private final boolean isSeeded;
     private boolean lifecycleReady;
     private boolean manuallyPaused;
+    private final StringBuilder moveLog;
     private Runnable noticeRunnable;
     private final TextView noticeView;
     private Function0<Unit> onCloseRequested;
@@ -182,17 +184,23 @@ public final class FireMatchView extends FrameLayout implements Minigame {
     }
 
     public FireMatchView(Context context) {
-        this(context, null, null, null, 14, null);
+        this(context, null, null, null, null, 30, null);
         Intrinsics.checkNotNullParameter(context, "context");
     }
 
     public FireMatchView(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, null, null, 12, null);
+        this(context, attributeSet, null, null, null, 28, null);
         Intrinsics.checkNotNullParameter(context, "context");
     }
 
     public FireMatchView(Context context, AttributeSet attributeSet, FireMatchConfig config) {
-        this(context, attributeSet, config, null, 8, null);
+        this(context, attributeSet, config, null, null, 24, null);
+        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(config, "config");
+    }
+
+    public FireMatchView(Context context, AttributeSet attributeSet, FireMatchConfig config, MinigameSoundPlayer minigameSoundPlayer) {
+        this(context, attributeSet, config, minigameSoundPlayer, null, 16, null);
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(config, "config");
     }
@@ -201,13 +209,15 @@ public final class FireMatchView extends FrameLayout implements Minigame {
         return (int) (f * f2);
     }
 
-    public FireMatchView(Context context, AttributeSet attributeSet, FireMatchConfig config, MinigameSoundPlayer minigameSoundPlayer) {
+    public FireMatchView(Context context, AttributeSet attributeSet, FireMatchConfig config, MinigameSoundPlayer minigameSoundPlayer, Integer num) {
         super(context, attributeSet);
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(config, "config");
         this.config = config;
         this.sharedSoundPlayer = minigameSoundPlayer;
-        this.boardLogic = new FireMatchBoardLogic(null, config.getBaseLineScore(), config.getExtraItemScore(), 1, null);
+        this.boardLogic = new FireMatchBoardLogic(null, config.getBaseLineScore(), config.getExtraItemScore(), config.getAssets().getTileRes().size(), num, 1, null);
+        this.moveLog = new StringBuilder();
+        this.isSeeded = num != null;
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
         imageView.setImageResource(config.getAppearance().getBackgroundRes());
@@ -253,7 +263,7 @@ public final class FireMatchView extends FrameLayout implements Minigame {
         styledText5.setMaxLines(1);
         this.scoreView = styledText5;
         ImageView imageView3 = new ImageView(context);
-        imageView3.setImageResource(R.drawable.fire_match_score_icon);
+        imageView3.setImageResource(config.getAssets().getScoreIconRes());
         imageView3.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView3.setImportantForAccessibility(2);
         this.scoreIcon = imageView3;
@@ -336,8 +346,32 @@ public final class FireMatchView extends FrameLayout implements Minigame {
         this.lifecycleReady = true;
     }
 
-    public FireMatchView(Context context, AttributeSet attributeSet, FireMatchConfig fireMatchConfig, MinigameSoundPlayer minigameSoundPlayer, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(context, (i & 2) != 0 ? null : attributeSet, (i & 4) != 0 ? new FireMatchConfig(null, null, 0, 0, 0, 31, null) : fireMatchConfig, (i & 8) != 0 ? null : minigameSoundPlayer);
+    public FireMatchView(Context context, AttributeSet attributeSet, FireMatchConfig fireMatchConfig, MinigameSoundPlayer minigameSoundPlayer, Integer num, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        Integer num2;
+        MinigameSoundPlayer minigameSoundPlayer2;
+        AttributeSet attributeSet2;
+        FireMatchConfig fireMatchConfig2;
+        FireMatchView fireMatchView;
+        Context context2;
+        attributeSet = (i & 2) != 0 ? null : attributeSet;
+        fireMatchConfig = (i & 4) != 0 ? new FireMatchConfig(null, null, 0, 0, 0, 31, null) : fireMatchConfig;
+        minigameSoundPlayer = (i & 8) != 0 ? null : minigameSoundPlayer;
+        if ((i & 16) != 0) {
+            num2 = null;
+            fireMatchConfig2 = fireMatchConfig;
+            minigameSoundPlayer2 = minigameSoundPlayer;
+            context2 = context;
+            attributeSet2 = attributeSet;
+            fireMatchView = this;
+        } else {
+            num2 = num;
+            minigameSoundPlayer2 = minigameSoundPlayer;
+            attributeSet2 = attributeSet;
+            fireMatchConfig2 = fireMatchConfig;
+            fireMatchView = this;
+            context2 = context;
+        }
+        new FireMatchView(context2, attributeSet2, fireMatchConfig2, minigameSoundPlayer2, num2);
     }
 
     @Override
@@ -363,6 +397,16 @@ public final class FireMatchView extends FrameLayout implements Minigame {
     @Override
     public void setOnCloseRequested(Function0<Unit> function0) {
         this.onCloseRequested = function0;
+    }
+
+    public final boolean isSeeded() {
+        return this.isSeeded;
+    }
+
+    public final String getMoves() {
+        String sb = this.moveLog.toString();
+        Intrinsics.checkNotNullExpressionValue(sb, "toString(...)");
+        return sb;
     }
 
     public static final void closeGroup$lambda$0$0(FireMatchView fireMatchView, View view) {
@@ -396,6 +440,8 @@ public final class FireMatchView extends FrameLayout implements Minigame {
         this.callbackSent = false;
         this.score = 0;
         this.cascadeSteps = 0;
+        this.moveLog.setLength(0);
+        this.boardLogic.resetSeed();
         this.boardView.restart();
         this.noticeView.setVisibility(4);
         updateScore();
@@ -900,6 +946,7 @@ public final class FireMatchView extends FrameLayout implements Minigame {
                 }
             });
         } else {
+            fireMatchView.logMove(i, i2);
             fireMatchView.boardView.finishSwap(true);
             fireMatchView.beginMatch(findMatches);
         }
@@ -918,6 +965,14 @@ public final class FireMatchView extends FrameLayout implements Minigame {
         }
         fireMatchView.boardView.finishSwap(false);
         return Unit.INSTANCE;
+    }
+
+    private final void logMove(int i, int i2) {
+        int[] iArr = {i, i2};
+        for (int i3 = 0; i3 < 2; i3++) {
+            int i4 = iArr[i3];
+            this.moveLog.append(i4 / 8).append(i4 % 8);
+        }
     }
 
     private final void beginMatch(FireMatchBoardLogic.MatchResult matchResult) {
@@ -996,7 +1051,7 @@ public final class FireMatchView extends FrameLayout implements Minigame {
             return Unit.INSTANCE;
         }
         fireMatchView.boardView.finishFall();
-        if (fireMatchView.cascadeSteps >= 64) {
+        if (fireMatchView.cascadeSteps >= fireMatchView.boardLogic.getMaxCascadeSteps()) {
             fireMatchView.endCascadeAfterBound();
         } else {
             fireMatchView.continueCascade();
@@ -1082,7 +1137,7 @@ public final class FireMatchView extends FrameLayout implements Minigame {
         }
         while (true) {
             int i3 = i2 + 1;
-            if (i2 < 64) {
+            if (i2 < this.boardLogic.getMaxCascadeSteps()) {
                 FireMatchBoardLogic.MatchResult findMatches = this.boardLogic.findMatches(this.boardView.getBoard());
                 if (findMatches.isEmpty()) {
                     break;
@@ -1360,12 +1415,13 @@ public final class FireMatchView extends FrameLayout implements Minigame {
         }
     }
 
-    @Metadata(d1 = {"\u0000\u009b\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0015\n\u0002\b\u0005\n\u0002\u0010\"\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\n*\u00018\b\u0082\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010?\u001a\u00020@J\u0014\u0010A\u001a\u00020@2\f\u0010B\u001a\b\u0012\u0004\u0012\u00020D0CJ\u0006\u0010E\u001a\u00020@J\u0016\u0010F\u001a\u00020@2\u0006\u0010G\u001a\u00020\u00172\u0006\u0010H\u001a\u00020\u0017J\u000e\u0010I\u001a\u00020@2\u0006\u0010J\u001a\u00020KJ\u000e\u0010L\u001a\u00020@2\u0006\u0010M\u001a\u00020NJ\u0006\u0010O\u001a\u00020@J\u0010\u0010Q\u001a\u00020@2\u0006\u0010R\u001a\u00020SH\u0014J\u0010\u0010T\u001a\u00020K2\u0006\u0010U\u001a\u00020VH\u0016J\u0018\u0010W\u001a\u00020\u00172\u0006\u0010X\u001a\u00020#2\u0006\u0010Y\u001a\u00020#H\u0002J,\u0010Z\u001a\u000e\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020#0[2\u0006\u0010\\\u001a\u00020\u00172\u0006\u0010]\u001a\u00020\u00172\u0006\u0010^\u001a\u00020\u0017H\u0002J \u0010_\u001a\u00020#2\u0006\u0010`\u001a\u00020#2\u0006\u0010a\u001a\u00020#2\u0006\u0010b\u001a\u00020#H\u0002J\u0010\u0010c\u001a\u00020\u00172\u0006\u0010d\u001a\u00020\u0017H\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000eR\u001a\u0010\u000f\u001a\u00020\u0010X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\u0012\"\u0004\b\u0013\u0010\u0014R \u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u0016X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\u001a\u0010\u001c\u001a\u00020\u001dX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\u001a\u0010\"\u001a\u00020#X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b$\u0010%\"\u0004\b&\u0010'R\u001a\u0010(\u001a\u00020#X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b)\u0010%\"\u0004\b*\u0010'R\u001a\u0010+\u001a\u00020#X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b,\u0010%\"\u0004\b-\u0010'R\u001a\u0010.\u001a\u00020\u0017X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b/\u00100\"\u0004\b1\u00102R\u001e\u00103\u001a\u0012\u0012\u0004\u0012\u00020504j\b\u0012\u0004\u0012\u000205`6X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u00107\u001a\u000208X\u0082\u0004¢\u0006\u0004\n\u0002\u00109R\u000e\u0010:\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010<\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010>\u001a\u00020#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010P\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006e"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchView$FireMatchBoardView;", "Landroid/view/View;", "context", "Landroid/content/Context;", "<init>", "(Lcom/arizonagames/feature/minigames/firematch/FireMatchView;Landroid/content/Context;)V", "imagePaint", "Landroid/graphics/Paint;", "tilePaint", "borderPaint", "scorePaint", "bitmaps", "", "Landroid/graphics/Bitmap;", "[Landroid/graphics/Bitmap;", "board", "", "getBoard", "()[I", "setBoard", "([I)V", "matchedCells", "", "", "getMatchedCells", "()Ljava/util/Set;", "setMatchedCells", "(Ljava/util/Set;)V", TypedValues.CycleType.S_WAVE_PHASE, "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$Phase;", "getPhase", "()Lcom/arizonagames/feature/minigames/firematch/FireMatchView$Phase;", "setPhase", "(Lcom/arizonagames/feature/minigames/firematch/FireMatchView$Phase;)V", "swapProgress", "", "getSwapProgress", "()F", "setSwapProgress", "(F)V", "highlightProgress", "getHighlightProgress", "setHighlightProgress", "fallProgress", "getFallProgress", "setFallProgress", "animationGeneration", "getAnimationGeneration", "()I", "setAnimationGeneration", "(I)V", "scorePopups", "Ljava/util/ArrayList;", "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$ScorePopup;", "Lkotlin/collections/ArrayList;", "scorePopupRunnable", "com/arizonagames/feature/minigames/firematch/FireMatchView$FireMatchBoardView$scorePopupRunnable$1", "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$FireMatchBoardView$scorePopupRunnable$1;", "swapFirst", "swapSecond", "selectedIndex", "downX", "downY", "restart", "", "showScorePopups", "runs", "", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$MatchRun;", "clearScorePopups", "beginSwap", "first", "second", "finishSwap", "keepSwap", "", "startFall", "fallResult", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$FallResult;", "finishFall", "fallStarts", "onDraw", "canvas", "Landroid/graphics/Canvas;", "onTouchEvent", "event", "Landroid/view/MotionEvent;", "pointToCell", "x", "y", "drawPosition", "Lkotlin/Pair;", "row", "column", "cell", "lerp", "from", TypedValues.TransitionType.S_TO, "amount", "scoreForRun", "length", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\u009b\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0015\n\u0002\b\u0005\n\u0002\u0010\"\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\n*\u00018\b\u0082\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010C\u001a\u00020DJ\u0014\u0010E\u001a\u00020D2\f\u0010F\u001a\b\u0012\u0004\u0012\u00020H0GJ\u0006\u0010I\u001a\u00020DJ\u0016\u0010J\u001a\u00020D2\u0006\u0010K\u001a\u00020\u00172\u0006\u0010L\u001a\u00020\u0017J\u000e\u0010M\u001a\u00020D2\u0006\u0010N\u001a\u00020AJ\u000e\u0010O\u001a\u00020D2\u0006\u0010P\u001a\u00020QJ\u0006\u0010R\u001a\u00020DJ\u0010\u0010T\u001a\u00020D2\u0006\u0010U\u001a\u00020VH\u0014J\u0010\u0010W\u001a\u00020A2\u0006\u0010X\u001a\u00020YH\u0016J\b\u0010Z\u001a\u00020AH\u0002J\b\u0010[\u001a\u00020#H\u0002J\u0018\u0010\\\u001a\u00020\u00172\u0006\u0010]\u001a\u00020#2\u0006\u0010^\u001a\u00020#H\u0002J,\u0010_\u001a\u000e\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020#0`2\u0006\u0010a\u001a\u00020\u00172\u0006\u0010b\u001a\u00020\u00172\u0006\u0010c\u001a\u00020\u0017H\u0002J \u0010d\u001a\u00020#2\u0006\u0010e\u001a\u00020#2\u0006\u0010f\u001a\u00020#2\u0006\u0010g\u001a\u00020#H\u0002J\u0010\u0010h\u001a\u00020\u00172\u0006\u0010i\u001a\u00020\u0017H\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000eR\u001a\u0010\u000f\u001a\u00020\u0010X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\u0012\"\u0004\b\u0013\u0010\u0014R \u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u0016X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\u001a\u0010\u001c\u001a\u00020\u001dX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\u001a\u0010\"\u001a\u00020#X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b$\u0010%\"\u0004\b&\u0010'R\u001a\u0010(\u001a\u00020#X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b)\u0010%\"\u0004\b*\u0010'R\u001a\u0010+\u001a\u00020#X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b,\u0010%\"\u0004\b-\u0010'R\u001a\u0010.\u001a\u00020\u0017X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b/\u00100\"\u0004\b1\u00102R\u001e\u00103\u001a\u0012\u0012\u0004\u0012\u00020504j\b\u0012\u0004\u0012\u000205`6X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u00107\u001a\u000208X\u0082\u0004¢\u0006\u0004\n\u0002\u00109R\u000e\u0010:\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010<\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010>\u001a\u00020#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010?\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010@\u001a\u00020AX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010B\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010S\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006j"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchView$FireMatchBoardView;", "Landroid/view/View;", "context", "Landroid/content/Context;", "<init>", "(Lcom/arizonagames/feature/minigames/firematch/FireMatchView;Landroid/content/Context;)V", "imagePaint", "Landroid/graphics/Paint;", "tilePaint", "borderPaint", "scorePaint", "bitmaps", "", "Landroid/graphics/Bitmap;", "[Landroid/graphics/Bitmap;", "board", "", "getBoard", "()[I", "setBoard", "([I)V", "matchedCells", "", "", "getMatchedCells", "()Ljava/util/Set;", "setMatchedCells", "(Ljava/util/Set;)V", TypedValues.CycleType.S_WAVE_PHASE, "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$Phase;", "getPhase", "()Lcom/arizonagames/feature/minigames/firematch/FireMatchView$Phase;", "setPhase", "(Lcom/arizonagames/feature/minigames/firematch/FireMatchView$Phase;)V", "swapProgress", "", "getSwapProgress", "()F", "setSwapProgress", "(F)V", "highlightProgress", "getHighlightProgress", "setHighlightProgress", "fallProgress", "getFallProgress", "setFallProgress", "animationGeneration", "getAnimationGeneration", "()I", "setAnimationGeneration", "(I)V", "scorePopups", "Ljava/util/ArrayList;", "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$ScorePopup;", "Lkotlin/collections/ArrayList;", "scorePopupRunnable", "com/arizonagames/feature/minigames/firematch/FireMatchView$FireMatchBoardView$scorePopupRunnable$1", "Lcom/arizonagames/feature/minigames/firematch/FireMatchView$FireMatchBoardView$scorePopupRunnable$1;", "swapFirst", "swapSecond", "selectedIndex", "downX", "downY", "downCell", "swipeDone", "", "touchSlop", "restart", "", "showScorePopups", "runs", "", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$MatchRun;", "clearScorePopups", "beginSwap", "first", "second", "finishSwap", "keepSwap", "startFall", "fallResult", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$FallResult;", "finishFall", "fallStarts", "onDraw", "canvas", "Landroid/graphics/Canvas;", "onTouchEvent", "event", "Landroid/view/MotionEvent;", "acceptsInput", "swipeThreshold", "pointToCell", "x", "y", "drawPosition", "Lkotlin/Pair;", "row", "column", "cell", "lerp", "from", TypedValues.TransitionType.S_TO, "amount", "scoreForRun", "length", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private final class FireMatchBoardView extends View {
         private int animationGeneration;
         private final Bitmap[] bitmaps;
         private int[] board;
         private final Paint borderPaint;
+        private int downCell;
         private float downX;
         private float downY;
         private float fallProgress;
@@ -1381,8 +1437,10 @@ public final class FireMatchView extends FrameLayout implements Minigame {
         private int swapFirst;
         private float swapProgress;
         private int swapSecond;
+        private boolean swipeDone;
         final FireMatchView this$0;
         private final Paint tilePaint;
+        private final float touchSlop;
 
         private final float lerp(float f, float f2, float f3) {
             return f + ((f2 - f) * f3);
@@ -1390,6 +1448,7 @@ public final class FireMatchView extends FrameLayout implements Minigame {
 
         public FireMatchBoardView(FireMatchView fireMatchView, Context context) {
             super(context);
+            int i;
             Intrinsics.checkNotNullParameter(context, "context");
             this.this$0 = fireMatchView;
             this.imagePaint = new Paint(3);
@@ -1402,10 +1461,14 @@ public final class FireMatchView extends FrameLayout implements Minigame {
             paint2.setTypeface(fireMatchView.headingTypeface);
             paint2.setTextAlign(Paint.Align.CENTER);
             this.scorePaint = paint2;
-            Integer[] numArr = {Integer.valueOf(fireMatchView.config.getAssets().getFireTileRes()), Integer.valueOf(fireMatchView.config.getAssets().getBombTileRes()), Integer.valueOf(fireMatchView.config.getAssets().getHelmetTileRes()), Integer.valueOf(fireMatchView.config.getAssets().getExtinguisherTileRes())};
-            ArrayList arrayList = new ArrayList(4);
-            for (int i = 0; i < 4; i++) {
-                int intValue = numArr[i].intValue();
+            List<Integer> tileRes = fireMatchView.config.getAssets().getTileRes();
+            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(tileRes, 10));
+            Iterator<T> it = tileRes.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                }
+                int intValue = ((Number) it.next()).intValue();
                 Resources resources = getResources();
                 BitmapFactory.Options options = new BitmapFactory.Options();
                 options.inScaled = false;
@@ -1422,12 +1485,14 @@ public final class FireMatchView extends FrameLayout implements Minigame {
             this.swapFirst = -1;
             this.swapSecond = -1;
             this.selectedIndex = -1;
+            this.downCell = -1;
+            this.touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
             setClickable(true);
             setImportantForAccessibility(1);
             setContentDescription(context.getString(this.this$0.config.getAppearance().getInstructionRes(), 3, Integer.valueOf(this.this$0.config.getBaseLineScore()), Integer.valueOf(this.this$0.config.getExtraItemScore())));
             int[] iArr = new int[64];
-            for (int i2 = 0; i2 < 64; i2++) {
-                iArr[i2] = i2 / 8;
+            for (i = 0; i < 64; i++) {
+                iArr[i] = i / 8;
             }
             this.fallStarts = iArr;
         }
@@ -1677,7 +1742,7 @@ public final class FireMatchView extends FrameLayout implements Minigame {
                             arrayList5.add(Float.valueOf(((Number) pair2.getSecond()).floatValue()));
                         }
                         this.scorePaint.setAlpha(RangesKt.coerceIn((int) ((1.0f - coerceIn) * 255.0f), 0, 255));
-                        canvas.drawText("+" + scorePopup.getScore(), averageOfFloat, ((((float) CollectionsKt.averageOfFloat(arrayList5)) + 60.0f) + 4.0f) - (coerceIn * FireMatchView.SCORE_POPUP_RISE), this.scorePaint);
+                        canvas.drawText("+" + scorePopup.getScore(), averageOfFloat, ((((float) CollectionsKt.averageOfFloat(arrayList5)) + 60.0f) + 4.0f) - (coerceIn * 56.0f), this.scorePaint);
                     }
                 }
                 this.scorePaint.setAlpha(255);
@@ -1687,62 +1752,63 @@ public final class FireMatchView extends FrameLayout implements Minigame {
 
         @Override
         public boolean onTouchEvent(MotionEvent event) {
-            MinigameSoundPlayer minigameSoundPlayer;
+            int neighbor;
             Intrinsics.checkNotNullParameter(event, "event");
-            if (!this.this$0.paused && !this.this$0.finished && this.phase == Phase.IDLE && this.scorePopups.isEmpty()) {
-                int actionMasked = event.getActionMasked();
-                if (actionMasked != 0) {
-                    if (actionMasked != 1) {
-                        if (actionMasked != 3) {
-                            return true;
-                        }
-                        this.selectedIndex = -1;
-                        invalidate();
-                        return true;
-                    }
-                    int pointToCell = pointToCell(this.downX, this.downY);
-                    int pointToCell2 = pointToCell(event.getX(), event.getY());
-                    if (pointToCell < 0) {
-                        return true;
-                    }
-                    if (pointToCell2 >= 0 && (minigameSoundPlayer = this.this$0.soundPlayer) != null) {
-                        minigameSoundPlayer.playClick();
-                    }
-                    if (((float) Math.hypot(event.getX() - this.downX, event.getY() - this.downY)) > 20.0f && pointToCell2 >= 0 && this.this$0.areAdjacent(pointToCell, pointToCell2)) {
-                        this.this$0.beginSwap(pointToCell, pointToCell2);
-                    } else if (pointToCell2 == pointToCell) {
-                        int i = this.selectedIndex;
-                        if (i >= 0 && this.this$0.areAdjacent(i, pointToCell)) {
-                            this.this$0.beginSwap(this.selectedIndex, pointToCell);
-                        } else {
-                            this.selectedIndex = this.selectedIndex != pointToCell ? pointToCell : -1;
-                            invalidate();
-                        }
-                    } else if (pointToCell2 >= 0) {
-                        this.selectedIndex = pointToCell2;
-                        invalidate();
-                    }
-                    return true;
-                }
+            int actionMasked = event.getActionMasked();
+            if (actionMasked == 0) {
                 this.downX = event.getX();
                 this.downY = event.getY();
+                this.swipeDone = false;
+                this.downCell = acceptsInput() ? pointToCell(event.getX(), event.getY()) : -1;
+            } else if (actionMasked == 1) {
+                int i = this.downCell;
+                this.downCell = -1;
+                if (i < 0 || this.swipeDone || !acceptsInput() || !FireMatchSwipe.INSTANCE.isTap(event.getX() - this.downX, event.getY() - this.downY, swipeThreshold())) {
+                    return true;
+                }
+                MinigameSoundPlayer minigameSoundPlayer = this.this$0.soundPlayer;
+                if (minigameSoundPlayer != null) {
+                    minigameSoundPlayer.playClick();
+                }
+                int i2 = this.selectedIndex;
+                if (i2 >= 0 && this.this$0.areAdjacent(i2, i)) {
+                    this.this$0.beginSwap(this.selectedIndex, i);
+                } else {
+                    this.selectedIndex = this.selectedIndex != i ? i : -1;
+                    invalidate();
+                }
+            } else if (actionMasked != 2) {
+                if (actionMasked == 3) {
+                    this.downCell = -1;
+                    this.selectedIndex = -1;
+                    invalidate();
+                }
+            } else if (this.downCell >= 0 && !this.swipeDone && acceptsInput() && (neighbor = FireMatchSwipe.INSTANCE.neighbor(this.downCell, event.getX() - this.downX, event.getY() - this.downY, swipeThreshold())) >= 0) {
+                this.swipeDone = true;
+                MinigameSoundPlayer minigameSoundPlayer2 = this.this$0.soundPlayer;
+                if (minigameSoundPlayer2 != null) {
+                    minigameSoundPlayer2.playClick();
+                }
+                this.this$0.beginSwap(this.downCell, neighbor);
             }
             return true;
+        }
+
+        private final boolean acceptsInput() {
+            return !this.this$0.paused && !this.this$0.finished && this.phase == Phase.IDLE && this.scorePopups.isEmpty();
+        }
+
+        private final float swipeThreshold() {
+            return Math.max(this.touchSlop, (getWidth() * 38.4f) / 1024.0f);
         }
 
         private final int pointToCell(float f, float f2) {
             float width = getWidth() / 1024.0f;
             float height = getHeight() / 1024.0f;
-            if (width > 0.0f && height > 0.0f) {
-                float f3 = (f / width) - 4.0f;
-                float f4 = (f2 / height) - 4.0f;
-                int i = (int) (f3 / 128.0f);
-                int i2 = (int) (f4 / 128.0f);
-                if (i2 >= 0 && i2 < 8 && i >= 0 && i < 8 && f3 - (i * 128.0f) <= FireMatchView.CELL_SIZE && f4 - (i2 * 128.0f) <= FireMatchView.CELL_SIZE) {
-                    return (i2 * 8) + i;
-                }
+            if (width <= 0.0f || height <= 0.0f) {
+                return -1;
             }
-            return -1;
+            return FireMatchSwipe.INSTANCE.cellAt(((f / width) - 4.0f) + 4.0f, ((f2 / height) - 4.0f) + 4.0f, 128.0f);
         }
 
         private final Pair<Float, Float> drawPosition(int i, int i2, int i3) {
@@ -1804,7 +1870,7 @@ public final class FireMatchView extends FrameLayout implements Minigame {
         }
     }
 
-    @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0017\n\u0002\u0010\t\n\u0002\b\t\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchView$Companion;", "", "<init>", "()V", "DESIGN_WIDTH", "", "DESIGN_HEIGHT", "DESIGN_BOARD_SIZE", "BOARD_LAYOUT_X", "BOARD_LAYOUT_Y", "BOARD_LAYOUT_SIZE", "TITLE_DEFAULT_WIDTH", "TITLE_LEFT_DESIGN", "TITLE_TOP_DESIGN", "TITLE_TEXT_EDGE_PADDING", "TITLE_SCORE_GAP", "TITLE_TO_INSTRUCTION_GAP", "INSTRUCTION_DEFAULT_TOP", "SCORE_ICON_SIZE", "SCORE_TEXT_OFFSET_X", "SCORE_MIN_TEXT_WIDTH", "SCORE_TEXT_PADDING", "SCORE_RIGHT_MARGIN", "CLOSE_RIGHT_MARGIN", "INSTRUCTION_TEXT_WIDTH_DESIGN", "CELL_SIZE", "CELL_INSET", "CELL_STEP", "SWAP_DURATION", "", "HIGHLIGHT_DURATION", "FALL_DURATION", "NOTICE_DURATION", "SCORE_POPUP_DURATION", "SCORE_POPUP_FRAME_DELAY", "SCORE_POPUP_TEXT_SIZE", "SCORE_POPUP_RISE", "SWIPE_THRESHOLD_PX", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0017\n\u0002\u0010\t\n\u0002\b\b\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006%"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchView$Companion;", "", "<init>", "()V", "DESIGN_WIDTH", "", "DESIGN_HEIGHT", "DESIGN_BOARD_SIZE", "BOARD_LAYOUT_X", "BOARD_LAYOUT_Y", "BOARD_LAYOUT_SIZE", "TITLE_DEFAULT_WIDTH", "TITLE_LEFT_DESIGN", "TITLE_TOP_DESIGN", "TITLE_TEXT_EDGE_PADDING", "TITLE_SCORE_GAP", "TITLE_TO_INSTRUCTION_GAP", "INSTRUCTION_DEFAULT_TOP", "SCORE_ICON_SIZE", "SCORE_TEXT_OFFSET_X", "SCORE_MIN_TEXT_WIDTH", "SCORE_TEXT_PADDING", "SCORE_RIGHT_MARGIN", "CLOSE_RIGHT_MARGIN", "INSTRUCTION_TEXT_WIDTH_DESIGN", "CELL_SIZE", "CELL_INSET", "CELL_STEP", "SWAP_DURATION", "", "HIGHLIGHT_DURATION", "FALL_DURATION", "NOTICE_DURATION", "SCORE_POPUP_DURATION", "SCORE_POPUP_FRAME_DELAY", "SCORE_POPUP_TEXT_SIZE", "SCORE_POPUP_RISE", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

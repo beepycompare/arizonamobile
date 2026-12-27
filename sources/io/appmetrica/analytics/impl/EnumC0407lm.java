@@ -4,9 +4,9 @@ public enum EnumC0407lm {
     NETWORK(1),
     PARSE(2);
 
-    public final int f1088a;
+    public final int f1091a;
 
     EnumC0407lm(int i) {
-        this.f1088a = i;
+        this.f1091a = i;
     }
 }

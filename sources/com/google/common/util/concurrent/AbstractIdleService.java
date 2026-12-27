@@ -34,12 +34,12 @@ public abstract class AbstractIdleService implements Service {
             MoreExecutors.renamingDecorator(AbstractIdleService.this.executor(), AbstractIdleService.this.threadNameSupplier).execute(new Runnable() {
                 @Override
                 public final void run() {
-                    AbstractIdleService.DelegateService.this.m9727x2ed323e8();
+                    AbstractIdleService.DelegateService.this.m9736x2ed323e8();
                 }
             });
         }
 
-        void m9727x2ed323e8() {
+        void m9736x2ed323e8() {
             try {
                 AbstractIdleService.this.startUp();
                 notifyStarted();
@@ -54,12 +54,12 @@ public abstract class AbstractIdleService implements Service {
             MoreExecutors.renamingDecorator(AbstractIdleService.this.executor(), AbstractIdleService.this.threadNameSupplier).execute(new Runnable() {
                 @Override
                 public final void run() {
-                    AbstractIdleService.DelegateService.this.m9728xb13e6319();
+                    AbstractIdleService.DelegateService.this.m9737xb13e6319();
                 }
             });
         }
 
-        void m9728xb13e6319() {
+        void m9737xb13e6319() {
             try {
                 AbstractIdleService.this.shutDown();
                 notifyStopped();
@@ -82,12 +82,12 @@ public abstract class AbstractIdleService implements Service {
         return new Executor() {
             @Override
             public final void execute(Runnable runnable) {
-                AbstractIdleService.this.m9726xc998c392(runnable);
+                AbstractIdleService.this.m9735xc998c392(runnable);
             }
         };
     }
 
-    void m9726xc998c392(Runnable runnable) {
+    void m9735xc998c392(Runnable runnable) {
         MoreExecutors.newThread(this.threadNameSupplier.get(), runnable).start();
     }
 

@@ -5,5 +5,5 @@ import kotlin.Metadata;
 public interface TimeProvider {
     Time currentTime();
 
-    long mo9822elapsedRealtimeUwyO8pc();
+    long mo9831elapsedRealtimeUwyO8pc();
 }

@@ -134,11 +134,11 @@ public class ConfigAutoFetch {
             r4.<init>(r11, r5)
             r3.<init>(r4)
             java.lang.String r11 = ""
-        L16:
+        L14:
             r4 = r11
-        L17:
+        L15:
             java.lang.String r5 = r3.readLine()
-            if (r5 == 0) goto La9
+            if (r5 == 0) goto La6
             java.lang.StringBuilder r6 = new java.lang.StringBuilder
             r6.<init>()
             java.lang.StringBuilder r4 = r6.append(r4)
@@ -146,46 +146,46 @@ public class ConfigAutoFetch {
             java.lang.String r4 = r4.toString()
             java.lang.String r6 = "}"
             boolean r5 = r5.contains(r6)
-            if (r5 == 0) goto L17
+            if (r5 == 0) goto L15
             java.lang.String r4 = r10.parseAndValidateConfigUpdateMessage(r4)
             boolean r5 = r4.isEmpty()
-            if (r5 == 0) goto L42
-            goto L17
-        L42:
-            org.json.JSONObject r5 = new org.json.JSONObject     // Catch: org.json.JSONException -> L8f
-            r5.<init>(r4)     // Catch: org.json.JSONException -> L8f
-            boolean r4 = r5.has(r2)     // Catch: org.json.JSONException -> L8f
-            if (r4 == 0) goto L62
-            boolean r4 = r5.getBoolean(r2)     // Catch: org.json.JSONException -> L8f
-            if (r4 == 0) goto L62
-            com.google.firebase.remoteconfig.ConfigUpdateListener r4 = r10.retryCallback     // Catch: org.json.JSONException -> L8f
-            com.google.firebase.remoteconfig.FirebaseRemoteConfigServerException r5 = new com.google.firebase.remoteconfig.FirebaseRemoteConfigServerException     // Catch: org.json.JSONException -> L8f
+            if (r5 == 0) goto L3f
+            goto L15
+        L3f:
+            org.json.JSONObject r5 = new org.json.JSONObject     // Catch: org.json.JSONException -> L8c
+            r5.<init>(r4)     // Catch: org.json.JSONException -> L8c
+            boolean r4 = r5.has(r2)     // Catch: org.json.JSONException -> L8c
+            if (r4 == 0) goto L5f
+            boolean r4 = r5.getBoolean(r2)     // Catch: org.json.JSONException -> L8c
+            if (r4 == 0) goto L5f
+            com.google.firebase.remoteconfig.ConfigUpdateListener r4 = r10.retryCallback     // Catch: org.json.JSONException -> L8c
+            com.google.firebase.remoteconfig.FirebaseRemoteConfigServerException r5 = new com.google.firebase.remoteconfig.FirebaseRemoteConfigServerException     // Catch: org.json.JSONException -> L8c
             java.lang.String r6 = "The server is temporarily unavailable. Try again in a few minutes."
-            com.google.firebase.remoteconfig.FirebaseRemoteConfigException$Code r7 = com.google.firebase.remoteconfig.FirebaseRemoteConfigException.Code.CONFIG_UPDATE_UNAVAILABLE     // Catch: org.json.JSONException -> L8f
-            r5.<init>(r6, r7)     // Catch: org.json.JSONException -> L8f
-            r4.onError(r5)     // Catch: org.json.JSONException -> L8f
-            goto La9
-        L62:
-            boolean r4 = r10.isEventListenersEmpty()     // Catch: org.json.JSONException -> L8f
-            if (r4 == 0) goto L69
-            goto La9
-        L69:
-            boolean r4 = r5.has(r1)     // Catch: org.json.JSONException -> L8f
-            if (r4 == 0) goto L81
-            com.google.firebase.remoteconfig.internal.ConfigFetchHandler r4 = r10.configFetchHandler     // Catch: org.json.JSONException -> L8f
-            long r6 = r4.getTemplateVersionNumber()     // Catch: org.json.JSONException -> L8f
-            long r8 = r5.getLong(r1)     // Catch: org.json.JSONException -> L8f
+            com.google.firebase.remoteconfig.FirebaseRemoteConfigException$Code r7 = com.google.firebase.remoteconfig.FirebaseRemoteConfigException.Code.CONFIG_UPDATE_UNAVAILABLE     // Catch: org.json.JSONException -> L8c
+            r5.<init>(r6, r7)     // Catch: org.json.JSONException -> L8c
+            r4.onError(r5)     // Catch: org.json.JSONException -> L8c
+            goto La6
+        L5f:
+            boolean r4 = r10.isEventListenersEmpty()     // Catch: org.json.JSONException -> L8c
+            if (r4 == 0) goto L66
+            goto La6
+        L66:
+            boolean r4 = r5.has(r1)     // Catch: org.json.JSONException -> L8c
+            if (r4 == 0) goto L7e
+            com.google.firebase.remoteconfig.internal.ConfigFetchHandler r4 = r10.configFetchHandler     // Catch: org.json.JSONException -> L8c
+            long r6 = r4.getTemplateVersionNumber()     // Catch: org.json.JSONException -> L8c
+            long r8 = r5.getLong(r1)     // Catch: org.json.JSONException -> L8c
             int r4 = (r8 > r6 ? 1 : (r8 == r6 ? 0 : -1))
-            if (r4 <= 0) goto L81
+            if (r4 <= 0) goto L7e
             r4 = 3
-            r10.autoFetch(r4, r8)     // Catch: org.json.JSONException -> L8f
-        L81:
-            boolean r4 = r5.has(r0)     // Catch: org.json.JSONException -> L8f
-            if (r4 == 0) goto L16
-            int r4 = r5.getInt(r0)     // Catch: org.json.JSONException -> L8f
-            r10.updateBackoffMetadataWithRetryInterval(r4)     // Catch: org.json.JSONException -> L8f
-            goto L16
-        L8f:
+            r10.autoFetch(r4, r8)     // Catch: org.json.JSONException -> L8c
+        L7e:
+            boolean r4 = r5.has(r0)     // Catch: org.json.JSONException -> L8c
+            if (r4 == 0) goto L14
+            int r4 = r5.getInt(r0)     // Catch: org.json.JSONException -> L8c
+            r10.updateBackoffMetadataWithRetryInterval(r4)     // Catch: org.json.JSONException -> L8c
+            goto L14
+        L8c:
             r4 = move-exception
             com.google.firebase.remoteconfig.FirebaseRemoteConfigClientException r5 = new com.google.firebase.remoteconfig.FirebaseRemoteConfigClientException
             java.lang.Throwable r6 = r4.getCause()
@@ -196,8 +196,8 @@ public class ConfigAutoFetch {
             java.lang.String r5 = "FirebaseRemoteConfig"
             java.lang.String r6 = "Unable to parse latest config update message."
             android.util.Log.e(r5, r6, r4)
-            goto L16
-        La9:
+            goto L14
+        La6:
             r3.close()
             return
         */
@@ -226,7 +226,7 @@ public class ConfigAutoFetch {
                 return Tasks.whenAllComplete(fetchNowWithTypeAndAttemptNumber, task).continueWithTask(this.scheduledExecutorService, new Continuation() {
                     @Override
                     public final Object then(Task task2) {
-                        return ConfigAutoFetch.this.m9810xc4c7076e(fetchNowWithTypeAndAttemptNumber, task, j, i2, task2);
+                        return ConfigAutoFetch.this.m9819xc4c7076e(fetchNowWithTypeAndAttemptNumber, task, j, i2, task2);
                     }
                 });
             } catch (Throwable th) {
@@ -239,7 +239,7 @@ public class ConfigAutoFetch {
         }
     }
 
-    Task m9810xc4c7076e(Task task, Task task2, long j, int i, Task task3) throws Exception {
+    Task m9819xc4c7076e(Task task, Task task2, long j, int i, Task task3) throws Exception {
         if (!task.isSuccessful()) {
             return Tasks.forException(new FirebaseRemoteConfigClientException("Failed to auto-fetch config update.", task.getException()));
         }

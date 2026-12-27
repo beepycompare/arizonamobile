@@ -15,17 +15,17 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.json.JSONObject;
 public final class i implements AdSDKNotificationListener {
-    public final ClientContext f244a;
+    public final ClientContext f247a;
     public final h b;
 
     public i(ClientContext clientContext, h hVar) {
-        this.f244a = clientContext;
+        this.f247a = clientContext;
         this.b = hVar;
     }
 
     public final void onAdEvent(String str, Bundle bundle) {
         if (Intrinsics.areEqual(str, "impression")) {
-            InternalClientModuleFacade internalClientModuleFacade = this.f244a.getInternalClientModuleFacade();
+            InternalClientModuleFacade internalClientModuleFacade = this.f247a.getInternalClientModuleFacade();
             this.b.getClass();
             BigDecimal bigDecimal = BigDecimal.ZERO;
             Currency currency = Currency.getInstance("USD");

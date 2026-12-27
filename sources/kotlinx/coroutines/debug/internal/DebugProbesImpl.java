@@ -352,20 +352,20 @@ public final class DebugProbesImpl {
     }
 
     private final List<StackTraceElement> enhanceStackTraceWithThreadDumpImpl(String str, Thread thread, List<StackTraceElement> list) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         if (Intrinsics.areEqual(str, DebugCoroutineInfoImplKt.RUNNING) && thread != null) {
             try {
                 Result.Companion companion = Result.Companion;
                 DebugProbesImpl debugProbesImpl = this;
-                m9975constructorimpl = Result.m9975constructorimpl(thread.getStackTrace());
+                m9987constructorimpl = Result.m9987constructorimpl(thread.getStackTrace());
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                m9975constructorimpl = null;
+            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                m9987constructorimpl = null;
             }
-            StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) m9975constructorimpl;
+            StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) m9987constructorimpl;
             if (stackTraceElementArr != null) {
                 int length = stackTraceElementArr.length;
                 int i = 0;

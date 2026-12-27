@@ -4553,6 +4553,12 @@
     </attr>
     <attr name="verticalOffsetWithText" format="dimension">
     </attr>
+    <attr name="vgtColors" format="string">
+    </attr>
+    <attr name="vgtStrokeColor" format="color">
+    </attr>
+    <attr name="vgtStrokeWidth" format="dimension">
+    </attr>
     <attr name="videoId" format="string">
     </attr>
     <attr name="viewInflaterClass" format="string">

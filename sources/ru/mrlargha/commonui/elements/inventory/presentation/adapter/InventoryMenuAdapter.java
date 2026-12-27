@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
@@ -44,11 +45,11 @@ public final class InventoryMenuAdapter extends ListAdapter<InventoryMenuData, I
     }
 
     public final void resetSelectItemPosition() {
-        Log.e("inventory", "resetSelectItemPosition: ");
+        Log.e(FishingGameProtocol.REJECT_INVENTORY, "resetSelectItemPosition: ");
         this.selectItemPosition = 0;
     }
 
-    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Lru/mrlargha/commonui/elements/inventory/presentation/adapter/InventoryMenuAdapter$InventoryMenuViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/ItemCategoryMenuBinding;", "<init>", "(Lru/mrlargha/commonui/elements/inventory/presentation/adapter/InventoryMenuAdapter;Lru/mrlargha/commonui/databinding/ItemCategoryMenuBinding;)V", "bind", "", "item", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryMenuData;", "position", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Lru/mrlargha/commonui/elements/inventory/presentation/adapter/InventoryMenuAdapter$InventoryMenuViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/ItemCategoryMenuBinding;", "<init>", "(Lru/mrlargha/commonui/elements/inventory/presentation/adapter/InventoryMenuAdapter;Lru/mrlargha/commonui/databinding/ItemCategoryMenuBinding;)V", "bind", "", FishingGameProtocol.CATCH_TYPE_ITEM, "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryMenuData;", "position", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public final class InventoryMenuViewHolder extends RecyclerView.ViewHolder {
         private final ItemCategoryMenuBinding binding;
         final InventoryMenuAdapter this$0;
@@ -75,7 +76,7 @@ public final class InventoryMenuAdapter extends ListAdapter<InventoryMenuData, I
 
         public static final void bind$lambda$0$0(InventoryMenuAdapter inventoryMenuAdapter, int i, InventoryMenuData inventoryMenuData, View view) {
             if (inventoryMenuAdapter.selectItemPosition != i) {
-                Log.e("inventory", "click on category " + inventoryMenuAdapter.selectItemPosition + " " + i);
+                Log.e(FishingGameProtocol.REJECT_INVENTORY, "click on category " + inventoryMenuAdapter.selectItemPosition + " " + i);
                 inventoryMenuAdapter.onItemClicked.invoke(inventoryMenuData);
                 inventoryMenuAdapter.selectItemPosition = i;
             }

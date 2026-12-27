@@ -7,7 +7,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 public final class C0540r0 {
     public static final long k = TimeUnit.SECONDS.toMillis(10);
-    public final Context f1177a;
+    public final Context f1180a;
     public final ICommonExecutor b;
     public boolean c;
     public IAppMetricaService d;
@@ -60,7 +60,7 @@ public final class C0540r0 {
         this.f = new Object();
         this.i = new RunnableC0489p0(this);
         this.j = new ServiceConnectionC0515q0(this);
-        this.f1177a = context.getApplicationContext();
+        this.f1180a = context.getApplicationContext();
         this.b = iCommonExecutor;
         this.c = false;
         this.g = s1;

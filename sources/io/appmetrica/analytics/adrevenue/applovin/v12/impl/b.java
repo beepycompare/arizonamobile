@@ -23,11 +23,11 @@ import kotlin.collections.MapsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class b implements ModuleAdRevenueProcessor {
-    public final a f230a;
+    public final a f233a;
     public final ClientContext b;
 
     public b(a aVar, ClientContext clientContext) {
-        this.f230a = aVar;
+        this.f233a = aVar;
         this.b = clientContext;
     }
 
@@ -47,7 +47,7 @@ public final class b implements ModuleAdRevenueProcessor {
             Object orNull2 = ArraysKt.getOrNull(objArr, 1);
             Intrinsics.checkNotNull(orNull2, "null cannot be cast to non-null type com.applovin.sdk.AppLovinSdk");
             AppLovinSdk appLovinSdk = (AppLovinSdk) orNull2;
-            this.f230a.getClass();
+            this.f233a.getClass();
             MaxAdFormat format = maxAd.getFormat();
             if (format == null) {
                 moduleAdType = null;

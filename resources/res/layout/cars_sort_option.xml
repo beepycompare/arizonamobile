@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ru.mrlargha.commonui.utils.ui.CustomCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/sort_option_card" android:layout_width="match_parent" android:layout_height="@dimen/_19sdp" app:backgroundMainColor="#292929" app:corners="@dimen/_3sdp">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="@dimen/_6sdp" android:paddingRight="@dimen/_6sdp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/sort_option_icon" android:layout_width="@dimen/_8sdp" android:layout_height="@dimen/_8sdp"/>
+        <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/white" android:id="@+id/sort_option_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_4sdp" android:maxLines="2" android:layout_weight="1" android:textAllCaps="true" android:fontFamily="@font/heading_now_65_medium"/>
+        <ImageView android:id="@+id/sort_option_check" android:visibility="gone" android:layout_width="@dimen/_8sdp" android:layout_height="@dimen/_8sdp" android:layout_marginLeft="@dimen/_4sdp" android:src="@drawable/cars_sort_check_ic"/>
+    </LinearLayout>
+</ru.mrlargha.commonui.utils.ui.CustomCardView>

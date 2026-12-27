@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class L3 extends MessageNano {
     public static volatile L3[] c;
-    public N3 f643a;
+    public N3 f646a;
     public int b;
 
     public L3() {
@@ -28,7 +28,7 @@ public final class L3 extends MessageNano {
     }
 
     public final L3 a() {
-        this.f643a = null;
+        this.f646a = null;
         this.b = 0;
         this.cachedSize = -1;
         return this;
@@ -37,7 +37,7 @@ public final class L3 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        N3 n3 = this.f643a;
+        N3 n3 = this.f646a;
         if (n3 != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, n3);
         }
@@ -47,7 +47,7 @@ public final class L3 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        N3 n3 = this.f643a;
+        N3 n3 = this.f646a;
         if (n3 != null) {
             codedOutputByteBufferNano.writeMessage(1, n3);
         }
@@ -65,10 +65,10 @@ public final class L3 extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                if (this.f643a == null) {
-                    this.f643a = new N3();
+                if (this.f646a == null) {
+                    this.f646a = new N3();
                 }
-                codedInputByteBufferNano.readMessage(this.f643a);
+                codedInputByteBufferNano.readMessage(this.f646a);
             } else if (readTag != 16) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

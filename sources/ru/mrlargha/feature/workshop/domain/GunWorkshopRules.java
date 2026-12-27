@@ -1,7 +1,6 @@
 package ru.mrlargha.feature.workshop.domain;
 
 import androidx.window.core.layout.WindowSizeClass;
-import com.arizona.game.BuildConfig;
 import com.arizona.launcher.UpdateActivity;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
@@ -18,7 +17,7 @@ public final class GunWorkshopRules {
     private static final int LEGACY_GUN_ITEM_TYPE = ItemTypes.ITEM_TYPE_IMPROV_GUN.getId();
     private static final int WEAPON_SKIN_ITEM_TYPE = ItemTypes.ITEM_TYPE_GUN_SKIN.getId();
     private static final int ATTACHMENT_ITEM_TYPE = ItemTypes.ITEM_TYPE_STRIPE_WEAPON.getId();
-    private static final int[] weaponResourceAmounts = {500, 900, 1000, WindowSizeClass.WIDTH_DP_LARGE_LOWER_BOUND, 1500, BuildConfig.VERSION_CODE, 2000, 2500, 2800, 3000, 3200, 3500};
+    private static final int[] weaponResourceAmounts = {500, 900, 1000, WindowSizeClass.WIDTH_DP_LARGE_LOWER_BOUND, 1500, 1800, 2000, 2500, 2800, 3000, 3200, 3500};
 
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
     public static final class WhenMappings {

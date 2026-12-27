@@ -6,7 +6,7 @@ public abstract class Yd extends AbstractC0711xf {
 
     @Override
     public final String a(String str, String str2) {
-        return this.f1283a.getString(g(str), str2);
+        return this.f1286a.getString(g(str), str2);
     }
 
     @Override
@@ -32,7 +32,7 @@ public abstract class Yd extends AbstractC0711xf {
 
     @Override
     public final int a(String str, int i) {
-        return this.f1283a.getInt(g(str), i);
+        return this.f1286a.getInt(g(str), i);
     }
 
     @Override
@@ -47,16 +47,16 @@ public abstract class Yd extends AbstractC0711xf {
 
     @Override
     public final long a(String str, long j) {
-        return this.f1283a.getLong(g(str), j);
+        return this.f1286a.getLong(g(str), j);
     }
 
     @Override
     public final boolean b(String str) {
-        return this.f1283a.a(g(str));
+        return this.f1286a.a(g(str));
     }
 
     @Override
     public final boolean a(String str, boolean z) {
-        return this.f1283a.getBoolean(g(str), z);
+        return this.f1286a.getBoolean(g(str), z);
     }
 }

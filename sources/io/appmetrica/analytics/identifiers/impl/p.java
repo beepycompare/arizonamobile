@@ -5,7 +5,7 @@ import android.os.IInterface;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Lambda;
 public final class p extends Lambda implements Function1 {
-    public static final p f412a = new p();
+    public static final p f415a = new p();
 
     public p() {
         super(1);
@@ -14,7 +14,7 @@ public final class p extends Lambda implements Function1 {
     @Override
     public final Object invoke(Object obj) {
         IBinder iBinder = (IBinder) obj;
-        int i = t.f416a;
+        int i = t.f419a;
         if (iBinder == null) {
             return null;
         }

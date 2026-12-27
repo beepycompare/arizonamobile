@@ -13,7 +13,7 @@ public final class FileUtils {
     public static final FileUtils INSTANCE = new FileUtils();
     public static final String SDK_FILES_PREFIX = "appmetrica_analytics";
     public static final String SDK_STORAGE_RELATIVE_PATH = "/appmetrica/analytics";
-    private static volatile File f365a;
+    private static volatile File f368a;
 
     private FileUtils() {
     }
@@ -89,7 +89,7 @@ public final class FileUtils {
     @JvmStatic
     public static final void resetSdkStorage() {
         synchronized (INSTANCE) {
-            f365a = null;
+            f368a = null;
             Unit unit = Unit.INSTANCE;
         }
     }
@@ -97,7 +97,7 @@ public final class FileUtils {
     @JvmStatic
     public static final File sdkStorage(Context context) {
         File file;
-        if (f365a == null) {
+        if (f368a == null) {
             FileUtils fileUtils = INSTANCE;
             synchronized (fileUtils) {
                 File appStorageDirectory = getAppStorageDirectory(context);
@@ -111,11 +111,11 @@ public final class FileUtils {
                     }
                     file = file2;
                 }
-                f365a = file;
+                f368a = file;
                 Unit unit = Unit.INSTANCE;
             }
         }
-        return f365a;
+        return f368a;
     }
 
     public final boolean moveByCopy(File file, File file2) {

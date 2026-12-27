@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsCandyButton xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="@dimen/_195sdp" android:layout_height="@dimen/_30sdp">
+    <TextView android:textSize="@dimen/_11sdp" android:textColor="@color/white" android:layout_gravity="center" android:id="@+id/tv_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+</com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsCandyButton>

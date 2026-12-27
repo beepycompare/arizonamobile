@@ -19,8 +19,8 @@ public final class ArchiveRedirectPolicy {
 
     public final String resolve(String fromUrl, String str, int i, boolean z) {
         String str2;
-        Object m9975constructorimpl;
-        Boolean m9975constructorimpl2;
+        Object m9987constructorimpl;
+        Boolean m9987constructorimpl2;
         Intrinsics.checkNotNullParameter(fromUrl, "fromUrl");
         if (i >= 5 || (str2 = str) == null || StringsKt.isBlank(str2)) {
             return null;
@@ -28,30 +28,30 @@ public final class ArchiveRedirectPolicy {
         try {
             Result.Companion companion = Result.Companion;
             ArchiveRedirectPolicy archiveRedirectPolicy = this;
-            m9975constructorimpl = Result.m9975constructorimpl(new URI(fromUrl).resolve(str).toString());
+            m9987constructorimpl = Result.m9987constructorimpl(new URI(fromUrl).resolve(str).toString());
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = null;
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = null;
         }
-        String str3 = (String) m9975constructorimpl;
+        String str3 = (String) m9987constructorimpl;
         if (str3 == null) {
             return null;
         }
         try {
             Result.Companion companion3 = Result.Companion;
             ArchiveRedirectPolicy archiveRedirectPolicy2 = this;
-            m9975constructorimpl2 = Result.m9975constructorimpl(Boolean.valueOf(StringsKt.equals(new URI(fromUrl).getScheme(), Constants.SCHEME, true) && !StringsKt.equals(new URI(str3).getScheme(), Constants.SCHEME, true)));
+            m9987constructorimpl2 = Result.m9987constructorimpl(Boolean.valueOf(StringsKt.equals(new URI(fromUrl).getScheme(), Constants.SCHEME, true) && !StringsKt.equals(new URI(str3).getScheme(), Constants.SCHEME, true)));
         } catch (Throwable th2) {
             Result.Companion companion4 = Result.Companion;
-            m9975constructorimpl2 = Result.m9975constructorimpl(ResultKt.createFailure(th2));
+            m9987constructorimpl2 = Result.m9987constructorimpl(ResultKt.createFailure(th2));
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl2)) {
-            m9975constructorimpl2 = true;
+        if (Result.m9993isFailureimpl(m9987constructorimpl2)) {
+            m9987constructorimpl2 = true;
         }
-        if (!((Boolean) m9975constructorimpl2).booleanValue() && ArchiveRemoteNetworkPolicy.INSTANCE.isAllowedUrl(str3, z)) {
+        if (!((Boolean) m9987constructorimpl2).booleanValue() && ArchiveRemoteNetworkPolicy.INSTANCE.isAllowedUrl(str3, z)) {
             return str3;
         }
         return null;

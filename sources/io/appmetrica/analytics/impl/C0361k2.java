@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class C0361k2 extends MessageNano {
     public static volatile C0361k2[] d;
-    public C0335j2[] f1065a;
+    public C0335j2[] f1068a;
     public C0310i2 b;
     public String[] c;
 
@@ -29,7 +29,7 @@ public final class C0361k2 extends MessageNano {
     }
 
     public final C0361k2 a() {
-        this.f1065a = C0335j2.b();
+        this.f1068a = C0335j2.b();
         this.b = null;
         this.c = WireFormatNano.EMPTY_STRING_ARRAY;
         this.cachedSize = -1;
@@ -39,12 +39,12 @@ public final class C0361k2 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        C0335j2[] c0335j2Arr = this.f1065a;
+        C0335j2[] c0335j2Arr = this.f1068a;
         int i = 0;
         if (c0335j2Arr != null && c0335j2Arr.length > 0) {
             int i2 = 0;
             while (true) {
-                C0335j2[] c0335j2Arr2 = this.f1065a;
+                C0335j2[] c0335j2Arr2 = this.f1068a;
                 if (i2 >= c0335j2Arr2.length) {
                     break;
                 }
@@ -81,12 +81,12 @@ public final class C0361k2 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        C0335j2[] c0335j2Arr = this.f1065a;
+        C0335j2[] c0335j2Arr = this.f1068a;
         int i = 0;
         if (c0335j2Arr != null && c0335j2Arr.length > 0) {
             int i2 = 0;
             while (true) {
-                C0335j2[] c0335j2Arr2 = this.f1065a;
+                C0335j2[] c0335j2Arr2 = this.f1068a;
                 if (i2 >= c0335j2Arr2.length) {
                     break;
                 }
@@ -126,7 +126,7 @@ public final class C0361k2 extends MessageNano {
                 break;
             } else if (readTag == 10) {
                 int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 10);
-                C0335j2[] c0335j2Arr = this.f1065a;
+                C0335j2[] c0335j2Arr = this.f1068a;
                 int length = c0335j2Arr == null ? 0 : c0335j2Arr.length;
                 int i = repeatedFieldArrayLength + length;
                 C0335j2[] c0335j2Arr2 = new C0335j2[i];
@@ -143,7 +143,7 @@ public final class C0361k2 extends MessageNano {
                 C0335j2 c0335j22 = new C0335j2();
                 c0335j2Arr2[length] = c0335j22;
                 codedInputByteBufferNano.readMessage(c0335j22);
-                this.f1065a = c0335j2Arr2;
+                this.f1068a = c0335j2Arr2;
             } else if (readTag == 18) {
                 if (this.b == null) {
                     this.b = new C0310i2();

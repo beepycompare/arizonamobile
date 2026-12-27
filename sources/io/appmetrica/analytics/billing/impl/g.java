@@ -6,7 +6,7 @@ public final class g implements Converter {
     @Override
     public final s fromModel(BillingConfig billingConfig) {
         s sVar = new s();
-        sVar.f276a = billingConfig.getSendFrequencySeconds();
+        sVar.f279a = billingConfig.getSendFrequencySeconds();
         sVar.b = billingConfig.getFirstCollectingInappMaxAgeSeconds();
         return sVar;
     }
@@ -14,10 +14,10 @@ public final class g implements Converter {
     @Override
     public final Object toModel(Object obj) {
         s sVar = (s) obj;
-        return new BillingConfig(sVar.f276a, sVar.b);
+        return new BillingConfig(sVar.f279a, sVar.b);
     }
 
     public final BillingConfig a(s sVar) {
-        return new BillingConfig(sVar.f276a, sVar.b);
+        return new BillingConfig(sVar.f279a, sVar.b);
     }
 }

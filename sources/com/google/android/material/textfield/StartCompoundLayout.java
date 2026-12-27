@@ -51,12 +51,12 @@ class StartCompoundLayout extends LinearLayout {
         checkableImageButton.setOnFocusableChangedListener(new CheckableImageButton.OnFocusableChangedListener() {
             @Override
             public final void onFocusableChanged(View view, boolean z) {
-                StartCompoundLayout.this.m9695xfae35022(view, z);
+                StartCompoundLayout.this.m9704xfae35022(view, z);
             }
         });
     }
 
-    void m9695xfae35022(View view, boolean z) {
+    void m9704xfae35022(View view, boolean z) {
         IconHelper.updateIconTooltip(this.startIconView, this.startIconOnLongClickListener, getStartIconContentDescription());
     }
 

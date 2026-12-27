@@ -101,12 +101,12 @@ public class CrashlyticsCore {
         return this.crashlyticsWorkers.common.submit(new Runnable() {
             @Override
             public final void run() {
-                CrashlyticsCore.this.m9755x16e6f122(settingsProvider);
+                CrashlyticsCore.this.m9764x16e6f122(settingsProvider);
             }
         });
     }
 
-    public void m9756x1097325b(SettingsProvider settingsProvider) {
+    public void m9765x1097325b(SettingsProvider settingsProvider) {
         CrashlyticsWorkers.checkBackgroundThread();
         markInitializationStarted();
         try {
@@ -160,12 +160,12 @@ public class CrashlyticsCore {
         this.crashlyticsWorkers.common.submit(new Runnable() {
             @Override
             public final void run() {
-                CrashlyticsCore.this.m9759xa7aaa7c5(th, map);
+                CrashlyticsCore.this.m9768xa7aaa7c5(th, map);
             }
         });
     }
 
-    void m9759xa7aaa7c5(Throwable th, Map map) {
+    void m9768xa7aaa7c5(Throwable th, Map map) {
         this.controller.writeNonFatalException(Thread.currentThread(), th, map);
     }
 
@@ -174,25 +174,25 @@ public class CrashlyticsCore {
         this.crashlyticsWorkers.common.submitTask(new Callable() {
             @Override
             public final Object call() {
-                return CrashlyticsCore.this.m9758xc4d7d9c6(currentTimeMillis, str);
+                return CrashlyticsCore.this.m9767xc4d7d9c6(currentTimeMillis, str);
             }
         });
     }
 
-    void m9757x771861c5(long j, String str) {
+    void m9766x771861c5(long j, String str) {
         this.controller.writeToLog(j, str);
     }
 
-    Task m9758xc4d7d9c6(final long j, final String str) throws Exception {
+    Task m9767xc4d7d9c6(final long j, final String str) throws Exception {
         return this.crashlyticsWorkers.diskWrite.submit(new Runnable() {
             @Override
             public final void run() {
-                CrashlyticsCore.this.m9757x771861c5(j, str);
+                CrashlyticsCore.this.m9766x771861c5(j, str);
             }
         });
     }
 
-    void m9764xff792c8b(String str) {
+    void m9773xff792c8b(String str) {
         this.controller.setUserId(str);
     }
 
@@ -200,12 +200,12 @@ public class CrashlyticsCore {
         this.crashlyticsWorkers.common.submit(new Runnable() {
             @Override
             public final void run() {
-                CrashlyticsCore.this.m9764xff792c8b(str);
+                CrashlyticsCore.this.m9773xff792c8b(str);
             }
         });
     }
 
-    void m9761xd965350a(String str, String str2) {
+    void m9770xd965350a(String str, String str2) {
         this.controller.setCustomKey(str, str2);
     }
 
@@ -213,7 +213,7 @@ public class CrashlyticsCore {
         this.crashlyticsWorkers.common.submit(new Runnable() {
             @Override
             public final void run() {
-                CrashlyticsCore.this.m9761xd965350a(str, str2);
+                CrashlyticsCore.this.m9770xd965350a(str, str2);
             }
         });
     }
@@ -225,16 +225,16 @@ public class CrashlyticsCore {
         this.crashlyticsWorkers.common.submit(new Runnable() {
             @Override
             public final void run() {
-                CrashlyticsCore.this.m9762x42c2b50c(map);
+                CrashlyticsCore.this.m9771x42c2b50c(map);
             }
         });
     }
 
-    void m9762x42c2b50c(Map map) {
+    void m9771x42c2b50c(Map map) {
         this.controller.setCustomKeys(map);
     }
 
-    void m9763xed193680(String str, String str2) {
+    void m9772xed193680(String str, String str2) {
         this.controller.setInternalKey(str, str2);
     }
 
@@ -242,7 +242,7 @@ public class CrashlyticsCore {
         this.crashlyticsWorkers.common.submit(new Runnable() {
             @Override
             public final void run() {
-                CrashlyticsCore.this.m9763xed193680(str, str2);
+                CrashlyticsCore.this.m9772xed193680(str, str2);
             }
         });
     }
@@ -253,12 +253,12 @@ public class CrashlyticsCore {
         this.crashlyticsWorkers.common.submit(new Runnable() {
             @Override
             public final void run() {
-                CrashlyticsCore.this.m9760xae266e96(th);
+                CrashlyticsCore.this.m9769xae266e96(th);
             }
         });
     }
 
-    void m9760xae266e96(Throwable th) {
+    void m9769xae266e96(Throwable th) {
         this.controller.setInternalKey(ON_DEMAND_RECORDED_KEY, Integer.toString(this.onDemandCounter.getRecordedOnDemandExceptions()));
         this.controller.setInternalKey(ON_DEMAND_DROPPED_KEY, Integer.toString(this.onDemandCounter.getDroppedOnDemandExceptions()));
         this.controller.logFatalException(Thread.currentThread(), th);
@@ -272,7 +272,7 @@ public class CrashlyticsCore {
         Future<?> submit = this.crashlyticsWorkers.common.getExecutor().submit(new Runnable() {
             @Override
             public final void run() {
-                CrashlyticsCore.this.m9756x1097325b(settingsProvider);
+                CrashlyticsCore.this.m9765x1097325b(settingsProvider);
             }
         });
         Logger.getLogger().d("Crashlytics detected incomplete initialization on previous app launch. Will initialize synchronously.");
@@ -315,7 +315,7 @@ public class CrashlyticsCore {
             this.didCrashOnPreviousExecution = Boolean.TRUE.equals((Boolean) this.crashlyticsWorkers.common.getExecutor().submit(new Callable() {
                 @Override
                 public final Object call() {
-                    return CrashlyticsCore.this.m9754xf5be8161();
+                    return CrashlyticsCore.this.m9763xf5be8161();
                 }
             }).get(3L, TimeUnit.SECONDS));
         } catch (Exception unused) {
@@ -323,7 +323,7 @@ public class CrashlyticsCore {
         }
     }
 
-    Boolean m9754xf5be8161() throws Exception {
+    Boolean m9763xf5be8161() throws Exception {
         return Boolean.valueOf(this.controller.didCrashOnPreviousExecution());
     }
 

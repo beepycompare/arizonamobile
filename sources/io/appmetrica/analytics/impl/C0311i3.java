@@ -4,7 +4,7 @@ import io.appmetrica.analytics.coreutils.internal.encryption.AESEncrypter;
 import io.appmetrica.analytics.coreutils.internal.io.GZIPCompressor;
 import java.util.Arrays;
 public final class C0311i3 {
-    public final C0285h3 f1031a;
+    public final C0285h3 f1034a;
     public final GZIPCompressor b;
 
     public C0311i3() {
@@ -14,7 +14,7 @@ public final class C0311i3 {
     public final byte[] a(byte[] bArr) {
         try {
             byte[] copyOfRange = Arrays.copyOfRange(bArr, 0, 16);
-            C0285h3 c0285h3 = this.f1031a;
+            C0285h3 c0285h3 = this.f1034a;
             byte[] bytes = "hBnBQbZrmjPXEWVJ".getBytes();
             c0285h3.getClass();
             AESEncrypter aESEncrypter = new AESEncrypter(AESEncrypter.DEFAULT_ALGORITHM, bytes, copyOfRange);
@@ -27,7 +27,7 @@ public final class C0311i3 {
     }
 
     public C0311i3(C0285h3 c0285h3, GZIPCompressor gZIPCompressor) {
-        this.f1031a = c0285h3;
+        this.f1034a = c0285h3;
         this.b = gZIPCompressor;
     }
 }

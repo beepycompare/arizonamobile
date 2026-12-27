@@ -1,6 +1,7 @@
 package okhttp3.internal.connection;
 
 import androidx.core.app.NotificationCompat;
+import com.arizonagames.feature.arizona.giftnote.GiftNoteProtocol;
 import com.google.common.net.HttpHeaders;
 import java.io.IOException;
 import java.net.ConnectException;
@@ -172,7 +173,7 @@ public final class ConnectPlan implements RoutePlanner.Plan, ExchangeCodec.Carri
     }
 
     @Override
-    public RoutePlanner.ConnectResult mo11846connectTcp() {
+    public RoutePlanner.ConnectResult mo11858connectTcp() {
         Socket socket;
         Socket socket2;
         if (this.rawSocket != null) {
@@ -216,12 +217,12 @@ public final class ConnectPlan implements RoutePlanner.Plan, ExchangeCodec.Carri
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public okhttp3.internal.connection.RoutePlanner.ConnectResult mo11847connectTlsEtc() {
+    public okhttp3.internal.connection.RoutePlanner.ConnectResult mo11859connectTlsEtc() {
         /*
             Method dump skipped, instructions count: 559
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: okhttp3.internal.connection.ConnectPlan.mo11847connectTlsEtc():okhttp3.internal.connection.RoutePlanner$ConnectResult");
+        throw new UnsupportedOperationException("Method not decompiled: okhttp3.internal.connection.ConnectPlan.mo11859connectTlsEtc():okhttp3.internal.connection.RoutePlanner$ConnectResult");
     }
 
     private final void connectSocket() throws IOException {
@@ -381,7 +382,7 @@ public final class ConnectPlan implements RoutePlanner.Plan, ExchangeCodec.Carri
                 if (authenticate == null) {
                     throw new IOException("Failed to authenticate with proxy");
                 }
-                if (StringsKt.equals("close", Response.header$default(build, HttpHeaders.CONNECTION, null, 2, null), true)) {
+                if (StringsKt.equals(GiftNoteProtocol.ACTION_CLOSE, Response.header$default(build, HttpHeaders.CONNECTION, null, 2, null), true)) {
                     return authenticate;
                 }
                 request = authenticate;
@@ -422,7 +423,7 @@ public final class ConnectPlan implements RoutePlanner.Plan, ExchangeCodec.Carri
     }
 
     @Override
-    public RealConnection mo11843handleSuccess() {
+    public RealConnection mo11855handleSuccess() {
         this.call.getClient().getRouteDatabase$okhttp().connected(getRoute());
         RealConnection realConnection = this.connection;
         Intrinsics.checkNotNull(realConnection);
@@ -443,7 +444,7 @@ public final class ConnectPlan implements RoutePlanner.Plan, ExchangeCodec.Carri
     }
 
     @Override
-    public void mo11842cancel() {
+    public void mo11854cancel() {
         this.canceled = true;
         Socket socket = this.rawSocket;
         if (socket != null) {
@@ -452,7 +453,7 @@ public final class ConnectPlan implements RoutePlanner.Plan, ExchangeCodec.Carri
     }
 
     @Override
-    public RoutePlanner.Plan mo11844retry() {
+    public RoutePlanner.Plan mo11856retry() {
         return new ConnectPlan(this.taskRunner, this.connectionPool, this.readTimeoutMillis, this.writeTimeoutMillis, this.socketConnectTimeoutMillis, this.socketReadTimeoutMillis, this.pingIntervalMillis, this.retryOnConnectionFailure, this.call, this.routePlanner, getRoute(), this.routes, this.attempt, this.tunnelRequest, this.connectionSpecIndex, this.isTlsFallback);
     }
 

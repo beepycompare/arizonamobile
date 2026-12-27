@@ -2321,7 +2321,7 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
             return;
         }
         firstSessionDelayManager.c = 4;
-        firstSessionDelayManager.f168a.initI();
+        firstSessionDelayManager.f170a.initI();
         ArrayList arrayList = firstSessionDelayManager.b;
         int size = arrayList.size();
         int i = 0;
@@ -2369,12 +2369,12 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         readActivityStateI(adjustConfig.context);
         readEventMetadataI(adjustConfig.context);
         FirstSessionDelayManager firstSessionDelayManager = this.firstSessionDelayManager;
-        if (firstSessionDelayManager.f168a.getActivityState() == null && firstSessionDelayManager.f168a.getAdjustConfig().isFirstSessionDelayEnabled) {
+        if (firstSessionDelayManager.f170a.getActivityState() == null && firstSessionDelayManager.f170a.getAdjustConfig().isFirstSessionDelayEnabled) {
             firstSessionDelayManager.c = 3;
             return;
         }
         firstSessionDelayManager.c = 2;
-        firstSessionDelayManager.f168a.initI();
+        firstSessionDelayManager.f170a.initI();
         ArrayList arrayList = firstSessionDelayManager.b;
         int size = arrayList.size();
         int i = 0;
@@ -2483,7 +2483,7 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         if (firstSessionDelayManager.c != 3) {
             return;
         }
-        firstSessionDelayManager.f168a.getAdjustConfig().coppaComplianceEnabled = z;
+        firstSessionDelayManager.f170a.getAdjustConfig().coppaComplianceEnabled = z;
     }
 
     void m9319lambda$setEnabled$6$comadjustsdkActivityHandler(final boolean z) {
@@ -2500,7 +2500,7 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         if (firstSessionDelayManager.c != 3) {
             return;
         }
-        firstSessionDelayManager.f168a.getAdjustConfig().externalDeviceId = str;
+        firstSessionDelayManager.f170a.getAdjustConfig().externalDeviceId = str;
     }
 
     void m9322lambda$setOfflineMode$8$comadjustsdkActivityHandler(final boolean z) {
@@ -2517,7 +2517,7 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         if (firstSessionDelayManager.c != 3) {
             return;
         }
-        firstSessionDelayManager.f168a.getAdjustConfig().playStoreKidsComplianceEnabled = z;
+        firstSessionDelayManager.f170a.getAdjustConfig().playStoreKidsComplianceEnabled = z;
     }
 
     void m9324lambda$setPushToken$32$comadjustsdkActivityHandler(boolean z, String str) {

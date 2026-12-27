@@ -65,7 +65,7 @@ public final class DateTimeFormatBuilderKt {
         throw new IllegalStateException("impossible");
     }
 
-    public static final void m11603char(DateTimeFormatBuilder dateTimeFormatBuilder, char c) {
+    public static final void m11615char(DateTimeFormatBuilder dateTimeFormatBuilder, char c) {
         Intrinsics.checkNotNullParameter(dateTimeFormatBuilder, "<this>");
         dateTimeFormatBuilder.chars(String.valueOf(c));
     }

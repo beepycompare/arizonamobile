@@ -23,7 +23,7 @@ public final class LocalLifecycleOwnerKt {
     }
 
     static {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         ProvidableCompositionLocal providableCompositionLocal;
         try {
             Result.Companion companion = Result.Companion;
@@ -47,12 +47,12 @@ public final class LocalLifecycleOwnerKt {
                 }
             }
             providableCompositionLocal = null;
-            m9975constructorimpl = Result.m9975constructorimpl(providableCompositionLocal);
+            m9987constructorimpl = Result.m9987constructorimpl(providableCompositionLocal);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        ProvidableCompositionLocal<LifecycleOwner> providableCompositionLocal2 = Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+        ProvidableCompositionLocal<LifecycleOwner> providableCompositionLocal2 = Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
         if (providableCompositionLocal2 == null) {
             providableCompositionLocal2 = CompositionLocalKt.staticCompositionLocalOf(new Function0() {
                 @Override

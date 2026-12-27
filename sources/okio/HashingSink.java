@@ -159,7 +159,7 @@ public final class HashingSink extends ForwardingSink implements Sink {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "hash", imports = {}))
-    public final ByteString m11871deprecated_hash() {
+    public final ByteString m11883deprecated_hash() {
         return hash();
     }
 

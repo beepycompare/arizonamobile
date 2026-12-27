@@ -5,11 +5,11 @@ import java.util.concurrent.FutureTask;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Lambda;
 public final class S extends Lambda implements Function0 {
-    public final W f757a;
+    public final W f760a;
 
     public S(W w) {
         super(0);
-        this.f757a = w;
+        this.f760a = w;
     }
 
     public static final Void a(W w) {
@@ -19,7 +19,7 @@ public final class S extends Lambda implements Function0 {
 
     @Override
     public final FutureTask invoke() {
-        final W w = this.f757a;
+        final W w = this.f760a;
         return new FutureTask(new Callable() {
             @Override
             public final Object call() {

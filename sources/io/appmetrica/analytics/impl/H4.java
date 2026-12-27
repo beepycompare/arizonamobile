@@ -8,11 +8,11 @@ public final class H4 extends I4 {
 
     public final void a(Db db, List<AbstractC0299hh> list) {
         if (!Q9.h.contains(db)) {
-            list.add(this.f592a.s);
+            list.add(this.f595a.s);
         }
         if (Q9.b.contains(db)) {
             return;
         }
-        list.add(this.f592a.c);
+        list.add(this.f595a.c);
     }
 }

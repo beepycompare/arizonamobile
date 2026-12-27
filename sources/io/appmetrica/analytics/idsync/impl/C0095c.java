@@ -1,6 +1,5 @@
 package io.appmetrica.analytics.idsync.impl;
 
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.google.android.gms.common.internal.ImagesContract;
 import io.appmetrica.analytics.coreapi.internal.data.JsonParser;
 import io.appmetrica.analytics.coreutils.internal.parsing.RemoteConfigJsonUtils;
@@ -14,12 +13,12 @@ import kotlin.text.Charsets;
 import org.json.JSONArray;
 import org.json.JSONObject;
 public final class C0095c implements JsonParser {
-    public final C0097e f424a;
+    public final C0097e f427a;
     public final String b = "id_sync";
     public final String c = "id_sync";
     public final String d = "launch_delay_seconds";
     public final String e = "requests";
-    public final String f = ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY;
+    public final String f = "type";
     public final String g = ImagesContract.URL;
     public final String h = "headers";
     public final String i = "resend_interval_for_valid_response";
@@ -32,7 +31,7 @@ public final class C0095c implements JsonParser {
     public final String p = "report_url";
 
     public C0095c(C0097e c0097e) {
-        this.f424a = c0097e;
+        this.f427a = c0097e;
     }
 
     @Override
@@ -50,9 +49,9 @@ public final class C0095c implements JsonParser {
             optJSONObject = new JSONObject();
         }
         m mVar = new m();
-        mVar.f434a = RemoteConfigJsonUtils.extractFeature(jSONObject, this.b, mVar.f434a);
+        mVar.f437a = RemoteConfigJsonUtils.extractFeature(jSONObject, this.b, mVar.f437a);
         l lVar = new l();
-        lVar.f433a = RemoteConfigJsonUtils.extractMillisFromSecondsOrDefault(optJSONObject, this.d, lVar.f433a);
+        lVar.f436a = RemoteConfigJsonUtils.extractMillisFromSecondsOrDefault(optJSONObject, this.d, lVar.f436a);
         JSONArray optJSONArray = optJSONObject.optJSONArray(this.e);
         int i2 = 0;
         if (optJSONArray == null) {
@@ -70,11 +69,11 @@ public final class C0095c implements JsonParser {
                 } else {
                     String optString = optJSONObject2.optString(this.f);
                     Charset charset = Charsets.UTF_8;
-                    kVar.f432a = optString.getBytes(charset);
+                    kVar.f435a = optString.getBytes(charset);
                     JSONObject optJSONObject3 = optJSONObject2.optJSONObject(this.l);
                     j jVar = new j();
                     if (optJSONObject3 != null && Intrinsics.areEqual(optJSONObject3.optString(this.m), this.n)) {
-                        jVar.f431a = 1;
+                        jVar.f434a = 1;
                     }
                     kVar.b = jVar;
                     kVar.c = optJSONObject2.optString(this.g).getBytes(charset);
@@ -88,7 +87,7 @@ public final class C0095c implements JsonParser {
                         while (keys.hasNext()) {
                             String next = keys.next();
                             i iVar = new i();
-                            iVar.f430a = next.getBytes(Charsets.UTF_8);
+                            iVar.f433a = next.getBytes(Charsets.UTF_8);
                             JSONArray optJSONArray2 = optJSONObject4.optJSONArray(next);
                             if (optJSONArray2 == null) {
                                 bArr = new byte[i2];
@@ -157,7 +156,7 @@ public final class C0095c implements JsonParser {
         }
         lVar.b = kVarArr;
         mVar.b = lVar;
-        return this.f424a.toModel(mVar);
+        return this.f427a.toModel(mVar);
     }
 
     public final IdSyncConfig b(JSONObject jSONObject) {

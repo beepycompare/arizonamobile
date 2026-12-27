@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 import kotlin.jvm.internal.Intrinsics;
 public final class E0 implements InterfaceC0215eb {
-    public final Context f522a;
+    public final Context f525a;
     public final InterfaceC0190db b;
     public final C0659vf c;
     public final C0537qm d;
@@ -37,7 +37,7 @@ public final class E0 implements InterfaceC0215eb {
     public boolean m;
 
     public E0(Context context, InterfaceC0190db interfaceC0190db) {
-        this.f522a = context;
+        this.f525a = context;
         this.b = interfaceC0190db;
         C0659vf b = C0570s4.l().b(context);
         this.c = b;
@@ -99,7 +99,7 @@ public final class E0 implements InterfaceC0215eb {
     public final InterfaceC0370kb j() {
         Lc lc = this.k;
         Intrinsics.checkNotNull(lc);
-        return lc.f649a;
+        return lc.f652a;
     }
 
     public final Di k() {
@@ -129,7 +129,7 @@ public final class E0 implements InterfaceC0215eb {
         C0722y0 c0722y0 = c0463o0.b;
         c0722y0.getClass();
         AppMetricaConfig.Builder newConfigBuilder = AppMetricaConfig.newConfigBuilder("629a824d-c717-4ba5-bc0f-3f3968554d01");
-        if (c0722y0.f1287a.b() && Intrinsics.areEqual(c0722y0.b.f1316a, Boolean.TRUE)) {
+        if (c0722y0.f1290a.b() && Intrinsics.areEqual(c0722y0.b.f1319a, Boolean.TRUE)) {
             newConfigBuilder.handleFirstActivationAsUpdate(true);
         }
         Boolean bool2 = appMetricaLibraryAdapterConfig.advIdentifiersTracking;
@@ -138,7 +138,7 @@ public final class E0 implements InterfaceC0215eb {
         }
         newConfigBuilder.withAdvIdentifiersTracking(bool2.booleanValue());
         AppMetricaConfig build = newConfigBuilder.build();
-        AppMetricaConfig.Builder f = c0463o0.f1127a.f();
+        AppMetricaConfig.Builder f = c0463o0.f1130a.f();
         if (f != null) {
             if (f.build().advIdentifiersTracking == null && (bool = build.advIdentifiersTracking) != null) {
                 f.withAdvIdentifiersTracking(bool.booleanValue());
@@ -204,7 +204,7 @@ public final class E0 implements InterfaceC0215eb {
 
     @Override
     public final void a(StartupParamsCallback startupParamsCallback, List<String> list) {
-        this.d.a(startupParamsCallback, list, Ib.c(this.f.f932a.getAsString("PROCESS_CFG_CLIDS")));
+        this.d.a(startupParamsCallback, list, Ib.c(this.f.f935a.getAsString("PROCESS_CFG_CLIDS")));
     }
 
     public final boolean a(PublicLogger publicLogger, AppMetricaConfig appMetricaConfig, Xc xc, boolean z) {
@@ -218,7 +218,7 @@ public final class E0 implements InterfaceC0215eb {
             this.k = lc;
             C5 c5 = this.j.b;
             synchronized (c5) {
-                c5.f492a = a2;
+                c5.f495a = a2;
                 Iterator it = c5.b.iterator();
                 while (it.hasNext()) {
                     ((Be) it.next()).consume(a2);
@@ -244,7 +244,7 @@ public final class E0 implements InterfaceC0215eb {
         boolean booleanValue = ((Boolean) WrapUtils.getOrDefault(appMetricaConfig.crashReporting, bool2)).booleanValue();
         InterfaceC0190db interfaceC0190db = this.b;
         if (booleanValue) {
-            interfaceC0190db.d().a(this.f522a, appMetricaConfig, this);
+            interfaceC0190db.d().a(this.f525a, appMetricaConfig, this);
             this.b.d().b();
             publicLogger.info("Register application crash handler", new Object[0]);
         } else {
@@ -258,8 +258,8 @@ public final class E0 implements InterfaceC0215eb {
         } else {
             synchronized (bl) {
                 if (bl.g) {
-                    bl.f485a.unregisterListener(bl.c, ActivityEvent.RESUMED);
-                    bl.f485a.unregisterListener(bl.d, ActivityEvent.PAUSED);
+                    bl.f488a.unregisterListener(bl.c, ActivityEvent.RESUMED);
+                    bl.f488a.unregisterListener(bl.d, ActivityEvent.PAUSED);
                     bl.g = false;
                 }
             }

@@ -83,8 +83,8 @@ final class DefaultModalWideNavigationRailOverride$ModalWideNavigationRail$1$1 e
             java.lang.Boolean r10 = (java.lang.Boolean) r10
             boolean r10 = r10.booleanValue()
             kotlinx.coroutines.channels.Channel<java.lang.Boolean> r4 = r9.$channel
-            java.lang.Object r4 = r4.mo11517tryReceivePtdJZtk()
-            java.lang.Object r4 = kotlinx.coroutines.channels.ChannelResult.m11528getOrNullimpl(r4)
+            java.lang.Object r4 = r4.mo11529tryReceivePtdJZtk()
+            java.lang.Object r4 = kotlinx.coroutines.channels.ChannelResult.m11540getOrNullimpl(r4)
             java.lang.Boolean r4 = (java.lang.Boolean) r4
             if (r4 == 0) goto L61
             boolean r10 = r4.booleanValue()

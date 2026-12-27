@@ -1,10 +1,10 @@
 package com.arizona.launcher.updater.archive.manifest;
 
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import coil3.util.UtilsKt;
 import com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestParser;
 import com.arizona.launcher.updater.archive.model.ArchiveGpu;
 import com.arizona.launcher.updater.archive.model.ArchiveModelRules;
+import com.arizonagames.feature.minigames.ashinspection.AshInspectionProtocol;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -19,11 +19,11 @@ import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
 import kotlin.Result;
@@ -31,6 +31,7 @@ import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.ArraysKt;
 import kotlin.collections.CollectionsKt;
+import kotlin.collections.SetsKt;
 import kotlin.comparisons.ComparisonsKt;
 import kotlin.io.CloseableKt;
 import kotlin.jvm.functions.Function1;
@@ -39,9 +40,8 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-@Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010%\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0001\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u0000 22\u00020\u0001:\u000212B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tJ\u0018\u0010\n\u001a\u00020\u00052\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\b\u001a\u00020\tH\u0002J4\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\f2\u0006\u0010\u0010\u001a\u00020\u00072\u0006\u0010\u0011\u001a\u00020\u00072\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u00070\u0013H\u0002J\u0018\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u000f\u001a\u00020\f2\u0006\u0010\u0011\u001a\u00020\u0007H\u0002J\u0012\u0010\u0016\u001a\u0004\u0018\u00010\u00072\u0006\u0010\u000f\u001a\u00020\fH\u0002J,\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u00072\u0006\u0010\u0011\u001a\u00020\u00072\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u00070\u0013H\u0002J\u0018\u0010\u001a\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u00072\u0006\u0010\u0011\u001a\u00020\u0007H\u0002J\u0010\u0010\u001c\u001a\u00020\u00072\u0006\u0010\u0019\u001a\u00020\u0007H\u0002J\u0010\u0010\u001d\u001a\u00020\u00072\u0006\u0010\u0019\u001a\u00020\u0007H\u0002J\u001e\u0010\u001e\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020!0 H\u0002J\u0014\u0010\"\u001a\u00020\u0018*\u00020#2\u0006\u0010\u001b\u001a\u00020\u0007H\u0002J\u001c\u0010$\u001a\u00020\u0007*\u00020\f2\u0006\u0010%\u001a\u00020\u00072\u0006\u0010&\u001a\u00020\u0007H\u0002J\u001c\u0010'\u001a\u00020\u0015*\u00020\f2\u0006\u0010%\u001a\u00020\u00072\u0006\u0010&\u001a\u00020\u0007H\u0002J\u001c\u0010(\u001a\u00020\f*\u00020\f2\u0006\u0010%\u001a\u00020\u00072\u0006\u0010&\u001a\u00020\u0007H\u0002J\u001c\u0010)\u001a\u00020**\u00020\f2\u0006\u0010%\u001a\u00020\u00072\u0006\u0010&\u001a\u00020\u0007H\u0002J\u0014\u0010+\u001a\u00020\f*\u00020,2\u0006\u0010&\u001a\u00020\u0007H\u0002J\u0014\u0010-\u001a\u00020**\u00020,2\u0006\u0010&\u001a\u00020\u0007H\u0002J\u0018\u0010.\u001a\u00020/2\u0006\u0010&\u001a\u00020\u00072\u0006\u00100\u001a\u00020\u0007H\u0002Ê\u0001\f\b4\u0012\b\b5\u0012\u0004\b\u0003\u0010\u0002¨\u00063"}, d2 = {"Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchiveManifestParser;", "", "<init>", "()V", "parse", "Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchiveManifestDescriptor;", "json", "", "selectedGpu", "Lcom/arizona/launcher/updater/archive/model/ArchiveGpu;", "parseRoot", "root", "Lcom/google/gson/JsonObject;", "parseNode", "Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchiveManifestParser$ParsedNode;", "node", "parentPath", "jsonPath", "seenPaths", "", "parseChecksum", "", "parseCentralDirectorySha256", "registerSourcePath", "", "sourcePath", "safeSegment", "value", "mirrorRelativeUrl", "deterministicPackageId", "deterministicManifestVersion", "packages", "", "Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchivePackageDescriptor;", "writeLengthPrefixed", "Ljava/io/DataOutputStream;", "requiredString", "name", "path", "requiredWholeLong", "requiredObject", "requiredArray", "Lcom/google/gson/JsonArray;", "requireObject", "Lcom/google/gson/JsonElement;", "requireArray", "fail", "", "message", "ParsedNode", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000\u0080\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\"\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010%\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0001\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u0000 72\u00020\u0001:\u000267B\u0017\u0012\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u0016\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u000bJ\u0018\u0010\f\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\n\u001a\u00020\u000bH\u0002J\f\u0010\u000f\u001a\u00020\u0010*\u00020\u0011H\u0002J4\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u000e2\u0006\u0010\u0015\u001a\u00020\u00042\u0006\u0010\u0016\u001a\u00020\u00042\u0012\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0018H\u0002J\u001e\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\u0006\u0010\u0014\u001a\u00020\u000e2\u0006\u0010\u0016\u001a\u00020\u0004H\u0002J\u0018\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u0014\u001a\u00020\u000e2\u0006\u0010\u0016\u001a\u00020\u0004H\u0002J\u0012\u0010\u001c\u001a\u0004\u0018\u00010\u00042\u0006\u0010\u0014\u001a\u00020\u000eH\u0002J,\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u00042\u0006\u0010\u0016\u001a\u00020\u00042\u0012\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0018H\u0002J\u0018\u0010 \u001a\u00020\u00042\u0006\u0010!\u001a\u00020\u00042\u0006\u0010\u0016\u001a\u00020\u0004H\u0002J\u0010\u0010\"\u001a\u00020\u00042\u0006\u0010\u001f\u001a\u00020\u0004H\u0002J\u0010\u0010#\u001a\u00020\u00042\u0006\u0010\u001f\u001a\u00020\u0004H\u0002J\u001e\u0010$\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u000b2\f\u0010%\u001a\b\u0012\u0004\u0012\u00020\u00110&H\u0002J\u0014\u0010'\u001a\u00020\u001e*\u00020(2\u0006\u0010!\u001a\u00020\u0004H\u0002J\u001c\u0010)\u001a\u00020\u0004*\u00020\u000e2\u0006\u0010*\u001a\u00020\u00042\u0006\u0010+\u001a\u00020\u0004H\u0002J\u001c\u0010,\u001a\u00020\u001b*\u00020\u000e2\u0006\u0010*\u001a\u00020\u00042\u0006\u0010+\u001a\u00020\u0004H\u0002J\u001c\u0010-\u001a\u00020\u000e*\u00020\u000e2\u0006\u0010*\u001a\u00020\u00042\u0006\u0010+\u001a\u00020\u0004H\u0002J\u001c\u0010.\u001a\u00020/*\u00020\u000e2\u0006\u0010*\u001a\u00020\u00042\u0006\u0010+\u001a\u00020\u0004H\u0002J\u0014\u00100\u001a\u00020\u000e*\u0002012\u0006\u0010+\u001a\u00020\u0004H\u0002J\u0014\u00102\u001a\u00020/*\u0002012\u0006\u0010+\u001a\u00020\u0004H\u0002J\u0018\u00103\u001a\u0002042\u0006\u0010+\u001a\u00020\u00042\u0006\u00105\u001a\u00020\u0004H\u0002R\u0014\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b9\u0012\b\b:\u0012\u0004\b\u0003\u0010\u0000¨\u00068"}, d2 = {"Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchiveManifestParser;", "", "activeVariantTags", "", "", "<init>", "(Ljava/util/Set;)V", "parse", "Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchiveManifestDescriptor;", "json", "selectedGpu", "Lcom/arizona/launcher/updater/archive/model/ArchiveGpu;", "parseRoot", "root", "Lcom/google/gson/JsonObject;", "matchesActiveVariant", "", "Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchivePackageDescriptor;", "parseNode", "Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchiveManifestParser$ParsedNode;", "node", "parentPath", "jsonPath", "seenPaths", "", "parseVariantTags", "parseChecksum", "", "parseCentralDirectorySha256", "registerSourcePath", "", "sourcePath", "safeSegment", "value", "mirrorRelativeUrl", "deterministicPackageId", "deterministicManifestVersion", "packages", "", "writeLengthPrefixed", "Ljava/io/DataOutputStream;", "requiredString", "name", "path", "requiredWholeLong", "requiredObject", "requiredArray", "Lcom/google/gson/JsonArray;", "requireObject", "Lcom/google/gson/JsonElement;", "requireArray", AshInspectionProtocol.RESULT_FAIL, "", "message", "ParsedNode", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class OriginalTzArchiveManifestParser {
-    public static final int $stable = 0;
     @Deprecated
     public static final String CENTRAL_DIRECTORY_SHA256_KEY = "centralDirectorySha256";
     @Deprecated
@@ -57,8 +57,12 @@ public final class OriginalTzArchiveManifestParser {
     @Deprecated
     public static final String PACKAGE_ID_PREFIX = "tz-";
     @Deprecated
+    public static final String VARIANT_TAGS_KEY = "variant_tags";
+    @Deprecated
     public static final String ZIP_SUFFIX = ".zip";
+    private final Set<String> activeVariantTags;
     private static final Companion Companion = new Companion(null);
+    public static final int $stable = 8;
     private static final Regex WHOLE_NUMBER = new Regex("0|[1-9][0-9]*");
     private static final Regex MD5_HEX = new Regex("[0-9a-fA-F]{32}");
     private static final Regex NON_ID_CHARACTERS = new Regex("[^a-z0-9._-]+");
@@ -73,6 +77,29 @@ public final class OriginalTzArchiveManifestParser {
             return OriginalTzArchiveManifestParser.PACKAGE_ORDER$lambda$1((OriginalTzArchivePackageDescriptor) obj);
         }
     });
+
+    public OriginalTzArchiveManifestParser() {
+        this(null, 1, null);
+    }
+
+    public OriginalTzArchiveManifestParser(Set<String> activeVariantTags) {
+        Intrinsics.checkNotNullParameter(activeVariantTags, "activeVariantTags");
+        Set<String> set = activeVariantTags;
+        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(set, 10));
+        for (String str : set) {
+            String obj = StringsKt.trim((CharSequence) str).toString();
+            Locale ROOT = Locale.ROOT;
+            Intrinsics.checkNotNullExpressionValue(ROOT, "ROOT");
+            String lowerCase = obj.toLowerCase(ROOT);
+            Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+            arrayList.add(lowerCase);
+        }
+        this.activeVariantTags = CollectionsKt.toSet(arrayList);
+    }
+
+    public OriginalTzArchiveManifestParser(Set set, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? SetsKt.emptySet() : set);
+    }
 
     public final OriginalTzArchiveManifestDescriptor parse(String json, ArchiveGpu selectedGpu) {
         Intrinsics.checkNotNullParameter(json, "json");
@@ -98,88 +125,61 @@ public final class OriginalTzArchiveManifestParser {
         }
     }
 
-    private final OriginalTzArchiveManifestDescriptor parseRoot(JsonObject jsonObject, ArchiveGpu archiveGpu) {
-        if (jsonObject.has(ArchiveManifestParser.ARCHIVE_UPDATER_KEY)) {
-            fail("root.archiveUpdater", "v2 sibling is not an original-TZ archive-only manifest");
-            throw new KotlinNothingValueException();
-        }
-        JsonObject requiredObject = requiredObject(jsonObject, "data", "root.data");
-        JsonArray requiredArray = requiredArray(requiredObject, "data", "root.data.data");
-        if (requiredArray.size() != 1) {
-            fail("root.data.data", "must contain exactly one files root");
-            throw new KotlinNothingValueException();
-        }
-        if (requiredObject.has("obb")) {
-            JsonElement jsonElement = requiredObject.get("obb");
-            Intrinsics.checkNotNullExpressionValue(jsonElement, "get(...)");
-            if (requireArray(jsonElement, "root.data.obb").size() != 0) {
-                fail("root.data.obb", "must be empty");
-                throw new KotlinNothingValueException();
-            }
-        }
-        JsonElement jsonElement2 = requiredArray.get(0);
-        Intrinsics.checkNotNullExpressionValue(jsonElement2, "get(...)");
-        JsonObject requireObject = requireObject(jsonElement2, "root.data.data[0]");
-        if (!Intrinsics.areEqual(requiredString(requireObject, ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "root.data.data[0].type"), "dir")) {
-            fail("root.data.data[0].type", "must be dir");
-            throw new KotlinNothingValueException();
-        } else if (!Intrinsics.areEqual(requiredString(requireObject, "name", "root.data.data[0].name"), FILES_ROOT)) {
-            fail("root.data.data[0].name", "must be files");
-            throw new KotlinNothingValueException();
-        } else {
-            List<OriginalTzArchivePackageDescriptor> sortedWith = CollectionsKt.sortedWith(parseNode(requireObject, "", "root.data.data[0]", new LinkedHashMap()).getPackages(), PACKAGE_ORDER);
-            if (sortedWith.isEmpty()) {
-                fail("root.data.data[0].data", "must contain at least one ZIP package");
-                throw new KotlinNothingValueException();
-            }
-            HashSet hashSet = new HashSet();
-            for (OriginalTzArchivePackageDescriptor originalTzArchivePackageDescriptor : sortedWith) {
-                if (!hashSet.add(originalTzArchivePackageDescriptor.getId())) {
-                    fail("root.data.data[0]", "deterministic package id collision: " + originalTzArchivePackageDescriptor.getId());
-                    throw new KotlinNothingValueException();
-                }
-            }
-            String deterministicManifestVersion = deterministicManifestVersion(archiveGpu, sortedWith);
-            ArchiveModelRules.INSTANCE.requireManifestVersion(deterministicManifestVersion);
-            return new OriginalTzArchiveManifestDescriptor(archiveGpu, deterministicManifestVersion, sortedWith);
-        }
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    private final com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestDescriptor parseRoot(com.google.gson.JsonObject r8, com.arizona.launcher.updater.archive.model.ArchiveGpu r9) {
+        /*
+            Method dump skipped, instructions count: 472
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestParser.parseRoot(com.google.gson.JsonObject, com.arizona.launcher.updater.archive.model.ArchiveGpu):com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestDescriptor");
+    }
+
+    private final boolean matchesActiveVariant(OriginalTzArchivePackageDescriptor originalTzArchivePackageDescriptor) {
+        return originalTzArchivePackageDescriptor.getVariantTags().isEmpty() || this.activeVariantTags.containsAll(originalTzArchivePackageDescriptor.getVariantTags());
     }
 
     private final ParsedNode parseNode(JsonObject jsonObject, String str, String str2, Map<String, String> map) {
         String safeSegment = safeSegment(requiredString(jsonObject, "name", str2 + ".name"), str2 + ".name");
         String str3 = str.length() == 0 ? safeSegment : str + "/" + safeSegment;
         registerSourcePath(str3, str2, map);
-        String requiredString = requiredString(jsonObject, ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, str2 + ".type");
+        String requiredString = requiredString(jsonObject, "type", str2 + ".type");
         long requiredWholeLong = requiredWholeLong(jsonObject, "size", str2 + ".size");
         int i = 0;
         if (Intrinsics.areEqual(requiredString, "dir")) {
             if (jsonObject.has("crc32") || jsonObject.has("hash")) {
                 fail(str2, "directory must not contain a checksum");
                 throw new KotlinNothingValueException();
-            }
-            JsonArray requiredArray = requiredArray(jsonObject, "data", str2 + ".data");
-            if (requiredArray.size() == 0) {
-                fail(str2 + ".data", "directory must not be empty");
+            } else if (jsonObject.has(VARIANT_TAGS_KEY)) {
+                fail(str2 + ".variant_tags", "only ZIP files can have variant tags");
                 throw new KotlinNothingValueException();
+            } else {
+                JsonArray requiredArray = requiredArray(jsonObject, "data", str2 + ".data");
+                if (requiredArray.size() == 0) {
+                    fail(str2 + ".data", "directory must not be empty");
+                    throw new KotlinNothingValueException();
+                }
+                ArrayList arrayList = new ArrayList();
+                int size = requiredArray.size();
+                long j = 0;
+                while (i < size) {
+                    JsonElement jsonElement = requiredArray.get(i);
+                    Intrinsics.checkNotNullExpressionValue(jsonElement, "get(...)");
+                    JsonArray jsonArray = requiredArray;
+                    ParsedNode parseNode = parseNode(requireObject(jsonElement, str2 + ".data[" + i + "]"), str3, str2 + ".data[" + i + "]", map);
+                    j = Math.addExact(j, parseNode.getDeclaredSize());
+                    CollectionsKt.addAll(arrayList, parseNode.getPackages());
+                    i++;
+                    requiredArray = jsonArray;
+                }
+                if (requiredWholeLong != j) {
+                    fail(str2 + ".size", "must equal child leaf sum " + j + ", got " + requiredWholeLong);
+                    throw new KotlinNothingValueException();
+                }
+                return new ParsedNode(requiredWholeLong, arrayList);
             }
-            ArrayList arrayList = new ArrayList();
-            int size = requiredArray.size();
-            long j = 0;
-            while (i < size) {
-                JsonElement jsonElement = requiredArray.get(i);
-                Intrinsics.checkNotNullExpressionValue(jsonElement, "get(...)");
-                JsonArray jsonArray = requiredArray;
-                ParsedNode parseNode = parseNode(requireObject(jsonElement, str2 + ".data[" + i + "]"), str3, str2 + ".data[" + i + "]", map);
-                j = Math.addExact(j, parseNode.getDeclaredSize());
-                CollectionsKt.addAll(arrayList, parseNode.getPackages());
-                i++;
-                requiredArray = jsonArray;
-            }
-            if (requiredWholeLong != j) {
-                fail(str2 + ".size", "must equal child leaf sum " + j + ", got " + requiredWholeLong);
-                throw new KotlinNothingValueException();
-            }
-            return new ParsedNode(requiredWholeLong, arrayList);
         } else if (Intrinsics.areEqual(requiredString, UtilsKt.SCHEME_FILE)) {
             if (jsonObject.has("data")) {
                 fail(str2 + ".data", "file must not contain child data");
@@ -201,16 +201,48 @@ public final class OriginalTzArchiveManifestParser {
                 }
                 long parseChecksum = parseChecksum(jsonObject, str2);
                 String parseCentralDirectorySha256 = parseCentralDirectorySha256(jsonObject);
+                Set<String> parseVariantTags = parseVariantTags(jsonObject, str2);
                 String deterministicPackageId = deterministicPackageId(str3);
                 String mirrorRelativeUrl = mirrorRelativeUrl(str3);
                 ArchiveModelRules.INSTANCE.requirePackageId(deterministicPackageId);
                 ArchiveModelRules.INSTANCE.requirePackageUrl(mirrorRelativeUrl);
-                return new ParsedNode(requiredWholeLong, CollectionsKt.listOf(new OriginalTzArchivePackageDescriptor(deterministicPackageId, str3, mirrorRelativeUrl, requiredWholeLong, parseChecksum, parseCentralDirectorySha256)));
+                return new ParsedNode(requiredWholeLong, CollectionsKt.listOf(new OriginalTzArchivePackageDescriptor(deterministicPackageId, str3, mirrorRelativeUrl, requiredWholeLong, parseChecksum, parseCentralDirectorySha256, parseVariantTags)));
             }
         } else {
             fail(str2 + ".type", "must be dir or file");
             throw new KotlinNothingValueException();
         }
+    }
+
+    private final Set<String> parseVariantTags(JsonObject jsonObject, String str) {
+        JsonElement jsonElement = jsonObject.get(VARIANT_TAGS_KEY);
+        if (jsonElement != null && !jsonElement.isJsonNull()) {
+            String str2 = str + ".variant_tags";
+            JsonArray requireArray = requireArray(jsonElement, str2);
+            LinkedHashSet linkedHashSet = new LinkedHashSet();
+            int size = requireArray.size();
+            for (int i = 0; i < size; i++) {
+                JsonElement jsonElement2 = requireArray.get(i);
+                if (!jsonElement2.isJsonPrimitive() || !jsonElement2.getAsJsonPrimitive().isString()) {
+                    fail(str2 + "[" + i + "]", "must be a string");
+                    throw new KotlinNothingValueException();
+                }
+                String asString = jsonElement2.getAsString();
+                Intrinsics.checkNotNullExpressionValue(asString, "getAsString(...)");
+                String obj = StringsKt.trim((CharSequence) asString).toString();
+                Locale ROOT = Locale.ROOT;
+                Intrinsics.checkNotNullExpressionValue(ROOT, "ROOT");
+                String lowerCase = obj.toLowerCase(ROOT);
+                Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+                if (lowerCase.length() == 0) {
+                    fail(str2 + "[" + i + "]", "must not be blank");
+                    throw new KotlinNothingValueException();
+                }
+                linkedHashSet.add(lowerCase);
+            }
+            return linkedHashSet;
+        }
+        return SetsKt.emptySet();
     }
 
     private final long parseChecksum(JsonObject jsonObject, String str) {
@@ -261,7 +293,7 @@ public final class OriginalTzArchiveManifestParser {
 
     private final String parseCentralDirectorySha256(JsonObject jsonObject) {
         JsonElement jsonElement;
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         if (jsonObject.has(CENTRAL_DIRECTORY_SHA256_KEY) && (jsonElement = jsonObject.get(CENTRAL_DIRECTORY_SHA256_KEY)) != null && jsonElement.isJsonPrimitive() && jsonElement.getAsJsonPrimitive().isString()) {
             try {
                 Result.Companion companion = Result.Companion;
@@ -269,12 +301,12 @@ public final class OriginalTzArchiveManifestParser {
                 ArchiveModelRules archiveModelRules = ArchiveModelRules.INSTANCE;
                 String asString = jsonElement.getAsString();
                 Intrinsics.checkNotNullExpressionValue(asString, "getAsString(...)");
-                m9975constructorimpl = Result.m9975constructorimpl(archiveModelRules.requireSha256Hex(asString));
+                m9987constructorimpl = Result.m9987constructorimpl(archiveModelRules.requireSha256Hex(asString));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+            return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
         }
         return null;
     }
@@ -514,7 +546,7 @@ public final class OriginalTzArchiveManifestParser {
         }
     }
 
-    @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0012\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u001c\u001a\u00020\u00052\u0006\u0010\u001d\u001a\u00020\u001eR\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\nX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u000e\u001a\u00020\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0012\u001a\u00020\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0011R\u0011\u0010\u0014\u001a\u00020\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0011R!\u0010\u0016\u001a\u0012\u0012\u0004\u0012\u00020\u00180\u0017j\b\u0012\u0004\u0012\u00020\u0018`\u0019¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001b¨\u0006\u001f"}, d2 = {"Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchiveManifestParser$Companion;", "", "<init>", "()V", "FILES_ROOT", "", "ZIP_SUFFIX", "CENTRAL_DIRECTORY_SHA256_KEY", "PACKAGE_ID_PREFIX", "MAX_PACKAGE_ID_LENGTH", "", "ID_DIGEST_LENGTH", "MANIFEST_VERSION_DOMAIN", "MANIFEST_VERSION_PREFIX", "WHOLE_NUMBER", "Lkotlin/text/Regex;", "getWHOLE_NUMBER", "()Lkotlin/text/Regex;", "MD5_HEX", "getMD5_HEX", "NON_ID_CHARACTERS", "getNON_ID_CHARACTERS", "PACKAGE_ORDER", "Ljava/util/Comparator;", "Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchivePackageDescriptor;", "Lkotlin/Comparator;", "getPACKAGE_ORDER", "()Ljava/util/Comparator;", "sha256Hex", "bytes", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0012\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u001d\u001a\u00020\u00052\u0006\u0010\u001e\u001a\u00020\u001fR\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u000bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u000f\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0013\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0012R\u0011\u0010\u0015\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0012R!\u0010\u0017\u001a\u0012\u0012\u0004\u0012\u00020\u00190\u0018j\b\u0012\u0004\u0012\u00020\u0019`\u001a¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001c¨\u0006 "}, d2 = {"Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchiveManifestParser$Companion;", "", "<init>", "()V", "FILES_ROOT", "", "ZIP_SUFFIX", "CENTRAL_DIRECTORY_SHA256_KEY", "VARIANT_TAGS_KEY", "PACKAGE_ID_PREFIX", "MAX_PACKAGE_ID_LENGTH", "", "ID_DIGEST_LENGTH", "MANIFEST_VERSION_DOMAIN", "MANIFEST_VERSION_PREFIX", "WHOLE_NUMBER", "Lkotlin/text/Regex;", "getWHOLE_NUMBER", "()Lkotlin/text/Regex;", "MD5_HEX", "getMD5_HEX", "NON_ID_CHARACTERS", "getNON_ID_CHARACTERS", "PACKAGE_ORDER", "Ljava/util/Comparator;", "Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchivePackageDescriptor;", "Lkotlin/Comparator;", "getPACKAGE_ORDER", "()Ljava/util/Comparator;", "sha256Hex", "bytes", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

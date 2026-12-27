@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ru.mrlargha.commonui.utils.ui.CustomCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/result_block_card" android:layout_width="match_parent" android:layout_height="wrap_content" app:backgroundMainColor="#b30a0b0d" app:borderMainColor="#14ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_6sdp">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="@dimen/_7sdp" android:paddingTop="@dimen/_5sdp" android:paddingRight="@dimen/_7sdp" android:paddingBottom="@dimen/_5sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/_30sdp" android:paddingHorizontal="@dimen/_7sdp" android:paddingVertical="@dimen/_5sdp">
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="@dimen/_5sdp" android:textColor="#80ffffff" android:id="@+id/result_primary_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_65_medium"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp">
+                <ImageView android:id="@+id/result_primary_icon" android:layout_width="@dimen/_7sdp" android:layout_height="@dimen/_7sdp" android:src="@drawable/crown_icon" android:contentDescription="@null" android:layout_marginEnd="@dimen/_3sdp"/>
+                <TextView android:textSize="@dimen/_7sdp" android:textColor="#ffc21a" android:ellipsize="end" android:id="@+id/result_primary_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+            </LinearLayout>
+            <TextView android:textSize="@dimen/_5sdp" android:textColor="#80ffffff" android:id="@+id/result_primary_note" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:maxLines="2" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/result_secondary" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_6sdp">
+            <TextView android:textSize="@dimen/_5sdp" android:textColor="#80ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/donate_auction_bids_column" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_65_medium"/>
+            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/white" android:id="@+id/result_secondary_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="end" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_12sdp">
+            <TextView android:textSize="@dimen/_5sdp" android:textColor="#80ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/donate_auction_next_auction" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_65_medium"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp">
+                <ImageView android:layout_width="@dimen/_7sdp" android:layout_height="@dimen/_7sdp" android:src="@drawable/donate_paypass_ic_timer" android:contentDescription="@null" app:tint="@color/white"/>
+                <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/white" android:id="@+id/result_next_timer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_3sdp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ru.mrlargha.commonui.utils.ui.CustomCardView>

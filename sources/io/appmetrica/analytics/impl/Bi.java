@@ -8,7 +8,7 @@ import io.appmetrica.analytics.plugins.IPluginReporter;
 import io.appmetrica.analytics.profile.UserProfile;
 import java.util.Map;
 public class Bi implements InterfaceC0500pb {
-    public final C0530qf f483a = new C0530qf();
+    public final C0530qf f486a = new C0530qf();
 
     @Override
     public final void a(X x) {
@@ -24,7 +24,7 @@ public class Bi implements InterfaceC0500pb {
 
     @Override
     public final IPluginReporter getPluginExtension() {
-        return this.f483a;
+        return this.f486a;
     }
 
     @Override

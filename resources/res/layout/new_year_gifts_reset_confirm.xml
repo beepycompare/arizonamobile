@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/overlay" android:background="#99070a12" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="center" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_220sdp" android:layout_height="wrap_content" app:backgroundMainColor="#f21a1d25" app:backgroundSecondColor="#f2101218" app:borderMainColor="#1fffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_10sdp" app:gradientAngle="90">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:padding="@dimen/_12sdp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="@dimen/_9sdp" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_year_gifts_reset_confirm_title" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+            <TextView android:textSize="@dimen/_6sdp" android:textColor="#b3ffffff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp" android:text="@string/new_year_gifts_reset_confirm_text" android:includeFontPadding="false" android:lineSpacingExtra="@dimen/_1sdp" android:fontFamily="@font/inter_medium"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp">
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/btn_cancel" android:layout_width="0dp" android:layout_height="@dimen/_18sdp" android:layout_weight="1" app:backgroundMainColor="#14ffffff" app:borderMainColor="#26ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_5sdp">
+                    <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/white" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_year_gifts_cancel" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                <include android:id="@+id/btn_confirm" android:layout_width="0dp" android:layout_height="@dimen/_18sdp" android:layout_weight="1" android:layout_marginStart="@dimen/_8sdp" layout="@layout/new_year_gifts_red_button"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

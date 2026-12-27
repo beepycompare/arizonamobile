@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class N3 extends MessageNano {
     public static volatile N3[] b;
-    public M3[] f680a;
+    public M3[] f683a;
 
     public N3() {
         a();
@@ -27,7 +27,7 @@ public final class N3 extends MessageNano {
     }
 
     public final N3 a() {
-        this.f680a = M3.b();
+        this.f683a = M3.b();
         this.cachedSize = -1;
         return this;
     }
@@ -35,11 +35,11 @@ public final class N3 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        M3[] m3Arr = this.f680a;
+        M3[] m3Arr = this.f683a;
         if (m3Arr != null && m3Arr.length > 0) {
             int i = 0;
             while (true) {
-                M3[] m3Arr2 = this.f680a;
+                M3[] m3Arr2 = this.f683a;
                 if (i >= m3Arr2.length) {
                     break;
                 }
@@ -55,11 +55,11 @@ public final class N3 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        M3[] m3Arr = this.f680a;
+        M3[] m3Arr = this.f683a;
         if (m3Arr != null && m3Arr.length > 0) {
             int i = 0;
             while (true) {
-                M3[] m3Arr2 = this.f680a;
+                M3[] m3Arr2 = this.f683a;
                 if (i >= m3Arr2.length) {
                     break;
                 }
@@ -85,7 +85,7 @@ public final class N3 extends MessageNano {
                 }
             } else {
                 int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 10);
-                M3[] m3Arr = this.f680a;
+                M3[] m3Arr = this.f683a;
                 int length = m3Arr == null ? 0 : m3Arr.length;
                 int i = repeatedFieldArrayLength + length;
                 M3[] m3Arr2 = new M3[i];
@@ -102,7 +102,7 @@ public final class N3 extends MessageNano {
                 M3 m32 = new M3();
                 m3Arr2[length] = m32;
                 codedInputByteBufferNano.readMessage(m32);
-                this.f680a = m3Arr2;
+                this.f683a = m3Arr2;
             }
         }
         return this;

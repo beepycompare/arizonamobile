@@ -13,43 +13,43 @@ public final class ParseResult {
     public static final Companion Companion = new Companion(null);
     private final Object value;
 
-    public static final ParseResult m11612boximpl(Object obj) {
+    public static final ParseResult m11624boximpl(Object obj) {
         return new ParseResult(obj);
     }
 
-    public static Object m11613constructorimpl(Object obj) {
+    public static Object m11625constructorimpl(Object obj) {
         return obj;
     }
 
-    public static boolean m11614equalsimpl(Object obj, Object obj2) {
-        return (obj2 instanceof ParseResult) && Intrinsics.areEqual(obj, ((ParseResult) obj2).m11619unboximpl());
+    public static boolean m11626equalsimpl(Object obj, Object obj2) {
+        return (obj2 instanceof ParseResult) && Intrinsics.areEqual(obj, ((ParseResult) obj2).m11631unboximpl());
     }
 
-    public static final boolean m11615equalsimpl0(Object obj, Object obj2) {
+    public static final boolean m11627equalsimpl0(Object obj, Object obj2) {
         return Intrinsics.areEqual(obj, obj2);
     }
 
-    public static int m11616hashCodeimpl(Object obj) {
+    public static int m11628hashCodeimpl(Object obj) {
         return obj.hashCode();
     }
 
-    public static String m11618toStringimpl(Object obj) {
+    public static String m11630toStringimpl(Object obj) {
         return "ParseResult(value=" + obj + ')';
     }
 
     public boolean equals(Object obj) {
-        return m11614equalsimpl(this.value, obj);
+        return m11626equalsimpl(this.value, obj);
     }
 
     public int hashCode() {
-        return m11616hashCodeimpl(this.value);
+        return m11628hashCodeimpl(this.value);
     }
 
     public String toString() {
-        return m11618toStringimpl(this.value);
+        return m11630toStringimpl(this.value);
     }
 
-    public final Object m11619unboximpl() {
+    public final Object m11631unboximpl() {
         return this.value;
     }
 
@@ -62,13 +62,13 @@ public final class ParseResult {
         private Companion() {
         }
 
-        public final Object m11621OkQi1bsqg(int i) {
-            return ParseResult.m11613constructorimpl(Integer.valueOf(i));
+        public final Object m11633OkQi1bsqg(int i) {
+            return ParseResult.m11625constructorimpl(Integer.valueOf(i));
         }
 
-        public final Object m11620ErrorRg3Co2E(int i, Function0<String> message) {
+        public final Object m11632ErrorRg3Co2E(int i, Function0<String> message) {
             Intrinsics.checkNotNullParameter(message, "message");
-            return ParseResult.m11613constructorimpl(new ParseError(i, message));
+            return ParseResult.m11625constructorimpl(new ParseError(i, message));
         }
     }
 
@@ -80,7 +80,7 @@ public final class ParseResult {
         return this.value;
     }
 
-    public static final <T> T m11617matchimpl(Object obj, Function1<? super Integer, ? extends T> onSuccess, Function1<? super ParseError, ? extends T> onFailure) {
+    public static final <T> T m11629matchimpl(Object obj, Function1<? super Integer, ? extends T> onSuccess, Function1<? super ParseError, ? extends T> onFailure) {
         Intrinsics.checkNotNullParameter(onSuccess, "onSuccess");
         Intrinsics.checkNotNullParameter(onFailure, "onFailure");
         if (obj instanceof Integer) {

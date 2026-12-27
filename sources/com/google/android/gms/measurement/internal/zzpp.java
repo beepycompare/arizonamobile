@@ -217,7 +217,7 @@ public final class zzpp extends zzjf {
             bundle.putLong(AppMeasurementSdk.ConditionalUserProperty.CREATION_TIMESTAMP, zzahVar.zzd);
             bundle.putString("name", zzahVar.zzc.zzb);
             zzjh.zza(bundle, Preconditions.checkNotNull(zzahVar.zzc.zza()));
-            bundle.putBoolean(AppMeasurementSdk.ConditionalUserProperty.ACTIVE, zzahVar.zze);
+            bundle.putBoolean("active", zzahVar.zze);
             String str = zzahVar.zzf;
             if (str != null) {
                 bundle.putString(AppMeasurementSdk.ConditionalUserProperty.TRIGGER_EVENT_NAME, str);

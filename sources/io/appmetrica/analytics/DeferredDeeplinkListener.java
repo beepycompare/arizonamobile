@@ -7,14 +7,14 @@ public interface DeferredDeeplinkListener {
         NO_REFERRER("No referrer was found"),
         UNKNOWN("Unknown error");
 
-        private final String f215a;
+        private final String f218a;
 
         Error(String str) {
-            this.f215a = str;
+            this.f218a = str;
         }
 
         public String getDescription() {
-            return this.f215a;
+            return this.f218a;
         }
     }
 

@@ -4,18 +4,18 @@ import io.appmetrica.analytics.AppMetricaConfig;
 import io.appmetrica.analytics.coreutils.internal.logger.LoggerStorage;
 import java.util.Map;
 public final class B6 implements InterfaceC0603tb {
-    public final C6 f473a;
+    public final C6 f476a;
     public final Zh b;
 
     public B6(C6 c6) {
-        this.f473a = c6;
+        this.f476a = c6;
         this.b = c6.a();
         C0570s4.l().getClass();
     }
 
     @Override
     public final void a(C0616to c0616to) {
-        Qi qi = this.f473a.f493a;
+        Qi qi = this.f476a.f496a;
         Ph a2 = qi.a(c0616to, this.b);
         Zh zh = a2.e;
         InterfaceC0562rm interfaceC0562rm = qi.e;
@@ -37,7 +37,7 @@ public final class B6 implements InterfaceC0603tb {
                 String value = entry.getValue();
                 synchronized (zh) {
                     W8 w8 = zh.c;
-                    w8.b.b(w8.f826a, key, value);
+                    w8.b.b(w8.f829a, key, value);
                 }
             }
         }

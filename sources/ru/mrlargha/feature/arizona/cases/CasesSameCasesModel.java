@@ -138,7 +138,7 @@ public final class CasesSameCasesModel {
         return string;
     }
 
-    public final CasesCurrencyType m11992getCurrency() {
+    public final CasesCurrencyType m12011getCurrency() {
         Object obj;
         Iterator<E> it = CasesCurrencyType.getEntries().iterator();
         while (true) {

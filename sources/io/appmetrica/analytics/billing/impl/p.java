@@ -5,23 +5,23 @@ import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class p implements Converter {
-    public final r f273a;
+    public final r f276a;
 
     public p() {
         this(null, 1, null);
     }
 
     public final byte[] a(RemoteBillingConfig remoteBillingConfig) {
-        return MessageNano.toByteArray(this.f273a.fromModel(remoteBillingConfig));
+        return MessageNano.toByteArray(this.f276a.fromModel(remoteBillingConfig));
     }
 
     @Override
     public final Object fromModel(Object obj) {
-        return MessageNano.toByteArray(this.f273a.fromModel((RemoteBillingConfig) obj));
+        return MessageNano.toByteArray(this.f276a.fromModel((RemoteBillingConfig) obj));
     }
 
     public p(r rVar) {
-        this.f273a = rVar;
+        this.f276a = rVar;
     }
 
     @Override
@@ -32,7 +32,7 @@ public final class p implements Converter {
         } catch (Throwable unused) {
             tVar = new t();
         }
-        return this.f273a.toModel(tVar);
+        return this.f276a.toModel(tVar);
     }
 
     public p(r rVar, int i, DefaultConstructorMarker defaultConstructorMarker) {

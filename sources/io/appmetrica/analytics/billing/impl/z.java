@@ -15,7 +15,7 @@ public final class z extends MessageNano {
     public static final int o = 1;
     public static final int p = 2;
     public static volatile z[] q;
-    public int f283a;
+    public int f286a;
     public byte[] b;
     public byte[] c;
     public byte[] d;
@@ -43,7 +43,7 @@ public final class z extends MessageNano {
     }
 
     public final z a() {
-        this.f283a = 1;
+        this.f286a = 1;
         byte[] bArr = WireFormatNano.EMPTY_BYTES;
         this.b = bArr;
         this.c = bArr;
@@ -62,7 +62,7 @@ public final class z extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i = this.f283a;
+        int i = this.f286a;
         if (i != 1) {
             computeSerializedSize += CodedOutputByteBufferNano.computeUInt32Size(1, i);
         }
@@ -105,7 +105,7 @@ public final class z extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i = this.f283a;
+        int i = this.f286a;
         if (i != 1) {
             codedOutputByteBufferNano.writeUInt32(1, i);
         }
@@ -161,7 +161,7 @@ public final class z extends MessageNano {
                 case 0:
                     break;
                 case 8:
-                    this.f283a = codedInputByteBufferNano.readUInt32();
+                    this.f286a = codedInputByteBufferNano.readUInt32();
                     break;
                 case 26:
                     this.b = codedInputByteBufferNano.readBytes();

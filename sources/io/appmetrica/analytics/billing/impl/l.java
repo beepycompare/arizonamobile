@@ -2,7 +2,7 @@ package io.appmetrica.analytics.billing.impl;
 
 import io.appmetrica.analytics.billinginterface.internal.BillingType;
 public abstract class l {
-    public static final int[] f270a;
+    public static final int[] f273a;
 
     static {
         int[] iArr = new int[BillingType.values().length];
@@ -14,6 +14,6 @@ public abstract class l {
             iArr[BillingType.LIBRARY_V8.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
-        f270a = iArr;
+        f273a = iArr;
     }
 }

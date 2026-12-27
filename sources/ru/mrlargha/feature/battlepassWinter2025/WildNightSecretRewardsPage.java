@@ -28,31 +28,31 @@ import ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteView;
 @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\b\u0000\u0018\u0000 ,2\u00020\u0001:\u0003*+,B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010!\u001a\u00020\u00162\u0006\u0010\"\u001a\u00020\u001fJ\u001c\u0010#\u001a\u00020\u00162\f\u0010$\u001a\b\u0012\u0004\u0012\u00020%0\f2\u0006\u0010&\u001a\u00020\u001fJ\u0018\u0010'\u001a\u00020\u00162\u0006\u0010(\u001a\u00020\u000f2\u0006\u0010)\u001a\u00020\u000fH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R5\u0010\u0011\u001a\u001d\u0012\u0013\u0012\u00110\u000f¢\u0006\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\b(\u0015\u0012\u0004\u0012\u00020\u00160\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR5\u0010\u001b\u001a\u001d\u0012\u0013\u0012\u00110\u000f¢\u0006\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\b(\u0015\u0012\u0004\u0012\u00020\u00160\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u0018\"\u0004\b\u001d\u0010\u001aR\u0011\u0010\u001e\u001a\u00020\u001f8F¢\u0006\u0006\u001a\u0004\b\u001e\u0010 ¨\u0006-"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightSecretRewardsPage;", "", "root", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "canvas", "Landroid/widget/FrameLayout;", "backButton", "getBackButton", "()Landroid/view/View;", "slots", "", "Lru/mrlargha/feature/battlepassWinter2025/WildNightSecretRewardsPage$Slot;", "layoutWidth", "", "layoutHeight", "onClaim", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", FirebaseAnalytics.Param.LEVEL, "", "getOnClaim", "()Lkotlin/jvm/functions/Function1;", "setOnClaim", "(Lkotlin/jvm/functions/Function1;)V", "onInfo", "getOnInfo", "setOnInfo", "isVisible", "", "()Z", "setVisible", "visible", "bind", "rewards", "Lru/mrlargha/feature/battlepassWinter2025/data/ArizonaSuperReward;", "hasPremium", "layoutCanvas", "width", "height", "SlotSpec", "Slot", "Companion", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class WildNightSecretRewardsPage {
     @Deprecated
-    public static final float BG_HEIGHT = 941.0f;
+    public static final float BG_HEIGHT = 1080.0f;
     @Deprecated
-    public static final float BG_WIDTH = 1672.0f;
+    public static final float BG_WIDTH = 2344.0f;
     @Deprecated
-    public static final float BOX_CORNER = 12.0f;
+    public static final float BOX_CORNER = 24.0f;
     @Deprecated
-    public static final float BOX_HEIGHT = 131.0f;
+    public static final float BOX_HEIGHT = 170.0f;
     @Deprecated
-    public static final float BOX_PADDING = 10.0f;
+    public static final float BOX_PADDING = 0.0f;
     @Deprecated
-    public static final float BOX_TEXT = 18.0f;
+    public static final float BOX_TEXT = 24.0f;
     @Deprecated
-    public static final float BOX_WIDTH = 219.0f;
+    public static final float BOX_WIDTH = 265.0f;
     @Deprecated
-    public static final float BUTTON_CORNER = 8.0f;
+    public static final float BUTTON_CORNER = 16.0f;
     @Deprecated
-    public static final float BUTTON_HEIGHT = 50.0f;
+    public static final int BUTTON_GRADIENT_ANGLE = 90;
     @Deprecated
-    public static final float BUTTON_TEXT = 18.0f;
+    public static final float BUTTON_HEIGHT = 71.0f;
     @Deprecated
-    public static final float BUTTON_WIDTH = 146.0f;
+    public static final float BUTTON_TEXT = 22.0f;
     @Deprecated
-    public static final float GLOW_PADDING = 500.0f;
+    public static final float BUTTON_WIDTH = 205.0f;
     @Deprecated
-    public static final float STATE_TOP = 683.0f;
+    public static final float STATE_TOP = 802.0f;
     @Deprecated
     public static final String STATUS_AVAILABLE = "available";
     @Deprecated
@@ -66,9 +66,9 @@ public final class WildNightSecretRewardsPage {
     private final View root;
     private final List<Slot> slots;
     private static final Companion Companion = new Companion(null);
-    private static final SlotSpec SILVER = new SlotSpec(180, R.string.wild_night_secret_silver, CollectionsKt.listOf((Object[]) new String[]{"#FFFFFF", "#AEB9C4"}), R.drawable.wild_night_secret_chest_silver, R.drawable.wild_night_secret_chest_silver_glow, 672.0f, 552.0f, 355.0f, 365.0f, 276.0f, 612.0f, 58.0f);
-    private static final SlotSpec LEGEND = new SlotSpec(0, R.string.wild_night_secret_legend, CollectionsKt.listOf((Object[]) new String[]{"#7FF2C8", "#F2EEFF"}), R.drawable.wild_night_secret_chest_legend, R.drawable.wild_night_secret_chest_legend_glow, 874.0f, 734.0f, 859.0f, 240.0f, 364.0f, 583.0f, 90.0f);
-    private static final SlotSpec GOLD = new SlotSpec(RouletteView.PREMIUM_ROULETTE_WIDTH, R.string.wild_night_secret_gold, CollectionsKt.listOf((Object[]) new String[]{"#FFE680", "#E9A53B"}), R.drawable.wild_night_secret_chest_gold, R.drawable.wild_night_secret_chest_gold_glow, 694.0f, 584.0f, 1339.0f, 361.0f, 290.0f, 616.0f, 54.0f);
+    private static final SlotSpec SILVER = new SlotSpec(180, R.string.wild_night_secret_silver, CollectionsKt.listOf((Object[]) new String[]{"#D8EAF7", "#FFFFFF", "#FFFFFF", "#D8EAF7"}), R.drawable.wild_night_secret_chest_silver, R.drawable.wild_night_secret_chest_silver_glow, 821.0f, 674.0f, 610.4f, 503.8f, 344.1f, 410.2f, 696.0f, 73.0f);
+    private static final SlotSpec LEGEND = new SlotSpec(0, R.string.wild_night_secret_legend, CollectionsKt.listOf((Object[]) new String[]{"#5CC8FF", "#B3FFFF", "#FAEEFF", "#5CC8FF"}), R.drawable.wild_night_secret_chest_legend, R.drawable.wild_night_secret_chest_legend_glow, 1067.0f, 897.0f, 90.0f, 1171.7f, 244.0f, 437.5f, 647.0f, 117.0f);
+    private static final SlotSpec GOLD = new SlotSpec(RouletteView.PREMIUM_ROULETTE_WIDTH, R.string.wild_night_secret_gold, CollectionsKt.listOf((Object[]) new String[]{"#FFB937", "#FFE0A7", "#FFE0A7", "#FFB937"}), R.drawable.wild_night_secret_chest_gold, R.drawable.wild_night_secret_chest_gold_glow, 848.0f, 713.0f, 610.4f, 1869.1f, 335.5f, 423.6f, 696.0f, 73.0f);
 
     public WildNightSecretRewardsPage(View root) {
         Intrinsics.checkNotNullParameter(root, "root");
@@ -203,13 +203,13 @@ public final class WildNightSecretRewardsPage {
         if (i <= 0 || i2 <= 0) {
             return;
         }
-        float max = Math.max(i / 1672.0f, i2 / 941.0f);
+        float max = Math.max(i / 2344.0f, i2 / 1080.0f);
         FrameLayout frameLayout = this.canvas;
         ViewGroup.LayoutParams layoutParams = frameLayout.getLayoutParams();
         Intrinsics.checkNotNull(layoutParams, "null cannot be cast to non-null type android.widget.FrameLayout.LayoutParams");
         FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) layoutParams;
-        layoutParams2.width = MathKt.roundToInt(1672.0f * max);
-        layoutParams2.height = MathKt.roundToInt(941.0f * max);
+        layoutParams2.width = MathKt.roundToInt(2344.0f * max);
+        layoutParams2.height = MathKt.roundToInt(1080.0f * max);
         layoutParams2.gravity = 17;
         frameLayout.setLayoutParams(layoutParams2);
         for (Slot slot : this.slots) {
@@ -217,12 +217,13 @@ public final class WildNightSecretRewardsPage {
         }
     }
 
-    @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0018\b\u0002\u0018\u00002\u00020\u0001Bm\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0010\b\u001a\u00020\u0003\u0012\u0006\u0010\t\u001a\u00020\u0003\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\u000b\u0012\u0006\u0010\r\u001a\u00020\u000b\u0012\u0006\u0010\u000e\u001a\u00020\u000b\u0012\u0006\u0010\u000f\u001a\u00020\u000b\u0012\u0006\u0010\u0010\u001a\u00020\u000b\u0012\u0006\u0010\u0011\u001a\u00020\u000b¢\u0006\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0015R\u0017\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0015R\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0015R\u0011\u0010\n\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0011\u0010\f\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001cR\u0011\u0010\r\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001cR\u0011\u0010\u000e\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u001cR\u0011\u0010\u000f\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u001cR\u0011\u0010\u0010\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u001cR\u0011\u0010\u0011\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u001c¨\u0006#"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightSecretRewardsPage$SlotSpec;", "", FirebaseAnalytics.Param.LEVEL, "", "nameRes", "nameColors", "", "", "chestRes", "glowRes", "sourceWidth", "", "sourceHeight", "centerX", "chestTop", "chestWidth", "nameTop", "nameSize", "<init>", "(IILjava/util/List;IIFFFFFFF)V", "getLevel", "()I", "getNameRes", "getNameColors", "()Ljava/util/List;", "getChestRes", "getGlowRes", "getSourceWidth", "()F", "getSourceHeight", "getCenterX", "getChestTop", "getChestWidth", "getNameTop", "getNameSize", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u001a\b\u0002\u0018\u00002\u00020\u0001Bu\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0010\b\u001a\u00020\u0003\u0012\u0006\u0010\t\u001a\u00020\u0003\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\u000b\u0012\u0006\u0010\r\u001a\u00020\u000b\u0012\u0006\u0010\u000e\u001a\u00020\u000b\u0012\u0006\u0010\u000f\u001a\u00020\u000b\u0012\u0006\u0010\u0010\u001a\u00020\u000b\u0012\u0006\u0010\u0011\u001a\u00020\u000b\u0012\u0006\u0010\u0012\u001a\u00020\u000b¢\u0006\u0004\b\u0013\u0010\u0014R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0016R\u0017\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0016R\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0016R\u0011\u0010\n\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001dR\u0011\u0010\f\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001dR\u0011\u0010\r\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u001dR\u0011\u0010\u000e\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u001dR\u0011\u0010\u000f\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u001dR\u0011\u0010\u0010\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u001dR\u0011\u0010\u0011\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b#\u0010\u001dR\u0011\u0010\u0012\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b$\u0010\u001d¨\u0006%"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightSecretRewardsPage$SlotSpec;", "", FirebaseAnalytics.Param.LEVEL, "", "nameRes", "nameColors", "", "", "chestRes", "glowRes", "sourceWidth", "", "sourceHeight", "glowPadding", "centerX", "chestTop", "chestWidth", "nameTop", "nameSize", "<init>", "(IILjava/util/List;IIFFFFFFFF)V", "getLevel", "()I", "getNameRes", "getNameColors", "()Ljava/util/List;", "getChestRes", "getGlowRes", "getSourceWidth", "()F", "getSourceHeight", "getGlowPadding", "getCenterX", "getChestTop", "getChestWidth", "getNameTop", "getNameSize", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private static final class SlotSpec {
         private final float centerX;
         private final int chestRes;
         private final float chestTop;
         private final float chestWidth;
+        private final float glowPadding;
         private final int glowRes;
         private final int level;
         private final List<String> nameColors;
@@ -232,7 +233,7 @@ public final class WildNightSecretRewardsPage {
         private final float sourceHeight;
         private final float sourceWidth;
 
-        public SlotSpec(int i, int i2, List<String> nameColors, int i3, int i4, float f, float f2, float f3, float f4, float f5, float f6, float f7) {
+        public SlotSpec(int i, int i2, List<String> nameColors, int i3, int i4, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
             Intrinsics.checkNotNullParameter(nameColors, "nameColors");
             this.level = i;
             this.nameRes = i2;
@@ -241,11 +242,12 @@ public final class WildNightSecretRewardsPage {
             this.glowRes = i4;
             this.sourceWidth = f;
             this.sourceHeight = f2;
-            this.centerX = f3;
-            this.chestTop = f4;
-            this.chestWidth = f5;
-            this.nameTop = f6;
-            this.nameSize = f7;
+            this.glowPadding = f3;
+            this.centerX = f4;
+            this.chestTop = f5;
+            this.chestWidth = f6;
+            this.nameTop = f7;
+            this.nameSize = f8;
         }
 
         public final int getLevel() {
@@ -274,6 +276,10 @@ public final class WildNightSecretRewardsPage {
 
         public final float getSourceHeight() {
             return this.sourceHeight;
+        }
+
+        public final float getGlowPadding() {
+            return this.glowPadding;
         }
 
         public final float getCenterX() {
@@ -386,7 +392,7 @@ public final class WildNightSecretRewardsPage {
                 this.action.setBackground(ContextCompat.getColor(context, R.color.wild_night_secret_received));
             } else if (z2) {
                 this.actionText.setText(z ? R.string.wild_night_claim : R.string.wild_night_buy_premium);
-                this.action.setBackground(ContextCompat.getColor(context, R.color.wild_night_action));
+                CustomCardView.setBackground$default(this.action, ContextCompat.getColor(context, R.color.wild_night_action_start), ContextCompat.getColor(context, R.color.wild_night_action_end), 90, null, 8, null);
             }
             if (this.spec.getLevel() > 0) {
                 string = context.getString(R.string.wild_night_secret_level, Integer.valueOf(this.spec.getLevel()));
@@ -410,25 +416,25 @@ public final class WildNightSecretRewardsPage {
             float chestWidth = this.spec.getChestWidth() * f;
             float sourceHeight = (this.spec.getSourceHeight() * chestWidth) / this.spec.getSourceWidth();
             if (this.glow) {
-                chestWidth = (chestWidth * (this.spec.getSourceWidth() + 1000.0f)) / this.spec.getSourceWidth();
+                chestWidth = (chestWidth * (this.spec.getSourceWidth() + (this.spec.getGlowPadding() * 2.0f))) / this.spec.getSourceWidth();
             }
-            float sourceHeight2 = this.glow ? ((this.spec.getSourceHeight() + 1000.0f) * sourceHeight) / this.spec.getSourceHeight() : sourceHeight;
+            float sourceHeight2 = this.glow ? ((this.spec.getSourceHeight() + (this.spec.getGlowPadding() * 2.0f)) * sourceHeight) / this.spec.getSourceHeight() : sourceHeight;
             float centerX = this.spec.getCenterX() * f;
             this.chest.setLayoutParams(anchored(MathKt.roundToInt(chestWidth), MathKt.roundToInt(sourceHeight2), centerX - (chestWidth / 2.0f), ((this.spec.getChestTop() * f) + (sourceHeight / 2.0f)) - (sourceHeight2 / 2.0f)));
             this.name.setTextSize(0, this.spec.getNameSize() * f);
             this.name.setLayoutParams(anchored(-2, -2, centerX, this.spec.getNameTop() * f));
-            this.action.setCorners(8.0f * f);
-            float f2 = 18.0f * f;
-            this.actionText.setTextSize(0, f2);
-            float f3 = 146.0f * f;
-            float f4 = 683.0f * f;
-            this.action.setLayoutParams(anchored(MathKt.roundToInt(f3), MathKt.roundToInt(50.0f * f), centerX - (f3 / 2.0f), f4));
-            this.info.setCorners(12.0f * f);
-            this.infoText.setTextSize(0, f2);
-            int roundToInt = MathKt.roundToInt(10.0f * f);
+            this.action.setCorners(16.0f * f);
+            this.actionText.setTextSize(0, 22.0f * f);
+            float f2 = 205.0f * f;
+            float f3 = 802.0f * f;
+            this.action.setLayoutParams(anchored(MathKt.roundToInt(f2), MathKt.roundToInt(71.0f * f), centerX - (f2 / 2.0f), f3));
+            float f4 = 24.0f * f;
+            this.info.setCorners(f4);
+            this.infoText.setTextSize(0, f4);
+            int roundToInt = MathKt.roundToInt(0.0f * f);
             this.infoText.setPadding(roundToInt, roundToInt, roundToInt, roundToInt);
-            float f5 = 219.0f * f;
-            this.info.setLayoutParams(anchored(MathKt.roundToInt(f5), MathKt.roundToInt(f * 131.0f), centerX - (f5 / 2.0f), f4));
+            float f5 = 265.0f * f;
+            this.info.setLayoutParams(anchored(MathKt.roundToInt(f5), MathKt.roundToInt(f * 170.0f), centerX - (f5 / 2.0f), f3));
         }
 
         private final FrameLayout.LayoutParams anchored(int i, int i2, float f, float f2) {
@@ -440,7 +446,7 @@ public final class WildNightSecretRewardsPage {
         }
     }
 
-    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u0015\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0011\u0010\u0019\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0018R\u0011\u0010\u001b\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0018¨\u0006\u001d"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightSecretRewardsPage$Companion;", "", "<init>", "()V", "BG_WIDTH", "", "BG_HEIGHT", "GLOW_PADDING", "STATUS_CLAIMED", "", "STATUS_AVAILABLE", "STATE_TOP", "BOX_WIDTH", "BOX_HEIGHT", "BOX_CORNER", "BOX_PADDING", "BOX_TEXT", "BUTTON_WIDTH", "BUTTON_HEIGHT", "BUTTON_CORNER", "BUTTON_TEXT", "SILVER", "Lru/mrlargha/feature/battlepassWinter2025/WildNightSecretRewardsPage$SlotSpec;", "getSILVER", "()Lru/mrlargha/feature/battlepassWinter2025/WildNightSecretRewardsPage$SlotSpec;", "LEGEND", "getLEGEND", "GOLD", "getGOLD", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u0016\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u001a\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0019R\u0011\u0010\u001c\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0019¨\u0006\u001e"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightSecretRewardsPage$Companion;", "", "<init>", "()V", "BG_WIDTH", "", "BG_HEIGHT", "STATUS_CLAIMED", "", "STATUS_AVAILABLE", "BUTTON_GRADIENT_ANGLE", "", "STATE_TOP", "BOX_WIDTH", "BOX_HEIGHT", "BOX_CORNER", "BOX_PADDING", "BOX_TEXT", "BUTTON_WIDTH", "BUTTON_HEIGHT", "BUTTON_CORNER", "BUTTON_TEXT", "SILVER", "Lru/mrlargha/feature/battlepassWinter2025/WildNightSecretRewardsPage$SlotSpec;", "getSILVER", "()Lru/mrlargha/feature/battlepassWinter2025/WildNightSecretRewardsPage$SlotSpec;", "LEGEND", "getLEGEND", "GOLD", "getGOLD", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

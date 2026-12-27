@@ -5,7 +5,7 @@ import io.appmetrica.analytics.billing.internal.config.RemoteBillingConfig;
 import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class r implements Converter {
-    public final g f275a;
+    public final g f278a;
 
     public r() {
         this(null, 1, null);
@@ -14,14 +14,14 @@ public final class r implements Converter {
     @Override
     public final t fromModel(RemoteBillingConfig remoteBillingConfig) {
         t tVar = new t();
-        tVar.f277a = remoteBillingConfig.getEnabled();
+        tVar.f280a = remoteBillingConfig.getEnabled();
         BillingConfig config = remoteBillingConfig.getConfig();
-        tVar.b = config != null ? this.f275a.fromModel(config) : null;
+        tVar.b = config != null ? this.f278a.fromModel(config) : null;
         return tVar;
     }
 
     public r(g gVar) {
-        this.f275a = gVar;
+        this.f278a = gVar;
     }
 
     public r(g gVar, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -30,10 +30,10 @@ public final class r implements Converter {
 
     @Override
     public final RemoteBillingConfig toModel(t tVar) {
-        boolean z = tVar.f277a;
-        g gVar = this.f275a;
+        boolean z = tVar.f280a;
+        g gVar = this.f278a;
         s sVar = tVar.b;
         gVar.getClass();
-        return new RemoteBillingConfig(z, new BillingConfig(sVar.f276a, sVar.b));
+        return new RemoteBillingConfig(z, new BillingConfig(sVar.f279a, sVar.b));
     }
 }

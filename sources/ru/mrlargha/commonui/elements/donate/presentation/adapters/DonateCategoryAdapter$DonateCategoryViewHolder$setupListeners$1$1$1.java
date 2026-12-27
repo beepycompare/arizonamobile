@@ -1,6 +1,5 @@
 package ru.mrlargha.commonui.elements.donate.presentation.adapters;
 
-import androidx.media3.extractor.ts.TsExtractor;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -12,9 +11,8 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.DelayKt;
 import ru.mrlargha.commonui.databinding.DonateCategoryItemBinding;
-import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateCategoryAdapter$DonateCategoryViewHolder$setupListeners$1$1$1", f = "DonateCategoryAdapter.kt", i = {}, l = {TsExtractor.TS_STREAM_TYPE_DTS_UHD}, m = "invokeSuspend", n = {}, nl = {TrainSpeedGaugeView.MAX_SPEED_KMH}, s = {}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateCategoryAdapter$DonateCategoryViewHolder$setupListeners$1$1$1", f = "DonateCategoryAdapter.kt", i = {}, l = {209}, m = "invokeSuspend", n = {}, nl = {210}, s = {}, v = 2)
 final class DonateCategoryAdapter$DonateCategoryViewHolder$setupListeners$1$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final DonateCategoryItemBinding $this_with;
     int label;

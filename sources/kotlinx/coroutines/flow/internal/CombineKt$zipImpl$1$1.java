@@ -97,7 +97,7 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2<Cor
             ReceiveChannel produce$default = ProduceKt.produce$default(receiveChannel2, null, 0, new CombineKt$zipImpl$1$1$second$1(this.$flow2, null), 3, null);
             Job$default = JobKt__JobKt.Job$default((Job) null, 1, (Object) null);
             Intrinsics.checkNotNull(produce$default, "null cannot be cast to non-null type kotlinx.coroutines.channels.SendChannel<*>");
-            ((SendChannel) produce$default).mo11583invokeOnClose(new Function1<Throwable, Unit>() {
+            ((SendChannel) produce$default).mo11595invokeOnClose(new Function1<Throwable, Unit>() {
                 @Override
                 public Unit invoke(Throwable th) {
                     invoke2(th);
@@ -281,7 +281,7 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2<Cor
                     L29:
                         kotlin.ResultKt.throwOnFailure(r11)
                         kotlinx.coroutines.channels.ChannelResult r11 = (kotlinx.coroutines.channels.ChannelResult) r11
-                        java.lang.Object r11 = r11.m11535unboximpl()
+                        java.lang.Object r11 = r11.m11547unboximpl()
                         goto L44
                     L33:
                         kotlin.ResultKt.throwOnFailure(r11)
@@ -289,14 +289,14 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2<Cor
                         r1 = r10
                         kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
                         r10.label = r5
-                        java.lang.Object r11 = r11.mo11516receiveCatchingJP2dKIU(r1)
+                        java.lang.Object r11 = r11.mo11528receiveCatchingJP2dKIU(r1)
                         if (r11 != r0) goto L44
                         goto L8c
                     L44:
                         kotlinx.coroutines.CompletableJob r1 = r10.$collectJob
                         boolean r5 = r11 instanceof kotlinx.coroutines.channels.ChannelResult.Failed
                         if (r5 == 0) goto L58
-                        java.lang.Throwable r10 = kotlinx.coroutines.channels.ChannelResult.m11527exceptionOrNullimpl(r11)
+                        java.lang.Throwable r10 = kotlinx.coroutines.channels.ChannelResult.m11539exceptionOrNullimpl(r11)
                         if (r10 != 0) goto L57
                         kotlinx.coroutines.flow.internal.AbortFlowException r10 = new kotlinx.coroutines.flow.internal.AbortFlowException
                         r10.<init>(r1)

@@ -67,7 +67,7 @@ public class ConfigFetchHandler {
         return this.fetchedConfigsCache.get().continueWithTask(this.executor, new Continuation() {
             @Override
             public final Object then(Task task) {
-                return ConfigFetchHandler.this.m9813x7459e696(j, hashMap, task);
+                return ConfigFetchHandler.this.m9822x7459e696(j, hashMap, task);
             }
         });
     }
@@ -78,16 +78,16 @@ public class ConfigFetchHandler {
         return this.fetchedConfigsCache.get().continueWithTask(this.executor, new Continuation() {
             @Override
             public final Object then(Task task) {
-                return ConfigFetchHandler.this.m9816xdbe8963a(hashMap, task);
+                return ConfigFetchHandler.this.m9825xdbe8963a(hashMap, task);
             }
         });
     }
 
-    Task m9816xdbe8963a(Map map, Task task) throws Exception {
-        return m9813x7459e696(task, 0L, map);
+    Task m9825xdbe8963a(Map map, Task task) throws Exception {
+        return m9822x7459e696(task, 0L, map);
     }
 
-    public Task<FetchResponse> m9813x7459e696(Task<ConfigContainer> task, long j, final Map<String, String> map) {
+    public Task<FetchResponse> m9822x7459e696(Task<ConfigContainer> task, long j, final Map<String, String> map) {
         final ConfigFetchHandler configFetchHandler;
         Task continueWithTask;
         final Date date = new Date(this.clock.currentTimeMillis());
@@ -105,19 +105,19 @@ public class ConfigFetchHandler {
             continueWithTask = Tasks.whenAllComplete(id, token).continueWithTask(this.executor, new Continuation() {
                 @Override
                 public final Object then(Task task2) {
-                    return ConfigFetchHandler.this.m9814x5d615250(id, token, date, map, task2);
+                    return ConfigFetchHandler.this.m9823x5d615250(id, token, date, map, task2);
                 }
             });
         }
         return continueWithTask.continueWithTask(configFetchHandler.executor, new Continuation() {
             @Override
             public final Object then(Task task2) {
-                return ConfigFetchHandler.this.m9815xf19fc1ef(date, task2);
+                return ConfigFetchHandler.this.m9824xf19fc1ef(date, task2);
             }
         });
     }
 
-    Task m9814x5d615250(Task task, Task task2, Date date, Map map, Task task3) throws Exception {
+    Task m9823x5d615250(Task task, Task task2, Date date, Map map, Task task3) throws Exception {
         if (!task.isSuccessful()) {
             return Tasks.forException(new FirebaseRemoteConfigClientException("Firebase Installations failed to get installation ID for fetch.", task.getException()));
         }
@@ -127,7 +127,7 @@ public class ConfigFetchHandler {
         return fetchFromBackendAndCacheResponse((String) task.getResult(), ((InstallationTokenResult) task2.getResult()).getToken(), date, map);
     }
 
-    Task m9815xf19fc1ef(Date date, Task task) throws Exception {
+    Task m9824xf19fc1ef(Date date, Task task) throws Exception {
         updateLastFetchStatusAndTime(task, date);
         return task;
     }

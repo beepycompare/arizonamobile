@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.common;
 
 import android.os.Looper;
-import androidx.media3.common.C;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 import java.util.concurrent.CancellationException;
@@ -9,6 +8,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import ru.mrlargha.commonui.elements.donate.presentation.pages.DonateAuctionPage;
 public final class Utils {
     private static final int BACKGROUND_TIMEOUT_MILLIS = 4000;
     private static final int MAIN_TIMEOUT_MILLIS = 3000;
@@ -24,9 +24,9 @@ public final class Utils {
             }
         });
         if (Looper.getMainLooper() == Looper.myLooper()) {
-            countDownLatch.await(C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS, TimeUnit.MILLISECONDS);
+            countDownLatch.await(3000L, TimeUnit.MILLISECONDS);
         } else {
-            countDownLatch.await(4000L, TimeUnit.MILLISECONDS);
+            countDownLatch.await(DonateAuctionPage.TOAST_DURATION_MS, TimeUnit.MILLISECONDS);
         }
         if (task.isSuccessful()) {
             return task.getResult();

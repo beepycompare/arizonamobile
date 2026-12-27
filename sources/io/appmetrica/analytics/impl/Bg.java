@@ -3,14 +3,14 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class Bg {
-    public final String f482a;
+    public final String f485a;
     public final long b;
     public final long c;
     public final int d;
 
     public Bg(byte[] bArr) {
         Cg a2 = Cg.a(bArr);
-        this.f482a = a2.f502a;
+        this.f485a = a2.f505a;
         this.b = a2.c;
         this.c = a2.b;
         this.d = a(a2.d);
@@ -32,7 +32,7 @@ public final class Bg {
         }
         if (obj != null && Bg.class == obj.getClass()) {
             Bg bg = (Bg) obj;
-            if (this.b == bg.b && this.c == bg.c && this.f482a.equals(bg.f482a) && this.d == bg.d) {
+            if (this.b == bg.b && this.c == bg.c && this.f485a.equals(bg.f485a) && this.d == bg.d) {
                 return true;
             }
         }
@@ -42,16 +42,16 @@ public final class Bg {
     public final int hashCode() {
         long j = this.b;
         long j2 = this.c;
-        return AbstractC0161c8.a(this.d) + (((((this.f482a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31);
+        return AbstractC0161c8.a(this.d) + (((((this.f485a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31);
     }
 
     public final String toString() {
-        return "ReferrerInfo{installReferrer='" + this.f482a + "', referrerClickTimestampSeconds=" + this.b + ", installBeginTimestampSeconds=" + this.c + ", source=" + Ag.b(this.d) + AbstractJsonLexerKt.END_OBJ;
+        return "ReferrerInfo{installReferrer='" + this.f485a + "', referrerClickTimestampSeconds=" + this.b + ", installBeginTimestampSeconds=" + this.c + ", source=" + Ag.b(this.d) + AbstractJsonLexerKt.END_OBJ;
     }
 
     public final byte[] a() {
         Cg cg = new Cg();
-        cg.f502a = this.f482a;
+        cg.f505a = this.f485a;
         cg.c = this.b;
         cg.b = this.c;
         int a2 = AbstractC0161c8.a(this.d);
@@ -70,7 +70,7 @@ public final class Bg {
     }
 
     public Bg(String str, long j, long j2, int i) {
-        this.f482a = str;
+        this.f485a = str;
         this.b = j;
         this.c = j2;
         this.d = i;

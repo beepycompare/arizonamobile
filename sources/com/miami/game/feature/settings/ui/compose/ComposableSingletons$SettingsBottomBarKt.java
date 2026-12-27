@@ -32,15 +32,15 @@ public final class ComposableSingletons$SettingsBottomBarKt {
             return ComposableSingletons$SettingsBottomBarKt.lambda_124095881$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<BoxScope, Composer, Integer, Unit> f74lambda$1935939771 = ComposableLambdaKt.composableLambdaInstance(-1935939771, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f76lambda$1935939771 = ComposableLambdaKt.composableLambdaInstance(-1935939771, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$SettingsBottomBarKt.lambda__1935939771$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9894getLambda$1935939771$settings() {
-        return f74lambda$1935939771;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9903getLambda$1935939771$settings() {
+        return f76lambda$1935939771;
     }
 
     public final Function3<BoxScope, Composer, Integer, Unit> getLambda$124095881$settings() {

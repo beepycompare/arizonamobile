@@ -24,11 +24,11 @@ public final class StartDownloadEventGate {
         this.reported = true;
         Function0<Boolean> function0 = this.persistClaim;
         Result.Companion companion = Result.Companion;
-        Object m9975constructorimpl = Result.m9975constructorimpl(function0.invoke());
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = false;
+        Object m9987constructorimpl = Result.m9987constructorimpl(function0.invoke());
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = false;
         }
-        if (!((Boolean) m9975constructorimpl).booleanValue()) {
+        if (!((Boolean) m9987constructorimpl).booleanValue()) {
             this.reported = false;
             return StartDownloadClaimResult.PERSISTENCE_FAILED;
         }

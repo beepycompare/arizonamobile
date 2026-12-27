@@ -34,7 +34,7 @@ public final class FormBody extends RequestBody {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "size", imports = {}))
-    public final int m11741deprecated_size() {
+    public final int m11753deprecated_size() {
         return size();
     }
 

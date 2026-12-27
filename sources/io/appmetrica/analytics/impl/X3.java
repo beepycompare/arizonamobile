@@ -2,6 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import android.location.Location;
 import android.text.TextUtils;
+import com.arizonagames.feature.minigames.ashinspection.AshInspectionProtocol;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory;
 import io.appmetrica.analytics.AppMetricaConfig;
@@ -11,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.json.JSONObject;
 public final class X3 {
-    public volatile U7 f839a = new U7();
+    public volatile U7 f842a = new U7();
 
     public static Location b(String str) {
         if (TextUtils.isEmpty(str)) {
@@ -22,7 +23,7 @@ public final class X3 {
             Location location = new Location(jSONObject.has("provider") ? jSONObject.optString("provider") : null);
             location.setLongitude(jSONObject.getDouble("lng"));
             location.setLatitude(jSONObject.getDouble("lat"));
-            location.setTime(jSONObject.optLong("time"));
+            location.setTime(jSONObject.optLong(AshInspectionProtocol.REASON_TIME));
             location.setAccuracy((float) jSONObject.optDouble("accuracy"));
             location.setAltitude((float) jSONObject.optDouble("alt"));
             return location;
@@ -135,7 +136,7 @@ public final class X3 {
                 newConfigBuilder.withCustomHosts(Ib.a(jSONObject.optJSONArray("customHosts")));
             }
             if (jSONObject.has("additional_config")) {
-                U7 u7 = this.f839a;
+                U7 u7 = this.f842a;
                 jSONObject.optJSONObject("additional_config");
                 u7.getClass();
             }
@@ -152,7 +153,7 @@ public final class X3 {
         try {
             JSONObject jSONObject = new JSONObject();
             jSONObject.put("provider", location.getProvider());
-            jSONObject.put("time", location.getTime());
+            jSONObject.put(AshInspectionProtocol.REASON_TIME, location.getTime());
             jSONObject.put("accuracy", location.getAccuracy());
             jSONObject.put("alt", location.getAltitude());
             jSONObject.put("lng", location.getLongitude());

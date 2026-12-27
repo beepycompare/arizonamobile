@@ -186,12 +186,12 @@ class SearchViewAnimationHelper {
         this.rootView.post(new Runnable() {
             @Override
             public final void run() {
-                SearchViewAnimationHelper.this.m9661x94743afc();
+                SearchViewAnimationHelper.this.m9670x94743afc();
             }
         });
     }
 
-    void m9661x94743afc() {
+    void m9670x94743afc() {
         final AnimationCoordinator animationCoordinator = new AnimationCoordinator();
         animationCoordinator.addAnimator(getExpandCollapseAnimatorSet(true));
         for (SpringAnimation springAnimation : getExpandCollapseSpringAnimations(true)) {
@@ -271,12 +271,12 @@ class SearchViewAnimationHelper {
         this.rootView.post(new Runnable() {
             @Override
             public final void run() {
-                SearchViewAnimationHelper.this.m9662x4df249eb();
+                SearchViewAnimationHelper.this.m9671x4df249eb();
             }
         });
     }
 
-    void m9662x4df249eb() {
+    void m9671x4df249eb() {
         ClippableRoundedCornerLayout clippableRoundedCornerLayout = this.rootView;
         clippableRoundedCornerLayout.setTranslationY(clippableRoundedCornerLayout.getHeight());
         final AnimatorSet translateAnimatorSet = getTranslateAnimatorSet(true);
@@ -335,7 +335,7 @@ class SearchViewAnimationHelper {
         animatorSet.playTogether(getTranslationYAnimator());
         addBackButtonProgressAnimatorIfNeeded(animatorSet);
         animatorSet.setInterpolator(ReversableAnimatedValueInterpolator.of(z, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR));
-        animatorSet.setDuration(z ? SHOW_TRANSLATE_DURATION_MS : 300L);
+        animatorSet.setDuration(z ? 350L : 300L);
         return animatorSet;
     }
 
@@ -634,7 +634,7 @@ class SearchViewAnimationHelper {
             TimeInterpolator timeInterpolator = z ? AnimationUtils.LINEAR_INTERPOLATOR : AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR;
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             ofFloat.setDuration(z ? 300L : 250L);
-            ofFloat.setStartDelay(z ? SearchViewAnimationHelper.SHOW_SCRIM_ALPHA_DURATION_MS : 0L);
+            ofFloat.setStartDelay(z ? 100L : 0L);
             ofFloat.setInterpolator(ReversableAnimatedValueInterpolator.of(z, timeInterpolator));
             ofFloat.addUpdateListener(MultiViewUpdateListener.alphaListener(SearchViewAnimationHelper.this.scrim));
             return ofFloat;
@@ -656,7 +656,7 @@ class SearchViewAnimationHelper {
             ofObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                 @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9669x8b5d297b(cornerSize, maxCornerRadii, rect, valueAnimator);
+                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9678x8b5d297b(cornerSize, maxCornerRadii, rect, valueAnimator);
                 }
             });
             ofObject.setDuration(z ? 300L : 250L);
@@ -664,7 +664,7 @@ class SearchViewAnimationHelper {
             return ofObject;
         }
 
-        void m9669x8b5d297b(float f, float[] fArr, Rect rect, ValueAnimator valueAnimator) {
+        void m9678x8b5d297b(float f, float[] fArr, Rect rect, ValueAnimator valueAnimator) {
             SearchViewAnimationHelper.this.rootView.updateClipBoundsAndCornerRadii(rect, lerpCornerRadii(f, fArr, valueAnimator.getAnimatedFraction()));
         }
 
@@ -720,13 +720,13 @@ class SearchViewAnimationHelper {
             ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                 @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9667xb169caa7(rect, valueAnimator);
+                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9676xb169caa7(rect, valueAnimator);
                 }
             });
             animatorSet.playTogether(ofInt);
         }
 
-        void m9667xb169caa7(Rect rect, ValueAnimator valueAnimator) {
+        void m9676xb169caa7(Rect rect, ValueAnimator valueAnimator) {
             rect.right = ((Integer) valueAnimator.getAnimatedValue()).intValue();
             SearchViewAnimationHelper.this.editText.setClipBounds(rect);
         }
@@ -739,13 +739,13 @@ class SearchViewAnimationHelper {
             ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                 @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9668x8539623c(valueAnimator);
+                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9677x8539623c(valueAnimator);
                 }
             });
             animatorSet.playTogether(ofFloat);
         }
 
-        void m9668x8539623c(ValueAnimator valueAnimator) {
+        void m9677x8539623c(ValueAnimator valueAnimator) {
             SearchViewAnimationHelper.this.editText.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
             SearchViewAnimationHelper.this.searchBar.getTextView().setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
         }
@@ -935,13 +935,13 @@ class SearchViewAnimationHelper {
             alphaValueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                 @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9663xdc9a02e0(valueAnimator);
+                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9672xdc9a02e0(valueAnimator);
                 }
             });
             return alphaValueAnimator;
         }
 
-        void m9663xdc9a02e0(ValueAnimator valueAnimator) {
+        void m9672xdc9a02e0(ValueAnimator valueAnimator) {
             SearchViewAnimationHelper.this.setBackgroundAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
         }
 
@@ -963,13 +963,13 @@ class SearchViewAnimationHelper {
             alphaValueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                 @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9665x2edc5246(valueAnimator);
+                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9674x2edc5246(valueAnimator);
                 }
             });
             return alphaValueAnimator;
         }
 
-        void m9665x2edc5246(ValueAnimator valueAnimator) {
+        void m9674x2edc5246(ValueAnimator valueAnimator) {
             SearchViewAnimationHelper.this.toolbar.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
         }
 
@@ -995,13 +995,13 @@ class SearchViewAnimationHelper {
             ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                 @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9664x67b2b750(valueAnimator);
+                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9673x67b2b750(valueAnimator);
                 }
             });
             return ofInt;
         }
 
-        void m9664x67b2b750(ValueAnimator valueAnimator) {
+        void m9673x67b2b750(ValueAnimator valueAnimator) {
             setWidth(SearchViewAnimationHelper.this.dummyTextView, ((Integer) valueAnimator.getAnimatedValue()).intValue());
         }
 
@@ -1088,13 +1088,13 @@ class SearchViewAnimationHelper {
             springAnimation.addEndListener(new DynamicAnimation.OnAnimationEndListener() {
                 @Override
                 public final void onAnimationEnd(DynamicAnimation dynamicAnimation, boolean z2, float f, float f2) {
-                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9666xf6aa07b8(z, toolbar, dynamicAnimation, z2, f, f2);
+                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9675xf6aa07b8(z, toolbar, dynamicAnimation, z2, f, f2);
                 }
             });
             return springAnimation;
         }
 
-        void m9666xf6aa07b8(boolean z, Toolbar toolbar, DynamicAnimation dynamicAnimation, boolean z2, float f, float f2) {
+        void m9675xf6aa07b8(boolean z, Toolbar toolbar, DynamicAnimation dynamicAnimation, boolean z2, float f, float f2) {
             if (z) {
                 setWidth(toolbar, -1);
             }

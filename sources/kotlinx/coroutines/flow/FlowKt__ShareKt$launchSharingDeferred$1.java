@@ -70,7 +70,7 @@ final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda implem
                             CompletableDeferred<Result<StateFlow<T>>> completableDeferred2 = completableDeferred;
                             T t2 = (T) StateFlowKt.MutableStateFlow(t);
                             Result.Companion companion = Result.Companion;
-                            completableDeferred2.complete(Result.m9974boximpl(Result.m9975constructorimpl(new ReadonlyStateFlow((StateFlow) t2, JobKt.getJob(coroutineScope2.getCoroutineContext())))));
+                            completableDeferred2.complete(Result.m9986boximpl(Result.m9987constructorimpl(new ReadonlyStateFlow((StateFlow) t2, JobKt.getJob(coroutineScope2.getCoroutineContext())))));
                             objectRef3.element = t2;
                         }
                         return Unit.INSTANCE;
@@ -88,7 +88,7 @@ final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda implem
             if (objectRef.element == 0) {
                 CompletableDeferred<Result<StateFlow<T>>> completableDeferred2 = this.$result;
                 Result.Companion companion = Result.Companion;
-                completableDeferred2.complete(Result.m9974boximpl(Result.m9975constructorimpl(ResultKt.createFailure(new NoSuchElementException("Flow is empty")))));
+                completableDeferred2.complete(Result.m9986boximpl(Result.m9987constructorimpl(ResultKt.createFailure(new NoSuchElementException("Flow is empty")))));
             }
             return Unit.INSTANCE;
         } catch (Throwable th) {

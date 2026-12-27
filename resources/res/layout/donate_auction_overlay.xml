@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/auction_modal_root" android:background="#b3000000" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include android:layout_gravity="center" android:id="@+id/auction_confirm_dialog" android:visibility="gone" android:layout_width="@dimen/_250sdp" android:layout_height="wrap_content" layout="@layout/donate_auction_confirm_dialog"/>
+        <include android:layout_gravity="center" android:id="@+id/auction_info_dialog" android:visibility="gone" android:layout_width="@dimen/_380sdp" android:layout_height="@dimen/_210sdp" layout="@layout/donate_auction_info_dialog"/>
+        <include android:id="@+id/auction_lots_dialog" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="@dimen/_36sdp" android:layout_marginTop="@dimen/_14sdp" android:layout_marginRight="@dimen/_36sdp" android:layout_marginBottom="@dimen/_14sdp" android:layout_marginHorizontal="@dimen/_36sdp" android:layout_marginVertical="@dimen/_14sdp" layout="@layout/donate_auction_lots_dialog"/>
+    </FrameLayout>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="top|center_horizontal" android:id="@+id/auction_toast" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/_22sdp" android:layout_marginTop="@dimen/_10sdp" android:minWidth="@dimen/_160sdp" app:backgroundMainColor="#f02a1f06" app:borderMainColor="#ffb800" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_6sdp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingStart="@dimen/_5sdp" android:paddingEnd="@dimen/_10sdp">
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/auction_toast_icon_bg" android:layout_width="@dimen/_13sdp" android:layout_height="@dimen/_13sdp" app:backgroundMainColor="#ffb800" app:corners="@dimen/_4sdp">
+                <ImageView android:layout_gravity="center" android:id="@+id/auction_toast_icon" android:layout_width="@dimen/_7sdp" android:layout_height="@dimen/_7sdp" android:src="@drawable/donate_auction_ic_gavel" android:contentDescription="@null"/>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/white" android:id="@+id/auction_toast_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium" android:layout_marginStart="@dimen/_6sdp"/>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

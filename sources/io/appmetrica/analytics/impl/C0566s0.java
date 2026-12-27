@@ -9,7 +9,7 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import io.appmetrica.analytics.logger.appmetrica.internal.ImportantLogger;
 import io.appmetrica.analytics.logger.common.BaseReleaseLogger;
 public final class C0566s0 implements InterfaceC0190db {
-    public final Context f1193a;
+    public final Context f1196a;
     public final IHandlerExecutor b;
     public final C0648v4 c = new C0648v4();
     public final Handler d = f().getHandler();
@@ -17,7 +17,7 @@ public final class C0566s0 implements InterfaceC0190db {
     public final Mb f = new Mb();
 
     public C0566s0(Context context, C0312i4 c0312i4) {
-        this.f1193a = context;
+        this.f1196a = context;
         this.b = c0312i4.a();
         BaseReleaseLogger.init(context);
         f().execute(new Runnable() {
@@ -94,7 +94,7 @@ public final class C0566s0 implements InterfaceC0190db {
             r0.b()     // Catch: java.lang.Throwable -> L52
             if (r3 == 0) goto L2f
             io.appmetrica.analytics.impl.Mb r0 = r2.f     // Catch: java.lang.Throwable -> L52
-            android.content.Context r1 = r2.f1193a     // Catch: java.lang.Throwable -> L52
+            android.content.Context r1 = r2.f1196a     // Catch: java.lang.Throwable -> L52
             r0.a(r1, r3, r4)     // Catch: java.lang.Throwable -> L52
         L2f:
             if (r3 == 0) goto L46

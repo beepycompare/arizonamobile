@@ -14,7 +14,7 @@ public final class C0223ej extends MessageNano {
     public static final int f = 3;
     public static final int g = 4;
     public static volatile C0223ej[] h;
-    public int f970a;
+    public int f973a;
     public int b;
 
     public C0223ej() {
@@ -33,7 +33,7 @@ public final class C0223ej extends MessageNano {
     }
 
     public final C0223ej a() {
-        this.f970a = 0;
+        this.f973a = 0;
         this.b = 0;
         this.cachedSize = -1;
         return this;
@@ -42,7 +42,7 @@ public final class C0223ej extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i = this.f970a;
+        int i = this.f973a;
         if (i != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeUInt32Size(1, i);
         }
@@ -52,7 +52,7 @@ public final class C0223ej extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i = this.f970a;
+        int i = this.f973a;
         if (i != 0) {
             codedOutputByteBufferNano.writeUInt32(1, i);
         }
@@ -70,7 +70,7 @@ public final class C0223ej extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f970a = codedInputByteBufferNano.readUInt32();
+                this.f973a = codedInputByteBufferNano.readUInt32();
             } else if (readTag != 16) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

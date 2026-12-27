@@ -4,7 +4,7 @@ import androidx.media3.exoplayer.upstream.CmcdConfiguration;
 import io.appmetrica.analytics.coreutils.internal.AndroidUtils;
 import java.io.File;
 public final class RootChecker {
-    private static final String[] f385a = {"/sbin/", "/system/bin/", "/system/xbin/", "/data/local/xbin/", "/data/local/bin/", "/system/sd/xbin/", "/system/bin/failsafe/", "/data/local/"};
+    private static final String[] f388a = {"/sbin/", "/system/bin/", "/system/xbin/", "/data/local/xbin/", "/data/local/bin/", "/system/sd/xbin/", "/system/bin/failsafe/", "/data/local/"};
 
     public static final class RootStatus {
         public static final int NOT_ROOT = 0;
@@ -24,7 +24,7 @@ public final class RootChecker {
     }
 
     public static boolean isSuperuserNativeLibExists() {
-        String[] strArr = f385a;
+        String[] strArr = f388a;
         for (int i = 0; i < 8; i++) {
             String str = strArr[i];
             try {

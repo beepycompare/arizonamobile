@@ -4,7 +4,7 @@ import android.os.Debug;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicBoolean;
 public final class C0178d extends Thread {
-    public final AtomicBoolean f938a = new AtomicBoolean(true);
+    public final AtomicBoolean f941a = new AtomicBoolean(true);
     public final C0203e b;
 
     public C0178d(C0203e c0203e) {
@@ -13,7 +13,7 @@ public final class C0178d extends Thread {
 
     @Override
     public final void run() {
-        while (!isInterrupted() && this.f938a.get()) {
+        while (!isInterrupted() && this.f941a.get()) {
             this.b.e.set(false);
             C0203e c0203e = this.b;
             c0203e.c.postAtFrontOfQueue(c0203e.f);
@@ -30,7 +30,7 @@ public final class C0178d extends Thread {
                 }
             }
             if (i == 0 && !Debug.isDebuggerConnected()) {
-                Iterator it = this.b.f956a.iterator();
+                Iterator it = this.b.f959a.iterator();
                 while (it.hasNext()) {
                     ((InterfaceC0152c) it.next()).onAppNotResponding();
                 }

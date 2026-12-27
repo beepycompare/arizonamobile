@@ -8,11 +8,11 @@ public final class DayOfWeekKt {
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "This overload is only kept for binary compatibility")
     public static final java.time.DayOfWeek DayOfWeek(int i) {
         java.time.DayOfWeek javaDayOfWeek;
-        javaDayOfWeek = ConvertersKt.toJavaDayOfWeek(m11592DayOfWeek(i));
+        javaDayOfWeek = ConvertersKt.toJavaDayOfWeek(m11604DayOfWeek(i));
         return javaDayOfWeek;
     }
 
-    public static final DayOfWeek m11592DayOfWeek(int i) {
+    public static final DayOfWeek m11604DayOfWeek(int i) {
         return DayOfWeekKt__DayOfWeekKt.DayOfWeek(i);
     }
 

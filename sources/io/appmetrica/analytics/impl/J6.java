@@ -4,7 +4,7 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import kotlin.text.StringsKt;
 public final class J6 implements InterfaceC0195dg {
     public static final I6 b = new I6();
-    public final InterfaceC0195dg f611a;
+    public final InterfaceC0195dg f614a;
 
     public J6() {
         this(null, 1, null);
@@ -12,12 +12,12 @@ public final class J6 implements InterfaceC0195dg {
 
     @Override
     public final String a() {
-        return this.f611a.a();
+        return this.f614a.a();
     }
 
     public final boolean b() {
         try {
-            String a2 = this.f611a.a();
+            String a2 = this.f614a.a();
             if (a2 != null && a2.length() > 0) {
                 if (!StringsKt.contains$default((CharSequence) a2, (CharSequence) StringUtils.PROCESS_POSTFIX_DELIMITER, false, 2, (Object) null)) {
                     return true;
@@ -29,12 +29,12 @@ public final class J6 implements InterfaceC0195dg {
     }
 
     public J6(InterfaceC0195dg interfaceC0195dg) {
-        this.f611a = interfaceC0195dg;
+        this.f614a = interfaceC0195dg;
     }
 
     public final boolean a(String str) {
         try {
-            String a2 = this.f611a.a();
+            String a2 = this.f614a.a();
             if (a2 != null && a2.length() > 0) {
                 if (StringsKt.endsWith$default(a2, StringUtils.PROCESS_POSTFIX_DELIMITER + str, false, 2, (Object) null)) {
                     return true;

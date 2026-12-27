@@ -5,23 +5,23 @@ public final class I2 implements ProtobufConverter {
     @Override
     public final C0310i2 fromModel(K2 k2) {
         C0310i2 c0310i2 = new C0310i2();
-        J2 j2 = k2.f627a;
+        J2 j2 = k2.f630a;
         if (j2 != null) {
             int ordinal = j2.ordinal();
             if (ordinal == 0) {
-                c0310i2.f1030a = 6;
+                c0310i2.f1033a = 6;
             } else if (ordinal == 1) {
-                c0310i2.f1030a = 1;
+                c0310i2.f1033a = 1;
             } else if (ordinal == 2) {
-                c0310i2.f1030a = 2;
+                c0310i2.f1033a = 2;
             } else if (ordinal == 3) {
-                c0310i2.f1030a = 3;
+                c0310i2.f1033a = 3;
             } else if (ordinal == 4) {
-                c0310i2.f1030a = 4;
+                c0310i2.f1033a = 4;
             } else if (ordinal != 5) {
-                c0310i2.f1030a = 0;
+                c0310i2.f1033a = 0;
             } else {
-                c0310i2.f1030a = 5;
+                c0310i2.f1033a = 5;
             }
         }
         Boolean bool = k2.b;
@@ -39,7 +39,7 @@ public final class I2 implements ProtobufConverter {
     public final K2 toModel(C0310i2 c0310i2) {
         J2 j2;
         Boolean bool = null;
-        switch (c0310i2.f1030a) {
+        switch (c0310i2.f1033a) {
             case 1:
                 j2 = J2.ACTIVE;
                 break;

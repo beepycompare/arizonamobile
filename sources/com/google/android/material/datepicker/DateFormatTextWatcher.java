@@ -36,12 +36,12 @@ abstract class DateFormatTextWatcher extends TextWatcherAdapter {
         this.setErrorCallback = new Runnable() {
             @Override
             public final void run() {
-                DateFormatTextWatcher.this.m9635x5657fb8e(str);
+                DateFormatTextWatcher.this.m9644x5657fb8e(str);
             }
         };
     }
 
-    void m9635x5657fb8e(String str) {
+    void m9644x5657fb8e(String str) {
         TextInputLayout textInputLayout = this.textInputLayout;
         DateFormat dateFormat = this.dateFormat;
         Context context = textInputLayout.getContext();
@@ -96,12 +96,12 @@ abstract class DateFormatTextWatcher extends TextWatcherAdapter {
         return new Runnable() {
             @Override
             public final void run() {
-                DateFormatTextWatcher.this.m9634x14d77527(j);
+                DateFormatTextWatcher.this.m9643x14d77527(j);
             }
         };
     }
 
-    void m9634x14d77527(long j) {
+    void m9643x14d77527(long j) {
         this.textInputLayout.setError(String.format(this.outOfRange, sanitizeDateString(DateStrings.getDateString(j))));
         onInvalidDate();
     }

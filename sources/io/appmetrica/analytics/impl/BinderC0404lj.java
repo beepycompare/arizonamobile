@@ -3,20 +3,20 @@ package io.appmetrica.analytics.impl;
 import kotlin.text.StringsKt;
 import org.json.JSONObject;
 public final class BinderC0404lj extends Ka {
-    public final C0456nj f1087a;
+    public final C0456nj f1090a;
     public final ServiceConnectionC0430mj b;
 
     public BinderC0404lj(C0456nj c0456nj, ServiceConnectionC0430mj serviceConnectionC0430mj) {
-        this.f1087a = c0456nj;
+        this.f1090a = c0456nj;
         this.b = serviceConnectionC0430mj;
     }
 
     @Override
     public final void a(String str) {
         Lg jg;
-        C0456nj.a(this.f1087a, this.b);
-        Dg dg = this.b.f1103a;
-        this.f1087a.getClass();
+        C0456nj.a(this.f1090a, this.b);
+        Dg dg = this.b.f1106a;
+        this.f1090a.getClass();
         if (str != null && !StringsKt.isBlank(str)) {
             try {
                 JSONObject jSONObject = new JSONObject(str);
@@ -37,7 +37,7 @@ public final class BinderC0404lj extends Ka {
 
     @Override
     public final void a(int i, String str) {
-        C0456nj.a(this.f1087a, this.b);
-        this.b.f1103a.a(new Jg("RuStore referrer error " + i + ": " + str, null, 2, null));
+        C0456nj.a(this.f1090a, this.b);
+        this.b.f1106a.a(new Jg("RuStore referrer error " + i + ": " + str, null, 2, null));
     }
 }

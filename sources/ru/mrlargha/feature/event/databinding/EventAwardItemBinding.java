@@ -7,17 +7,15 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
 public final class EventAwardItemBinding implements ViewBinding {
-    public final CardView button;
+    public final TextView button;
     public final ImageView itemLevelIcUsually;
     public final TextView itemLevelNameUsually;
-    public final LinearLayout itemLevelUsuallyContainer;
+    public final FrameLayout itemLevelUsuallyContainer;
     public final FrameLayout itemLevelUsuallyContainerFull;
-    public final ImageView levelContainer;
     public final TextView levelText;
     public final FrameLayout locked;
     public final LinearLayout received;
@@ -26,18 +24,17 @@ public final class EventAwardItemBinding implements ViewBinding {
     public final View viewAfterLevel;
     public final View viewBeforeLevel;
 
-    private EventAwardItemBinding(LinearLayout linearLayout, CardView cardView, ImageView imageView, TextView textView, LinearLayout linearLayout2, FrameLayout frameLayout, ImageView imageView2, TextView textView2, FrameLayout frameLayout2, LinearLayout linearLayout3, TextView textView3, View view, View view2) {
+    private EventAwardItemBinding(LinearLayout linearLayout, TextView textView, ImageView imageView, TextView textView2, FrameLayout frameLayout, FrameLayout frameLayout2, TextView textView3, FrameLayout frameLayout3, LinearLayout linearLayout2, TextView textView4, View view, View view2) {
         this.rootView = linearLayout;
-        this.button = cardView;
+        this.button = textView;
         this.itemLevelIcUsually = imageView;
-        this.itemLevelNameUsually = textView;
-        this.itemLevelUsuallyContainer = linearLayout2;
-        this.itemLevelUsuallyContainerFull = frameLayout;
-        this.levelContainer = imageView2;
-        this.levelText = textView2;
-        this.locked = frameLayout2;
-        this.received = linearLayout3;
-        this.tvErrorText = textView3;
+        this.itemLevelNameUsually = textView2;
+        this.itemLevelUsuallyContainer = frameLayout;
+        this.itemLevelUsuallyContainerFull = frameLayout2;
+        this.levelText = textView3;
+        this.locked = frameLayout3;
+        this.received = linearLayout2;
+        this.tvErrorText = textView4;
         this.viewAfterLevel = view;
         this.viewBeforeLevel = view2;
     }
@@ -63,37 +60,33 @@ public final class EventAwardItemBinding implements ViewBinding {
         View findChildViewById;
         View findChildViewById2;
         int i = R.id.button;
-        CardView cardView = (CardView) ViewBindings.findChildViewById(view, i);
-        if (cardView != null) {
+        TextView textView = (TextView) ViewBindings.findChildViewById(view, i);
+        if (textView != null) {
             i = R.id.item_level_ic_usually;
             ImageView imageView = (ImageView) ViewBindings.findChildViewById(view, i);
             if (imageView != null) {
                 i = R.id.item_level_name_usually;
-                TextView textView = (TextView) ViewBindings.findChildViewById(view, i);
-                if (textView != null) {
+                TextView textView2 = (TextView) ViewBindings.findChildViewById(view, i);
+                if (textView2 != null) {
                     i = R.id.item_level_usually_container;
-                    LinearLayout linearLayout = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                    if (linearLayout != null) {
+                    FrameLayout frameLayout = (FrameLayout) ViewBindings.findChildViewById(view, i);
+                    if (frameLayout != null) {
                         i = R.id.item_level_usually_container_full;
-                        FrameLayout frameLayout = (FrameLayout) ViewBindings.findChildViewById(view, i);
-                        if (frameLayout != null) {
-                            i = R.id.level_container;
-                            ImageView imageView2 = (ImageView) ViewBindings.findChildViewById(view, i);
-                            if (imageView2 != null) {
-                                i = R.id.level_text;
-                                TextView textView2 = (TextView) ViewBindings.findChildViewById(view, i);
-                                if (textView2 != null) {
-                                    i = R.id.locked;
-                                    FrameLayout frameLayout2 = (FrameLayout) ViewBindings.findChildViewById(view, i);
-                                    if (frameLayout2 != null) {
-                                        i = R.id.received;
-                                        LinearLayout linearLayout2 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                        if (linearLayout2 != null) {
-                                            i = R.id.tv_error_text;
-                                            TextView textView3 = (TextView) ViewBindings.findChildViewById(view, i);
-                                            if (textView3 != null && (findChildViewById = ViewBindings.findChildViewById(view, (i = R.id.view_after_level))) != null && (findChildViewById2 = ViewBindings.findChildViewById(view, (i = R.id.view_before_level))) != null) {
-                                                return new EventAwardItemBinding((LinearLayout) view, cardView, imageView, textView, linearLayout, frameLayout, imageView2, textView2, frameLayout2, linearLayout2, textView3, findChildViewById, findChildViewById2);
-                                            }
+                        FrameLayout frameLayout2 = (FrameLayout) ViewBindings.findChildViewById(view, i);
+                        if (frameLayout2 != null) {
+                            i = R.id.level_text;
+                            TextView textView3 = (TextView) ViewBindings.findChildViewById(view, i);
+                            if (textView3 != null) {
+                                i = R.id.locked;
+                                FrameLayout frameLayout3 = (FrameLayout) ViewBindings.findChildViewById(view, i);
+                                if (frameLayout3 != null) {
+                                    i = R.id.received;
+                                    LinearLayout linearLayout = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                    if (linearLayout != null) {
+                                        i = R.id.tv_error_text;
+                                        TextView textView4 = (TextView) ViewBindings.findChildViewById(view, i);
+                                        if (textView4 != null && (findChildViewById = ViewBindings.findChildViewById(view, (i = R.id.view_after_level))) != null && (findChildViewById2 = ViewBindings.findChildViewById(view, (i = R.id.view_before_level))) != null) {
+                                            return new EventAwardItemBinding((LinearLayout) view, textView, imageView, textView2, frameLayout, frameLayout2, textView3, frameLayout3, linearLayout, textView4, findChildViewById, findChildViewById2);
                                         }
                                     }
                                 }

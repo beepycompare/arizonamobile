@@ -10,12 +10,12 @@ import io.appmetrica.analytics.coreutils.internal.io.CloseableUtils;
 import io.appmetrica.analytics.coreutils.internal.parsing.JsonUtils;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 public final class Qk implements InterfaceC0346jd {
-    public final Zo f740a;
+    public final Zo f743a;
     public final String b = "startup_state";
     public final AESEncrypter c;
 
     public Qk(Zo zo) {
-        this.f740a = zo;
+        this.f743a = zo;
         C0100a c0100a = new C0100a(Na.k().g());
         this.c = new AESEncrypter(AESEncrypter.DEFAULT_ALGORITHM, c0100a.b(), c0100a.a());
     }
@@ -23,7 +23,7 @@ public final class Qk implements InterfaceC0346jd {
     public static void a(Zo zo, Km km, C0165cc c0165cc) {
         String optStringOrNull;
         synchronized (zo) {
-            optStringOrNull = JsonUtils.optStringOrNull(zo.f880a.a(), NotificationStatsPayloadFactory.KEY_DEVICE_ID);
+            optStringOrNull = JsonUtils.optStringOrNull(zo.f883a.a(), NotificationStatsPayloadFactory.KEY_DEVICE_ID);
         }
         if (TextUtils.isEmpty(optStringOrNull)) {
             if (!TextUtils.isEmpty(c0165cc.d)) {
@@ -32,10 +32,10 @@ public final class Qk implements InterfaceC0346jd {
             if (!TextUtils.isEmpty(c0165cc.e)) {
                 zo.b(c0165cc.e);
             }
-            if (TextUtils.isEmpty(c0165cc.f928a)) {
+            if (TextUtils.isEmpty(c0165cc.f931a)) {
                 return;
             }
-            km.f637a = c0165cc.f928a;
+            km.f640a = c0165cc.f931a;
         }
     }
 
@@ -47,7 +47,7 @@ public final class Qk implements InterfaceC0346jd {
                 C0165cc a2 = a(readableDatabase);
                 Km km = new Km(new C4(new A4()));
                 if (a2 != null) {
-                    a(this.f740a, km, a2);
+                    a(this.f743a, km, a2);
                     km.p = a2.c;
                     km.r = a2.b;
                 }

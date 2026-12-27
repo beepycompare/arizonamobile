@@ -71,7 +71,7 @@ public abstract class MessageNano {
     }
 
     @Override
-    public MessageNano mo9966clone() throws CloneNotSupportedException {
+    public MessageNano mo9978clone() throws CloneNotSupportedException {
         return (MessageNano) super.clone();
     }
 

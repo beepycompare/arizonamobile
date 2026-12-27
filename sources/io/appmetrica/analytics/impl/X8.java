@@ -2,7 +2,6 @@ package io.appmetrica.analytics.impl;
 
 import android.content.ContentValues;
 import android.database.sqlite.SQLiteDatabase;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.miami.game.core.firebase.notification.NotificationStatsStore;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.util.ArrayList;
@@ -15,7 +14,7 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.StringCompanionObject;
 public final class X8 {
-    public final C0496p7 f842a;
+    public final C0496p7 f845a;
     public final C0442n5 b;
     public final AtomicLong c;
     public final List d;
@@ -23,7 +22,7 @@ public final class X8 {
     public final ReentrantReadWriteLock.WriteLock f;
 
     public X8(C0496p7 c0496p7, C0442n5 c0442n5, AtomicLong atomicLong, ArrayList arrayList, Z6 z6, ReentrantReadWriteLock reentrantReadWriteLock) {
-        this.f842a = c0496p7;
+        this.f845a = c0496p7;
         this.b = c0442n5;
         this.c = atomicLong;
         this.d = arrayList;
@@ -36,7 +35,7 @@ public final class X8 {
             StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
             return this.e.a(sQLiteDatabase, String.format("id IN (SELECT id FROM events ORDER BY CASE WHEN type IN (%1$s) THEN 2 WHEN type IN (%2$s) THEN 1 ELSE 0 END, id LIMIT (SELECT count() FROM events) / %3$s)", Arrays.copyOf(new Object[]{CollectionsKt.joinToString$default(Q9.i, ", ", null, null, 0, null, null, 62, null), CollectionsKt.joinToString$default(Q9.j, ", ", null, null, 0, null, null, 62, null), 10}, 3)), null, 2, this.b.b.b, true).b;
         } catch (Throwable th) {
-            C0535qk c0535qk = Oj.f710a;
+            C0535qk c0535qk = Oj.f713a;
             c0535qk.getClass();
             c0535qk.a(new Pj("deleteExcessiveReports exception", th));
             return 0;
@@ -54,7 +53,7 @@ public final class X8 {
         SQLiteDatabase sQLiteDatabase = null;
         try {
             try {
-                SQLiteDatabase writableDatabase = this.f842a.getWritableDatabase();
+                SQLiteDatabase writableDatabase = this.f845a.getWritableDatabase();
                 if (writableDatabase != null) {
                     try {
                         writableDatabase.beginTransaction();
@@ -93,7 +92,7 @@ public final class X8 {
     }
 
     public final void a(ContentValues contentValues) {
-        Integer asInteger = contentValues.getAsInteger(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
+        Integer asInteger = contentValues.getAsInteger("type");
         if (Q9.d.contains(Db.a(asInteger != null ? asInteger.intValue() : -1))) {
             C0651v7 model = new C0677w7(null, 1, null).toModel(contentValues);
             PublicLogger publicLogger = this.b.m;
@@ -107,7 +106,7 @@ public final class X8 {
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            Integer asInteger = ((ContentValues) it.next()).getAsInteger(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
+            Integer asInteger = ((ContentValues) it.next()).getAsInteger("type");
             arrayList.add(Integer.valueOf(asInteger != null ? asInteger.intValue() : -1));
         }
         for (InterfaceC0420m9 interfaceC0420m9 : this.d) {

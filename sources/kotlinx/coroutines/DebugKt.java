@@ -108,7 +108,7 @@ public final class DebugKt {
         COROUTINE_ID.set(0L);
     }
 
-    private static final void m11498assert(Function0<Boolean> function0) {
+    private static final void m11510assert(Function0<Boolean> function0) {
         if (getASSERTIONS_ENABLED() && !function0.invoke().booleanValue()) {
             throw new AssertionError();
         }

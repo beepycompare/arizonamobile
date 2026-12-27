@@ -94,9 +94,9 @@ public final class MessagingService extends FirebaseMessagingService {
 
     @Override
     public void onMessageReceived(RemoteMessage message) {
-        Object m9975constructorimpl;
-        Boolean m9975constructorimpl2;
-        Object m9975constructorimpl3;
+        Object m9987constructorimpl;
+        Boolean m9987constructorimpl2;
+        Object m9987constructorimpl3;
         Intrinsics.checkNotNullParameter(message, "message");
         super.onMessageReceived(message);
         PushNotificationPayload fromRemoteMessage = PushNotificationPayload.Companion.fromRemoteMessage(message);
@@ -108,14 +108,14 @@ public final class MessagingService extends FirebaseMessagingService {
             Result.Companion companion = Result.Companion;
             MessagingService messagingService = this;
             saveNotificationData(ArizonaDatabase.Companion.getInstance(this), fromRemoteMessage);
-            m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
+            m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to save notification history", m9978exceptionOrNullimpl);
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to save notification history", m9990exceptionOrNullimpl);
         }
         long currentTimeMillis = System.currentTimeMillis();
         MessagingService messagingService2 = this;
@@ -140,19 +140,19 @@ public final class MessagingService extends FirebaseMessagingService {
         try {
             Result.Companion companion3 = Result.Companion;
             MessagingService messagingService3 = this;
-            m9975constructorimpl2 = Result.m9975constructorimpl(Boolean.valueOf(canDisplayNotification(notificationManager)));
+            m9987constructorimpl2 = Result.m9987constructorimpl(Boolean.valueOf(canDisplayNotification(notificationManager)));
         } catch (Throwable th2) {
             Result.Companion companion4 = Result.Companion;
-            m9975constructorimpl2 = Result.m9975constructorimpl(ResultKt.createFailure(th2));
+            m9987constructorimpl2 = Result.m9987constructorimpl(ResultKt.createFailure(th2));
         }
-        Throwable m9978exceptionOrNullimpl2 = Result.m9978exceptionOrNullimpl(m9975constructorimpl2);
-        if (m9978exceptionOrNullimpl2 != null) {
-            Log.w(TAG, "Failed to check notification display availability", m9978exceptionOrNullimpl2);
+        Throwable m9990exceptionOrNullimpl2 = Result.m9990exceptionOrNullimpl(m9987constructorimpl2);
+        if (m9990exceptionOrNullimpl2 != null) {
+            Log.w(TAG, "Failed to check notification display availability", m9990exceptionOrNullimpl2);
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl2)) {
-            m9975constructorimpl2 = false;
+        if (Result.m9993isFailureimpl(m9987constructorimpl2)) {
+            m9987constructorimpl2 = false;
         }
-        if (!((Boolean) m9975constructorimpl2).booleanValue()) {
+        if (!((Boolean) m9987constructorimpl2).booleanValue()) {
             Log.w(TAG, "Notification display skipped: notifications are disabled");
             return;
         }
@@ -160,16 +160,16 @@ public final class MessagingService extends FirebaseMessagingService {
             Result.Companion companion5 = Result.Companion;
             MessagingService messagingService4 = this;
             notificationManager.notify(notificationId, contentIntent.build());
-            m9975constructorimpl3 = Result.m9975constructorimpl(Unit.INSTANCE);
+            m9987constructorimpl3 = Result.m9987constructorimpl(Unit.INSTANCE);
         } catch (Throwable th3) {
             Result.Companion companion6 = Result.Companion;
-            m9975constructorimpl3 = Result.m9975constructorimpl(ResultKt.createFailure(th3));
+            m9987constructorimpl3 = Result.m9987constructorimpl(ResultKt.createFailure(th3));
         }
-        Throwable m9978exceptionOrNullimpl3 = Result.m9978exceptionOrNullimpl(m9975constructorimpl3);
-        if (m9978exceptionOrNullimpl3 != null) {
-            Log.w(TAG, "Failed to post notification", m9978exceptionOrNullimpl3);
+        Throwable m9990exceptionOrNullimpl3 = Result.m9990exceptionOrNullimpl(m9987constructorimpl3);
+        if (m9990exceptionOrNullimpl3 != null) {
+            Log.w(TAG, "Failed to post notification", m9990exceptionOrNullimpl3);
         }
-        if (Result.m9982isSuccessimpl(m9975constructorimpl3)) {
+        if (Result.m9994isSuccessimpl(m9987constructorimpl3)) {
             trackNotificationReceived(fromRemoteMessage, currentTimeMillis);
         }
     }
@@ -343,15 +343,15 @@ public final class MessagingService extends FirebaseMessagingService {
         L8b:
             r4 = r1
         L8c:
-            java.lang.Object r4 = kotlin.Result.m9975constructorimpl(r4)     // Catch: java.lang.Throwable -> L91
+            java.lang.Object r4 = kotlin.Result.m9987constructorimpl(r4)     // Catch: java.lang.Throwable -> L91
             goto L9c
         L91:
             r4 = move-exception
             kotlin.Result$Companion r0 = kotlin.Result.Companion
             java.lang.Object r4 = kotlin.ResultKt.createFailure(r4)
-            java.lang.Object r4 = kotlin.Result.m9975constructorimpl(r4)
+            java.lang.Object r4 = kotlin.Result.m9987constructorimpl(r4)
         L9c:
-            java.lang.Throwable r0 = kotlin.Result.m9978exceptionOrNullimpl(r4)
+            java.lang.Throwable r0 = kotlin.Result.m9990exceptionOrNullimpl(r4)
             if (r0 == 0) goto Lb6
             java.lang.StringBuilder r2 = new java.lang.StringBuilder
             java.lang.String r3 = "Failed to load notification image: "
@@ -361,7 +361,7 @@ public final class MessagingService extends FirebaseMessagingService {
             java.lang.String r2 = "MESSAGING"
             android.util.Log.w(r2, r5, r0)
         Lb6:
-            boolean r5 = kotlin.Result.m9981isFailureimpl(r4)
+            boolean r5 = kotlin.Result.m9993isFailureimpl(r4)
             if (r5 == 0) goto Lbd
             goto Lbe
         Lbd:
@@ -445,25 +445,25 @@ public final class MessagingService extends FirebaseMessagingService {
     }
 
     private final Bitmap loadAppIconBitmap() {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             MessagingService messagingService = this;
             Drawable applicationIcon = getPackageManager().getApplicationIcon(getApplicationInfo());
             Intrinsics.checkNotNullExpressionValue(applicationIcon, "getApplicationIcon(...)");
-            m9975constructorimpl = Result.m9975constructorimpl(toBitmap(applicationIcon, 512));
+            m9987constructorimpl = Result.m9987constructorimpl(toBitmap(applicationIcon, 512));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to load application icon for notification", m9978exceptionOrNullimpl);
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to load application icon for notification", m9990exceptionOrNullimpl);
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = null;
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = null;
         }
-        Bitmap bitmap = (Bitmap) m9975constructorimpl;
+        Bitmap bitmap = (Bitmap) m9987constructorimpl;
         if (bitmap == null) {
             Bitmap decodeResource = BitmapFactory.decodeResource(getResources(), R.mipmap.ic_launcher);
             if (decodeResource == null) {

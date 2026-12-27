@@ -91,7 +91,7 @@ class LoadingIndicatorAnimatorDelegate {
 
     private void maybeInitializeAnimators() {
         if (this.springAnimation == null) {
-            this.springAnimation = new SpringAnimation(this, MORPH_FACTOR).setSpring(new SpringForce().setStiffness(200.0f).setDampingRatio(SPRING_DAMPING_RATIO)).setMinimumVisibleChange(0.01f);
+            this.springAnimation = new SpringAnimation(this, MORPH_FACTOR).setSpring(new SpringForce().setStiffness(200.0f).setDampingRatio(0.6f)).setMinimumVisibleChange(0.01f);
         }
         if (this.animator == null) {
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, ANIMATION_FRACTION, 0.0f, 1.0f);

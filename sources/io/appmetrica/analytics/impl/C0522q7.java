@@ -8,12 +8,12 @@ import java.util.Collection;
 import java.util.List;
 import kotlin.collections.CollectionsKt;
 public final class C0522q7 {
-    public final InterfaceC0108a7 f1166a;
+    public final InterfaceC0108a7 f1169a;
     public final List b;
     public final boolean c;
 
     public C0522q7(InterfaceC0108a7 interfaceC0108a7, ArrayList arrayList, boolean z) {
-        this.f1166a = interfaceC0108a7;
+        this.f1169a = interfaceC0108a7;
         this.b = arrayList;
         this.c = z;
     }
@@ -21,7 +21,7 @@ public final class C0522q7 {
     public final String a(Context context, InterfaceC0470o7 interfaceC0470o7) {
         File parentFile;
         try {
-            File a2 = this.f1166a.a(context, interfaceC0470o7.b());
+            File a2 = this.f1169a.a(context, interfaceC0470o7.b());
             if (!a2.exists() && (parentFile = a2.getParentFile()) != null && (parentFile.exists() || parentFile.mkdirs())) {
                 a(context, interfaceC0470o7.a(), a2);
             }

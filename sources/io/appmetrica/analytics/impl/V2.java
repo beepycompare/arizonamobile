@@ -31,7 +31,7 @@ import org.json.JSONObject;
 public abstract class V2 implements InterfaceC0241fb {
     public static final HashSet n = new HashSet(Arrays.asList(1, 13));
     public static final T2 o = new T2();
-    protected final Context f806a;
+    protected final Context f809a;
     protected final Zh b;
     protected final PublicLogger c;
     protected final C0642uo d;
@@ -47,7 +47,7 @@ public abstract class V2 implements InterfaceC0241fb {
 
     public V2(Context context, Qi qi, Zh zh, C0292ha c0292ha, J6 j6, C0642uo c0642uo, Ug ug, N6 n6, C0230f0 c0230f0, C0374kf c0374kf) {
         Context applicationContext = context.getApplicationContext();
-        this.f806a = applicationContext;
+        this.f809a = applicationContext;
         this.h = qi;
         this.b = zh;
         this.k = c0292ha;
@@ -76,7 +76,7 @@ public abstract class V2 implements InterfaceC0241fb {
         Zh zh = this.b;
         synchronized (zh) {
             W8 w8 = zh.c;
-            w8.b.b(w8.f826a, str, str2);
+            w8.b.b(w8.f829a, str, str2);
         }
     }
 
@@ -95,11 +95,11 @@ public abstract class V2 implements InterfaceC0241fb {
         }
         this.h.d.c();
         Qb qb = this.i;
-        qb.f734a.removeCallbacks(qb.c, qb.b.b.b.getApiKey());
+        qb.f737a.removeCallbacks(qb.c, qb.b.b.b.getApiKey());
         this.b.e = true;
         Qi qi = this.h;
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4("", str, 3, 0, publicLogger);
         Zh zh = this.b;
@@ -115,7 +115,7 @@ public abstract class V2 implements InterfaceC0241fb {
         Zh zh = this.b;
         qi.getClass();
         C0236f6 n2 = C0183d4.n();
-        C0169cg c0169cg = new C0169cg(zh.f854a);
+        C0169cg c0169cg = new C0169cg(zh.f857a);
         CounterConfiguration counterConfiguration = new CounterConfiguration(zh.b);
         W8 w8 = zh.c;
         synchronized (zh) {
@@ -127,10 +127,10 @@ public abstract class V2 implements InterfaceC0241fb {
     public final void d(String str) {
         this.h.d.b();
         Qb qb = this.i;
-        Qb.a(qb.f734a, qb.b, qb.c);
+        Qb.a(qb.f737a, qb.b, qb.c);
         Qi qi = this.h;
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4("", str, 6400, 0, publicLogger);
         Zh zh = this.b;
@@ -159,9 +159,9 @@ public abstract class V2 implements InterfaceC0241fb {
             str = zh.f;
         }
         PublicLogger orCreatePublicLogger = LoggerStorage.getOrCreatePublicLogger(zh.b.getApiKey());
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         JSONObject jSONObject = new JSONObject();
-        if (uf != null && (qf = uf.f797a) != null) {
+        if (uf != null && (qf = uf.f800a) != null) {
             try {
                 jSONObject.put("preloadInfo", qf.c());
             } catch (Throwable unused) {
@@ -194,7 +194,7 @@ public abstract class V2 implements InterfaceC0241fb {
         Zh zh = this.b;
         qi.getClass();
         C0236f6 b = C0183d4.b(str, str2);
-        C0169cg c0169cg = new C0169cg(zh.f854a);
+        C0169cg c0169cg = new C0169cg(zh.f857a);
         CounterConfiguration counterConfiguration = new CounterConfiguration(zh.b);
         W8 w8 = zh.c;
         synchronized (zh) {
@@ -213,7 +213,7 @@ public abstract class V2 implements InterfaceC0241fb {
         StackTraceElement[] stackTraceElementArr;
         C0256g0 c0256g0 = new C0256g0(new C0282h0(this, map));
         Ia ia = new Ia();
-        J6 j6 = C0570s4.l().f1196a;
+        J6 j6 = C0570s4.l().f1199a;
         Thread a2 = c0256g0.a();
         Map map2 = null;
         try {
@@ -257,9 +257,9 @@ public abstract class V2 implements InterfaceC0241fb {
             C0183d4 c0183d4 = new C0183d4(LoggerStorage.getOrCreatePublicLogger(zh.b.getApiKey()));
             Db db = Db.EVENT_TYPE_UNDEFINED;
             c0183d4.d = 41000;
-            c0183d4.b = c0183d4.e(Base64Utils.compressBase64(MessageNano.toByteArray((MessageNano) xi.f843a)));
+            c0183d4.b = c0183d4.e(Base64Utils.compressBase64(MessageNano.toByteArray((MessageNano) xi.f846a)));
             c0183d4.g = xi.b.getBytesTruncated();
-            C0169cg c0169cg = new C0169cg(zh.f854a);
+            C0169cg c0169cg = new C0169cg(zh.f857a);
             CounterConfiguration counterConfiguration = new CounterConfiguration(zh.b);
             W8 w8 = zh.c;
             synchronized (zh) {
@@ -275,7 +275,7 @@ public abstract class V2 implements InterfaceC0241fb {
         Qi qi = this.h;
         byte[] byteArray = MessageNano.toByteArray(this.e.fromModel(tg));
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4(byteArray, str, 5892, publicLogger);
         Zh zh = this.b;
@@ -289,7 +289,7 @@ public abstract class V2 implements InterfaceC0241fb {
         this.c.info("Event received: " + WrapUtils.wrapToTag(str), new Object[0]);
         Qi qi = this.h;
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4("", str, 1, 0, publicLogger);
         Zh zh = this.b;
@@ -300,16 +300,16 @@ public abstract class V2 implements InterfaceC0241fb {
     @Override
     public final void reportRevenue(Revenue revenue) {
         String str;
-        C0326ij c0326ij = U2.f789a;
+        C0326ij c0326ij = U2.f792a;
         c0326ij.getClass();
         To a2 = c0326ij.a(revenue);
-        if (a2.f786a) {
+        if (a2.f789a) {
             Qi qi = this.h;
             C0352jj c0352jj = new C0352jj(revenue, this.c);
             Zh zh = this.b;
             qi.getClass();
             C0183d4 a3 = C0183d4.a(LoggerStorage.getOrCreatePublicLogger(zh.b.getApiKey()), c0352jj);
-            C0169cg c0169cg = new C0169cg(zh.f854a);
+            C0169cg c0169cg = new C0169cg(zh.f857a);
             CounterConfiguration counterConfiguration = new CounterConfiguration(zh.b);
             W8 w8 = zh.c;
             synchronized (zh) {
@@ -342,19 +342,19 @@ public abstract class V2 implements InterfaceC0241fb {
         }
         Lo lo = new Lo();
         ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < go.f572a.size(); i++) {
-            SparseArray sparseArray = go.f572a;
+        for (int i = 0; i < go.f575a.size(); i++) {
+            SparseArray sparseArray = go.f575a;
             for (Io io2 : ((HashMap) sparseArray.get(sparseArray.keyAt(i))).values()) {
                 arrayList.add(io2);
             }
         }
-        lo.f657a = (Io[]) arrayList.toArray(new Io[arrayList.size()]);
-        if (o.a(lo).f786a) {
+        lo.f660a = (Io[]) arrayList.toArray(new Io[arrayList.size()]);
+        if (o.a(lo).f789a) {
             Qi qi = this.h;
             Zh zh = this.b;
             qi.getClass();
             C0236f6 a3 = C0183d4.a(lo);
-            C0169cg c0169cg = new C0169cg(zh.f854a);
+            C0169cg c0169cg = new C0169cg(zh.f857a);
             CounterConfiguration counterConfiguration = new CounterConfiguration(zh.b);
             W8 w8 = zh.c;
             synchronized (zh) {
@@ -379,7 +379,7 @@ public abstract class V2 implements InterfaceC0241fb {
         Qi qi = this.h;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         C0183d4 c0183d4 = new C0183d4("", "", 256, 0, publicLogger);
         Zh zh = this.b;
         qi.getClass();
@@ -396,7 +396,7 @@ public abstract class V2 implements InterfaceC0241fb {
     public final void setSessionExtra(String str, byte[] bArr) {
         Qi qi = this.h;
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4("", (String) null, 8193, 0, publicLogger);
         if (bArr == null) {
@@ -419,7 +419,7 @@ public abstract class V2 implements InterfaceC0241fb {
         c0183d4.d = 40962;
         c0183d4.c(str);
         c0183d4.b = c0183d4.e(str);
-        C0169cg c0169cg = new C0169cg(zh.f854a);
+        C0169cg c0169cg = new C0169cg(zh.f857a);
         CounterConfiguration counterConfiguration = new CounterConfiguration(zh.b);
         W8 w8 = zh.c;
         synchronized (zh) {
@@ -437,7 +437,7 @@ public abstract class V2 implements InterfaceC0241fb {
         Zh zh = this.b;
         qi.getClass();
         C0183d4 a2 = C0183d4.a(LoggerStorage.getOrCreatePublicLogger(zh.b.getApiKey()), f);
-        C0169cg c0169cg = new C0169cg(zh.f854a);
+        C0169cg c0169cg = new C0169cg(zh.f857a);
         CounterConfiguration counterConfiguration = new CounterConfiguration(zh.b);
         W8 w8 = zh.c;
         synchronized (zh) {
@@ -452,7 +452,7 @@ public abstract class V2 implements InterfaceC0241fb {
         this.c.info("Event received: " + WrapUtils.wrapToTag(str) + ". With value: " + WrapUtils.wrapToTag(str2), new Object[0]);
         Qi qi = this.h;
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4(str2, str, 1, 0, publicLogger);
         c0183d4.l = G9.JS;
@@ -475,7 +475,7 @@ public abstract class V2 implements InterfaceC0241fb {
         this.c.info("Event received: " + WrapUtils.wrapToTag(str) + ". With value: " + WrapUtils.wrapToTag(str2), new Object[0]);
         Qi qi = this.h;
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4(str2, str, 1, 0, publicLogger);
         Zh zh = this.b;
@@ -510,7 +510,7 @@ public abstract class V2 implements InterfaceC0241fb {
         Qi qi = this.h;
         byte[] byteArray = MessageNano.toByteArray(this.f.fromModel(m6));
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4(byteArray, str2, 5896, publicLogger);
         Zh zh = this.b;
@@ -532,11 +532,11 @@ public abstract class V2 implements InterfaceC0241fb {
     public final void reportUnhandledException(PluginErrorDetails pluginErrorDetails) {
         C0616to a2 = this.l.a(pluginErrorDetails);
         Qi qi = this.h;
-        C0357jo c0357jo = a2.f1225a;
-        String str = c0357jo != null ? (String) WrapUtils.getOrDefault(c0357jo.f1060a, "") : "";
+        C0357jo c0357jo = a2.f1228a;
+        String str = c0357jo != null ? (String) WrapUtils.getOrDefault(c0357jo.f1063a, "") : "";
         byte[] byteArray = MessageNano.toByteArray(this.d.fromModel(a2));
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4(byteArray, str, 5891, publicLogger);
         Zh zh = this.b;
@@ -554,7 +554,7 @@ public abstract class V2 implements InterfaceC0241fb {
     public final void reportEvent(String str, Map<String, Object> map) {
         Qi qi = this.h;
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         qi.a(new C0183d4("", str, 1, 0, publicLogger), this.b, 1, map);
         this.c.info("Event received: " + WrapUtils.wrapToTag(str) + ". With value: " + WrapUtils.wrapToTag(map == null ? null : map.toString()), new Object[0]);
@@ -590,7 +590,7 @@ public abstract class V2 implements InterfaceC0241fb {
         Qi qi = this.h;
         byte[] byteArray = MessageNano.toByteArray(this.e.fromModel(tg));
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4(byteArray, str, 5896, publicLogger);
         Zh zh = this.b;
@@ -606,12 +606,12 @@ public abstract class V2 implements InterfaceC0241fb {
             return;
         }
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         String value = moduleEvent.getValue();
         String name = moduleEvent.getName();
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4(value, name, 8192, moduleEvent.getType(), publicLogger);
-        int i = Y8.f858a[moduleEvent.getCategory().ordinal()];
+        int i = Y8.f861a[moduleEvent.getCategory().ordinal()];
         if (i == 1) {
             g9 = G9.NATIVE;
         } else if (i != 2) {
@@ -633,7 +633,7 @@ public abstract class V2 implements InterfaceC0241fb {
         Qi qi = this.h;
         byte[] byteArray = MessageNano.toByteArray(this.g.fromModel(c0204e0));
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4(byteArray, "", 5968, publicLogger);
         Zh zh = this.b;
@@ -641,8 +641,8 @@ public abstract class V2 implements InterfaceC0241fb {
         qi.a(Qi.a(c0183d4, zh), zh, 1, (Map) null);
         PublicLogger publicLogger2 = this.c;
         StringBuilder sb = new StringBuilder("ANR was reported ");
-        Zn zn = x.f837a;
-        publicLogger2.info(sb.append(zn != null ? "Thread[name=" + zn.f879a + ",tid={" + zn.c + ", priority=" + zn.b + ", group=" + zn.d + "}] at " + CollectionsKt.joinToString$default(zn.f, "\n", null, null, 0, null, null, 62, null) : null).toString(), new Object[0]);
+        Zn zn = x.f840a;
+        publicLogger2.info(sb.append(zn != null ? "Thread[name=" + zn.f882a + ",tid={" + zn.c + ", priority=" + zn.b + ", group=" + zn.d + "}] at " + CollectionsKt.joinToString$default(zn.f, "\n", null, null, 0, null, null, 62, null) : null).toString(), new Object[0]);
     }
 
     @Override
@@ -659,7 +659,7 @@ public abstract class V2 implements InterfaceC0241fb {
         Qi qi = this.h;
         byte[] byteArray = MessageNano.toByteArray(this.f.fromModel(m6));
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4(byteArray, str2, 5896, publicLogger);
         Zh zh = this.b;

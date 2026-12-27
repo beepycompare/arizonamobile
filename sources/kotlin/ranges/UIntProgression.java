@@ -26,15 +26,15 @@ public class UIntProgression implements Iterable<UInt>, KMappedMarker {
             throw new IllegalArgumentException("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
         }
         this.first = i;
-        this.last = UProgressionUtilKt.m11221getProgressionLastElementNkh28Cs(i, i2, i3);
+        this.last = UProgressionUtilKt.m11233getProgressionLastElementNkh28Cs(i, i2, i3);
         this.step = i3;
     }
 
-    public final int m11239getFirstpVg5ArA() {
+    public final int m11251getFirstpVg5ArA() {
         return this.first;
     }
 
-    public final int m11240getLastpVg5ArA() {
+    public final int m11252getLastpVg5ArA() {
         return this.last;
     }
 
@@ -85,10 +85,10 @@ public class UIntProgression implements Iterable<UInt>, KMappedMarker {
         int i2 = this.step;
         int i3 = this.first;
         if (i2 > 0) {
-            append = new StringBuilder().append((Object) UInt.m10122toStringimpl(i3)).append("..").append((Object) UInt.m10122toStringimpl(this.last)).append(" step ");
+            append = new StringBuilder().append((Object) UInt.m10134toStringimpl(i3)).append("..").append((Object) UInt.m10134toStringimpl(this.last)).append(" step ");
             i = this.step;
         } else {
-            append = new StringBuilder().append((Object) UInt.m10122toStringimpl(i3)).append(" downTo ").append((Object) UInt.m10122toStringimpl(this.last)).append(" step ");
+            append = new StringBuilder().append((Object) UInt.m10134toStringimpl(i3)).append(" downTo ").append((Object) UInt.m10134toStringimpl(this.last)).append(" step ");
             i = -this.step;
         }
         return append.append(i).toString();
@@ -103,7 +103,7 @@ public class UIntProgression implements Iterable<UInt>, KMappedMarker {
         private Companion() {
         }
 
-        public final UIntProgression m11241fromClosedRangeNkh28Cs(int i, int i2, int i3) {
+        public final UIntProgression m11253fromClosedRangeNkh28Cs(int i, int i2, int i3) {
             return new UIntProgression(i, i2, i3, null);
         }
     }

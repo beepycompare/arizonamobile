@@ -21,15 +21,15 @@ import kotlin.jvm.internal.Intrinsics;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
 public final class ComposableSingletons$DialogCloseButtonKt {
     public static final ComposableSingletons$DialogCloseButtonKt INSTANCE = new ComposableSingletons$DialogCloseButtonKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> f50lambda$1894286437 = ComposableLambdaKt.composableLambdaInstance(-1894286437, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f52lambda$1894286437 = ComposableLambdaKt.composableLambdaInstance(-1894286437, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$DialogCloseButtonKt.lambda__1894286437$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9834getLambda$1894286437$design_system() {
-        return f50lambda$1894286437;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9843getLambda$1894286437$design_system() {
+        return f52lambda$1894286437;
     }
 
     static final Unit lambda__1894286437$lambda$0(BoxScope ScalingButton, Composer composer, int i) {

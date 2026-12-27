@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class Mf extends MessageNano {
     public static volatile Mf[] d;
-    public String f668a;
+    public String f671a;
     public String b;
     public int c;
 
@@ -29,7 +29,7 @@ public final class Mf extends MessageNano {
     }
 
     public final Mf a() {
-        this.f668a = "";
+        this.f671a = "";
         this.b = "";
         this.c = 0;
         this.cachedSize = -1;
@@ -39,8 +39,8 @@ public final class Mf extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f668a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f668a);
+        if (!this.f671a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f671a);
         }
         if (!this.b.equals("")) {
             computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(2, this.b);
@@ -50,8 +50,8 @@ public final class Mf extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f668a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f668a);
+        if (!this.f671a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f671a);
         }
         if (!this.b.equals("")) {
             codedOutputByteBufferNano.writeString(2, this.b);
@@ -67,7 +67,7 @@ public final class Mf extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f668a = codedInputByteBufferNano.readString();
+                this.f671a = codedInputByteBufferNano.readString();
             } else if (readTag == 18) {
                 this.b = codedInputByteBufferNano.readString();
             } else if (readTag != 24) {

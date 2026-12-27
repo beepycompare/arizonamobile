@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class Om extends MessageNano {
     public static volatile Om[] c;
-    public String f712a;
+    public String f715a;
     public Nm b;
 
     public Om() {
@@ -28,7 +28,7 @@ public final class Om extends MessageNano {
     }
 
     public final Om a() {
-        this.f712a = "";
+        this.f715a = "";
         this.b = null;
         this.cachedSize = -1;
         return this;
@@ -37,8 +37,8 @@ public final class Om extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f712a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f712a);
+        if (!this.f715a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f715a);
         }
         Nm nm = this.b;
         return nm != null ? CodedOutputByteBufferNano.computeMessageSize(2, nm) + computeSerializedSize : computeSerializedSize;
@@ -46,8 +46,8 @@ public final class Om extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f712a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f712a);
+        if (!this.f715a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f715a);
         }
         Nm nm = this.b;
         if (nm != null) {
@@ -63,7 +63,7 @@ public final class Om extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f712a = codedInputByteBufferNano.readString();
+                this.f715a = codedInputByteBufferNano.readString();
             } else if (readTag != 18) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

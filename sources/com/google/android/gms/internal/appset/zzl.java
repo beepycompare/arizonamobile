@@ -15,6 +15,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen;
 public final class zzl implements AppSetIdClient {
     private static AppSetIdClient zza;
     private final Context zzb;
@@ -31,7 +32,7 @@ public final class zzl implements AppSetIdClient {
         if (this.zzc) {
             return;
         }
-        newSingleThreadScheduledExecutor.scheduleAtFixedRate(new zzj(this, null), 0L, 86400L, TimeUnit.SECONDS);
+        newSingleThreadScheduledExecutor.scheduleAtFixedRate(new zzj(this, null), 0L, Winter2025BattlePassScreen.SECONDS_IN_DAY, TimeUnit.SECONDS);
         this.zzc = true;
     }
 

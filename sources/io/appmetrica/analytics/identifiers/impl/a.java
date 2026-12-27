@@ -2,12 +2,12 @@ package io.appmetrica.analytics.identifiers.impl;
 
 import kotlin.jvm.internal.Intrinsics;
 public final class a {
-    public final String f403a;
+    public final String f406a;
     public final String b;
     public final Boolean c;
 
     public a(String str, String str2, Boolean bool) {
-        this.f403a = str;
+        this.f406a = str;
         this.b = str2;
         this.c = bool;
     }
@@ -18,13 +18,13 @@ public final class a {
         }
         if (obj instanceof a) {
             a aVar = (a) obj;
-            return Intrinsics.areEqual(this.f403a, aVar.f403a) && Intrinsics.areEqual(this.b, aVar.b) && Intrinsics.areEqual(this.c, aVar.c);
+            return Intrinsics.areEqual(this.f406a, aVar.f406a) && Intrinsics.areEqual(this.b, aVar.b) && Intrinsics.areEqual(this.c, aVar.c);
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode = this.f403a.hashCode() * 31;
+        int hashCode = this.f406a.hashCode() * 31;
         String str = this.b;
         int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
         Boolean bool = this.c;
@@ -32,6 +32,6 @@ public final class a {
     }
 
     public final String toString() {
-        return "AdvIdInfo(provider=" + this.f403a + ", advId=" + this.b + ", limitedAdTracking=" + this.c + ')';
+        return "AdvIdInfo(provider=" + this.f406a + ", advId=" + this.b + ", limitedAdTracking=" + this.c + ')';
     }
 }

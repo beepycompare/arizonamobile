@@ -37,19 +37,19 @@ public final class JsonElementKt {
         return new JsonLiteral(number, false, null, 4, null);
     }
 
-    public static final JsonPrimitive m11693JsonPrimitive7apg3OU(byte b) {
-        return m11694JsonPrimitiveVKZWuLQ(ULong.m10155constructorimpl(b & 255));
+    public static final JsonPrimitive m11705JsonPrimitive7apg3OU(byte b) {
+        return m11706JsonPrimitiveVKZWuLQ(ULong.m10167constructorimpl(b & 255));
     }
 
-    public static final JsonPrimitive m11696JsonPrimitivexj2QHRw(short s) {
-        return m11694JsonPrimitiveVKZWuLQ(ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX));
+    public static final JsonPrimitive m11708JsonPrimitivexj2QHRw(short s) {
+        return m11706JsonPrimitiveVKZWuLQ(ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX));
     }
 
-    public static final JsonPrimitive m11695JsonPrimitiveWZ4Q5Ns(int i) {
-        return m11694JsonPrimitiveVKZWuLQ(ULong.m10155constructorimpl(i & 4294967295L));
+    public static final JsonPrimitive m11707JsonPrimitiveWZ4Q5Ns(int i) {
+        return m11706JsonPrimitiveVKZWuLQ(ULong.m10167constructorimpl(i & 4294967295L));
     }
 
-    public static final JsonPrimitive m11694JsonPrimitiveVKZWuLQ(long j) {
+    public static final JsonPrimitive m11706JsonPrimitiveVKZWuLQ(long j) {
         String m;
         m = UByte$$ExternalSyntheticBackportN.m(j, 10);
         return JsonUnquotedLiteral(m);

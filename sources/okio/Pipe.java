@@ -394,12 +394,12 @@ public final class Pipe {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "sink", imports = {}))
-    public final Sink m11873deprecated_sink() {
+    public final Sink m11885deprecated_sink() {
         return this.sink;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "source", imports = {}))
-    public final Source m11874deprecated_source() {
+    public final Source m11886deprecated_source() {
         return this.source;
     }
 

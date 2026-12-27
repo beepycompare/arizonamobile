@@ -17,11 +17,11 @@ import java.util.Currency;
 import java.util.HashMap;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class c implements ModuleAdRevenueProcessor {
-    public final b f233a;
+    public final b f236a;
     public final ClientContext b;
 
     public c(b bVar, ClientContext clientContext) {
-        this.f233a = bVar;
+        this.f236a = bVar;
         this.b = clientContext;
     }
 
@@ -36,14 +36,14 @@ public final class c implements ModuleAdRevenueProcessor {
         if (ReflectionUtils.isArgumentsOfClasses(objArr, ImpressionData.class)) {
             ImpressionData impressionData = (ImpressionData) objArr[0];
             InternalClientModuleFacade internalClientModuleFacade = this.b.getInternalClientModuleFacade();
-            this.f233a.getClass();
+            this.f236a.getClass();
             PlacementType placementType = impressionData.getPlacementType();
             BigDecimal valueOf = BigDecimal.valueOf(WrapUtils.getFiniteDoubleOrDefault(impressionData.getNetPayout(), FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE));
             Currency currency = Currency.getInstance(impressionData.getCurrency());
             if (placementType == null) {
                 moduleAdType = null;
             } else {
-                int i = a.f232a[placementType.ordinal()];
+                int i = a.f235a[placementType.ordinal()];
                 if (i == 1) {
                     moduleAdType = ModuleAdType.BANNER;
                 } else if (i == 2) {

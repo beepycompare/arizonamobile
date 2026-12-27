@@ -7,7 +7,7 @@ import io.appmetrica.analytics.coreutils.internal.AndroidUtils;
 import java.lang.ref.WeakReference;
 import kotlin.jvm.internal.Intrinsics;
 public final class Cj implements InterfaceC0384l {
-    public C0659vf f504a;
+    public C0659vf f507a;
     public ScreenInfo b;
     public boolean c;
     public boolean d;
@@ -17,16 +17,16 @@ public final class Cj implements InterfaceC0384l {
     public final synchronized void a(Activity activity) {
         this.f = new WeakReference(activity);
         if (!this.d) {
-            if (this.f504a == null) {
-                this.f504a = C0570s4.l().b(activity);
+            if (this.f507a == null) {
+                this.f507a = C0570s4.l().b(activity);
             }
-            C0659vf c0659vf = this.f504a;
+            C0659vf c0659vf = this.f507a;
             Intrinsics.checkNotNull(c0659vf);
             this.b = c0659vf.p();
-            if (this.f504a == null) {
-                this.f504a = C0570s4.l().b(activity);
+            if (this.f507a == null) {
+                this.f507a = C0570s4.l().b(activity);
             }
-            C0659vf c0659vf2 = this.f504a;
+            C0659vf c0659vf2 = this.f507a;
             Intrinsics.checkNotNull(c0659vf2);
             this.c = c0659vf2.t();
             this.d = true;
@@ -44,10 +44,10 @@ public final class Cj implements InterfaceC0384l {
                 return;
             }
             this.b = a2;
-            if (this.f504a == null) {
-                this.f504a = C0570s4.l().b(context);
+            if (this.f507a == null) {
+                this.f507a = C0570s4.l().b(context);
             }
-            C0659vf c0659vf = this.f504a;
+            C0659vf c0659vf = this.f507a;
             Intrinsics.checkNotNull(c0659vf);
             c0659vf.a(this.b);
         }
@@ -55,16 +55,16 @@ public final class Cj implements InterfaceC0384l {
 
     public final synchronized ScreenInfo a(Context context) {
         if (!this.d) {
-            if (this.f504a == null) {
-                this.f504a = C0570s4.l().b(context);
+            if (this.f507a == null) {
+                this.f507a = C0570s4.l().b(context);
             }
-            C0659vf c0659vf = this.f504a;
+            C0659vf c0659vf = this.f507a;
             Intrinsics.checkNotNull(c0659vf);
             this.b = c0659vf.p();
-            if (this.f504a == null) {
-                this.f504a = C0570s4.l().b(context);
+            if (this.f507a == null) {
+                this.f507a = C0570s4.l().b(context);
             }
-            C0659vf c0659vf2 = this.f504a;
+            C0659vf c0659vf2 = this.f507a;
             Intrinsics.checkNotNull(c0659vf2);
             this.c = c0659vf2.t();
             this.d = true;
@@ -75,10 +75,10 @@ public final class Cj implements InterfaceC0384l {
                 if (!this.c) {
                     b(context);
                     this.c = true;
-                    if (this.f504a == null) {
-                        this.f504a = C0570s4.l().b(context);
+                    if (this.f507a == null) {
+                        this.f507a = C0570s4.l().b(context);
                     }
-                    C0659vf c0659vf3 = this.f504a;
+                    C0659vf c0659vf3 = this.f507a;
                     Intrinsics.checkNotNull(c0659vf3);
                     c0659vf3.v();
                 }
@@ -90,6 +90,6 @@ public final class Cj implements InterfaceC0384l {
     }
 
     public final void a(C0659vf c0659vf) {
-        this.f504a = c0659vf;
+        this.f507a = c0659vf;
     }
 }

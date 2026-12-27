@@ -43,12 +43,12 @@ public class DefaultHeartBeatController implements HeartBeatController, HeartBea
         return Tasks.call(this.backgroundExecutor, new Callable() {
             @Override
             public final Object call() {
-                return DefaultHeartBeatController.this.m9779x734756b4();
+                return DefaultHeartBeatController.this.m9788x734756b4();
             }
         });
     }
 
-    Void m9779x734756b4() throws Exception {
+    Void m9788x734756b4() throws Exception {
         synchronized (this) {
             this.storageProvider.get().storeHeartBeat(System.currentTimeMillis(), this.userAgentProvider.get().getUserAgent());
         }
@@ -63,12 +63,12 @@ public class DefaultHeartBeatController implements HeartBeatController, HeartBea
         return Tasks.call(this.backgroundExecutor, new Callable() {
             @Override
             public final Object call() {
-                return DefaultHeartBeatController.this.m9778x341e14f2();
+                return DefaultHeartBeatController.this.m9787x341e14f2();
             }
         });
     }
 
-    String m9778x341e14f2() throws Exception {
+    String m9787x341e14f2() throws Exception {
         String byteArrayOutputStream;
         synchronized (this) {
             HeartBeatInfoStorage heartBeatInfoStorage = this.storageProvider.get();

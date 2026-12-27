@@ -26,15 +26,15 @@ public class ULongProgression implements Iterable<ULong>, KMappedMarker {
             throw new IllegalArgumentException("Step must be greater than Long.MIN_VALUE to avoid overflow on negation.");
         }
         this.first = j;
-        this.last = UProgressionUtilKt.m11220getProgressionLastElement7ftBX0g(j, j2, j3);
+        this.last = UProgressionUtilKt.m11232getProgressionLastElement7ftBX0g(j, j2, j3);
         this.step = j3;
     }
 
-    public final long m11248getFirstsVKNKU() {
+    public final long m11260getFirstsVKNKU() {
         return this.first;
     }
 
-    public final long m11249getLastsVKNKU() {
+    public final long m11261getLastsVKNKU() {
         return this.last;
     }
 
@@ -79,7 +79,7 @@ public class ULongProgression implements Iterable<ULong>, KMappedMarker {
         long j = this.first;
         long j2 = this.last;
         long j3 = this.step;
-        return (((((int) ULong.m10155constructorimpl(j ^ ULong.m10155constructorimpl(j >>> 32))) * 31) + ((int) ULong.m10155constructorimpl(j2 ^ ULong.m10155constructorimpl(j2 >>> 32)))) * 31) + ((int) ((j3 >>> 32) ^ j3));
+        return (((((int) ULong.m10167constructorimpl(j ^ ULong.m10167constructorimpl(j >>> 32))) * 31) + ((int) ULong.m10167constructorimpl(j2 ^ ULong.m10167constructorimpl(j2 >>> 32)))) * 31) + ((int) ((j3 >>> 32) ^ j3));
     }
 
     public String toString() {
@@ -88,10 +88,10 @@ public class ULongProgression implements Iterable<ULong>, KMappedMarker {
         int i = (this.step > 0L ? 1 : (this.step == 0L ? 0 : -1));
         long j2 = this.first;
         if (i > 0) {
-            append = new StringBuilder().append((Object) ULong.m10201toStringimpl(j2)).append("..").append((Object) ULong.m10201toStringimpl(this.last)).append(" step ");
+            append = new StringBuilder().append((Object) ULong.m10213toStringimpl(j2)).append("..").append((Object) ULong.m10213toStringimpl(this.last)).append(" step ");
             j = this.step;
         } else {
-            append = new StringBuilder().append((Object) ULong.m10201toStringimpl(j2)).append(" downTo ").append((Object) ULong.m10201toStringimpl(this.last)).append(" step ");
+            append = new StringBuilder().append((Object) ULong.m10213toStringimpl(j2)).append(" downTo ").append((Object) ULong.m10213toStringimpl(this.last)).append(" step ");
             j = -this.step;
         }
         return append.append(j).toString();
@@ -106,7 +106,7 @@ public class ULongProgression implements Iterable<ULong>, KMappedMarker {
         private Companion() {
         }
 
-        public final ULongProgression m11250fromClosedRange7ftBX0g(long j, long j2, long j3) {
+        public final ULongProgression m11262fromClosedRange7ftBX0g(long j, long j2, long j3) {
             return new ULongProgression(j, j2, j3, null);
         }
     }

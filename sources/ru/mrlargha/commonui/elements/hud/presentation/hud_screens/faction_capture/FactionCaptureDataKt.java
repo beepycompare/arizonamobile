@@ -65,19 +65,19 @@ public final class FactionCaptureDataKt {
     }
 
     public static final FactionCaptureData parseFactionCapturePayload(String payload) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         Intrinsics.checkNotNullParameter(payload, "payload");
         if (StringsKt.isBlank(payload)) {
             return null;
         }
         try {
             Result.Companion companion = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl((FactionCaptureData) MapperKt.getGson().fromJson(payload, (Class<Object>) FactionCaptureData.class));
+            m9987constructorimpl = Result.m9987constructorimpl((FactionCaptureData) MapperKt.getGson().fromJson(payload, (Class<Object>) FactionCaptureData.class));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+        return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
     }
 
     public static final String formatFactionCaptureTime(int i) {

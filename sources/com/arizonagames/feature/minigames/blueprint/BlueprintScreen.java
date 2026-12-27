@@ -13,6 +13,9 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import com.arizona.launcher.updater.apk.LauncherApkNetworkPolicy;
+import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintGarlandBinding;
+import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintGarlandCellBinding;
 import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintLayoutAkBinding;
 import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintLayoutPmBinding;
 import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintLayoutRpgBinding;
@@ -34,6 +37,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.collections.SetsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.random.Random;
 import kotlin.text.StringsKt;
@@ -42,12 +46,20 @@ import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.core.cache.UIElementEvictionReason;
 import ru.mrlargha.commonui.utils.MapperKt;
+import ru.mrlargha.commonui.utils.MinigameSoundPlayer;
+import ru.mrlargha.commonui.utils.MinigameSoundSet;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-@Metadata(d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0001AB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u0018\u001a\u00020\u00192\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00190\u001bH\u0002J\b\u0010\u001c\u001a\u00020\u0019H\u0002J\b\u0010\u001d\u001a\u00020\u0019H\u0002J\b\u0010\u001e\u001a\u00020\u0019H\u0002J\u0010\u0010\u001f\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!H\u0002J\u0010\u0010\"\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!H\u0002J\b\u0010#\u001a\u00020\u0019H\u0002J\b\u0010$\u001a\u00020\u0019H\u0002J\u0010\u0010%\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!H\u0002J\b\u0010&\u001a\u00020\u0019H\u0002J\b\u0010'\u001a\u00020\u0019H\u0002J\b\u0010(\u001a\u00020\u0019H\u0002J\b\u0010)\u001a\u00020\u0019H\u0002J\b\u0010*\u001a\u00020\u0019H\u0002J\b\u0010+\u001a\u00020\u0019H\u0002J\b\u0010,\u001a\u00020\u0019H\u0002J\b\u0010-\u001a\u00020\u0019H\u0002J&\u0010.\u001a\u00020\u0019*\u00020/2\n\b\u0002\u00100\u001a\u0004\u0018\u00010/2\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u00190\u001bH\u0002J&\u00102\u001a\u00020\u0019*\u00020/2\n\b\u0002\u00100\u001a\u0004\u0018\u00010/2\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u00190\u001bH\u0002J\b\u00103\u001a\u00020\u0019H\u0002J\u0018\u00104\u001a\u00020\u00192\u0006\u00105\u001a\u0002062\u0006\u00107\u001a\u00020\u0005H\u0016J\u0016\u00108\u001a\b\u0012\u0004\u0012\u00020\u0005092\u0006\u00105\u001a\u000206H\u0002J\u0010\u0010:\u001a\u00020\u00192\u0006\u00105\u001a\u000206H\u0002J\u0010\u0010;\u001a\u00020\u00192\u0006\u0010<\u001a\u00020\u0011H\u0016J\u0010\u0010=\u001a\u00020\u00192\u0006\u0010>\u001a\u00020?H\u0016J\b\u0010@\u001a\u00020\u0019H\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0012\u001a\n \u0014*\u0004\u0018\u00010\u00130\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006B"}, d2 = {"Lcom/arizonagames/feature/minigames/blueprint/BlueprintScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "blueprintScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "blueprintBinding", "Lcom/arizonagames/feature/minigames/blueprint/databinding/BlueprintScreenBinding;", "officeController", "Lcom/arizonagames/feature/minigames/blueprint/OfficeBlueprintController;", "showLastAreaTimer", "Landroid/os/CountDownTimer;", "isSoundPoolReleased", "", "soundPool", "Landroid/media/SoundPool;", "kotlin.jvm.PlatformType", "soundId", "topHalloweenAdapter", "Lcom/arizonagames/feature/minigames/blueprint/HalloweenAdapter;", "startLastAreaTimer", "", "onFinish", "Lkotlin/Function0;", "closeScreen", "closeOfficeScreen", "cancelOfficeCompletionTimer", "showBlueprintScreen", "response", "Lcom/arizonagames/feature/minigames/blueprint/BlueprintResponse;", "showOffice", "showHalloween", "showSnowmen", "rewardsPanelInitialize", "showAkWeapon", "showRpgWeapon", "showPMWeapon", "showPipeOne", "showPipeTwo", "showPipeThree", "showPipeFour", "showPipeFive", "clickOnPipe", "Landroid/view/View;", "touch", "onClick", "clickOnWeapon", "invisibleOtherWeaponPages", "onBackendMessageHandled", "data", "", "subId", "parseOfficeSelectedItems", "", "setSelectedItem", "setVisibility", "visible", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "releaseSoundPool", "Spawner", "blueprint"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000\u0080\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u0000 E2\u00020\u0001:\u0002DEB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u001a\u001a\u00020\u001b2\f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001dH\u0002J\b\u0010\u001e\u001a\u00020\u001bH\u0002J\b\u0010\u001f\u001a\u00020\u001bH\u0002J\b\u0010 \u001a\u00020\u001bH\u0002J\u0010\u0010!\u001a\u00020\u001b2\u0006\u0010\"\u001a\u00020#H\u0002J\b\u0010$\u001a\u00020\u001bH\u0002J\u0010\u0010%\u001a\u00020\u001b2\u0006\u0010\"\u001a\u00020#H\u0002J\b\u0010&\u001a\u00020\u001bH\u0002J\b\u0010'\u001a\u00020\u001bH\u0002J\u0010\u0010(\u001a\u00020\u001b2\u0006\u0010\"\u001a\u00020#H\u0002J\b\u0010)\u001a\u00020\u001bH\u0002J\b\u0010*\u001a\u00020\u001bH\u0002J\b\u0010+\u001a\u00020\u001bH\u0002J\b\u0010,\u001a\u00020\u001bH\u0002J\b\u0010-\u001a\u00020\u001bH\u0002J\b\u0010.\u001a\u00020\u001bH\u0002J\b\u0010/\u001a\u00020\u001bH\u0002J\b\u00100\u001a\u00020\u001bH\u0002J&\u00101\u001a\u00020\u001b*\u0002022\n\b\u0002\u00103\u001a\u0004\u0018\u0001022\f\u00104\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001dH\u0002J&\u00105\u001a\u00020\u001b*\u0002022\n\b\u0002\u00103\u001a\u0004\u0018\u0001022\f\u00104\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001dH\u0002J\b\u00106\u001a\u00020\u001bH\u0002J\u0018\u00107\u001a\u00020\u001b2\u0006\u00108\u001a\u0002092\u0006\u0010:\u001a\u00020\u0005H\u0016J\u0016\u0010;\u001a\b\u0012\u0004\u0012\u00020\u00050<2\u0006\u00108\u001a\u000209H\u0002J\u0010\u0010=\u001a\u00020\u001b2\u0006\u00108\u001a\u000209H\u0002J\u0010\u0010>\u001a\u00020\u001b2\u0006\u0010?\u001a\u00020\u0011H\u0016J\u0010\u0010@\u001a\u00020\u001b2\u0006\u0010A\u001a\u00020BH\u0016J\b\u0010C\u001a\u00020\u001bH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0014\u001a\n \u0016*\u0004\u0018\u00010\u00150\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006F"}, d2 = {"Lcom/arizonagames/feature/minigames/blueprint/BlueprintScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "blueprintScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "blueprintBinding", "Lcom/arizonagames/feature/minigames/blueprint/databinding/BlueprintScreenBinding;", "officeController", "Lcom/arizonagames/feature/minigames/blueprint/OfficeBlueprintController;", "showLastAreaTimer", "Landroid/os/CountDownTimer;", "isSoundPoolReleased", "", "garlandSounds", "Lru/mrlargha/commonui/utils/MinigameSoundPlayer;", "soundPool", "Landroid/media/SoundPool;", "kotlin.jvm.PlatformType", "soundId", "topHalloweenAdapter", "Lcom/arizonagames/feature/minigames/blueprint/HalloweenAdapter;", "startLastAreaTimer", "", "onFinish", "Lkotlin/Function0;", "closeScreen", "closeOfficeScreen", "cancelOfficeCompletionTimer", "showBlueprintScreen", "response", "Lcom/arizonagames/feature/minigames/blueprint/BlueprintResponse;", "showGarland", "showOffice", "showHalloween", "showSnowmen", "rewardsPanelInitialize", "showAkWeapon", "showRpgWeapon", "showPMWeapon", "showPipeOne", "showPipeTwo", "showPipeThree", "showPipeFour", "showPipeFive", "clickOnPipe", "Landroid/view/View;", "touch", "onClick", "clickOnWeapon", "invisibleOtherWeaponPages", "onBackendMessageHandled", "data", "", "subId", "parseOfficeSelectedItems", "", "setSelectedItem", "setVisibility", "visible", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "releaseSoundPool", "Spawner", "Companion", "blueprint"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class BlueprintScreen extends SAMPUIElement {
+    private static final Companion Companion = new Companion(null);
+    @Deprecated
+    public static final int GARLAND_COLUMNS = 3;
+    @Deprecated
+    public static final int GARLAND_ROWS = 2;
     private final BlueprintScreenBinding blueprintBinding;
     private final ConstraintLayout blueprintScreen;
+    private MinigameSoundPlayer garlandSounds;
     private boolean isSoundPoolReleased;
     private final OfficeBlueprintController officeController;
     private CountDownTimer showLastAreaTimer;
@@ -110,8 +122,12 @@ public final class BlueprintScreen extends SAMPUIElement {
             } catch (NoSuchFieldError unused12) {
             }
             try {
-                iArr[WeaponType.OFFICE.ordinal()] = 13;
+                iArr[WeaponType.GARLAND.ordinal()] = 13;
             } catch (NoSuchFieldError unused13) {
+            }
+            try {
+                iArr[WeaponType.OFFICE.ordinal()] = 14;
+            } catch (NoSuchFieldError unused14) {
             }
             $EnumSwitchMapping$0 = iArr;
         }
@@ -277,6 +293,10 @@ public final class BlueprintScreen extends SAMPUIElement {
     }
 
     private final void showBlueprintScreen(BlueprintResponse blueprintResponse) {
+        MinigameSoundPlayer minigameSoundPlayer = this.garlandSounds;
+        if (minigameSoundPlayer != null) {
+            minigameSoundPlayer.stopMusic();
+        }
         BlueprintScreenBinding blueprintScreenBinding = this.blueprintBinding;
         invisibleOtherWeaponPages();
         rewardsPanelInitialize(blueprintResponse);
@@ -317,11 +337,100 @@ public final class BlueprintScreen extends SAMPUIElement {
                 showSnowmen();
                 return;
             case 13:
+                showGarland();
+                return;
+            case 14:
                 showOffice(blueprintResponse);
                 return;
             default:
                 throw new NoWhenBranchMatchedException();
         }
+    }
+
+    private final void showGarland() {
+        final BlueprintScreen blueprintScreen = this;
+        final BlueprintScreenBinding blueprintScreenBinding = blueprintScreen.blueprintBinding;
+        blueprintScreenBinding.getRoot().setBackgroundResource(R.drawable.blueprint_garland_bg);
+        blueprintScreenBinding.infoDesc.setText(R.string.blueprint_garland_info);
+        LinearLayout partsCounterContainer = blueprintScreenBinding.partsCounterContainer;
+        Intrinsics.checkNotNullExpressionValue(partsCounterContainer, "partsCounterContainer");
+        partsCounterContainer.setVisibility(0);
+        BlueprintGarlandBinding blueprintGarlandBinding = blueprintScreenBinding.garland;
+        List<BlueprintGarlandCellBinding> listOf = CollectionsKt.listOf((Object[]) new BlueprintGarlandCellBinding[]{blueprintGarlandBinding.cellOne, blueprintGarlandBinding.cellTwo, blueprintGarlandBinding.cellThree, blueprintGarlandBinding.cellFour, blueprintGarlandBinding.cellFive, blueprintGarlandBinding.cellSix});
+        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(listOf, 10));
+        for (BlueprintGarlandCellBinding blueprintGarlandCellBinding : listOf) {
+            arrayList.add(blueprintGarlandCellBinding.getRoot());
+        }
+        ArrayList arrayList2 = arrayList;
+        final GarlandRevealImageView ivGarlandFull = blueprintScreenBinding.garland.ivGarlandFull;
+        Intrinsics.checkNotNullExpressionValue(ivGarlandFull, "ivGarlandFull");
+        ivGarlandFull.setGrid(3, 2);
+        MinigameSoundPlayer minigameSoundPlayer = blueprintScreen.garlandSounds;
+        if (minigameSoundPlayer == null) {
+            minigameSoundPlayer = new MinigameSoundPlayer();
+            minigameSoundPlayer.useSoundSet(blueprintScreen.getTargetActivity(), new MinigameSoundSet(Integer.valueOf(R.raw.blueprint_garland_music), null, null, null, null, null, null, null, CollectionsKt.listOf((Object[]) new Integer[]{Integer.valueOf(R.raw.blueprint_plan_unfold), Integer.valueOf(ru.mrlargha.commonui.R.raw.minigame_ny_success)}), LauncherApkNetworkPolicy.IPV6_UNIQUE_LOCAL_MASK, null));
+            blueprintScreen.garlandSounds = minigameSoundPlayer;
+        }
+        final MinigameSoundPlayer minigameSoundPlayer2 = minigameSoundPlayer;
+        minigameSoundPlayer2.startMusic();
+        final int i = 0;
+        for (Object obj : arrayList2) {
+            int i2 = i + 1;
+            if (i < 0) {
+                CollectionsKt.throwIndexOverflow();
+            }
+            final FrameLayout frameLayout = (FrameLayout) obj;
+            frameLayout.setVisibility(i == 0 ? 0 : 4);
+            final ArrayList arrayList3 = arrayList2;
+            frameLayout.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public final void onClick(View view) {
+                    BlueprintScreen.showGarland$lambda$0$2$0(frameLayout, ivGarlandFull, i, arrayList3, minigameSoundPlayer2, blueprintScreenBinding, blueprintScreen, view);
+                }
+            });
+            blueprintScreen = this;
+            arrayList2 = arrayList3;
+            i = i2;
+        }
+        showGarland$lambda$0$updateCounter(blueprintScreenBinding, arrayList2, 0);
+        FrameLayout root = blueprintScreenBinding.garland.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
+        root.setVisibility(0);
+    }
+
+    private static final void showGarland$lambda$0$updateCounter(BlueprintScreenBinding blueprintScreenBinding, List<? extends FrameLayout> list, int i) {
+        blueprintScreenBinding.partsCounterValue.setText(i + " / " + list.size());
+    }
+
+    public static final void showGarland$lambda$0$2$0(FrameLayout frameLayout, GarlandRevealImageView garlandRevealImageView, int i, List list, MinigameSoundPlayer minigameSoundPlayer, BlueprintScreenBinding blueprintScreenBinding, final BlueprintScreen blueprintScreen, View view) {
+        frameLayout.setOnClickListener(null);
+        frameLayout.setVisibility(4);
+        garlandRevealImageView.reveal(i);
+        int i2 = i + 1;
+        showGarland$lambda$0$updateCounter(blueprintScreenBinding, list, i2);
+        FrameLayout frameLayout2 = (FrameLayout) CollectionsKt.getOrNull(list, i2);
+        if (frameLayout2 != null) {
+            minigameSoundPlayer.playSound(R.raw.blueprint_plan_unfold);
+            frameLayout2.setVisibility(0);
+            return;
+        }
+        minigameSoundPlayer.stopMusic();
+        minigameSoundPlayer.playSound(ru.mrlargha.commonui.R.raw.minigame_ny_success);
+        blueprintScreenBinding.infoDesc.setText(R.string.blueprint_garland_info_done);
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
+            public final Object invoke() {
+                Unit showGarland$lambda$0$2$0$0;
+                showGarland$lambda$0$2$0$0 = BlueprintScreen.showGarland$lambda$0$2$0$0(BlueprintScreen.this);
+                return showGarland$lambda$0$2$0$0;
+            }
+        });
+    }
+
+    public static final Unit showGarland$lambda$0$2$0$0(BlueprintScreen blueprintScreen) {
+        SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
+        blueprintScreen.closeScreen();
+        return Unit.INSTANCE;
     }
 
     private final void showOffice(BlueprintResponse blueprintResponse) {
@@ -1208,6 +1317,9 @@ public final class BlueprintScreen extends SAMPUIElement {
         blueprintScreenBinding.pipeFour.getRoot().setVisibility(8);
         blueprintScreenBinding.pipeFive.getRoot().setVisibility(8);
         blueprintScreenBinding.halloween.getRoot().setVisibility(8);
+        blueprintScreenBinding.garland.getRoot().setVisibility(8);
+        blueprintScreenBinding.partsCounterContainer.setVisibility(8);
+        blueprintScreenBinding.infoDesc.setText(R.string.blueprint_info_default);
         blueprintScreenBinding.officeContainer.getRoot().setVisibility(8);
         AppCompatButton btnClose = blueprintScreenBinding.btnClose;
         Intrinsics.checkNotNullExpressionValue(btnClose, "btnClose");
@@ -1279,10 +1391,14 @@ public final class BlueprintScreen extends SAMPUIElement {
     @Override
     public void setVisibility(boolean z) {
         if (!z) {
+            MinigameSoundPlayer minigameSoundPlayer = this.garlandSounds;
+            if (minigameSoundPlayer != null) {
+                minigameSoundPlayer.stopMusic();
+            }
             super.setVisibility(false);
-        } else {
-            super.setVisibility(true);
+            return;
         }
+        super.setVisibility(true);
     }
 
     @Override
@@ -1294,6 +1410,11 @@ public final class BlueprintScreen extends SAMPUIElement {
         }
         this.showLastAreaTimer = null;
         releaseSoundPool();
+        MinigameSoundPlayer minigameSoundPlayer = this.garlandSounds;
+        if (minigameSoundPlayer != null) {
+            minigameSoundPlayer.release();
+        }
+        this.garlandSounds = null;
         super.onRemovedFromStore(reason);
     }
 
@@ -1318,6 +1439,16 @@ public final class BlueprintScreen extends SAMPUIElement {
         @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lcom/arizonagames/feature/minigames/blueprint/BlueprintScreen$Companion;", "", "<init>", "()V", "GARLAND_COLUMNS", "", "GARLAND_ROWS", "blueprint"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    private static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
         }
     }
 }

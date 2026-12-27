@@ -1,7 +1,6 @@
 package com.android.volley.toolbox;
 
 import android.os.SystemClock;
-import androidx.media3.common.C;
 import com.android.volley.AuthFailureError;
 import com.android.volley.Cache;
 import com.android.volley.ClientError;
@@ -28,7 +27,7 @@ final class NetworkUtility {
     }
 
     static void logSlowRequests(long j, Request<?> request, byte[] bArr, int i) {
-        if (VolleyLog.DEBUG || j > C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS) {
+        if (VolleyLog.DEBUG || j > 3000) {
             VolleyLog.d("HTTP response for request=<%s> [lifetime=%d], [size=%s], [rc=%d], [retryCount=%s]", request, Long.valueOf(j), bArr != null ? Integer.valueOf(bArr.length) : AbstractJsonLexerKt.NULL, Integer.valueOf(i), Integer.valueOf(request.getRetryPolicy().getCurrentRetryCount()));
         }
     }

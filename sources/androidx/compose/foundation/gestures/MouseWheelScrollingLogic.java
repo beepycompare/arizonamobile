@@ -161,7 +161,7 @@ public final class MouseWheelScrollingLogic extends NonTouchScrollingLogic {
     private final boolean m554onMouseWheelO0kMr_c(PointerEvent pointerEvent, long j) {
         long mo455calculateMouseWheelScroll8xgXZGE = this.mouseWheelScrollConfig.mo455calculateMouseWheelScroll8xgXZGE(getDensity(), pointerEvent, j);
         if (m553canConsumeDeltaUv8p0NA(getScrollingLogic(), mo455calculateMouseWheelScroll8xgXZGE)) {
-            return ChannelResult.m11533isSuccessimpl(this.channel.mo9057trySendJP2dKIU(new MouseWheelScrollDelta(mo455calculateMouseWheelScroll8xgXZGE, ((PointerInputChange) CollectionsKt.first((List<? extends Object>) pointerEvent.getChanges())).getUptimeMillis(), !this.mouseWheelScrollConfig.isSmoothScrollingEnabled() || this.mouseWheelScrollConfig.isPreciseWheelScroll(pointerEvent), null)));
+            return ChannelResult.m11545isSuccessimpl(this.channel.mo9057trySendJP2dKIU(new MouseWheelScrollDelta(mo455calculateMouseWheelScroll8xgXZGE, ((PointerInputChange) CollectionsKt.first((List<? extends Object>) pointerEvent.getChanges())).getUptimeMillis(), !this.mouseWheelScrollConfig.isSmoothScrollingEnabled() || this.mouseWheelScrollConfig.isPreciseWheelScroll(pointerEvent), null)));
         }
         return isScrolling$foundation();
     }
@@ -180,7 +180,7 @@ public final class MouseWheelScrollingLogic extends NonTouchScrollingLogic {
     }
 
     static final MouseWheelScrollDelta sumOrNull$lambda$0(Channel channel) {
-        return (MouseWheelScrollDelta) ChannelResult.m11528getOrNullimpl(channel.mo11517tryReceivePtdJZtk());
+        return (MouseWheelScrollDelta) ChannelResult.m11540getOrNullimpl(channel.mo11529tryReceivePtdJZtk());
     }
 
     private final boolean m553canConsumeDeltaUv8p0NA(ScrollingLogic scrollingLogic, long j) {

@@ -18,44 +18,44 @@ public final class UnsignedKt {
         return ((j >>> 11) * 2048.0d) + (j & 2047);
     }
 
-    public static final int m10333uintRemainderJ1ME1BU(int i, int i2) {
-        return UInt.m10076constructorimpl((int) ((i & 4294967295L) % (i2 & 4294967295L)));
+    public static final int m10345uintRemainderJ1ME1BU(int i, int i2) {
+        return UInt.m10088constructorimpl((int) ((i & 4294967295L) % (i2 & 4294967295L)));
     }
 
-    public static final int m10332uintDivideJ1ME1BU(int i, int i2) {
-        return UInt.m10076constructorimpl((int) ((i & 4294967295L) / (i2 & 4294967295L)));
+    public static final int m10344uintDivideJ1ME1BU(int i, int i2) {
+        return UInt.m10088constructorimpl((int) ((i & 4294967295L) / (i2 & 4294967295L)));
     }
 
-    public static final long m10334ulongDivideeb3DHEI(long j, long j2) {
+    public static final long m10346ulongDivideeb3DHEI(long j, long j2) {
         int compare;
         int compare2;
         if (j2 < 0) {
             compare2 = Long.compare(j ^ Long.MIN_VALUE, j2 ^ Long.MIN_VALUE);
-            return compare2 < 0 ? ULong.m10155constructorimpl(0L) : ULong.m10155constructorimpl(1L);
+            return compare2 < 0 ? ULong.m10167constructorimpl(0L) : ULong.m10167constructorimpl(1L);
         } else if (j >= 0) {
-            return ULong.m10155constructorimpl(j / j2);
+            return ULong.m10167constructorimpl(j / j2);
         } else {
             long j3 = ((j >>> 1) / j2) << 1;
-            compare = Long.compare(ULong.m10155constructorimpl(j - (j3 * j2)) ^ Long.MIN_VALUE, ULong.m10155constructorimpl(j2) ^ Long.MIN_VALUE);
-            return ULong.m10155constructorimpl(j3 + (compare < 0 ? 0 : 1));
+            compare = Long.compare(ULong.m10167constructorimpl(j - (j3 * j2)) ^ Long.MIN_VALUE, ULong.m10167constructorimpl(j2) ^ Long.MIN_VALUE);
+            return ULong.m10167constructorimpl(j3 + (compare < 0 ? 0 : 1));
         }
     }
 
-    public static final long m10335ulongRemaindereb3DHEI(long j, long j2) {
+    public static final long m10347ulongRemaindereb3DHEI(long j, long j2) {
         int compare;
         int compare2;
         if (j2 < 0) {
             compare2 = Long.compare(j ^ Long.MIN_VALUE, j2 ^ Long.MIN_VALUE);
-            return compare2 < 0 ? j : ULong.m10155constructorimpl(j - j2);
+            return compare2 < 0 ? j : ULong.m10167constructorimpl(j - j2);
         } else if (j >= 0) {
-            return ULong.m10155constructorimpl(j % j2);
+            return ULong.m10167constructorimpl(j % j2);
         } else {
             long j3 = j - ((((j >>> 1) / j2) << 1) * j2);
-            compare = Long.compare(ULong.m10155constructorimpl(j3) ^ Long.MIN_VALUE, ULong.m10155constructorimpl(j2) ^ Long.MIN_VALUE);
+            compare = Long.compare(ULong.m10167constructorimpl(j3) ^ Long.MIN_VALUE, ULong.m10167constructorimpl(j2) ^ Long.MIN_VALUE);
             if (compare < 0) {
                 j2 = 0;
             }
-            return ULong.m10155constructorimpl(j3 - j2);
+            return ULong.m10167constructorimpl(j3 - j2);
         }
     }
 
@@ -68,7 +68,7 @@ public final class UnsignedKt {
     }
 
     private static final long uintToULong(int i) {
-        return ULong.m10155constructorimpl(i & 4294967295L);
+        return ULong.m10167constructorimpl(i & 4294967295L);
     }
 
     private static final float uintToFloat(int i) {
@@ -85,9 +85,9 @@ public final class UnsignedKt {
                 return -1;
             }
             if (d <= 2.147483647E9d) {
-                return UInt.m10076constructorimpl((int) d);
+                return UInt.m10088constructorimpl((int) d);
             }
-            return UInt.m10076constructorimpl(UInt.m10076constructorimpl((int) (d - 2.147483647E9d)) + Integer.MAX_VALUE);
+            return UInt.m10088constructorimpl(UInt.m10088constructorimpl((int) (d - 2.147483647E9d)) + Integer.MAX_VALUE);
         }
         return 0;
     }
@@ -106,9 +106,9 @@ public final class UnsignedKt {
                 return -1L;
             }
             if (d < 9.223372036854776E18d) {
-                return ULong.m10155constructorimpl((long) d);
+                return ULong.m10167constructorimpl((long) d);
             }
-            return ULong.m10155constructorimpl(ULong.m10155constructorimpl((long) (d - 9.223372036854776E18d)) - Long.MIN_VALUE);
+            return ULong.m10167constructorimpl(ULong.m10167constructorimpl((long) (d - 9.223372036854776E18d)) - Long.MIN_VALUE);
         }
         return 0L;
     }

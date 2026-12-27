@@ -25,7 +25,7 @@ public final class C0572s6 extends C0247fh {
             return;
         }
         this.c = true;
-        String a2 = this.i.f611a.a();
+        String a2 = this.i.f614a.a();
         X1 x1 = this.j;
         Context context = this.f;
         x1.getClass();
@@ -34,7 +34,7 @@ public final class C0572s6 extends C0247fh {
         if (!this.h && Intrinsics.areEqual(a2, str)) {
             this.k.a(this.g);
         } else {
-            this.f753a.c();
+            this.f756a.c();
             this.c = false;
             super.a();
         }

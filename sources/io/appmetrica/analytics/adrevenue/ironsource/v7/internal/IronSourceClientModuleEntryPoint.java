@@ -8,7 +8,7 @@ import io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.AdRevenueCollector;
 import java.util.concurrent.atomic.AtomicBoolean;
 public class IronSourceClientModuleEntryPoint extends ModuleClientEntryPoint<Object> {
-    private ClientContext f235a = null;
+    private ClientContext f238a = null;
     private final AtomicBoolean b = new AtomicBoolean(false);
 
     @Override
@@ -23,13 +23,13 @@ public class IronSourceClientModuleEntryPoint extends ModuleClientEntryPoint<Obj
 
     @Override
     public void initClientSide(ClientContext clientContext) {
-        this.f235a = clientContext;
+        this.f238a = clientContext;
     }
 
     @Override
     public void onActivated() {
         ClientContext clientContext;
-        if (!ReflectionUtils.detectClassExists("com.ironsource.mediationsdk.IronSource") || (clientContext = this.f235a) == null) {
+        if (!ReflectionUtils.detectClassExists("com.ironsource.mediationsdk.IronSource") || (clientContext = this.f238a) == null) {
             return;
         }
         IronSource.addImpressionDataListener(new c(clientContext));

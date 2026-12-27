@@ -17,54 +17,54 @@ public final class UShortArraySerializer extends PrimitiveArraySerializer<UShort
 
     @Override
     public int collectionSize(Object obj) {
-        return m11686collectionSizerL5Bavg(((UShortArray) obj).m10329unboximpl());
+        return m11698collectionSizerL5Bavg(((UShortArray) obj).m10341unboximpl());
     }
 
     @Override
     public UShortArray empty() {
-        return UShortArray.m10313boximpl(m11687emptyamswpOA());
+        return UShortArray.m10325boximpl(m11699emptyamswpOA());
     }
 
     @Override
     public Object toBuilder(Object obj) {
-        return m11688toBuilderrL5Bavg(((UShortArray) obj).m10329unboximpl());
+        return m11700toBuilderrL5Bavg(((UShortArray) obj).m10341unboximpl());
     }
 
     @Override
     public void writeContent(CompositeEncoder compositeEncoder, UShortArray uShortArray, int i) {
-        m11689writeContenteny0XGE(compositeEncoder, uShortArray.m10329unboximpl(), i);
+        m11701writeContenteny0XGE(compositeEncoder, uShortArray.m10341unboximpl(), i);
     }
 
     private UShortArraySerializer() {
         super(BuiltinSerializersKt.serializer(UShort.Companion));
     }
 
-    protected int m11686collectionSizerL5Bavg(short[] collectionSize) {
+    protected int m11698collectionSizerL5Bavg(short[] collectionSize) {
         Intrinsics.checkNotNullParameter(collectionSize, "$this$collectionSize");
-        return UShortArray.m10321getSizeimpl(collectionSize);
+        return UShortArray.m10333getSizeimpl(collectionSize);
     }
 
-    protected UShortArrayBuilder m11688toBuilderrL5Bavg(short[] toBuilder) {
+    protected UShortArrayBuilder m11700toBuilderrL5Bavg(short[] toBuilder) {
         Intrinsics.checkNotNullParameter(toBuilder, "$this$toBuilder");
         return new UShortArrayBuilder(toBuilder, null);
     }
 
-    protected short[] m11687emptyamswpOA() {
-        return UShortArray.m10314constructorimpl(0);
+    protected short[] m11699emptyamswpOA() {
+        return UShortArray.m10326constructorimpl(0);
     }
 
     @Override
     public void readElement(CompositeDecoder decoder, int i, UShortArrayBuilder builder, boolean z) {
         Intrinsics.checkNotNullParameter(decoder, "decoder");
         Intrinsics.checkNotNullParameter(builder, "builder");
-        builder.m11684appendxj2QHRw$kotlinx_serialization_core(UShort.m10262constructorimpl(decoder.decodeInlineElement(getDescriptor(), i).decodeShort()));
+        builder.m11696appendxj2QHRw$kotlinx_serialization_core(UShort.m10274constructorimpl(decoder.decodeInlineElement(getDescriptor(), i).decodeShort()));
     }
 
-    protected void m11689writeContenteny0XGE(CompositeEncoder encoder, short[] content, int i) {
+    protected void m11701writeContenteny0XGE(CompositeEncoder encoder, short[] content, int i) {
         Intrinsics.checkNotNullParameter(encoder, "encoder");
         Intrinsics.checkNotNullParameter(content, "content");
         for (int i2 = 0; i2 < i; i2++) {
-            encoder.encodeInlineElement(getDescriptor(), i2).encodeShort(UShortArray.m10320getMh2AYeg(content, i2));
+            encoder.encodeInlineElement(getDescriptor(), i2).encodeShort(UShortArray.m10332getMh2AYeg(content, i2));
         }
     }
 }

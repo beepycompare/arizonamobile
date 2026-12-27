@@ -22,15 +22,15 @@ public final class SupervisorKt {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Since 1.2.0, binary compatibility with versions <= 1.1.x")
-    public static final Job m11506SupervisorJob(Job job) {
+    public static final Job m11518SupervisorJob(Job job) {
         return SupervisorJob(job);
     }
 
-    public static Job m11507SupervisorJob$default(Job job, int i, Object obj) {
+    public static Job m11519SupervisorJob$default(Job job, int i, Object obj) {
         if ((i & 1) != 0) {
             job = null;
         }
-        return m11506SupervisorJob(job);
+        return m11518SupervisorJob(job);
     }
 
     public static final <R> Object supervisorScope(Function2<? super CoroutineScope, ? super Continuation<? super R>, ? extends Object> function2, Continuation<? super R> continuation) {

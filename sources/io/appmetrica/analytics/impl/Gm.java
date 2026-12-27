@@ -3,11 +3,11 @@ package io.appmetrica.analytics.impl;
 import android.content.Context;
 import io.appmetrica.analytics.coreapi.internal.data.ProtobufStateStorage;
 public final class Gm {
-    public final ProtobufStateStorage f570a;
+    public final ProtobufStateStorage f573a;
     public final Zo b;
 
     public Gm(ProtobufStateStorage protobufStateStorage, Zo zo) {
-        this.f570a = protobufStateStorage;
+        this.f573a = protobufStateStorage;
         this.b = zo;
     }
 

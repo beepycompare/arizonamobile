@@ -18,20 +18,20 @@ public final class UArraysKt___UArraysJvmKt$asList$3 extends AbstractList<UByte>
     @Override
     public final boolean contains(Object obj) {
         if (obj instanceof UByte) {
-            return m10500contains7apg3OU(((UByte) obj).m10043unboximpl());
+            return m10512contains7apg3OU(((UByte) obj).m10055unboximpl());
         }
         return false;
     }
 
     @Override
     public Object get(int i) {
-        return UByte.m9987boximpl(m10501getw2LRezQ(i));
+        return UByte.m9999boximpl(m10513getw2LRezQ(i));
     }
 
     @Override
     public final int indexOf(Object obj) {
         if (obj instanceof UByte) {
-            return m10502indexOf7apg3OU(((UByte) obj).m10043unboximpl());
+            return m10514indexOf7apg3OU(((UByte) obj).m10055unboximpl());
         }
         return -1;
     }
@@ -39,34 +39,34 @@ public final class UArraysKt___UArraysJvmKt$asList$3 extends AbstractList<UByte>
     @Override
     public final int lastIndexOf(Object obj) {
         if (obj instanceof UByte) {
-            return m10503lastIndexOf7apg3OU(((UByte) obj).m10043unboximpl());
+            return m10515lastIndexOf7apg3OU(((UByte) obj).m10055unboximpl());
         }
         return -1;
     }
 
     @Override
     public int getSize() {
-        return UByteArray.m10058getSizeimpl(this.$this_asList);
+        return UByteArray.m10070getSizeimpl(this.$this_asList);
     }
 
     @Override
     public boolean isEmpty() {
-        return UByteArray.m10060isEmptyimpl(this.$this_asList);
+        return UByteArray.m10072isEmptyimpl(this.$this_asList);
     }
 
-    public boolean m10500contains7apg3OU(byte b) {
-        return UByteArray.m10053contains7apg3OU(this.$this_asList, b);
+    public boolean m10512contains7apg3OU(byte b) {
+        return UByteArray.m10065contains7apg3OU(this.$this_asList, b);
     }
 
-    public byte m10501getw2LRezQ(int i) {
-        return UByteArray.m10057getw2LRezQ(this.$this_asList, i);
+    public byte m10513getw2LRezQ(int i) {
+        return UByteArray.m10069getw2LRezQ(this.$this_asList, i);
     }
 
-    public int m10502indexOf7apg3OU(byte b) {
+    public int m10514indexOf7apg3OU(byte b) {
         return ArraysKt.indexOf(this.$this_asList, b);
     }
 
-    public int m10503lastIndexOf7apg3OU(byte b) {
+    public int m10515lastIndexOf7apg3OU(byte b) {
         return ArraysKt.lastIndexOf(this.$this_asList, b);
     }
 }

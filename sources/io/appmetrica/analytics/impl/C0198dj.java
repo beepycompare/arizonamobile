@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.Arrays;
 public final class C0198dj extends MessageNano {
     public static volatile C0198dj[] e;
-    public long f950a;
+    public long f953a;
     public C0223ej b;
     public int c;
     public byte[] d;
@@ -31,7 +31,7 @@ public final class C0198dj extends MessageNano {
     }
 
     public final C0198dj a() {
-        this.f950a = 0L;
+        this.f953a = 0L;
         this.b = null;
         this.c = 0;
         this.d = WireFormatNano.EMPTY_BYTES;
@@ -42,7 +42,7 @@ public final class C0198dj extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        long j = this.f950a;
+        long j = this.f953a;
         if (j != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeInt64Size(1, j);
         }
@@ -59,7 +59,7 @@ public final class C0198dj extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        long j = this.f950a;
+        long j = this.f953a;
         if (j != 0) {
             codedOutputByteBufferNano.writeInt64(1, j);
         }
@@ -84,7 +84,7 @@ public final class C0198dj extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f950a = codedInputByteBufferNano.readInt64();
+                this.f953a = codedInputByteBufferNano.readInt64();
             } else if (readTag == 18) {
                 if (this.b == null) {
                     this.b = new C0223ej();

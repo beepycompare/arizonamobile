@@ -86,7 +86,7 @@ final class SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine$
             r0.<init>(r1)
             java.lang.Throwable r0 = (java.lang.Throwable) r0
             java.lang.Object r8 = kotlin.ResultKt.createFailure(r0)
-            java.lang.Object r8 = kotlin.Result.m9975constructorimpl(r8)
+            java.lang.Object r8 = kotlin.Result.m9987constructorimpl(r8)
             r9.resumeWith(r8)
         L5e:
             kotlin.Unit r8 = kotlin.Unit.INSTANCE

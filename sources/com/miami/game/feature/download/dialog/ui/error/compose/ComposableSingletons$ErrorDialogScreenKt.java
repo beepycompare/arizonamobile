@@ -13,7 +13,7 @@ import kotlin.jvm.internal.Intrinsics;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
 public final class ComposableSingletons$ErrorDialogScreenKt {
     public static final ComposableSingletons$ErrorDialogScreenKt INSTANCE = new ComposableSingletons$ErrorDialogScreenKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> f54lambda$233308659 = ComposableLambdaKt.composableLambdaInstance(-233308659, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f56lambda$233308659 = ComposableLambdaKt.composableLambdaInstance(-233308659, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ErrorDialogScreenKt.lambda__233308659$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -26,8 +26,8 @@ public final class ComposableSingletons$ErrorDialogScreenKt {
         }
     });
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9850getLambda$233308659$dialogs() {
-        return f54lambda$233308659;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9859getLambda$233308659$dialogs() {
+        return f56lambda$233308659;
     }
 
     public final Function3<BoxScope, Composer, Integer, Unit> getLambda$823802358$dialogs() {

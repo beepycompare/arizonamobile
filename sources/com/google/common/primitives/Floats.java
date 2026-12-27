@@ -67,33 +67,33 @@ public final class Floats extends FloatsMethodsForWeb {
             com.google.common.base.Preconditions.checkNotNull(r6, r0)
             int r0 = r6.length
             r1 = 0
-            if (r0 != 0) goto Lf
+            if (r0 != 0) goto L10
             return r1
-        Lf:
-            r0 = r1
         L10:
+            r0 = r1
+        L11:
             int r2 = r5.length
             int r3 = r6.length
             int r2 = r2 - r3
             int r2 = r2 + 1
-            if (r0 >= r2) goto L2c
+            if (r0 >= r2) goto L2d
             r2 = r1
-        L18:
+        L19:
             int r3 = r6.length
-            if (r2 >= r3) goto L2b
+            if (r2 >= r3) goto L2c
             int r3 = r0 + r2
             r3 = r5[r3]
             r4 = r6[r2]
             int r3 = (r3 > r4 ? 1 : (r3 == r4 ? 0 : -1))
-            if (r3 == 0) goto L28
+            if (r3 == 0) goto L29
             int r0 = r0 + 1
-            goto L10
-        L28:
+            goto L11
+        L29:
             int r2 = r2 + 1
-            goto L18
-        L2b:
-            return r0
+            goto L19
         L2c:
+            return r0
+        L2d:
             r5 = -1
             return r5
         */

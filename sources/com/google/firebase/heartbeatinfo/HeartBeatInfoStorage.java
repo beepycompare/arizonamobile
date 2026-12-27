@@ -47,12 +47,12 @@ class HeartBeatInfoStorage {
         this.firebaseDataStore.editSync(new Function1() {
             @Override
             public final Object invoke(Object obj) {
-                return HeartBeatInfoStorage.this.m9780xe97e9b5a((MutablePreferences) obj);
+                return HeartBeatInfoStorage.this.m9789xe97e9b5a((MutablePreferences) obj);
             }
         });
     }
 
-    Unit m9780xe97e9b5a(MutablePreferences mutablePreferences) {
+    Unit m9789xe97e9b5a(MutablePreferences mutablePreferences) {
         Set mNm;
         long j = 0;
         for (Map.Entry<Preferences.Key<?>, Object> entry : mutablePreferences.asMap().entrySet()) {
@@ -133,12 +133,12 @@ class HeartBeatInfoStorage {
         this.firebaseDataStore.editSync(new Function1() {
             @Override
             public final Object invoke(Object obj) {
-                return HeartBeatInfoStorage.this.m9781x44e9f764(formattedDate, (MutablePreferences) obj);
+                return HeartBeatInfoStorage.this.m9790x44e9f764(formattedDate, (MutablePreferences) obj);
             }
         });
     }
 
-    Unit m9781x44e9f764(String str, MutablePreferences mutablePreferences) {
+    Unit m9790x44e9f764(String str, MutablePreferences mutablePreferences) {
         mutablePreferences.set(LAST_STORED_DATE, str);
         removeStoredDate(mutablePreferences, str);
         return null;
@@ -157,12 +157,12 @@ class HeartBeatInfoStorage {
         this.firebaseDataStore.editSync(new Function1() {
             @Override
             public final Object invoke(Object obj) {
-                return HeartBeatInfoStorage.this.m9782x76ccc570(formattedDate, str, stringSetKey, (MutablePreferences) obj);
+                return HeartBeatInfoStorage.this.m9791x76ccc570(formattedDate, str, stringSetKey, (MutablePreferences) obj);
             }
         });
     }
 
-    Unit m9782x76ccc570(String str, String str2, Preferences.Key key, MutablePreferences mutablePreferences) {
+    Unit m9791x76ccc570(String str, String str2, Preferences.Key key, MutablePreferences mutablePreferences) {
         Preferences.Key<String> key2 = LAST_STORED_DATE;
         if (((String) JavaDataStorageKt.getOrDefault(mutablePreferences, key2, "")).equals(str)) {
             Preferences.Key<Set<String>> storedUserAgentString = getStoredUserAgentString(mutablePreferences, str);

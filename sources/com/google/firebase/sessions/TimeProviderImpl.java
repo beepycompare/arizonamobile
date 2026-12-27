@@ -13,7 +13,7 @@ public final class TimeProviderImpl implements TimeProvider {
     }
 
     @Override
-    public long mo9822elapsedRealtimeUwyO8pc() {
+    public long mo9831elapsedRealtimeUwyO8pc() {
         Duration.Companion companion = Duration.Companion;
         return DurationKt.toDuration(SystemClock.elapsedRealtime(), DurationUnit.MILLISECONDS);
     }

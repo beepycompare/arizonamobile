@@ -225,7 +225,7 @@ abstract class SheetDialog<C extends SheetCallback> extends AppCompatDialog {
         this.coordinator.findViewById(TOUCH_OUTSIDE_ID).setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
-                SheetDialog.this.m9670x401f75dd(view2);
+                SheetDialog.this.m9679x401f75dd(view2);
             }
         });
         ViewCompat.setAccessibilityDelegate(getSheet(), new AccessibilityDelegateCompat() {
@@ -252,7 +252,7 @@ abstract class SheetDialog<C extends SheetCallback> extends AppCompatDialog {
         return this.container;
     }
 
-    void m9670x401f75dd(View view) {
+    void m9679x401f75dd(View view) {
         if (this.cancelable && isShowing() && shouldWindowCloseOnTouchOutside()) {
             cancel();
         }

@@ -8,7 +8,7 @@ import io.appmetrica.analytics.internal.CounterConfiguration;
 import io.appmetrica.analytics.internal.CounterConfigurationReporterType;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 public final class Tc {
-    public final Context f779a;
+    public final Context f782a;
     public final Qi b;
     public final C0141be c;
     public final C0292ha d;
@@ -24,7 +24,7 @@ public final class Tc {
     public final C0230f0 n;
 
     public Tc(Context context, C0169cg c0169cg, Qi qi, C0537qm c0537qm) {
-        this.f779a = context;
+        this.f782a = context;
         this.b = qi;
         this.c = new C0141be(c0169cg);
         C0292ha c0292ha = new C0292ha(context);
@@ -47,7 +47,7 @@ public final class Tc {
     }
 
     public final Context b() {
-        return this.f779a;
+        return this.f782a;
     }
 
     public final N6 c() {

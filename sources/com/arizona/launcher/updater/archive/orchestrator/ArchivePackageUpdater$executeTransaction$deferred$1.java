@@ -17,7 +17,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.CoroutineScope;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "Lcom/arizona/launcher/updater/archive/download/ArchivePackageDownloadResult;", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$executeTransaction$deferred$1", f = "ArchivePackageUpdater.kt", i = {}, l = {799}, m = "invokeSuspend", n = {}, nl = {816}, s = {}, v = 2)
+@DebugMetadata(c = "com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater$executeTransaction$deferred$1", f = "ArchivePackageUpdater.kt", i = {}, l = {813}, m = "invokeSuspend", n = {}, nl = {830}, s = {}, v = 2)
 final class ArchivePackageUpdater$executeTransaction$deferred$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super ArchivePackageDownloadResult>, Object> {
     final ArchiveUpdaterListener $listener;
     final ArchivePackageUpdater.DownloadNetworkPhaseRelay $networkPhaseRelay;

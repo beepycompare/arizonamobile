@@ -1082,7 +1082,7 @@ public final class LinkComposer extends InternalComposer {
     public boolean tryImminentInvalidation$runtime(RecomposeScopeImpl recomposeScopeImpl, Object obj) {
         int address;
         Anchor anchor = recomposeScopeImpl.getAnchor();
-        if (anchor != null && (address = LinkAnchorKt.asLinkAnchor(anchor).getAddress()) >= 0 && isComposing$runtime() && isGroupAfterCurrentReaderPosition(UInt.m10076constructorimpl(address) & 4294967295L)) {
+        if (anchor != null && (address = LinkAnchorKt.asLinkAnchor(anchor).getAddress()) >= 0 && isComposing$runtime() && isGroupAfterCurrentReaderPosition(UInt.m10088constructorimpl(address) & 4294967295L)) {
             this.reader.addFlag(address, 67108864);
             if (obj == null || Intrinsics.areEqual(obj, ScopeInvalidated.INSTANCE)) {
                 ScopeMap.m4524setimpl(this.invalidations, recomposeScopeImpl, ScopeInvalidated.INSTANCE);
@@ -2137,7 +2137,7 @@ public final class LinkComposer extends InternalComposer {
                     if ((getReaderTable$runtime().getAddressSpace().getGroups()[GroupHandleKt.getGroup(j) + 4] & 8388608) == 8388608) {
                         return;
                     }
-                    j = UInt.m10076constructorimpl(groups[group + 2]) & 4294967295L;
+                    j = UInt.m10088constructorimpl(groups[group + 2]) & 4294967295L;
                 }
             }
         }

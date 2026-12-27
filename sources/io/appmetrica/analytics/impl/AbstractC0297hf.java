@@ -9,13 +9,13 @@ import io.appmetrica.analytics.coreutils.internal.AndroidUtils;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Locale;
 public abstract class AbstractC0297hf {
-    public static final C0194df f1019a;
+    public static final C0194df f1022a;
     public static final C0219ef b;
     public static final C0245ff c;
 
     static {
         NetworkType networkType = NetworkType.UNDEFINED;
-        f1019a = new C0194df(networkType);
+        f1022a = new C0194df(networkType);
         b = new C0219ef(networkType);
         c = new C0245ff(2);
     }
@@ -43,7 +43,7 @@ public abstract class AbstractC0297hf {
         }
         NetworkCapabilities networkCapabilities = connectivityManager.getNetworkCapabilities(activeNetwork);
         if (networkCapabilities != null) {
-            for (Integer num : b.f966a.keySet()) {
+            for (Integer num : b.f969a.keySet()) {
                 if (networkCapabilities.hasTransport(num.intValue())) {
                     return (NetworkType) b.a(num);
                 }

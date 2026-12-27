@@ -97,57 +97,57 @@ public final class Address {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = ImagesContract.URL, imports = {}))
-    public final HttpUrl m11708deprecated_url() {
+    public final HttpUrl m11720deprecated_url() {
         return this.url;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "dns", imports = {}))
-    public final Dns m11700deprecated_dns() {
+    public final Dns m11712deprecated_dns() {
         return this.dns;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "socketFactory", imports = {}))
-    public final SocketFactory m11706deprecated_socketFactory() {
+    public final SocketFactory m11718deprecated_socketFactory() {
         return this.socketFactory;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "proxyAuthenticator", imports = {}))
-    public final Authenticator m11704deprecated_proxyAuthenticator() {
+    public final Authenticator m11716deprecated_proxyAuthenticator() {
         return this.proxyAuthenticator;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "protocols", imports = {}))
-    public final List<Protocol> m11702deprecated_protocols() {
+    public final List<Protocol> m11714deprecated_protocols() {
         return this.protocols;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "connectionSpecs", imports = {}))
-    public final List<ConnectionSpec> m11699deprecated_connectionSpecs() {
+    public final List<ConnectionSpec> m11711deprecated_connectionSpecs() {
         return this.connectionSpecs;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "proxySelector", imports = {}))
-    public final ProxySelector m11705deprecated_proxySelector() {
+    public final ProxySelector m11717deprecated_proxySelector() {
         return this.proxySelector;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "proxy", imports = {}))
-    public final Proxy m11703deprecated_proxy() {
+    public final Proxy m11715deprecated_proxy() {
         return this.proxy;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "sslSocketFactory", imports = {}))
-    public final SSLSocketFactory m11707deprecated_sslSocketFactory() {
+    public final SSLSocketFactory m11719deprecated_sslSocketFactory() {
         return this.sslSocketFactory;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "hostnameVerifier", imports = {}))
-    public final HostnameVerifier m11701deprecated_hostnameVerifier() {
+    public final HostnameVerifier m11713deprecated_hostnameVerifier() {
         return this.hostnameVerifier;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "certificatePinner", imports = {}))
-    public final CertificatePinner m11698deprecated_certificatePinner() {
+    public final CertificatePinner m11710deprecated_certificatePinner() {
         return this.certificatePinner;
     }
 

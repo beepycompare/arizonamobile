@@ -1222,12 +1222,12 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
                 try {
                     Result.Companion companion = Result.Companion;
                     UpdateActivity updateActivity = this;
-                    obj = Result.m9975constructorimpl(LauncherApkUiPhase.valueOf(string));
+                    obj = Result.m9987constructorimpl(LauncherApkUiPhase.valueOf(string));
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    obj = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                    obj = Result.m9987constructorimpl(ResultKt.createFailure(th));
                 }
-                r2 = (LauncherApkUiPhase) (Result.m9981isFailureimpl(obj) ? null : obj);
+                r2 = (LauncherApkUiPhase) (Result.m9993isFailureimpl(obj) ? null : obj);
             }
             if (r2 == LauncherApkUiPhase.Ready || r2 == LauncherApkUiPhase.Installing || r2 == LauncherApkUiPhase.AwaitingUnknownSources || r2 == LauncherApkUiPhase.Invalid) {
                 this.launcherReadyFileName = bundle.getString(STATE_LAUNCHER_APK_NAME);
@@ -1611,7 +1611,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
     }
 
     private final PersistedLauncherApkInspection inspectPersistedLauncherApk(File file, boolean z) {
-        Integer m9975constructorimpl;
+        Integer m9987constructorimpl;
         PackageInfo installedPackageInfo;
         if (file == null || !file.isFile()) {
             return PersistedLauncherApkInspection.MissingOrChanged;
@@ -1632,15 +1632,15 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             FileInputStream fileInputStream = new FileInputStream(file);
             int read = fileInputStream.read(bArr);
             CloseableKt.closeFinally(fileInputStream, null);
-            m9975constructorimpl = Result.m9975constructorimpl(Integer.valueOf(read));
+            m9987constructorimpl = Result.m9987constructorimpl(Integer.valueOf(read));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = -1;
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = -1;
         }
-        int intValue = ((Number) m9975constructorimpl).intValue();
+        int intValue = ((Number) m9987constructorimpl).intValue();
         byte[] bArr2 = APK_ZIP_MAGIC;
         if (intValue != bArr2.length || !Arrays.equals(bArr, bArr2)) {
             return PersistedLauncherApkInspection.MissingOrChanged;
@@ -1688,7 +1688,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
     }
 
     private final PackageInfo installedPackageInfo() {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         PackageInfo packageInfo;
         try {
             Result.Companion companion = Result.Companion;
@@ -1698,14 +1698,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             } else {
                 packageInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
             }
-            m9975constructorimpl = Result.m9975constructorimpl(packageInfo);
+            m9987constructorimpl = Result.m9987constructorimpl(packageInfo);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = null;
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = null;
         }
-        return (PackageInfo) m9975constructorimpl;
+        return (PackageInfo) m9987constructorimpl;
     }
 }

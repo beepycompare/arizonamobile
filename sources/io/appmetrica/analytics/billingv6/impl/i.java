@@ -7,7 +7,7 @@ import io.appmetrica.analytics.billinginterface.internal.config.BillingConfig;
 import io.appmetrica.analytics.billinginterface.internal.library.UtilsProvider;
 import java.util.List;
 public final class i implements PurchaseHistoryResponseListener {
-    public final BillingConfig f301a;
+    public final BillingConfig f304a;
     public final BillingClient b;
     public final UtilsProvider c;
     public final String d;
@@ -15,7 +15,7 @@ public final class i implements PurchaseHistoryResponseListener {
     public final n f;
 
     public i(BillingConfig billingConfig, BillingClient billingClient, UtilsProvider utilsProvider, String str, d dVar, n nVar) {
-        this.f301a = billingConfig;
+        this.f304a = billingConfig;
         this.b = billingClient;
         this.c = utilsProvider;
         this.d = str;

@@ -21,6 +21,7 @@ import androidx.media3.exoplayer.upstream.BandwidthMeter;
 import androidx.media3.extractor.ts.PsExtractor;
 import androidx.media3.extractor.ts.TsExtractor;
 import com.arizona.launcher.updater.archive.download.ArchiveResumableHttpEngine;
+import com.arizonagames.feature.arizona.newyeargifts.pages.NewYearGiftsOpenPage;
 import com.google.android.gms.dynamite.descriptors.com.google.android.gms.measurement.dynamite.ModuleDescriptor;
 import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
@@ -35,9 +36,9 @@ import kotlin.text.Typography;
 import kotlinx.metadata.internal.metadata.builtins.BuiltInsProtoBuf;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.internal.ws.WebSocketProtocol;
+import ru.mrlargha.commonui.elements.donate.presentation.views.DonateAuctionConfettiView;
 import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_charge.ExpressTestRenderer;
 import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGaugeView;
-import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
 public final class DefaultBandwidthMeter implements BandwidthMeter, TransferListener {
     private static final int BYTES_TRANSFERRED_FOR_ESTIMATE = 524288;
     private static final int COUNTRY_GROUP_INDEX_2G = 1;
@@ -2042,7 +2043,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{3, 2, 2, 2, 2, 2};
             case 'E':
                 return new int[]{4, 2, 4, 0, 2, 2};
-            case 'F':
+            case DonateAuctionConfettiView.PARTICLE_COUNT:
                 return new int[]{0, 2, 2, 0, 2, 2};
             case TsExtractor.TS_SYNC_BYTE:
                 return new int[]{1, 1, 1, 1, 0, 2};
@@ -2056,7 +2057,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{1, 1, 0, 2, 2, 2};
             case 'L':
                 return new int[]{3, 2, 3, 3, 2, 2};
-            case 'M':
+            case NewYearGiftsOpenPage.CLOSED_BACKGROUND_ALPHA:
                 return new int[]{0, 2, 1, 1, 2, 2};
             case MdtaMetadataEntry.TYPE_INDICATOR_UNSIGNED_INT64:
                 return new int[]{3, 3, 3, 2, 2, 2};
@@ -2155,7 +2156,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{1, 0, 0, 1, 3, 2};
             case TsExtractor.TS_STREAM_TYPE_DTS_UHD:
                 return new int[]{2, 0, 2, 2, 2, 2};
-            case TrainSpeedGaugeView.MAX_SPEED_KMH:
+            case 140:
                 return new int[]{0, 2, 4, 4, 3, 1};
             case 142:
                 return new int[]{2, 1, 2, 3, 2, 2};
@@ -2174,7 +2175,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{3, 1, 2, 2, 2, 2};
             case BuiltInsProtoBuf.PROPERTY_GETTER_ANNOTATION_FIELD_NUMBER:
                 return new int[]{3, 4, 3, 2, 2, 2};
-            case BuiltInsProtoBuf.PROPERTY_SETTER_ANNOTATION_FIELD_NUMBER:
+            case 153:
             case 235:
                 return new int[]{2, 3, 3, 4, 2, 2};
             case 156:

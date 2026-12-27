@@ -2,11 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import org.json.JSONObject;
 public final class fp implements InterfaceC0712xg {
-    public final Zo f990a;
+    public final Zo f993a;
     public final String b = "vital";
 
     public fp(Zo zo) {
-        this.f990a = zo;
+        this.f993a = zo;
     }
 
     public final String a() {
@@ -14,7 +14,7 @@ public final class fp implements InterfaceC0712xg {
     }
 
     public final Lg b() {
-        Bg b = this.f990a.b();
+        Bg b = this.f993a.b();
         if (b != null) {
             return new Kg(b);
         }
@@ -23,23 +23,23 @@ public final class fp implements InterfaceC0712xg {
 
     public final boolean c() {
         boolean optBoolean;
-        Zo zo = this.f990a;
+        Zo zo = this.f993a;
         synchronized (zo) {
-            optBoolean = zo.f880a.a().optBoolean("referrer_checked", false);
+            optBoolean = zo.f883a.a().optBoolean("referrer_checked", false);
         }
         return optBoolean;
     }
 
     public final void a(Lg lg) {
-        this.f990a.a(lg.a());
-        Zo zo = this.f990a;
+        this.f993a.a(lg.a());
+        Zo zo = this.f993a;
         synchronized (zo) {
-            JSONObject a2 = zo.f880a.a();
+            JSONObject a2 = zo.f883a.a();
             if (!a2.optBoolean("referrer_checked", false)) {
-                zo.f880a.a(a2.put("referrer_checked", true));
+                zo.f883a.a(a2.put("referrer_checked", true));
             }
-            bp bpVar = zo.f880a;
-            bp.a(bpVar.f918a);
+            bp bpVar = zo.f883a;
+            bp.a(bpVar.f921a);
             bp.a(bpVar.b);
         }
     }

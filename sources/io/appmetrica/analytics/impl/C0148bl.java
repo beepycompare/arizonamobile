@@ -12,30 +12,30 @@ import io.appmetrica.analytics.modulesapi.internal.service.ServiceStorageProvide
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import java.io.File;
 public final class C0148bl implements ServiceStorageProvider {
-    public final Context f915a;
+    public final Context f918a;
     public final Zl b;
     public final SQLiteOpenHelper c;
 
     public C0148bl(Context context, Zl zl, SQLiteOpenHelper sQLiteOpenHelper) {
-        this.f915a = context;
+        this.f918a = context;
         this.b = zl;
         this.c = sQLiteOpenHelper;
     }
 
     @Override
     public final <T, P extends MessageNano> ProtobufBinaryStateStorageFactory<T> createBinaryStateStorageFactory(String str, ProtobufStateSerializer<P> protobufStateSerializer, ProtobufConverter<T, P> protobufConverter) {
-        AbstractC0538qn.f1175a.getClass();
+        AbstractC0538qn.f1178a.getClass();
         return new C0512pn(str, protobufStateSerializer, protobufConverter);
     }
 
     @Override
     public final File getAppDataStorage() {
-        return FileUtils.getAppDataDir(this.f915a);
+        return FileUtils.getAppDataDir(this.f918a);
     }
 
     @Override
     public final File getAppFileStorage() {
-        return FileUtils.getAppStorageDirectory(this.f915a);
+        return FileUtils.getAppStorageDirectory(this.f918a);
     }
 
     @Override
@@ -45,14 +45,14 @@ public final class C0148bl implements ServiceStorageProvider {
 
     @Override
     public final File getSdkDataStorage() {
-        return FileUtils.sdkStorage(this.f915a);
+        return FileUtils.sdkStorage(this.f918a);
     }
 
     @Override
     public final TempCacheStorage getTempCacheStorage() {
         Vn vn;
         C0122al B = Na.I.B();
-        Context context = this.f915a;
+        Context context = this.f918a;
         synchronized (B) {
             vn = B.h;
             if (vn == null) {

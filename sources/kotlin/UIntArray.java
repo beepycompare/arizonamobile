@@ -14,31 +14,31 @@ import kotlin.jvm.internal.markers.KMappedMarker;
 public final class UIntArray implements Collection<UInt>, KMappedMarker {
     private final int[] storage;
 
-    public static final UIntArray m10129boximpl(int[] iArr) {
+    public static final UIntArray m10141boximpl(int[] iArr) {
         return new UIntArray(iArr);
     }
 
-    public static int[] m10131constructorimpl(int[] storage) {
+    public static int[] m10143constructorimpl(int[] storage) {
         Intrinsics.checkNotNullParameter(storage, "storage");
         return storage;
     }
 
-    public static boolean m10134equalsimpl(int[] iArr, Object obj) {
-        return (obj instanceof UIntArray) && Intrinsics.areEqual(iArr, ((UIntArray) obj).m10145unboximpl());
+    public static boolean m10146equalsimpl(int[] iArr, Object obj) {
+        return (obj instanceof UIntArray) && Intrinsics.areEqual(iArr, ((UIntArray) obj).m10157unboximpl());
     }
 
-    public static final boolean m10135equalsimpl0(int[] iArr, int[] iArr2) {
+    public static final boolean m10147equalsimpl0(int[] iArr, int[] iArr2) {
         return Intrinsics.areEqual(iArr, iArr2);
     }
 
     public static void getStorage$annotations() {
     }
 
-    public static int m10138hashCodeimpl(int[] iArr) {
+    public static int m10150hashCodeimpl(int[] iArr) {
         return Arrays.hashCode(iArr);
     }
 
-    public static String m10142toStringimpl(int[] iArr) {
+    public static String m10154toStringimpl(int[] iArr) {
         return "UIntArray(storage=" + Arrays.toString(iArr) + ')';
     }
 
@@ -47,7 +47,7 @@ public final class UIntArray implements Collection<UInt>, KMappedMarker {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public boolean m10143addWZ4Q5Ns(int i) {
+    public boolean m10155addWZ4Q5Ns(int i) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -63,12 +63,12 @@ public final class UIntArray implements Collection<UInt>, KMappedMarker {
 
     @Override
     public boolean equals(Object obj) {
-        return m10134equalsimpl(this.storage, obj);
+        return m10146equalsimpl(this.storage, obj);
     }
 
     @Override
     public int hashCode() {
-        return m10138hashCodeimpl(this.storage);
+        return m10150hashCodeimpl(this.storage);
     }
 
     @Override
@@ -98,17 +98,17 @@ public final class UIntArray implements Collection<UInt>, KMappedMarker {
     }
 
     public String toString() {
-        return m10142toStringimpl(this.storage);
+        return m10154toStringimpl(this.storage);
     }
 
-    public final int[] m10145unboximpl() {
+    public final int[] m10157unboximpl() {
         return this.storage;
     }
 
     @Override
     public final boolean contains(Object obj) {
         if (obj instanceof UInt) {
-            return m10144containsWZ4Q5Ns(((UInt) obj).m10128unboximpl());
+            return m10156containsWZ4Q5Ns(((UInt) obj).m10140unboximpl());
         }
         return false;
     }
@@ -117,34 +117,34 @@ public final class UIntArray implements Collection<UInt>, KMappedMarker {
         this.storage = iArr;
     }
 
-    public static int[] m10130constructorimpl(int i) {
-        return m10131constructorimpl(new int[i]);
+    public static int[] m10142constructorimpl(int i) {
+        return m10143constructorimpl(new int[i]);
     }
 
-    public static final int m10136getpVg5ArA(int[] iArr, int i) {
-        return UInt.m10076constructorimpl(iArr[i]);
+    public static final int m10148getpVg5ArA(int[] iArr, int i) {
+        return UInt.m10088constructorimpl(iArr[i]);
     }
 
-    public static final void m10141setVXSXFK8(int[] iArr, int i, int i2) {
+    public static final void m10153setVXSXFK8(int[] iArr, int i, int i2) {
         iArr[i] = i2;
     }
 
-    public static int m10137getSizeimpl(int[] iArr) {
+    public static int m10149getSizeimpl(int[] iArr) {
         return iArr.length;
     }
 
     @Override
     public int size() {
-        return m10137getSizeimpl(this.storage);
+        return m10149getSizeimpl(this.storage);
     }
 
-    public static java.util.Iterator<UInt> m10140iteratorimpl(int[] iArr) {
+    public static java.util.Iterator<UInt> m10152iteratorimpl(int[] iArr) {
         return new Iterator(iArr);
     }
 
     @Override
     public java.util.Iterator<UInt> iterator() {
-        return m10140iteratorimpl(this.storage);
+        return m10152iteratorimpl(this.storage);
     }
 
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010(\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0011\bF\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\n\u0010\t\u001a\u00020\nH\u0096\u0082\u0004J\u0011\u0010\u000b\u001a\u00020\u0002H\u0096\u0082\u0004¢\u0006\u0004\b\f\u0010\rR\u000f\u0010\u0003\u001a\u00020\u0004X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0007\u001a\u00020\bX\u0082\u008e\b¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lkotlin/UIntArray$Iterator;", "", "Lkotlin/UInt;", "array", "", "<init>", "([I)V", FirebaseAnalytics.Param.INDEX, "", "hasNext", "", "next", "next-pVg5ArA", "()I", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
@@ -164,7 +164,7 @@ public final class UIntArray implements Collection<UInt>, KMappedMarker {
 
         @Override
         public UInt next() {
-            return UInt.m10070boximpl(m10146nextpVg5ArA());
+            return UInt.m10082boximpl(m10158nextpVg5ArA());
         }
 
         @Override
@@ -172,36 +172,36 @@ public final class UIntArray implements Collection<UInt>, KMappedMarker {
             return this.index < this.array.length;
         }
 
-        public int m10146nextpVg5ArA() {
+        public int m10158nextpVg5ArA() {
             int i = this.index;
             int[] iArr = this.array;
             if (i < iArr.length) {
                 this.index = i + 1;
-                return UInt.m10076constructorimpl(iArr[i]);
+                return UInt.m10088constructorimpl(iArr[i]);
             }
             throw new NoSuchElementException(String.valueOf(this.index));
         }
     }
 
-    public boolean m10144containsWZ4Q5Ns(int i) {
-        return m10132containsWZ4Q5Ns(this.storage, i);
+    public boolean m10156containsWZ4Q5Ns(int i) {
+        return m10144containsWZ4Q5Ns(this.storage, i);
     }
 
-    public static boolean m10132containsWZ4Q5Ns(int[] iArr, int i) {
+    public static boolean m10144containsWZ4Q5Ns(int[] iArr, int i) {
         return ArraysKt.contains(iArr, i);
     }
 
     @Override
     public boolean containsAll(Collection<?> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
-        return m10133containsAllimpl(this.storage, elements);
+        return m10145containsAllimpl(this.storage, elements);
     }
 
     /*
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public static boolean m10133containsAllimpl(int[] r3, java.util.Collection<kotlin.UInt> r4) {
+    public static boolean m10145containsAllimpl(int[] r3, java.util.Collection<kotlin.UInt> r4) {
         /*
             java.lang.String r0 = "elements"
             kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r0)
@@ -221,7 +221,7 @@ public final class UIntArray implements Collection<UInt>, KMappedMarker {
             boolean r2 = r0 instanceof kotlin.UInt
             if (r2 == 0) goto L31
             kotlin.UInt r0 = (kotlin.UInt) r0
-            int r0 = r0.m10128unboximpl()
+            int r0 = r0.m10140unboximpl()
             boolean r0 = kotlin.collections.ArraysKt.contains(r3, r0)
             if (r0 == 0) goto L31
             goto L16
@@ -231,15 +231,15 @@ public final class UIntArray implements Collection<UInt>, KMappedMarker {
         L33:
             return r1
         */
-        throw new UnsupportedOperationException("Method not decompiled: kotlin.UIntArray.m10133containsAllimpl(int[], java.util.Collection):boolean");
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.UIntArray.m10145containsAllimpl(int[], java.util.Collection):boolean");
     }
 
-    public static boolean m10139isEmptyimpl(int[] iArr) {
+    public static boolean m10151isEmptyimpl(int[] iArr) {
         return iArr.length == 0;
     }
 
     @Override
     public boolean isEmpty() {
-        return m10139isEmptyimpl(this.storage);
+        return m10151isEmptyimpl(this.storage);
     }
 }

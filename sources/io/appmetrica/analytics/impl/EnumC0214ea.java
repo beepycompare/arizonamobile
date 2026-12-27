@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import kotlin.enums.EnumEntriesKt;
 public final class EnumC0214ea {
-    public static final EnumC0214ea f965a;
+    public static final EnumC0214ea f968a;
     public static final EnumC0214ea b;
     public static final EnumC0214ea c;
     public static final EnumC0214ea d;
@@ -13,7 +13,7 @@ public final class EnumC0214ea {
     static {
         EnumC0214ea enumC0214ea = new EnumC0214ea("UNKNOWN", 0);
         EnumC0214ea enumC0214ea2 = new EnumC0214ea("APPSFLYER", 1);
-        f965a = enumC0214ea2;
+        f968a = enumC0214ea2;
         EnumC0214ea enumC0214ea3 = new EnumC0214ea("ADJUST", 2);
         b = enumC0214ea3;
         EnumC0214ea enumC0214ea4 = new EnumC0214ea("KOCHAVA", 3);

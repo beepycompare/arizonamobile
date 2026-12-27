@@ -372,28 +372,28 @@ public final class BackendTraceRecorder {
         }
 
         public final Object toJsonMessage() {
-            Object m9975constructorimpl;
-            Object m9975constructorimpl2;
+            Object m9987constructorimpl;
+            Object m9987constructorimpl2;
             try {
                 Result.Companion companion = Result.Companion;
                 RecordedEvent recordedEvent = this;
-                m9975constructorimpl = Result.m9975constructorimpl(new JSONObject(this.message));
+                m9987constructorimpl = Result.m9987constructorimpl(new JSONObject(this.message));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9978exceptionOrNullimpl(m9975constructorimpl) == null) {
-                return m9975constructorimpl;
+            if (Result.m9990exceptionOrNullimpl(m9987constructorimpl) == null) {
+                return m9987constructorimpl;
             }
             try {
                 Result.Companion companion3 = Result.Companion;
                 RecordedEvent recordedEvent2 = this;
-                m9975constructorimpl2 = Result.m9975constructorimpl(new JSONArray(this.message));
+                m9987constructorimpl2 = Result.m9987constructorimpl(new JSONArray(this.message));
             } catch (Throwable th2) {
                 Result.Companion companion4 = Result.Companion;
-                m9975constructorimpl2 = Result.m9975constructorimpl(ResultKt.createFailure(th2));
+                m9987constructorimpl2 = Result.m9987constructorimpl(ResultKt.createFailure(th2));
             }
-            return Result.m9978exceptionOrNullimpl(m9975constructorimpl2) == null ? m9975constructorimpl2 : this.message;
+            return Result.m9990exceptionOrNullimpl(m9987constructorimpl2) == null ? m9987constructorimpl2 : this.message;
         }
     }
 

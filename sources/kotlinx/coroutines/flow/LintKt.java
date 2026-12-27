@@ -75,9 +75,9 @@ public final class LintKt {
     }
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "SharedFlow never completes, so this operator typically has not effect, it can only catch exceptions from 'onSubscribe' operator", replaceWith = @ReplaceWith(expression = "this", imports = {}))
-    private static final <T> Flow<T> m11555catch(SharedFlow<? extends T> sharedFlow, Function3<? super FlowCollector<? super T>, ? super Throwable, ? super Continuation<? super Unit>, ? extends Object> function3) {
+    private static final <T> Flow<T> m11567catch(SharedFlow<? extends T> sharedFlow, Function3<? super FlowCollector<? super T>, ? super Throwable, ? super Continuation<? super Unit>, ? extends Object> function3) {
         Intrinsics.checkNotNull(sharedFlow, "null cannot be cast to non-null type kotlinx.coroutines.flow.Flow<T of kotlinx.coroutines.flow.LintKt.catch>");
-        return FlowKt.m11542catch(sharedFlow, function3);
+        return FlowKt.m11554catch(sharedFlow, function3);
     }
 
     static Flow retry$default(SharedFlow sharedFlow, long j, Function2 function2, int i, Object obj) {

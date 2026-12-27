@@ -19,12 +19,12 @@ public final class ULongSerializer implements KSerializer<ULong> {
 
     @Override
     public Object deserialize(Decoder decoder) {
-        return ULong.m10149boximpl(m11682deserializeI7RO_PI(decoder));
+        return ULong.m10161boximpl(m11694deserializeI7RO_PI(decoder));
     }
 
     @Override
     public void serialize(Encoder encoder, Object obj) {
-        m11683serialize2TYgG_w(encoder, ((ULong) obj).m10207unboximpl());
+        m11695serialize2TYgG_w(encoder, ((ULong) obj).m10219unboximpl());
     }
 
     @Override
@@ -32,13 +32,13 @@ public final class ULongSerializer implements KSerializer<ULong> {
         return descriptor;
     }
 
-    public void m11683serialize2TYgG_w(Encoder encoder, long j) {
+    public void m11695serialize2TYgG_w(Encoder encoder, long j) {
         Intrinsics.checkNotNullParameter(encoder, "encoder");
         encoder.encodeInline(getDescriptor()).encodeLong(j);
     }
 
-    public long m11682deserializeI7RO_PI(Decoder decoder) {
+    public long m11694deserializeI7RO_PI(Decoder decoder) {
         Intrinsics.checkNotNullParameter(decoder, "decoder");
-        return ULong.m10155constructorimpl(decoder.decodeInline(getDescriptor()).decodeLong());
+        return ULong.m10167constructorimpl(decoder.decodeInline(getDescriptor()).decodeLong());
     }
 }

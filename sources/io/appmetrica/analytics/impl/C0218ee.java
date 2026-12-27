@@ -6,7 +6,7 @@ import java.util.Map;
 import kotlin.TuplesKt;
 import kotlin.collections.MapsKt;
 public final class C0218ee implements ProtobufConverter {
-    public static final C0193de f967a = new C0193de();
+    public static final C0193de f970a = new C0193de();
     public static final Map b = MapsKt.mapOf(TuplesKt.to(NativeCrashSource.UNKNOWN, 0), TuplesKt.to(NativeCrashSource.CRASHPAD, 3));
 
     @Override
@@ -14,11 +14,11 @@ public final class C0218ee implements ProtobufConverter {
         C0391l6 c0391l6 = new C0391l6();
         c0391l6.f = 1;
         C0365k6 c0365k6 = new C0365k6();
-        c0365k6.f1067a = c0373ke.f1068a;
+        c0365k6.f1070a = c0373ke.f1071a;
         C0469o6 c0469o6 = new C0469o6();
-        Integer num = (Integer) b.get(c0373ke.b.f1018a);
+        Integer num = (Integer) b.get(c0373ke.b.f1021a);
         if (num != null) {
-            c0469o6.f1130a = num.intValue();
+            c0469o6.f1133a = num.intValue();
         }
         String str = c0373ke.b.b;
         if (str == null) {

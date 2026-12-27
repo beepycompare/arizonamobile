@@ -31,7 +31,7 @@ public final class ServerPromotionLabelKt {
         throw new UnsupportedOperationException("Method not decompiled: com.miami.game.feature.select.server.ui.compose.ServerPromotionLabelKt.ServerPromotion(java.lang.Integer, java.lang.Integer, java.lang.Boolean, java.lang.Boolean, boolean, boolean, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int):void");
     }
 
-    private static final Modifier m9883promo4WTKRHQ(Modifier modifier, long j) {
+    private static final Modifier m9892promo4WTKRHQ(Modifier modifier, long j) {
         return PaddingKt.m1051paddingVpY3zN4(BorderKt.m299borderxT4_qwU(BackgroundKt.m287backgroundbw27NRU(SizeKt.m1122width3ABfNKs(SizeKt.m1103height3ABfNKs(modifier, Dp.m8160constructorimpl(27.0f)), Dp.m8160constructorimpl(80.0f)), Color.m5347copywmQWz5c$default(Color.Companion.m5374getBlack0d7_KjU(), 0.2f, 0.0f, 0.0f, 0.0f, 14, null), new ExpShape()), Dp.m8160constructorimpl(2.0f), j, new ExpShape()), Dp.m8160constructorimpl(0.0f), Dp.m8160constructorimpl(0.0f));
     }
 }

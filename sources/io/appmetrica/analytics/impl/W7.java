@@ -7,12 +7,12 @@ import java.util.Arrays;
 import java.util.List;
 import kotlin.collections.CollectionsKt;
 public final class W7 implements ServiceComponentsInitializer {
-    public final List f825a = CollectionsKt.listOf((Object[]) new String[]{"io.appmetrica.analytics.remotepermissions.internal.RemotePermissionsModuleEntryPoint", "io.appmetrica.analytics.apphud.internal.ApphudServiceModuleEntryPoint", "io.appmetrica.analytics.adrevenue.other.internal.AdRevenueOtherServiceModuleEntryPoint", "io.appmetrica.analytics.screenshot.internal.ScreenshotServiceModuleEntryPoint", "io.appmetrica.analytics.billing.internal.BillingServiceModuleEntryPoint", "io.appmetrica.analytics.idsync.internal.IdSyncModuleEntryPoint"});
+    public final List f828a = CollectionsKt.listOf((Object[]) new String[]{"io.appmetrica.analytics.remotepermissions.internal.RemotePermissionsModuleEntryPoint", "io.appmetrica.analytics.apphud.internal.ApphudServiceModuleEntryPoint", "io.appmetrica.analytics.adrevenue.other.internal.AdRevenueOtherServiceModuleEntryPoint", "io.appmetrica.analytics.screenshot.internal.ScreenshotServiceModuleEntryPoint", "io.appmetrica.analytics.billing.internal.BillingServiceModuleEntryPoint", "io.appmetrica.analytics.idsync.internal.IdSyncModuleEntryPoint"});
 
     @Override
     public final void onCreate(Context context) {
         C0579sd c0579sd = Na.I.s;
-        List<String> list = this.f825a;
+        List<String> list = this.f828a;
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
         for (String str : list) {
             arrayList.add(new G5(str));
@@ -20,7 +20,7 @@ public final class W7 implements ServiceComponentsInitializer {
         G5[] g5Arr = (G5[]) arrayList.toArray(new G5[0]);
         G5[] g5Arr2 = (G5[]) Arrays.copyOf(g5Arr, g5Arr.length);
         synchronized (c0579sd) {
-            CollectionsKt.addAll(c0579sd.f1201a, g5Arr2);
+            CollectionsKt.addAll(c0579sd.f1204a, g5Arr2);
         }
     }
 }

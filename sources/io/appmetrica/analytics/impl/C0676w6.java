@@ -8,11 +8,11 @@ import kotlin.Unit;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 public final class C0676w6 implements Consumer {
-    public final Executor f1263a;
+    public final Executor f1266a;
     public final C0376kh b;
 
     public C0676w6(Context context, InterfaceC0598t6 interfaceC0598t6, Db db, Fl fl, Executor executor, String str, D6 d6) {
-        this.f1263a = executor;
+        this.f1266a = executor;
         this.b = new C0376kh(context, interfaceC0598t6, db, fl, d6);
     }
 
@@ -21,11 +21,11 @@ public final class C0676w6 implements Consumer {
         if (file == null) {
             return;
         }
-        Executor executor = this.f1263a;
+        Executor executor = this.f1266a;
         C0376kh c0376kh = this.b;
         Pb pb = c0376kh.d;
         Consumer consumer = c0376kh.f;
-        Context context = c0376kh.f1070a;
+        Context context = c0376kh.f1073a;
         if (C0654va.c == null) {
             synchronized (Reflection.getOrCreateKotlinClass(C0654va.class)) {
                 if (C0654va.c == null) {

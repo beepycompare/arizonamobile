@@ -11,8 +11,8 @@ public final class C0451ne extends FunctionReferenceImpl implements Function1 {
     @Override
     public final Object invoke(Object obj) {
         C0477oe c0477oe = (C0477oe) this.receiver;
-        c0477oe.f1135a.markCrashCompleted((String) obj);
-        c0477oe.f1135a.deleteCompletedCrashes();
+        c0477oe.f1138a.markCrashCompleted((String) obj);
+        c0477oe.f1138a.deleteCompletedCrashes();
         return Unit.INSTANCE;
     }
 }

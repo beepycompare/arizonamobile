@@ -1,6 +1,6 @@
 package io.appmetrica.analytics.impl;
 public final class C0328il {
-    public final Al f1042a;
+    public final Al f1045a;
     public final Long b;
     public final Long c;
     public final Long d;
@@ -22,7 +22,7 @@ public final class C0328il {
         Long l5;
         Boolean bool2;
         al = c0303hl.b;
-        this.f1042a = al;
+        this.f1045a = al;
         num = c0303hl.f;
         this.e = num;
         l = c0303hl.c;
@@ -37,7 +37,7 @@ public final class C0328il {
         this.g = bool;
         l5 = c0303hl.i;
         this.h = l5;
-        this.i = c0303hl.f1025a;
+        this.i = c0303hl.f1028a;
         bool2 = c0303hl.j;
         this.j = bool2;
     }

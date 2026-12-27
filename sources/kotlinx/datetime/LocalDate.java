@@ -182,7 +182,7 @@ public final class LocalDate implements Comparable<LocalDate>, java.io.Serializa
         return this.value.getMonthValue();
     }
 
-    public final Month m11597getMonth() {
+    public final Month m11609getMonth() {
         java.time.Month month = this.value.getMonth();
         Intrinsics.checkNotNullExpressionValue(month, "getMonth(...)");
         return ConvertersKt.toKotlinMonth(month);
@@ -202,7 +202,7 @@ public final class LocalDate implements Comparable<LocalDate>, java.io.Serializa
         return this.value.getDayOfMonth();
     }
 
-    public final DayOfWeek m11596getDayOfWeek() {
+    public final DayOfWeek m11608getDayOfWeek() {
         java.time.DayOfWeek dayOfWeek = this.value.getDayOfWeek();
         Intrinsics.checkNotNullExpressionValue(dayOfWeek, "getDayOfWeek(...)");
         return ConvertersKt.toKotlinDayOfWeek(dayOfWeek);
@@ -251,7 +251,7 @@ public final class LocalDate implements Comparable<LocalDate>, java.io.Serializa
         return this.value.compareTo((ChronoLocalDate) other.value);
     }
 
-    public final long m11598toEpochDays() {
+    public final long m11610toEpochDays() {
         return this.value.toEpochDay();
     }
 

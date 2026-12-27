@@ -4,12 +4,12 @@ import android.os.Handler;
 import android.os.SystemClock;
 import io.appmetrica.analytics.coreutils.internal.WrapUtils;
 public final class Qb {
-    public final Handler f734a;
+    public final Handler f737a;
     public final V2 b;
     public final Rb c;
 
     public Qb(Handler handler, V2 v2) {
-        this.f734a = handler;
+        this.f737a = handler;
         this.b = v2;
         this.c = new Rb(handler, v2);
     }

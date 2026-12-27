@@ -4,11 +4,11 @@ import androidx.media3.exoplayer.upstream.CmcdConfiguration;
 import androidx.media3.exoplayer.upstream.CmcdData;
 import java.util.HashMap;
 public final class Ie {
-    public final HashMap f599a;
+    public final HashMap f602a;
 
     public Ie() {
         HashMap hashMap = new HashMap();
-        this.f599a = hashMap;
+        this.f602a = hashMap;
         hashMap.put("google_aid", "g");
         hashMap.put("huawei_oaid", CmcdData.STREAMING_FORMAT_HLS);
         hashMap.put("sim_info", "si");
@@ -23,6 +23,6 @@ public final class Ie {
     }
 
     public final String a(String str) {
-        return this.f599a.containsKey(str) ? (String) this.f599a.get(str) : str;
+        return this.f602a.containsKey(str) ? (String) this.f602a.get(str) : str;
     }
 }

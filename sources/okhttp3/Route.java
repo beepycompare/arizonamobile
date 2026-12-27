@@ -40,17 +40,17 @@ public final class Route {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "address", imports = {}))
-    public final Address m11837deprecated_address() {
+    public final Address m11849deprecated_address() {
         return this.address;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "proxy", imports = {}))
-    public final Proxy m11838deprecated_proxy() {
+    public final Proxy m11850deprecated_proxy() {
         return this.proxy;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "socketAddress", imports = {}))
-    public final InetSocketAddress m11839deprecated_socketAddress() {
+    public final InetSocketAddress m11851deprecated_socketAddress() {
         return this.socketAddress;
     }
 

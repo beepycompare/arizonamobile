@@ -15,53 +15,53 @@ import kotlin.jvm.internal.Intrinsics;
 class UCollectionsKt___UCollectionsKt {
     public static final byte[] toUByteArray(Collection<UByte> collection) {
         Intrinsics.checkNotNullParameter(collection, "<this>");
-        byte[] m10051constructorimpl = UByteArray.m10051constructorimpl(collection.size());
+        byte[] m10063constructorimpl = UByteArray.m10063constructorimpl(collection.size());
         int i = 0;
         for (UByte uByte : collection) {
-            UByteArray.m10062setVurrAj0(m10051constructorimpl, i, uByte.m10043unboximpl());
+            UByteArray.m10074setVurrAj0(m10063constructorimpl, i, uByte.m10055unboximpl());
             i++;
         }
-        return m10051constructorimpl;
+        return m10063constructorimpl;
     }
 
     public static final int[] toUIntArray(Collection<UInt> collection) {
         Intrinsics.checkNotNullParameter(collection, "<this>");
-        int[] m10130constructorimpl = UIntArray.m10130constructorimpl(collection.size());
+        int[] m10142constructorimpl = UIntArray.m10142constructorimpl(collection.size());
         int i = 0;
         for (UInt uInt : collection) {
-            UIntArray.m10141setVXSXFK8(m10130constructorimpl, i, uInt.m10128unboximpl());
+            UIntArray.m10153setVXSXFK8(m10142constructorimpl, i, uInt.m10140unboximpl());
             i++;
         }
-        return m10130constructorimpl;
+        return m10142constructorimpl;
     }
 
     public static final long[] toULongArray(Collection<ULong> collection) {
         Intrinsics.checkNotNullParameter(collection, "<this>");
-        long[] m10209constructorimpl = ULongArray.m10209constructorimpl(collection.size());
+        long[] m10221constructorimpl = ULongArray.m10221constructorimpl(collection.size());
         int i = 0;
         for (ULong uLong : collection) {
-            ULongArray.m10220setk8EXiF4(m10209constructorimpl, i, uLong.m10207unboximpl());
+            ULongArray.m10232setk8EXiF4(m10221constructorimpl, i, uLong.m10219unboximpl());
             i++;
         }
-        return m10209constructorimpl;
+        return m10221constructorimpl;
     }
 
     public static final short[] toUShortArray(Collection<UShort> collection) {
         Intrinsics.checkNotNullParameter(collection, "<this>");
-        short[] m10314constructorimpl = UShortArray.m10314constructorimpl(collection.size());
+        short[] m10326constructorimpl = UShortArray.m10326constructorimpl(collection.size());
         int i = 0;
         for (UShort uShort : collection) {
-            UShortArray.m10325set01HTLdE(m10314constructorimpl, i, uShort.m10312unboximpl());
+            UShortArray.m10337set01HTLdE(m10326constructorimpl, i, uShort.m10324unboximpl());
             i++;
         }
-        return m10314constructorimpl;
+        return m10326constructorimpl;
     }
 
     public static final int sumOfUInt(Iterable<UInt> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         int i = 0;
         for (UInt uInt : iterable) {
-            i = UInt.m10076constructorimpl(i + uInt.m10128unboximpl());
+            i = UInt.m10088constructorimpl(i + uInt.m10140unboximpl());
         }
         return i;
     }
@@ -70,7 +70,7 @@ class UCollectionsKt___UCollectionsKt {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         long j = 0;
         for (ULong uLong : iterable) {
-            j = ULong.m10155constructorimpl(j + uLong.m10207unboximpl());
+            j = ULong.m10167constructorimpl(j + uLong.m10219unboximpl());
         }
         return j;
     }
@@ -79,7 +79,7 @@ class UCollectionsKt___UCollectionsKt {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         int i = 0;
         for (UByte uByte : iterable) {
-            i = UInt.m10076constructorimpl(i + UInt.m10076constructorimpl(uByte.m10043unboximpl() & 255));
+            i = UInt.m10088constructorimpl(i + UInt.m10088constructorimpl(uByte.m10055unboximpl() & 255));
         }
         return i;
     }
@@ -88,7 +88,7 @@ class UCollectionsKt___UCollectionsKt {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         int i = 0;
         for (UShort uShort : iterable) {
-            i = UInt.m10076constructorimpl(i + UInt.m10076constructorimpl(uShort.m10312unboximpl() & UShort.MAX_VALUE));
+            i = UInt.m10088constructorimpl(i + UInt.m10088constructorimpl(uShort.m10324unboximpl() & UShort.MAX_VALUE));
         }
         return i;
     }

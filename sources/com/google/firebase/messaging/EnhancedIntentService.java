@@ -55,13 +55,13 @@ public abstract class EnhancedIntentService extends Service {
         this.executor.execute(new Runnable() {
             @Override
             public final void run() {
-                EnhancedIntentService.this.m9787x624ce8b2(intent, taskCompletionSource);
+                EnhancedIntentService.this.m9796x624ce8b2(intent, taskCompletionSource);
             }
         });
         return taskCompletionSource.getTask();
     }
 
-    void m9787x624ce8b2(Intent intent, TaskCompletionSource taskCompletionSource) {
+    void m9796x624ce8b2(Intent intent, TaskCompletionSource taskCompletionSource) {
         try {
             handleIntent(intent);
         } finally {
@@ -88,13 +88,13 @@ public abstract class EnhancedIntentService extends Service {
         processIntent.addOnCompleteListener(new DefaultDownloaderFactory$$ExternalSyntheticLambda0(), new OnCompleteListener() {
             @Override
             public final void onComplete(Task task) {
-                EnhancedIntentService.this.m9786x83fa35aa(intent, task);
+                EnhancedIntentService.this.m9795x83fa35aa(intent, task);
             }
         });
         return 3;
     }
 
-    void m9786x83fa35aa(Intent intent, Task task) {
+    void m9795x83fa35aa(Intent intent, Task task) {
         finishTask(intent);
     }
 

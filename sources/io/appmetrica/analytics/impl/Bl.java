@@ -4,7 +4,7 @@ import android.app.Activity;
 import io.appmetrica.analytics.coreapi.internal.lifecycle.ActivityEvent;
 import io.appmetrica.analytics.coreapi.internal.lifecycle.ActivityLifecycleListener;
 public final class Bl {
-    public final C0462o f485a;
+    public final C0462o f488a;
     public final C5 b;
     public final ActivityLifecycleListener c;
     public final ActivityLifecycleListener d;
@@ -46,7 +46,7 @@ public final class Bl {
 
     public Bl(C0462o c0462o, C0410m c0410m, C5 c5, C0514q c0514q) {
         this.g = false;
-        this.f485a = c0462o;
+        this.f488a = c0462o;
         this.f = c0410m;
         this.b = c5;
         this.e = c0514q;
@@ -78,10 +78,10 @@ public final class Bl {
 
     public final synchronized EnumC0436n a() {
         if (!this.g) {
-            this.f485a.registerListener(this.c, ActivityEvent.RESUMED);
-            this.f485a.registerListener(this.d, ActivityEvent.PAUSED);
+            this.f488a.registerListener(this.c, ActivityEvent.RESUMED);
+            this.f488a.registerListener(this.d, ActivityEvent.PAUSED);
             this.g = true;
         }
-        return this.f485a.b;
+        return this.f488a.b;
     }
 }

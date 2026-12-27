@@ -16,6 +16,6 @@ public class C0247fh extends Rh {
     @Override
     public final void a(IAppMetricaService iAppMetricaService) {
         Ph ph = this.e;
-        iAppMetricaService.reportData(ph.c, ph.f722a.d(ph.e.c()));
+        iAppMetricaService.reportData(ph.c, ph.f725a.d(ph.e.c()));
     }
 }

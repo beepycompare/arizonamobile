@@ -11,6 +11,6 @@ public final class Hc extends AbstractC0772zo {
     }
 
     public final InterfaceC0603tb a() {
-        return this.f1327a.a().a(this.b);
+        return this.f1330a.a().a(this.b);
     }
 }

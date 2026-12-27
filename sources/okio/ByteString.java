@@ -360,44 +360,44 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "moved to extension function", replaceWith = @ReplaceWith(expression = "string.decodeBase64()", imports = {"okio.ByteString.Companion.decodeBase64"}))
-        public final ByteString m11857deprecated_decodeBase64(String string) {
+        public final ByteString m11869deprecated_decodeBase64(String string) {
             Intrinsics.checkNotNullParameter(string, "string");
             return decodeBase64(string);
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "moved to extension function", replaceWith = @ReplaceWith(expression = "string.decodeHex()", imports = {"okio.ByteString.Companion.decodeHex"}))
-        public final ByteString m11858deprecated_decodeHex(String string) {
+        public final ByteString m11870deprecated_decodeHex(String string) {
             Intrinsics.checkNotNullParameter(string, "string");
             return decodeHex(string);
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "moved to extension function", replaceWith = @ReplaceWith(expression = "string.encode(charset)", imports = {"okio.ByteString.Companion.encode"}))
-        public final ByteString m11859deprecated_encodeString(String string, Charset charset) {
+        public final ByteString m11871deprecated_encodeString(String string, Charset charset) {
             Intrinsics.checkNotNullParameter(string, "string");
             Intrinsics.checkNotNullParameter(charset, "charset");
             return encodeString(string, charset);
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "moved to extension function", replaceWith = @ReplaceWith(expression = "string.encodeUtf8()", imports = {"okio.ByteString.Companion.encodeUtf8"}))
-        public final ByteString m11860deprecated_encodeUtf8(String string) {
+        public final ByteString m11872deprecated_encodeUtf8(String string) {
             Intrinsics.checkNotNullParameter(string, "string");
             return encodeUtf8(string);
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "moved to extension function", replaceWith = @ReplaceWith(expression = "buffer.toByteString()", imports = {"okio.ByteString.Companion.toByteString"}))
-        public final ByteString m11861deprecated_of(ByteBuffer buffer) {
+        public final ByteString m11873deprecated_of(ByteBuffer buffer) {
             Intrinsics.checkNotNullParameter(buffer, "buffer");
             return of(buffer);
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "moved to extension function", replaceWith = @ReplaceWith(expression = "array.toByteString(offset, byteCount)", imports = {"okio.ByteString.Companion.toByteString"}))
-        public final ByteString m11862deprecated_of(byte[] array, int i, int i2) {
+        public final ByteString m11874deprecated_of(byte[] array, int i, int i2) {
             Intrinsics.checkNotNullParameter(array, "array");
             return of(array, i, i2);
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "moved to extension function", replaceWith = @ReplaceWith(expression = "inputstream.readByteString(byteCount)", imports = {"okio.ByteString.Companion.readByteString"}))
-        public final ByteString m11863deprecated_read(InputStream inputstream, int i) {
+        public final ByteString m11875deprecated_read(InputStream inputstream, int i) {
             Intrinsics.checkNotNullParameter(inputstream, "inputstream");
             return read(inputstream, i);
         }
@@ -453,12 +453,12 @@ public class ByteString implements Serializable, Comparable<ByteString> {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to operator function", replaceWith = @ReplaceWith(expression = "this[index]", imports = {}))
-    public final byte m11855deprecated_getByte(int i) {
+    public final byte m11867deprecated_getByte(int i) {
         return getByte(i);
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "size", imports = {}))
-    public final int m11856deprecated_size() {
+    public final int m11868deprecated_size() {
         return size();
     }
 

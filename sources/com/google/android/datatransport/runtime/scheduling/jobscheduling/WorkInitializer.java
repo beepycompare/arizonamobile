@@ -23,21 +23,21 @@ public class WorkInitializer {
         this.executor.execute(new Runnable() {
             @Override
             public final void run() {
-                WorkInitializer.this.m9559xb85b87dc();
+                WorkInitializer.this.m9568xb85b87dc();
             }
         });
     }
 
-    void m9559xb85b87dc() {
+    void m9568xb85b87dc() {
         this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
             @Override
             public final Object execute() {
-                return WorkInitializer.this.m9558x10dfae1b();
+                return WorkInitializer.this.m9567x10dfae1b();
             }
         });
     }
 
-    Object m9558x10dfae1b() {
+    Object m9567x10dfae1b() {
         for (TransportContext transportContext : this.store.loadActiveContexts()) {
             this.scheduler.schedule(transportContext, 1);
         }

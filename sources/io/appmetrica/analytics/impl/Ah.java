@@ -3,10 +3,10 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.coreapi.internal.control.DataSendingRestrictionController;
 import io.appmetrica.analytics.coreutils.internal.WrapUtils;
 public abstract class Ah implements Bh {
-    protected final DataSendingRestrictionController f464a;
+    protected final DataSendingRestrictionController f467a;
 
     public Ah(DataSendingRestrictionController dataSendingRestrictionController) {
-        this.f464a = dataSendingRestrictionController;
+        this.f467a = dataSendingRestrictionController;
     }
 
     @Override

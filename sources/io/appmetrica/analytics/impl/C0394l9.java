@@ -3,7 +3,7 @@ package io.appmetrica.analytics.impl;
 import android.content.Context;
 import io.appmetrica.analytics.coreapi.internal.data.IBinaryDataHelper;
 public final class C0394l9 {
-    public final C0342j9 f1081a;
+    public final C0342j9 f1084a;
     public final C0368k9 b;
     public final IBinaryDataHelper c;
 
@@ -13,7 +13,7 @@ public final class C0394l9 {
 
     public C0394l9(C0368k9 c0368k9, C0342j9 c0342j9, IBinaryDataHelper iBinaryDataHelper) {
         this.b = c0368k9;
-        this.f1081a = c0342j9;
+        this.f1084a = c0342j9;
         this.c = iBinaryDataHelper;
     }
 }

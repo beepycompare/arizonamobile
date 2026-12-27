@@ -9,7 +9,7 @@ public final class RodinaRatingHeader {
     private final Integer filter;
     private final Long finalDate;
     private final Integer finished;
-    private final RodinaRatingMe f1438me;
+    private final RodinaRatingMe f1441me;
     private final Long now;
     private final Integer prizeItemId;
     private final String prizeTitle;
@@ -50,7 +50,7 @@ public final class RodinaRatingHeader {
             list2 = rodinaRatingHeader.servers;
         }
         if ((i & 1024) != 0) {
-            rodinaRatingMe = rodinaRatingHeader.f1438me;
+            rodinaRatingMe = rodinaRatingHeader.f1441me;
         }
         List list3 = list2;
         RodinaRatingMe rodinaRatingMe2 = rodinaRatingMe;
@@ -72,7 +72,7 @@ public final class RodinaRatingHeader {
     }
 
     public final RodinaRatingMe component11() {
-        return this.f1438me;
+        return this.f1441me;
     }
 
     public final String component2() {
@@ -117,7 +117,7 @@ public final class RodinaRatingHeader {
         }
         if (obj instanceof RodinaRatingHeader) {
             RodinaRatingHeader rodinaRatingHeader = (RodinaRatingHeader) obj;
-            return Intrinsics.areEqual(this.filter, rodinaRatingHeader.filter) && Intrinsics.areEqual(this.serverName, rodinaRatingHeader.serverName) && Intrinsics.areEqual(this.now, rodinaRatingHeader.now) && Intrinsics.areEqual(this.updated, rodinaRatingHeader.updated) && Intrinsics.areEqual(this.finalDate, rodinaRatingHeader.finalDate) && Intrinsics.areEqual(this.finished, rodinaRatingHeader.finished) && Intrinsics.areEqual(this.prizeItemId, rodinaRatingHeader.prizeItemId) && Intrinsics.areEqual(this.prizeTitle, rodinaRatingHeader.prizeTitle) && Intrinsics.areEqual(this.count, rodinaRatingHeader.count) && Intrinsics.areEqual(this.servers, rodinaRatingHeader.servers) && Intrinsics.areEqual(this.f1438me, rodinaRatingHeader.f1438me);
+            return Intrinsics.areEqual(this.filter, rodinaRatingHeader.filter) && Intrinsics.areEqual(this.serverName, rodinaRatingHeader.serverName) && Intrinsics.areEqual(this.now, rodinaRatingHeader.now) && Intrinsics.areEqual(this.updated, rodinaRatingHeader.updated) && Intrinsics.areEqual(this.finalDate, rodinaRatingHeader.finalDate) && Intrinsics.areEqual(this.finished, rodinaRatingHeader.finished) && Intrinsics.areEqual(this.prizeItemId, rodinaRatingHeader.prizeItemId) && Intrinsics.areEqual(this.prizeTitle, rodinaRatingHeader.prizeTitle) && Intrinsics.areEqual(this.count, rodinaRatingHeader.count) && Intrinsics.areEqual(this.servers, rodinaRatingHeader.servers) && Intrinsics.areEqual(this.f1441me, rodinaRatingHeader.f1441me);
         }
         return false;
     }
@@ -143,7 +143,7 @@ public final class RodinaRatingHeader {
         int hashCode9 = (hashCode8 + (num4 == null ? 0 : num4.hashCode())) * 31;
         List<List<Object>> list = this.servers;
         int hashCode10 = (hashCode9 + (list == null ? 0 : list.hashCode())) * 31;
-        RodinaRatingMe rodinaRatingMe = this.f1438me;
+        RodinaRatingMe rodinaRatingMe = this.f1441me;
         return hashCode10 + (rodinaRatingMe != null ? rodinaRatingMe.hashCode() : 0);
     }
 
@@ -158,7 +158,7 @@ public final class RodinaRatingHeader {
         String str2 = this.prizeTitle;
         Integer num4 = this.count;
         List<List<Object>> list = this.servers;
-        return "RodinaRatingHeader(filter=" + num + ", serverName=" + str + ", now=" + l + ", updated=" + l2 + ", finalDate=" + l3 + ", finished=" + num2 + ", prizeItemId=" + num3 + ", prizeTitle=" + str2 + ", count=" + num4 + ", servers=" + list + ", me=" + this.f1438me + ")";
+        return "RodinaRatingHeader(filter=" + num + ", serverName=" + str + ", now=" + l + ", updated=" + l2 + ", finalDate=" + l3 + ", finished=" + num2 + ", prizeItemId=" + num3 + ", prizeTitle=" + str2 + ", count=" + num4 + ", servers=" + list + ", me=" + this.f1441me + ")";
     }
 
     public RodinaRatingHeader(Integer num, String str, Long l, Long l2, Long l3, Integer num2, Integer num3, String str2, Integer num4, List<? extends List<? extends Object>> list, RodinaRatingMe rodinaRatingMe) {
@@ -172,7 +172,7 @@ public final class RodinaRatingHeader {
         this.prizeTitle = str2;
         this.count = num4;
         this.servers = list;
-        this.f1438me = rodinaRatingMe;
+        this.f1441me = rodinaRatingMe;
     }
 
     public final Integer getFilter() {
@@ -216,6 +216,6 @@ public final class RodinaRatingHeader {
     }
 
     public final RodinaRatingMe getMe() {
-        return this.f1438me;
+        return this.f1441me;
     }
 }

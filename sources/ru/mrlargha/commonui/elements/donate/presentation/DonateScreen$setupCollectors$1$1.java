@@ -3,7 +3,6 @@ package ru.mrlargha.commonui.elements.donate.presentation;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -31,7 +30,7 @@ import ru.mrlargha.commonui.elements.donate.presentation.models.DonateCategoryMo
 import ru.mrlargha.commonui.elements.donate.presentation.models.GridTemplateType;
 import ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePurchasePage;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$1", f = "DonateScreen.kt", i = {}, l = {TypedValues.AttributesType.TYPE_EASING}, m = "invokeSuspend", n = {}, nl = {371}, s = {}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$1", f = "DonateScreen.kt", i = {}, l = {388}, m = "invokeSuspend", n = {}, nl = {442}, s = {}, v = 2)
 final class DonateScreen$setupCollectors$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final long $currentSessionGeneration;
     final DonateStates $sessionStates;
@@ -58,7 +57,7 @@ final class DonateScreen$setupCollectors$1$1 extends SuspendLambda implements Fu
     }
 
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-    @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$1$1", f = "DonateScreen.kt", i = {}, l = {TypedValues.AttributesType.TYPE_PIVOT_TARGET}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
+    @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$1$1", f = "DonateScreen.kt", i = {}, l = {389}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
     static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         final long $currentSessionGeneration;
         final DonateStates $sessionStates;
@@ -112,6 +111,7 @@ final class DonateScreen$setupCollectors$1$1 extends SuspendLambda implements Fu
                 boolean z2;
                 Integer num;
                 boolean isCurrentSession3;
+                boolean isCategoryShown;
                 DonatePurchasePage purchasePage2;
                 DonatePurchasePage purchasePage3;
                 isCurrentSession = this.this$0.isCurrentSession(this.$sessionStates, this.$currentSessionGeneration);
@@ -147,7 +147,7 @@ final class DonateScreen$setupCollectors$1$1 extends SuspendLambda implements Fu
                         Iterable<DonateCategoryModelUi> iterable = (Iterable) successful.getData();
                         if (!(iterable instanceof Collection) || !((Collection) iterable).isEmpty()) {
                             for (DonateCategoryModelUi donateCategoryModelUi : iterable) {
-                                if (donateCategoryModelUi.getVisible() && donateCategoryModelUi.m11923getGridTemplateType() == GridTemplateType.PAYPASS) {
+                                if (donateCategoryModelUi.getVisible() && donateCategoryModelUi.m11936getGridTemplateType() == GridTemplateType.PAYPASS) {
                                     z = true;
                                     break;
                                 }
@@ -156,19 +156,21 @@ final class DonateScreen$setupCollectors$1$1 extends SuspendLambda implements Fu
                         z = false;
                         purchasePage.setPayPassShortcutAvailable(z);
                         donateCategoryAdapter = this.this$0.categoryAdapter;
+                        DonateScreen donateScreen = this.this$0;
                         ArrayList arrayList = new ArrayList();
                         for (T t : (Iterable) successful.getData()) {
-                            if (((DonateCategoryModelUi) t).getVisible()) {
+                            isCategoryShown = donateScreen.isCategoryShown((DonateCategoryModelUi) t);
+                            if (isCategoryShown) {
                                 arrayList.add(t);
                             }
                         }
-                        final DonateScreen donateScreen = this.this$0;
+                        final DonateScreen donateScreen2 = this.this$0;
                         final DonateStates donateStates = this.$sessionStates;
                         final long j = this.$currentSessionGeneration;
                         donateCategoryAdapter.submitList(arrayList, new Runnable() {
                             @Override
                             public final void run() {
-                                DonateScreen$setupCollectors$1$1.AnonymousClass1.C00751.emit$lambda$2(DonateScreen.this, donateStates, j);
+                                DonateScreen$setupCollectors$1$1.AnonymousClass1.C00751.emit$lambda$1(DonateScreen.this, donateStates, j);
                             }
                         });
                         isCurrentSession2 = this.this$0.isCurrentSession(this.$sessionStates, this.$currentSessionGeneration);
@@ -182,9 +184,9 @@ final class DonateScreen$setupCollectors$1$1 extends SuspendLambda implements Fu
                                     boolean z3 = root.getVisibility() == 0;
                                     DonateCategoryModelUi donateCategoryModelUi2 = (DonateCategoryModelUi) CollectionsKt.firstOrNull((List<? extends Object>) successful.getData());
                                     if (donateCategoryModelUi2 != null) {
-                                        DonateScreen donateScreen2 = this.this$0;
-                                        donateScreen2.hasInitializedCategory = true;
-                                        donateScreen2.selectCategory(donateCategoryModelUi2, true);
+                                        DonateScreen donateScreen3 = this.this$0;
+                                        donateScreen3.hasInitializedCategory = true;
+                                        donateScreen3.selectCategory(donateCategoryModelUi2, true);
                                     }
                                     if (z3) {
                                         isCurrentSession3 = this.this$0.isCurrentSession(this.$sessionStates, this.$currentSessionGeneration);
@@ -218,7 +220,7 @@ final class DonateScreen$setupCollectors$1$1 extends SuspendLambda implements Fu
                 Code decompiled incorrectly, please refer to instructions dump.
                 To view partially-correct add '--show-bad-code' argument
             */
-            static final void emit$lambda$2(ru.mrlargha.commonui.elements.donate.presentation.DonateScreen r1, ru.mrlargha.commonui.elements.donate.presentation.DonateStates r2, long r3) {
+            static final void emit$lambda$1(ru.mrlargha.commonui.elements.donate.presentation.DonateScreen r1, ru.mrlargha.commonui.elements.donate.presentation.DonateStates r2, long r3) {
                 /*
                     boolean r2 = ru.mrlargha.commonui.elements.donate.presentation.DonateScreen.access$isCurrentSession(r1, r2, r3)
                     if (r2 == 0) goto L1f
@@ -235,7 +237,7 @@ final class DonateScreen$setupCollectors$1$1 extends SuspendLambda implements Fu
                 L1f:
                     return
                 */
-                throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$1.AnonymousClass1.C00751.emit$lambda$2(ru.mrlargha.commonui.elements.donate.presentation.DonateScreen, ru.mrlargha.commonui.elements.donate.presentation.DonateStates, long):void");
+                throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$1.AnonymousClass1.C00751.emit$lambda$1(ru.mrlargha.commonui.elements.donate.presentation.DonateScreen, ru.mrlargha.commonui.elements.donate.presentation.DonateStates, long):void");
             }
         }
 

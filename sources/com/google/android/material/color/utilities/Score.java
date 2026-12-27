@@ -56,8 +56,8 @@ public final class Score {
         ArrayList<ScoredHCT> arrayList2 = new ArrayList();
         for (Hct hct : arrayList) {
             double d3 = dArr[MathUtils.sanitizeDegreesInt((int) Math.round(hct.getHue()))];
-            if (!z || (hct.getChroma() >= CUTOFF_CHROMA && d3 > CUTOFF_EXCITED_PROPORTION)) {
-                arrayList2.add(new ScoredHCT(hct, (d3 * 100.0d * WEIGHT_PROPORTION) + ((hct.getChroma() - TARGET_CHROMA) * (hct.getChroma() < TARGET_CHROMA ? 0.1d : WEIGHT_CHROMA_ABOVE))));
+            if (!z || (hct.getChroma() >= 5.0d && d3 > CUTOFF_EXCITED_PROPORTION)) {
+                arrayList2.add(new ScoredHCT(hct, (d3 * 100.0d * 0.7d) + ((hct.getChroma() - TARGET_CHROMA) * (hct.getChroma() < TARGET_CHROMA ? 0.1d : 0.3d))));
             }
         }
         Collections.sort(arrayList2, new ScoredComparator());

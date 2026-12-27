@@ -5,6 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.text.Editable;
 import android.view.View;
@@ -45,6 +46,7 @@ import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
+import ru.mrlargha.commonui.utils.ui.LazyBitmapDrawable;
 @Metadata(d1 = {"\u0000p\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0019\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0003\u0018\u0000 J2\u00020\u0001:\u0002JKB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\u0015\u001a\u00020\u0016H\u0002J\b\u0010\u0017\u001a\u00020\u0016H\u0002J\u0010\u0010\u0018\u001a\u00020\u00162\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\b\u0010\u001b\u001a\u00020\u001cH\u0002J1\u0010\u001d\u001a\u00020\u00162\u0006\u0010\u001e\u001a\u00020\u001c2\b\u0010\u001f\u001a\u0004\u0018\u00010\u001c2\u0006\u0010 \u001a\u00020\u001a2\b\u0010!\u001a\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0002\u0010\"J \u0010#\u001a\u00020\u001a2\u0006\u0010 \u001a\u00020\u001a2\u0006\u0010$\u001a\u00020\u00052\u0006\u0010%\u001a\u00020\u0005H\u0002J\u001f\u0010&\u001a\u00020\u00162\u0006\u0010\u001f\u001a\u00020\u001c2\b\u0010!\u001a\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0002\u0010'J\u0012\u0010(\u001a\u0004\u0018\u00010)2\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\b\u0010*\u001a\u00020\u0016H\u0002J\b\u0010+\u001a\u00020\u0016H\u0002J\b\u0010,\u001a\u00020\u0016H\u0002J\b\u0010-\u001a\u00020\u0016H\u0002J\u0010\u0010.\u001a\u00020\u00162\u0006\u0010/\u001a\u00020\u000fH\u0002J\b\u00100\u001a\u00020\u0016H\u0002J\b\u00101\u001a\u00020\u0016H\u0002J\b\u00102\u001a\u00020\u0016H\u0002J\b\u00103\u001a\u00020\u0016H\u0002J\b\u00104\u001a\u00020\u0016H\u0002J\b\u00105\u001a\u00020\u0016H\u0002J\b\u00106\u001a\u00020\u0016H\u0002J\b\u00107\u001a\u00020\u0016H\u0002J\b\u00108\u001a\u00020\u0016H\u0002J\b\u00109\u001a\u00020\u0016H\u0002J\b\u0010:\u001a\u00020\u0016H\u0002J\b\u0010;\u001a\u00020\u0016H\u0002J\b\u0010<\u001a\u00020\u0016H\u0002J\b\u0010=\u001a\u00020\u0016H\u0002J\b\u0010>\u001a\u00020\u0016H\u0002J\b\u0010?\u001a\u00020\u0016H\u0002J\b\u0010@\u001a\u00020\u0016H\u0002J\u0016\u0010A\u001a\u00020\u00162\f\u0010B\u001a\b\u0012\u0004\u0012\u00020D0CH\u0002J\u0018\u0010E\u001a\u00020\u00162\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010F\u001a\u00020\u0005H\u0016J\u0010\u0010G\u001a\u00020\u00162\u0006\u0010H\u001a\u00020IH\u0016R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00050\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006L"}, d2 = {"Lru/mrlargha/arizonaui/plates/LicensePlatesScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "platesScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "platesBinding", "Lru/mrlargha/arizonaui/databinding/AzLicencePlateScreenBinding;", "currentRegion", "Lru/mrlargha/arizonaui/plates/LicensePlatesScreen$Companion$LicensePlatesRegion;", "currentUiMode", "Lru/mrlargha/arizonaui/plates/LicensePlatesScreen$Companion$LicensePlateUiMode;", "usaPlates", "Ljava/util/LinkedList;", FirebaseAnalytics.Param.INDEX, "activeGenerationAnimation", "Landroid/animation/AnimatorSet;", "usaPlatesAction", "", "chooseRegionAction", "installPlateNumber", "data", "", "getStandardPlateNumberView", "Landroid/widget/TextView;", "startGenerationAnimation", "numberView", "regionView", "number", "regionIndex", "(Landroid/widget/TextView;Landroid/widget/TextView;Ljava/lang/String;Ljava/lang/Integer;)V", "buildNumberAnimationFrame", TypedValues.AttributesType.S_FRAME, "fixedCharacterCount", "setFinalRegion", "(Landroid/widget/TextView;Ljava/lang/Integer;)V", "parseGeneratedPlate", "Lru/mrlargha/arizonaui/plates/LicensePlatesScreen$Companion$GeneratedPlateResponse;", "rusPlatesAction", "uaPlatesAction", "byPlatesAction", "kzPlatesAction", "showUiMode", UpdateActivity.UPDATE_MODE, "hideAllPlateScreens", "resetArizonaPlate", "cancelGenerationAnimation", "showKzPlatesScreen", "hideKzPlatesScreen", "showUaPlatesScreen", "hideUaPlatesScreen", "showByPlatesScreen", "hideByPlatesScreen", "showRusPlatesScreen", "hideRusPlatesScreen", "showChooseRegionScreen", "hideChooseRegionScreen", "showUSAPlatesScreen", "hideUSAPlatesScreen", "hideMainScreen", "showMainScreen", "updatePrices", "response", "", "Lru/mrlargha/arizonaui/plates/LicensePlatesScreen$Companion$UpdatePricesResponse;", "onBackendMessageHandled", "subId", "setVisibility", "visible", "", "Companion", "Spawner", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class LicensePlatesScreen extends SAMPUIElement {
     private static final String ARIZONA_COUNTRY_CODE = "arz";
@@ -213,9 +215,11 @@ public final class LicensePlatesScreen extends SAMPUIElement {
             azAmericanPlateNumberScreenBinding.swipeLeftButton.setAlpha(1.0f);
         }
         ConstraintLayout constraintLayout = azAmericanPlateNumberScreenBinding.plate;
+        Resources resources = azAmericanPlateNumberScreenBinding.plate.getResources();
+        Intrinsics.checkNotNullExpressionValue(resources, "getResources(...)");
         Integer num = licensePlatesScreen.usaPlates.get(licensePlatesScreen.index);
         Intrinsics.checkNotNullExpressionValue(num, "get(...)");
-        constraintLayout.setBackgroundResource(num.intValue());
+        constraintLayout.setBackground(new LazyBitmapDrawable(resources, num.intValue()));
     }
 
     public static final void usaPlatesAction$lambda$0$1(LicensePlatesScreen licensePlatesScreen, AzAmericanPlateNumberScreenBinding azAmericanPlateNumberScreenBinding, View view) {
@@ -228,9 +232,11 @@ public final class LicensePlatesScreen extends SAMPUIElement {
             azAmericanPlateNumberScreenBinding.swipeRightButton.setAlpha(1.0f);
         }
         ConstraintLayout constraintLayout = azAmericanPlateNumberScreenBinding.plate;
+        Resources resources = azAmericanPlateNumberScreenBinding.plate.getResources();
+        Intrinsics.checkNotNullExpressionValue(resources, "getResources(...)");
         Integer num = licensePlatesScreen.usaPlates.get(licensePlatesScreen.index);
         Intrinsics.checkNotNullExpressionValue(num, "get(...)");
-        constraintLayout.setBackgroundResource(num.intValue());
+        constraintLayout.setBackground(new LazyBitmapDrawable(resources, num.intValue()));
     }
 
     public static final void usaPlatesAction$lambda$0$2(LicensePlatesScreen licensePlatesScreen, View view) {
@@ -394,7 +400,7 @@ public final class LicensePlatesScreen extends SAMPUIElement {
         ValueAnimator valueAnimator;
         cancelGenerationAnimation();
         ValueAnimator ofInt = ValueAnimator.ofInt(0, 48);
-        ofInt.setDuration(GENERATION_ANIMATION_DURATION_MS);
+        ofInt.setDuration(4000L);
         ofInt.setInterpolator(new LinearInterpolator());
         ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
@@ -404,7 +410,7 @@ public final class LicensePlatesScreen extends SAMPUIElement {
         });
         if (textView2 != null) {
             valueAnimator = ValueAnimator.ofInt(0, 48);
-            valueAnimator.setDuration(GENERATION_ANIMATION_DURATION_MS);
+            valueAnimator.setDuration(4000L);
             valueAnimator.setInterpolator(new LinearInterpolator());
             valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                 @Override
@@ -529,15 +535,15 @@ public final class LicensePlatesScreen extends SAMPUIElement {
             r3 = r0
         L31:
             ru.mrlargha.arizonaui.plates.LicensePlatesScreen$Companion$GeneratedPlateResponse r3 = (ru.mrlargha.arizonaui.plates.LicensePlatesScreen.Companion.GeneratedPlateResponse) r3     // Catch: java.lang.Throwable -> L38
-            java.lang.Object r3 = kotlin.Result.m9975constructorimpl(r3)     // Catch: java.lang.Throwable -> L38
+            java.lang.Object r3 = kotlin.Result.m9987constructorimpl(r3)     // Catch: java.lang.Throwable -> L38
             goto L43
         L38:
             r3 = move-exception
             kotlin.Result$Companion r1 = kotlin.Result.Companion
             java.lang.Object r3 = kotlin.ResultKt.createFailure(r3)
-            java.lang.Object r3 = kotlin.Result.m9975constructorimpl(r3)
+            java.lang.Object r3 = kotlin.Result.m9987constructorimpl(r3)
         L43:
-            boolean r1 = kotlin.Result.m9981isFailureimpl(r3)
+            boolean r1 = kotlin.Result.m9993isFailureimpl(r3)
             if (r1 == 0) goto L4a
             r3 = r0
         L4a:

@@ -23,7 +23,7 @@ public final class C0763zf extends Yd implements ep {
     }
 
     public final long a(int i2) {
-        return this.f1283a.getLong(e.b, i2);
+        return this.f1286a.getLong(e.b, i2);
     }
 
     public final C0763zf b(long j2) {
@@ -39,7 +39,7 @@ public final class C0763zf extends Yd implements ep {
     }
 
     public final boolean e() {
-        return this.f1283a.getBoolean(d.b, false);
+        return this.f1286a.getBoolean(d.b, false);
     }
 
     public final void f(boolean z) {
@@ -48,7 +48,7 @@ public final class C0763zf extends Yd implements ep {
 
     @Override
     public final void flushAsync() {
-        this.f1283a.flushAsync();
+        this.f1286a.flushAsync();
     }
 
     public final void g() {
@@ -60,11 +60,11 @@ public final class C0763zf extends Yd implements ep {
     }
 
     public final boolean i() {
-        return this.f1283a.getBoolean(n.b, false);
+        return this.f1286a.getBoolean(n.b, false);
     }
 
     public final boolean j() {
-        return this.f1283a.getBoolean(o.b, false);
+        return this.f1286a.getBoolean(o.b, false);
     }
 
     public final C0763zf a(long j2) {
@@ -72,18 +72,18 @@ public final class C0763zf extends Yd implements ep {
     }
 
     public final boolean b(boolean z) {
-        return this.f1283a.getBoolean(f.b, z);
+        return this.f1286a.getBoolean(f.b, z);
     }
 
     @Override
     public final Set<String> c() {
-        return this.f1283a.b();
+        return this.f1286a.b();
     }
 
     public final Boolean d() {
         C0737yf c0737yf = g;
-        if (this.f1283a.a(c0737yf.b)) {
-            return Boolean.valueOf(this.f1283a.getBoolean(c0737yf.b, true));
+        if (this.f1286a.a(c0737yf.b)) {
+            return Boolean.valueOf(this.f1286a.getBoolean(c0737yf.b, true));
         }
         return null;
     }
@@ -93,7 +93,7 @@ public final class C0763zf extends Yd implements ep {
     }
 
     public final long f() {
-        return this.f1283a.getLong(q.b, 0L);
+        return this.f1286a.getLong(q.b, 0L);
     }
 
     @Override
@@ -108,7 +108,7 @@ public final class C0763zf extends Yd implements ep {
 
     @Override
     public final String b() {
-        return this.f1283a.getString(p.b, null);
+        return this.f1286a.getString(p.b, null);
     }
 
     @Override
@@ -130,7 +130,7 @@ public final class C0763zf extends Yd implements ep {
     }
 
     public final boolean a(boolean z) {
-        return this.f1283a.getBoolean(r.b, z);
+        return this.f1286a.getBoolean(r.b, z);
     }
 
     public final int a(EnumC0632ue enumC0632ue, int i2) {
@@ -146,7 +146,7 @@ public final class C0763zf extends Yd implements ep {
         if (c0737yf == null) {
             return i2;
         }
-        return this.f1283a.getInt(c0737yf.b, i2);
+        return this.f1286a.getInt(c0737yf.b, i2);
     }
 
     public final C0763zf b(EnumC0632ue enumC0632ue, long j2) {
@@ -175,6 +175,6 @@ public final class C0763zf extends Yd implements ep {
         if (c0737yf == null) {
             return j2;
         }
-        return this.f1283a.getLong(c0737yf.b, j2);
+        return this.f1286a.getLong(c0737yf.b, j2);
     }
 }

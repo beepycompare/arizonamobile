@@ -8,6 +8,6 @@ public final class C0560rk extends Ah {
 
     @Override
     public final boolean a(Boolean bool) {
-        return !this.f464a.isRestrictedForSdk() && ((Boolean) WrapUtils.getOrDefault(bool, Boolean.TRUE)).booleanValue();
+        return !this.f467a.isRestrictedForSdk() && ((Boolean) WrapUtils.getOrDefault(bool, Boolean.TRUE)).booleanValue();
     }
 }

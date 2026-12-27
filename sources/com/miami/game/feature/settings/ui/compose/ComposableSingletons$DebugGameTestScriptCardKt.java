@@ -14,7 +14,7 @@ import kotlin.jvm.internal.Intrinsics;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
 public final class ComposableSingletons$DebugGameTestScriptCardKt {
     public static final ComposableSingletons$DebugGameTestScriptCardKt INSTANCE = new ComposableSingletons$DebugGameTestScriptCardKt();
-    private static Function3<RowScope, Composer, Integer, Unit> f65lambda$1804383392 = ComposableLambdaKt.composableLambdaInstance(-1804383392, false, new Function3() {
+    private static Function3<RowScope, Composer, Integer, Unit> f67lambda$1804383392 = ComposableLambdaKt.composableLambdaInstance(-1804383392, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__1804383392$lambda$0((RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -32,7 +32,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda_1191648039$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-    private static Function2<Composer, Integer, Unit> f67lambda$1963712254 = ComposableLambdaKt.composableLambdaInstance(-1963712254, false, new Function2() {
+    private static Function2<Composer, Integer, Unit> f69lambda$1963712254 = ComposableLambdaKt.composableLambdaInstance(-1963712254, false, new Function2() {
         @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__1963712254$lambda$0((Composer) obj, ((Integer) obj2).intValue());
@@ -44,19 +44,19 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda_1002690697$lambda$0((RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<RowScope, Composer, Integer, Unit> f66lambda$1910135413 = ComposableLambdaKt.composableLambdaInstance(-1910135413, false, new Function3() {
+    private static Function3<RowScope, Composer, Integer, Unit> f68lambda$1910135413 = ComposableLambdaKt.composableLambdaInstance(-1910135413, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__1910135413$lambda$0((RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function2<Composer, Integer, Unit> f64lambda$1734159728 = ComposableLambdaKt.composableLambdaInstance(-1734159728, false, new Function2() {
+    private static Function2<Composer, Integer, Unit> f66lambda$1734159728 = ComposableLambdaKt.composableLambdaInstance(-1734159728, false, new Function2() {
         @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__1734159728$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-    private static Function2<Composer, Integer, Unit> f68lambda$335067231 = ComposableLambdaKt.composableLambdaInstance(-335067231, false, new Function2() {
+    private static Function2<Composer, Integer, Unit> f70lambda$335067231 = ComposableLambdaKt.composableLambdaInstance(-335067231, false, new Function2() {
         @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__335067231$lambda$0((Composer) obj, ((Integer) obj2).intValue());
@@ -68,45 +68,45 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda_967733867$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-    private static Function3<RowScope, Composer, Integer, Unit> f70lambda$738926742 = ComposableLambdaKt.composableLambdaInstance(-738926742, false, new Function3() {
+    private static Function3<RowScope, Composer, Integer, Unit> f72lambda$738926742 = ComposableLambdaKt.composableLambdaInstance(-738926742, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__738926742$lambda$0((RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function2<Composer, Integer, Unit> f69lambda$562951057 = ComposableLambdaKt.composableLambdaInstance(-562951057, false, new Function2() {
+    private static Function2<Composer, Integer, Unit> f71lambda$562951057 = ComposableLambdaKt.composableLambdaInstance(-562951057, false, new Function2() {
         @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__562951057$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
 
-    public final Function2<Composer, Integer, Unit> m9884getLambda$1734159728$settings() {
-        return f64lambda$1734159728;
+    public final Function2<Composer, Integer, Unit> m9893getLambda$1734159728$settings() {
+        return f66lambda$1734159728;
     }
 
-    public final Function3<RowScope, Composer, Integer, Unit> m9885getLambda$1804383392$settings() {
-        return f65lambda$1804383392;
+    public final Function3<RowScope, Composer, Integer, Unit> m9894getLambda$1804383392$settings() {
+        return f67lambda$1804383392;
     }
 
-    public final Function3<RowScope, Composer, Integer, Unit> m9886getLambda$1910135413$settings() {
-        return f66lambda$1910135413;
+    public final Function3<RowScope, Composer, Integer, Unit> m9895getLambda$1910135413$settings() {
+        return f68lambda$1910135413;
     }
 
-    public final Function2<Composer, Integer, Unit> m9887getLambda$1963712254$settings() {
-        return f67lambda$1963712254;
+    public final Function2<Composer, Integer, Unit> m9896getLambda$1963712254$settings() {
+        return f69lambda$1963712254;
     }
 
-    public final Function2<Composer, Integer, Unit> m9888getLambda$335067231$settings() {
-        return f68lambda$335067231;
+    public final Function2<Composer, Integer, Unit> m9897getLambda$335067231$settings() {
+        return f70lambda$335067231;
     }
 
-    public final Function2<Composer, Integer, Unit> m9889getLambda$562951057$settings() {
-        return f69lambda$562951057;
+    public final Function2<Composer, Integer, Unit> m9898getLambda$562951057$settings() {
+        return f71lambda$562951057;
     }
 
-    public final Function3<RowScope, Composer, Integer, Unit> m9890getLambda$738926742$settings() {
-        return f70lambda$738926742;
+    public final Function3<RowScope, Composer, Integer, Unit> m9899getLambda$738926742$settings() {
+        return f72lambda$738926742;
     }
 
     public final Function3<RowScope, Composer, Integer, Unit> getLambda$1002690697$settings() {

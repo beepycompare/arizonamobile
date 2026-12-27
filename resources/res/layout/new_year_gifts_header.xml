@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="@dimen/_10sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/_31sdp" android:paddingEnd="@dimen/_30sdp">
+    <TextView android:textSize="@dimen/_15sdp" android:textColor="@color/white" android:id="@+id/tv_title" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/new_year_gifts_title" android:maxLines="1" android:includeFontPadding="false" android:layout_weight="1" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/btn_statistics" android:layout_width="@dimen/_127sdp" android:layout_height="@dimen/_29sdp" android:layout_marginEnd="@dimen/_6sdp" app:backgroundMainColor="#99000000" app:borderMainColor="#26ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_8sdp">
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageView android:layout_width="@dimen/_11sdp" android:layout_height="@dimen/_11sdp" android:src="@drawable/new_year_gifts_ic_stats"/>
+            <TextView android:textSize="@dimen/_12sdp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_year_gifts_statistics" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_7sdp"/>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/btnClose" android:layout_width="@dimen/_29sdp" android:layout_height="@dimen/_29sdp" app:backgroundMainColor="@color/white" app:corners="@dimen/_6sdp">
+        <ImageView android:padding="@dimen/_8sdp" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dialog_ic_cross" android:tint="#000000"/>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</LinearLayout>

@@ -5,7 +5,7 @@ import io.appmetrica.analytics.coreapi.internal.data.ProtobufStateStorage;
 import java.util.List;
 import kotlin.jvm.internal.Intrinsics;
 public abstract class AbstractC0290h8 {
-    public final Context f1013a;
+    public final Context f1016a;
     public final ProtobufStateStorage b;
     public final AbstractC0341j8 c;
     public final Do d;
@@ -16,7 +16,7 @@ public abstract class AbstractC0290h8 {
     public InterfaceC0316i8 i;
 
     public AbstractC0290h8(Context context, ProtobufStateStorage protobufStateStorage, AbstractC0341j8 abstractC0341j8, Do r4, InterfaceC0382kn interfaceC0382kn, InterfaceC0663vj interfaceC0663vj, InterfaceC0611tj interfaceC0611tj, R6 r6, InterfaceC0316i8 interfaceC0316i8) {
-        this.f1013a = context;
+        this.f1016a = context;
         this.b = protobufStateStorage;
         this.c = abstractC0341j8;
         this.d = r4;
@@ -72,7 +72,7 @@ public abstract class AbstractC0290h8 {
 
     public final InterfaceC0419m8 a(InterfaceC0419m8 interfaceC0419m8) {
         InterfaceC0419m8 c;
-        this.h.a(this.f1013a);
+        this.h.a(this.f1016a);
         synchronized (this) {
             b(interfaceC0419m8);
             c = c();
@@ -81,7 +81,7 @@ public abstract class AbstractC0290h8 {
     }
 
     public final InterfaceC0419m8 b() {
-        this.h.a(this.f1013a);
+        this.h.a(this.f1016a);
         return c();
     }
 }

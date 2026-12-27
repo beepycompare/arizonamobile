@@ -20,6 +20,7 @@ import androidx.core.text.util.LocalePreferences;
 import androidx.media3.common.C;
 import androidx.media3.exoplayer.upstream.CmcdData;
 import androidx.media3.extractor.text.ttml.TtmlNode;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.messaging.Constants;
 import java.util.ArrayList;
@@ -290,7 +291,8 @@ public final class ChatEmoji {
         if (charSequence == null) {
             return new SpannableString("");
         }
-        return RichTextColorBoxSpanKt.withRichTextColorBoxes(RichTextBarSpanKt.withRichTextBars(applyIconFont(withItemIcons(tagsColor(tagsHtml(parseEmojiInText(charSequence))), f), f, f2)));
+        RichTextTimerSource extractRichTextTimers = RichTextTimerSpanKt.extractRichTextTimers(charSequence.toString());
+        return RichTextTimerSpanKt.withRichTextTimers(RichTextColorBoxSpanKt.withRichTextColorBoxes(RichTextBarSpanKt.withRichTextBars(applyIconFont(withItemIcons(tagsColor(tagsHtml(parseEmojiInText(extractRichTextTimers.getText()))), f), f, f2))), extractRichTextTimers.getTimers());
     }
 
     private final SpannableString withItemIcons(SpannableString spannableString, float f) {
@@ -342,7 +344,7 @@ public final class ChatEmoji {
         }
         String str2 = (String) linkedHashMap.get(TtmlNode.ATTR_ID);
         if (str2 == null || (intOrNull = StringsKt.toIntOrNull(str2)) == null) {
-            String str3 = (String) linkedHashMap.get("item");
+            String str3 = (String) linkedHashMap.get(FishingGameProtocol.CATCH_TYPE_ITEM);
             intOrNull = str3 != null ? StringsKt.toIntOrNull(str3) : null;
             if (intOrNull == null) {
                 String str4 = (String) linkedHashMap.get("itemid");

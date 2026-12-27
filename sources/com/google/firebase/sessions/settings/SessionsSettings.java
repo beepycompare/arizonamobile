@@ -64,27 +64,27 @@ public final class SessionsSettings {
         return 1.0d;
     }
 
-    public final long m9825getSessionRestartTimeoutUwyO8pc() {
-        Duration mo9823getSessionRestartTimeoutFghU774 = this.localOverrideSettings.mo9823getSessionRestartTimeoutFghU774();
-        if (mo9823getSessionRestartTimeoutFghU774 != null) {
-            long m11398unboximpl = mo9823getSessionRestartTimeoutFghU774.m11398unboximpl();
-            if (m9824isValidSessionRestartTimeoutLRDsOJo(m11398unboximpl)) {
-                return m11398unboximpl;
+    public final long m9834getSessionRestartTimeoutUwyO8pc() {
+        Duration mo9832getSessionRestartTimeoutFghU774 = this.localOverrideSettings.mo9832getSessionRestartTimeoutFghU774();
+        if (mo9832getSessionRestartTimeoutFghU774 != null) {
+            long m11410unboximpl = mo9832getSessionRestartTimeoutFghU774.m11410unboximpl();
+            if (m9833isValidSessionRestartTimeoutLRDsOJo(m11410unboximpl)) {
+                return m11410unboximpl;
             }
         }
-        Duration mo9823getSessionRestartTimeoutFghU7742 = this.remoteSettings.mo9823getSessionRestartTimeoutFghU774();
-        if (mo9823getSessionRestartTimeoutFghU7742 != null) {
-            long m11398unboximpl2 = mo9823getSessionRestartTimeoutFghU7742.m11398unboximpl();
-            if (m9824isValidSessionRestartTimeoutLRDsOJo(m11398unboximpl2)) {
-                return m11398unboximpl2;
+        Duration mo9832getSessionRestartTimeoutFghU7742 = this.remoteSettings.mo9832getSessionRestartTimeoutFghU774();
+        if (mo9832getSessionRestartTimeoutFghU7742 != null) {
+            long m11410unboximpl2 = mo9832getSessionRestartTimeoutFghU7742.m11410unboximpl();
+            if (m9833isValidSessionRestartTimeoutLRDsOJo(m11410unboximpl2)) {
+                return m11410unboximpl2;
             }
         }
         Duration.Companion companion = Duration.Companion;
         return DurationKt.toDuration(30, DurationUnit.MINUTES);
     }
 
-    private final boolean m9824isValidSessionRestartTimeoutLRDsOJo(long j) {
-        return Duration.m11379isPositiveimpl(j) && Duration.m11374isFiniteimpl(j);
+    private final boolean m9833isValidSessionRestartTimeoutLRDsOJo(long j) {
+        return Duration.m11391isPositiveimpl(j) && Duration.m11386isFiniteimpl(j);
     }
 
     /*

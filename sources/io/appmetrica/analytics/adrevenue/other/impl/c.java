@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class c extends MessageNano {
     public static volatile c[] c;
-    public boolean f240a;
+    public boolean f243a;
     public boolean b;
 
     public c() {
@@ -28,7 +28,7 @@ public final class c extends MessageNano {
     }
 
     public final c a() {
-        this.f240a = false;
+        this.f243a = false;
         this.b = false;
         this.cachedSize = -1;
         return this;
@@ -37,7 +37,7 @@ public final class c extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        boolean z = this.f240a;
+        boolean z = this.f243a;
         if (z) {
             computeSerializedSize += CodedOutputByteBufferNano.computeBoolSize(1, z);
         }
@@ -47,7 +47,7 @@ public final class c extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        boolean z = this.f240a;
+        boolean z = this.f243a;
         if (z) {
             codedOutputByteBufferNano.writeBool(1, z);
         }
@@ -65,7 +65,7 @@ public final class c extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f240a = codedInputByteBufferNano.readBool();
+                this.f243a = codedInputByteBufferNano.readBool();
             } else if (readTag != 16) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

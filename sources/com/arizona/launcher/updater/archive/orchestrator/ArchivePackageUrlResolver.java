@@ -21,7 +21,7 @@ public final class ArchivePackageUrlResolver {
     }
 
     public final String resolve(String baseUrl, String packageUrl, boolean z) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         String str;
         String host;
         Intrinsics.checkNotNullParameter(baseUrl, "baseUrl");
@@ -37,15 +37,15 @@ public final class ArchivePackageUrlResolver {
             if (!uri.isAbsolute()) {
                 uri = new URI(baseUrl).resolve(uri);
             }
-            m9975constructorimpl = Result.m9975constructorimpl(uri);
+            m9987constructorimpl = Result.m9987constructorimpl(uri);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = null;
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = null;
         }
-        URI uri2 = (URI) m9975constructorimpl;
+        URI uri2 = (URI) m9987constructorimpl;
         if (uri2 != null) {
             boolean z3 = (!StringsKt.equals(uri2.getScheme(), Constants.SCHEME, true) || (host = uri2.getHost()) == null || StringsKt.isBlank(host)) ? false : true;
             if (z && StringsKt.equals(uri2.getScheme(), "http", true)) {

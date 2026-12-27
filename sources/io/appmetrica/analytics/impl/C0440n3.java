@@ -7,10 +7,10 @@ import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 public final class C0440n3 implements BatchProcessor, FunctionAdapter {
-    public final C0466o3 f1111a;
+    public final C0466o3 f1114a;
 
     public C0440n3(C0466o3 c0466o3) {
-        this.f1111a = c0466o3;
+        this.f1114a = c0466o3;
     }
 
     public final boolean equals(Object obj) {
@@ -22,7 +22,7 @@ public final class C0440n3 implements BatchProcessor, FunctionAdapter {
 
     @Override
     public final Function getFunctionDelegate() {
-        return new FunctionReferenceImpl(1, this.f1111a, C0466o3.class, "processTasks", "processTasks(Ljava/util/List;)V", 0);
+        return new FunctionReferenceImpl(1, this.f1114a, C0466o3.class, "processTasks", "processTasks(Ljava/util/List;)V", 0);
     }
 
     public final int hashCode() {
@@ -31,10 +31,10 @@ public final class C0440n3 implements BatchProcessor, FunctionAdapter {
 
     @Override
     public final void processBatch(List list) {
-        C0466o3 c0466o3 = this.f1111a;
+        C0466o3 c0466o3 = this.f1114a;
         c0466o3.getClass();
         try {
-            c0466o3.f1129a.invoke(list);
+            c0466o3.f1132a.invoke(list);
         } catch (Exception unused) {
         }
     }

@@ -6,7 +6,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import com.miami.game.core.connection.resolver.FirebaseConfigHelper;
 import com.squareup.picasso.Picasso;
@@ -85,16 +84,16 @@ public final class PriseAdapter extends RecyclerView.Adapter<OldPriseViewHolder>
             String str;
             Intrinsics.checkNotNullParameter(prise, "prise");
             if (UtilsKt.isArizonaType()) {
-                LinearLayout root = this.binding.getRoot();
+                FrameLayout root = this.binding.getRoot();
                 Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
-                LinearLayout linearLayout = root;
+                FrameLayout frameLayout = root;
                 FrameLayout bg = this.binding.bg;
                 Intrinsics.checkNotNullExpressionValue(bg, "bg");
                 View rarity = this.binding.rarity;
                 Intrinsics.checkNotNullExpressionValue(rarity, "rarity");
                 ImageView imagePrise = this.binding.imagePrise;
                 Intrinsics.checkNotNullExpressionValue(imagePrise, "imagePrise");
-                UtilKt.bindEventReward(linearLayout, bg, rarity, imagePrise, String.valueOf(prise.getItemid()), prise.getColor(), prise.getName(), this.this$0.getOnClick());
+                UtilKt.bindEventReward(frameLayout, bg, rarity, imagePrise, String.valueOf(prise.getItemid()), prise.getColor(), prise.getName(), this.this$0.getOnClick());
                 return;
             }
             String color = prise.getColor();
@@ -185,7 +184,7 @@ public final class PriseAdapter extends RecyclerView.Adapter<OldPriseViewHolder>
             Intrinsics.checkNotNullExpressionValue(picasso, "get(...)");
             String projectResourceUrl$default = FirebaseConfigHelper.getProjectResourceUrl$default(FirebaseConfigHelper.INSTANCE, false, 1, null);
             PicassoLoadSafeKt.loadSafe(picasso, projectResourceUrl$default + "systems/pirate-event/rewards/" + prise.getItemid() + ".webp").into(this.binding.imagePrise);
-            LinearLayout root2 = this.binding.getRoot();
+            FrameLayout root2 = this.binding.getRoot();
             final PriseAdapter priseAdapter = this.this$0;
             root2.setOnClickListener(new View.OnClickListener() {
                 @Override

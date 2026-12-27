@@ -2,6 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.media3.extractor.ts.TsExtractor;
+import com.arizonagames.feature.arizona.santachase.SantaChaseIntroScreen;
 import io.appmetrica.analytics.protobuf.nano.CodedInputByteBufferNano;
 import io.appmetrica.analytics.protobuf.nano.CodedOutputByteBufferNano;
 import io.appmetrica.analytics.protobuf.nano.InternalNano;
@@ -17,7 +18,7 @@ public final class Ym extends MessageNano {
     public Wm A;
     public Um[] B;
     public Sm C;
-    public String f866a;
+    public String f869a;
     public long b;
     public String[] c;
     public String d;
@@ -60,7 +61,7 @@ public final class Ym extends MessageNano {
     }
 
     public final Ym a() {
-        this.f866a = "";
+        this.f869a = "";
         this.b = 0L;
         String[] strArr = WireFormatNano.EMPTY_STRING_ARRAY;
         this.c = strArr;
@@ -97,8 +98,8 @@ public final class Ym extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f866a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f866a);
+        if (!this.f869a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f869a);
         }
         int computeInt64Size = CodedOutputByteBufferNano.computeInt64Size(2, this.b) + computeSerializedSize;
         String[] strArr = this.c;
@@ -269,8 +270,8 @@ public final class Ym extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f866a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f866a);
+        if (!this.f869a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f869a);
         }
         codedOutputByteBufferNano.writeInt64(2, this.b);
         String[] strArr = this.c;
@@ -440,7 +441,7 @@ public final class Ym extends MessageNano {
                 case 0:
                     break;
                 case 10:
-                    this.f866a = codedInputByteBufferNano.readString();
+                    this.f869a = codedInputByteBufferNano.readString();
                     break;
                 case 16:
                     this.b = codedInputByteBufferNano.readInt64();
@@ -606,7 +607,7 @@ public final class Ym extends MessageNano {
                     }
                     codedInputByteBufferNano.readMessage(this.z);
                     break;
-                case 242:
+                case SantaChaseIntroScreen.SHADE_BOTTOM_ALPHA:
                     if (this.A == null) {
                         this.A = new Wm();
                     }

@@ -14,7 +14,7 @@ class PasswordToggleEndIconDelegate extends EndIconDelegate {
         return true;
     }
 
-    void m9694x4cc26475(View view) {
+    void m9703x4cc26475(View view) {
         EditText editText = this.editText;
         if (editText == null) {
             return;
@@ -39,7 +39,7 @@ class PasswordToggleEndIconDelegate extends EndIconDelegate {
         this.onIconClickListener = new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                PasswordToggleEndIconDelegate.this.m9694x4cc26475(view);
+                PasswordToggleEndIconDelegate.this.m9703x4cc26475(view);
             }
         };
         if (i != 0) {

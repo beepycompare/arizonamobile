@@ -33,6 +33,7 @@ import kotlinx.datetime.internal.DateCalculationsKt;
 import kotlinx.datetime.internal.MathJvmKt;
 import kotlinx.datetime.internal.format.AppendableFormatStructure;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen;
 @Metadata(d1 = {"\u0000~\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0010\u000b\n\u0002\b\u0012\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u0000 \u0081\u00012\u00020\u0001:\u0004\u0081\u0001\u0082\u0001B\u0013\b\u0000\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bJ\u000e\u0010\f\u001a\u00020\t2\u0006\u0010\r\u001a\u00020\u000eJ\u000e\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\u0011J\u000e\u0010\u0012\u001a\u00020\t2\u0006\u0010\u0013\u001a\u00020\u0014J\u000e\u0010\u0015\u001a\u00020\t2\u0006\u0010\u0016\u001a\u00020\u0017J\u0016\u0010\u0018\u001a\u00020\t2\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u0016\u001a\u00020\u0017J\u0016\u0010\u0018\u001a\u00020\t2\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0016\u001a\u00020\u0017J\u0006\u0010y\u001a\u00020\u0017J\u0006\u0010z\u001a\u00020\u000eJ\u0006\u0010{\u001a\u00020\u0011J\u0006\u0010|\u001a\u00020\u000bJ\u0006\u0010}\u001a\u00020\u0014J\u0011\u0010~\u001a\u00020\u001a2\t\b\u0002\u0010\u007f\u001a\u00030\u0080\u0001R\u0014\u0010\u0002\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R/\u0010\u001d\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#*\u0004\b\u001e\u0010\u001fR/\u0010$\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b'\u0010(\u001a\u0004\b%\u0010!\"\u0004\b&\u0010#R(\u0010+\u001a\u0004\u0018\u00010*2\b\u0010)\u001a\u0004\u0018\u00010*8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b,\u0010-\"\u0004\b.\u0010/R/\u00100\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b3\u0010(\u001a\u0004\b1\u0010!\"\u0004\b2\u0010#R5\u00104\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0087\u008e\u0002¢\u0006\u0018\n\u0004\b9\u0010(\u0012\u0004\b5\u00106\u001a\u0004\b7\u0010!\"\u0004\b8\u0010#R(\u0010;\u001a\u0004\u0018\u00010:2\b\u0010)\u001a\u0004\u0018\u00010:8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b<\u0010=\"\u0004\b>\u0010?R/\u0010@\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bC\u0010D\u001a\u0004\bA\u0010!\"\u0004\bB\u0010#R/\u0010E\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bH\u0010(\u001a\u0004\bF\u0010!\"\u0004\bG\u0010#R/\u0010I\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bL\u0010(\u001a\u0004\bJ\u0010!\"\u0004\bK\u0010#R/\u0010N\u001a\u0004\u0018\u00010M2\b\u0010\u001b\u001a\u0004\u0018\u00010M8F@FX\u0086\u008e\u0002¢\u0006\u0012\u001a\u0004\bP\u0010Q\"\u0004\bR\u0010S*\u0004\bO\u0010\u001fR/\u0010T\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bW\u0010(\u001a\u0004\bU\u0010!\"\u0004\bV\u0010#R/\u0010X\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b[\u0010(\u001a\u0004\bY\u0010!\"\u0004\bZ\u0010#R(\u0010\\\u001a\u0004\u0018\u00010\u001c2\b\u0010)\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b]\u0010!\"\u0004\b^\u0010#R/\u0010`\u001a\u0004\u0018\u00010_2\b\u0010\u001b\u001a\u0004\u0018\u00010_8F@FX\u0086\u008e\u0002¢\u0006\u0012\u001a\u0004\bb\u0010c\"\u0004\bd\u0010e*\u0004\ba\u0010\u001fR/\u0010f\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bi\u0010(\u001a\u0004\bg\u0010!\"\u0004\bh\u0010#R/\u0010j\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bm\u0010(\u001a\u0004\bk\u0010!\"\u0004\bl\u0010#R/\u0010n\u001a\u0004\u0018\u00010\u001c2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bq\u0010(\u001a\u0004\bo\u0010!\"\u0004\bp\u0010#R/\u0010s\u001a\u0004\u0018\u00010r2\b\u0010\u001b\u001a\u0004\u0018\u00010r8F@FX\u0086\u008e\u0002¢\u0006\u0012\u001a\u0004\bu\u0010v\"\u0004\bw\u0010x*\u0004\bt\u0010\u001f¨\u0006\u0083\u0001"}, d2 = {"Lkotlinx/datetime/format/DateTimeComponents;", "", "contents", "Lkotlinx/datetime/format/DateTimeComponentsContents;", "<init>", "(Lkotlinx/datetime/format/DateTimeComponentsContents;)V", "getContents$kotlinx_datetime", "()Lkotlinx/datetime/format/DateTimeComponentsContents;", "setTime", "", "localTime", "Lkotlinx/datetime/LocalTime;", "setYearMonth", "yearMonth", "Lkotlinx/datetime/YearMonth;", "setDate", "localDate", "Lkotlinx/datetime/LocalDate;", "setDateTime", "localDateTime", "Lkotlinx/datetime/LocalDateTime;", "setOffset", "utcOffset", "Lkotlinx/datetime/UtcOffset;", "setDateTimeOffset", "instant", "Lkotlin/time/Instant;", "<set-?>", "", "year", "getYear$delegate", "(Lkotlinx/datetime/format/DateTimeComponents;)Ljava/lang/Object;", "getYear", "()Ljava/lang/Integer;", "setYear", "(Ljava/lang/Integer;)V", "monthNumber", "getMonthNumber", "setMonthNumber", "monthNumber$delegate", "Lkotlinx/datetime/format/TwoDigitNumber;", "value", "Lkotlinx/datetime/Month;", "month", "getMonth", "()Lkotlinx/datetime/Month;", "setMonth", "(Lkotlinx/datetime/Month;)V", "day", "getDay", "setDay", "day$delegate", "dayOfMonth", "getDayOfMonth$annotations", "()V", "getDayOfMonth", "setDayOfMonth", "dayOfMonth$delegate", "Lkotlinx/datetime/DayOfWeek;", "dayOfWeek", "getDayOfWeek", "()Lkotlinx/datetime/DayOfWeek;", "setDayOfWeek", "(Lkotlinx/datetime/DayOfWeek;)V", "dayOfYear", "getDayOfYear", "setDayOfYear", "dayOfYear$delegate", "Lkotlinx/datetime/format/ThreeDigitNumber;", "hour", "getHour", "setHour", "hour$delegate", "hourOfAmPm", "getHourOfAmPm", "setHourOfAmPm", "hourOfAmPm$delegate", "Lkotlinx/datetime/format/AmPmMarker;", "amPm", "getAmPm$delegate", "getAmPm", "()Lkotlinx/datetime/format/AmPmMarker;", "setAmPm", "(Lkotlinx/datetime/format/AmPmMarker;)V", "minute", "getMinute", "setMinute", "minute$delegate", "second", "getSecond", "setSecond", "second$delegate", "nanosecond", "getNanosecond", "setNanosecond", "", "offsetIsNegative", "getOffsetIsNegative$delegate", "getOffsetIsNegative", "()Ljava/lang/Boolean;", "setOffsetIsNegative", "(Ljava/lang/Boolean;)V", "offsetHours", "getOffsetHours", "setOffsetHours", "offsetHours$delegate", "offsetMinutesOfHour", "getOffsetMinutesOfHour", "setOffsetMinutesOfHour", "offsetMinutesOfHour$delegate", "offsetSecondsOfMinute", "getOffsetSecondsOfMinute", "setOffsetSecondsOfMinute", "offsetSecondsOfMinute$delegate", "", "timeZoneId", "getTimeZoneId$delegate", "getTimeZoneId", "()Ljava/lang/String;", "setTimeZoneId", "(Ljava/lang/String;)V", "toUtcOffset", "toYearMonth", "toLocalDate", "toLocalTime", "toLocalDateTime", "toInstantUsingOffset", "youShallNotPass", "Lkotlinx/datetime/OverloadMarker;", "Companion", "Formats", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
 public final class DateTimeComponents {
     static final KProperty<Object>[] $$delegatedProperties = {Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "monthNumber", "getMonthNumber()Ljava/lang/Integer;", 0)), Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "day", "getDay()Ljava/lang/Integer;", 0)), Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "dayOfMonth", "getDayOfMonth()Ljava/lang/Integer;", 0)), Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "dayOfYear", "getDayOfYear()Ljava/lang/Integer;", 0)), Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "hour", "getHour()Ljava/lang/Integer;", 0)), Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "hourOfAmPm", "getHourOfAmPm()Ljava/lang/Integer;", 0)), Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "minute", "getMinute()Ljava/lang/Integer;", 0)), Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "second", "getSecond()Ljava/lang/Integer;", 0)), Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "offsetHours", "getOffsetHours()Ljava/lang/Integer;", 0)), Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "offsetMinutesOfHour", "getOffsetMinutesOfHour()Ljava/lang/Integer;", 0)), Reflection.mutableProperty1(new MutablePropertyReference1Impl(DateTimeComponents.class, "offsetSecondsOfMinute", "getOffsetSecondsOfMinute()Ljava/lang/Integer;", 0))};
@@ -263,9 +264,9 @@ public final class DateTimeComponents {
             });
             DateTimeFormatBuilder.WithDateTimeComponents withDateTimeComponents2 = Format;
             DateTimeFormatBuilder.WithTime.hour$default(withDateTimeComponents2, null, 1, null);
-            DateTimeFormatBuilderKt.m11603char(withDateTimeComponents, AbstractJsonLexerKt.COLON);
+            DateTimeFormatBuilderKt.m11615char(withDateTimeComponents, AbstractJsonLexerKt.COLON);
             DateTimeFormatBuilder.WithTime.minute$default(withDateTimeComponents2, null, 1, null);
-            DateTimeFormatBuilderKt.m11603char(withDateTimeComponents, AbstractJsonLexerKt.COLON);
+            DateTimeFormatBuilderKt.m11615char(withDateTimeComponents, AbstractJsonLexerKt.COLON);
             DateTimeFormatBuilder.WithTime.second$default(withDateTimeComponents2, null, 1, null);
             DateTimeFormatBuilderKt.optional$default(withDateTimeComponents, null, new Function1() {
                 @Override
@@ -289,19 +290,19 @@ public final class DateTimeComponents {
 
         static final Unit ISO_DATE_TIME_OFFSET$lambda$5$lambda$0(DateTimeFormatBuilder.WithDateTimeComponents alternativeParsing) {
             Intrinsics.checkNotNullParameter(alternativeParsing, "$this$alternativeParsing");
-            DateTimeFormatBuilderKt.m11603char(alternativeParsing, 't');
+            DateTimeFormatBuilderKt.m11615char(alternativeParsing, 't');
             return Unit.INSTANCE;
         }
 
         static final Unit ISO_DATE_TIME_OFFSET$lambda$5$lambda$1(DateTimeFormatBuilder.WithDateTimeComponents alternativeParsing) {
             Intrinsics.checkNotNullParameter(alternativeParsing, "$this$alternativeParsing");
-            DateTimeFormatBuilderKt.m11603char(alternativeParsing, 'T');
+            DateTimeFormatBuilderKt.m11615char(alternativeParsing, 'T');
             return Unit.INSTANCE;
         }
 
         static final Unit ISO_DATE_TIME_OFFSET$lambda$5$lambda$2(DateTimeFormatBuilder.WithDateTimeComponents optional) {
             Intrinsics.checkNotNullParameter(optional, "$this$optional");
-            DateTimeFormatBuilderKt.m11603char(optional, '.');
+            DateTimeFormatBuilderKt.m11615char(optional, '.');
             optional.secondFraction(1, 9);
             return Unit.INSTANCE;
         }
@@ -337,14 +338,14 @@ public final class DateTimeComponents {
                 }
             });
             Format.day(Padding.NONE);
-            DateTimeFormatBuilderKt.m11603char(withDateTimeComponents, ' ');
+            DateTimeFormatBuilderKt.m11615char(withDateTimeComponents, ' ');
             Format.monthName(MonthNames.Companion.getENGLISH_ABBREVIATED());
-            DateTimeFormatBuilderKt.m11603char(withDateTimeComponents, ' ');
+            DateTimeFormatBuilderKt.m11615char(withDateTimeComponents, ' ');
             DateTimeFormatBuilder.WithYearMonth.year$default(Format, null, 1, null);
-            DateTimeFormatBuilderKt.m11603char(withDateTimeComponents, ' ');
+            DateTimeFormatBuilderKt.m11615char(withDateTimeComponents, ' ');
             DateTimeFormatBuilder.WithDateTimeComponents withDateTimeComponents2 = Format;
             DateTimeFormatBuilder.WithTime.hour$default(withDateTimeComponents2, null, 1, null);
-            DateTimeFormatBuilderKt.m11603char(withDateTimeComponents, AbstractJsonLexerKt.COLON);
+            DateTimeFormatBuilderKt.m11615char(withDateTimeComponents, AbstractJsonLexerKt.COLON);
             DateTimeFormatBuilder.WithTime.minute$default(withDateTimeComponents2, null, 1, null);
             DateTimeFormatBuilderKt.optional$default(withDateTimeComponents, null, new Function1() {
                 @Override
@@ -386,7 +387,7 @@ public final class DateTimeComponents {
 
         static final Unit RFC_1123$lambda$13$lambda$8(DateTimeFormatBuilder.WithDateTimeComponents optional) {
             Intrinsics.checkNotNullParameter(optional, "$this$optional");
-            DateTimeFormatBuilderKt.m11603char(optional, AbstractJsonLexerKt.COLON);
+            DateTimeFormatBuilderKt.m11615char(optional, AbstractJsonLexerKt.COLON);
             DateTimeFormatBuilder.WithTime.second$default(optional, null, 1, null);
             return Unit.INSTANCE;
         }
@@ -483,7 +484,7 @@ public final class DateTimeComponents {
     public final Month getMonth() {
         Integer monthNumber = getMonthNumber();
         if (monthNumber != null) {
-            return MonthKt.m11602Month(monthNumber.intValue());
+            return MonthKt.m11614Month(monthNumber.intValue());
         }
         return null;
     }
@@ -511,7 +512,7 @@ public final class DateTimeComponents {
     public final DayOfWeek getDayOfWeek() {
         Integer dayOfWeek = this.contents.getDate().getDayOfWeek();
         if (dayOfWeek != null) {
-            return DayOfWeekKt.m11592DayOfWeek(dayOfWeek.intValue());
+            return DayOfWeekKt.m11604DayOfWeek(dayOfWeek.intValue());
         }
         return null;
     }
@@ -655,7 +656,7 @@ public final class DateTimeComponents {
         try {
             Integer year = getYear();
             Intrinsics.checkNotNull(year);
-            long safeAdd = MathJvmKt.safeAdd(MathJvmKt.safeMultiply(year.intValue() / 10000, (long) DateCalculationsKt.SECONDS_PER_10000_YEARS), ((copy.toLocalDate().m11598toEpochDays() * 86400) + localTime.toSecondOfDay()) - utcOffset.getTotalSeconds());
+            long safeAdd = MathJvmKt.safeAdd(MathJvmKt.safeMultiply(year.intValue() / 10000, (long) DateCalculationsKt.SECONDS_PER_10000_YEARS), ((copy.toLocalDate().m11610toEpochDays() * Winter2025BattlePassScreen.SECONDS_IN_DAY) + localTime.toSecondOfDay()) - utcOffset.getTotalSeconds());
             Instant.Companion companion = Instant.Companion;
             Integer nanosecond = getNanosecond();
             Instant fromEpochSeconds = companion.fromEpochSeconds(safeAdd, nanosecond != null ? nanosecond.intValue() : 0);

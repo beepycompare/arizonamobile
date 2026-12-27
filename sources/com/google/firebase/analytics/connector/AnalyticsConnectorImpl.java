@@ -77,7 +77,7 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
             conditionalUserProperty.timeToLive = ((Long) zzjh.zzb(bundle, AppMeasurementSdk.ConditionalUserProperty.TIME_TO_LIVE, Long.class, 0L)).longValue();
             conditionalUserProperty.expiredEventName = (String) zzjh.zzb(bundle, AppMeasurementSdk.ConditionalUserProperty.EXPIRED_EVENT_NAME, String.class, null);
             conditionalUserProperty.expiredEventParams = (Bundle) zzjh.zzb(bundle, AppMeasurementSdk.ConditionalUserProperty.EXPIRED_EVENT_PARAMS, Bundle.class, null);
-            conditionalUserProperty.active = ((Boolean) zzjh.zzb(bundle, AppMeasurementSdk.ConditionalUserProperty.ACTIVE, Boolean.class, false)).booleanValue();
+            conditionalUserProperty.active = ((Boolean) zzjh.zzb(bundle, "active", Boolean.class, false)).booleanValue();
             conditionalUserProperty.creationTimestamp = ((Long) zzjh.zzb(bundle, AppMeasurementSdk.ConditionalUserProperty.CREATION_TIMESTAMP, Long.class, 0L)).longValue();
             conditionalUserProperty.triggeredTimestamp = ((Long) zzjh.zzb(bundle, AppMeasurementSdk.ConditionalUserProperty.TRIGGERED_TIMESTAMP, Long.class, 0L)).longValue();
             arrayList.add(conditionalUserProperty);
@@ -213,7 +213,7 @@ public class AnalyticsConnectorImpl implements AnalyticsConnector {
                             bundle.putBundle(AppMeasurementSdk.ConditionalUserProperty.EXPIRED_EVENT_PARAMS, conditionalUserProperty.expiredEventParams);
                         }
                         bundle.putLong(AppMeasurementSdk.ConditionalUserProperty.CREATION_TIMESTAMP, conditionalUserProperty.creationTimestamp);
-                        bundle.putBoolean(AppMeasurementSdk.ConditionalUserProperty.ACTIVE, conditionalUserProperty.active);
+                        bundle.putBoolean("active", conditionalUserProperty.active);
                         bundle.putLong(AppMeasurementSdk.ConditionalUserProperty.TRIGGERED_TIMESTAMP, conditionalUserProperty.triggeredTimestamp);
                         appMeasurementSdk.setConditionalUserProperty(bundle);
                     }

@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.Map;
 import kotlin.collections.CollectionsKt;
 public final class C0374kf {
-    public final C0292ha f1069a;
+    public final C0292ha f1072a;
 
     public C0374kf(C0292ha c0292ha) {
-        this.f1069a = c0292ha;
+        this.f1072a = c0292ha;
     }
 
     public final C0616to a(PluginErrorDetails pluginErrorDetails) {
@@ -21,8 +21,8 @@ public final class C0374kf {
         String platform = pluginErrorDetails.getPlatform();
         String virtualMachineVersion = pluginErrorDetails.getVirtualMachineVersion();
         Map<String, String> pluginEnvironment = pluginErrorDetails.getPluginEnvironment();
-        String str = (String) this.f1069a.b.a();
-        Boolean bool = (Boolean) this.f1069a.c.a();
+        String str = (String) this.f1072a.b.a();
+        Boolean bool = (Boolean) this.f1072a.c.a();
         if (stacktrace != null) {
             arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(stacktrace, 10));
             for (StackTraceItem stackTraceItem : stacktrace) {

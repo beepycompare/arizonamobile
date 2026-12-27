@@ -231,7 +231,7 @@ class MaterialCardViewHelper {
         ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                MaterialCardViewHelper.this.m9585xa4d79c2b(valueAnimator2);
+                MaterialCardViewHelper.this.m9594xa4d79c2b(valueAnimator2);
             }
         });
         this.iconAnimator.setInterpolator(this.iconFadeAnimInterpolator);
@@ -245,7 +245,7 @@ class MaterialCardViewHelper {
         this.iconAnimator.start();
     }
 
-    void m9585xa4d79c2b(ValueAnimator valueAnimator) {
+    void m9594xa4d79c2b(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.checkedIcon.setAlpha((int) (255.0f * floatValue));
         this.checkedAnimationProgress = floatValue;

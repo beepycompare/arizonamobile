@@ -16,7 +16,7 @@ public final class TrieNodeMutableEntriesIterator<K, V> extends TrieNodeBaseIter
 
     @Override
     public Map.Entry<K, V> next() {
-        CommonFunctionsKt.m11496assert(hasNextKey());
+        CommonFunctionsKt.m11508assert(hasNextKey());
         setIndex(getIndex() + 2);
         return new MutableMapEntry(this.parentIterator, getBuffer()[getIndex() - 2], getBuffer()[getIndex() - 1]);
     }

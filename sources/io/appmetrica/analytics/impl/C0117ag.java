@@ -7,7 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class C0117ag {
-    public final C0127b0 f891a;
+    public final C0127b0 f894a;
     public final List b;
 
     public C0117ag(ECommercePrice eCommercePrice) {
@@ -28,11 +28,11 @@ public final class C0117ag {
     }
 
     public final String toString() {
-        return "PriceWrapper{fiat=" + this.f891a + ", internalComponents=" + this.b + AbstractJsonLexerKt.END_OBJ;
+        return "PriceWrapper{fiat=" + this.f894a + ", internalComponents=" + this.b + AbstractJsonLexerKt.END_OBJ;
     }
 
     public C0117ag(C0127b0 c0127b0, LinkedList linkedList) {
-        this.f891a = c0127b0;
+        this.f894a = c0127b0;
         this.b = linkedList;
     }
 }

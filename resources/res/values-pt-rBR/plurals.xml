@@ -1,8 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <plurals name="ash_inspection_start_hint">
+        <item quantity="one">Encontre %1$d vestígio do incêndio</item>
+        <item quantity="many">Encontre %1$d vestígios do incêndio</item>
+        <item quantity="other">Encontre %1$d vestígios do incêndio</item>
+    </plurals>
     <plurals name="documents_health_flu_vaccine_hours_left">
         <item quantity="one">Resta %1$d hora</item>
         <item quantity="other">Restam %1$d horas</item>
+    </plurals>
+    <plurals name="donate_auction_bids_count">
+        <item quantity="one">%d lance</item>
+        <item quantity="many">%d lances</item>
+        <item quantity="other">%d lances</item>
+    </plurals>
+    <plurals name="event_days_left">
+        <item quantity="one">%d dia</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+    <plurals name="fish_cutting_hud_jars">
+        <item quantity="one">Até %d pote de caviar</item>
+        <item quantity="other">Até %d potes de caviar</item>
+    </plurals>
+    <plurals name="fish_cutting_jars_black">
+        <item quantity="one">Pote de caviar preto</item>
+        <item quantity="other">Potes de caviar preto</item>
+    </plurals>
+    <plurals name="fish_cutting_jars_gold">
+        <item quantity="one">Pote de caviar dourado</item>
+        <item quantity="other">Potes de caviar dourado</item>
+    </plurals>
+    <plurals name="fish_cutting_jars_red">
+        <item quantity="one">Pote de caviar vermelho</item>
+        <item quantity="other">Potes de caviar vermelho</item>
     </plurals>
     <plurals name="ghetto_territories">
         <item quantity="one">%d território</item>
@@ -11,6 +41,42 @@
     <plurals name="mtrl_badge_content_description">
         <item quantity="one">%d nova notificação</item>
         <item quantity="other">%d novas notificações</item>
+    </plurals>
+    <plurals name="new_year_gifts_all_prizes_subtitle">
+        <item quantity="one">%1$d prêmio e uma recompensa exclusiva</item>
+        <item quantity="other">%1$d prêmios e uma recompensa exclusiva</item>
+    </plurals>
+    <plurals name="new_year_gifts_inside_prizes">
+        <item quantity="one">%1$d prêmio dentro</item>
+        <item quantity="other">%1$d prêmios dentro</item>
+    </plurals>
+    <plurals name="new_year_gifts_inside_prizes_wonder">
+        <item quantity="one">%1$d prêmio e um Milagre de Ano Novo dentro</item>
+        <item quantity="other">%1$d prêmios e um Milagre de Ano Novo dentro</item>
+    </plurals>
+    <plurals name="new_year_gifts_prizes_count">
+        <item quantity="one">%1$s prêmio</item>
+        <item quantity="other">%1$s prêmios</item>
+    </plurals>
+    <plurals name="new_year_mail_hours">
+        <item quantity="one">hora</item>
+        <item quantity="other">horas</item>
+    </plurals>
+    <plurals name="new_year_mail_minutes">
+        <item quantity="one">minuto</item>
+        <item quantity="other">minutos</item>
+    </plurals>
+    <plurals name="new_year_mail_new_count">
+        <item quantity="one">%d nova</item>
+        <item quantity="other">%d novas</item>
+    </plurals>
+    <plurals name="new_year_mail_seconds">
+        <item quantity="one">segundo</item>
+        <item quantity="other">segundos</item>
+    </plurals>
+    <plurals name="new_year_mail_take_all_count">
+        <item quantity="one">%d carta</item>
+        <item quantity="other">%d cartas</item>
     </plurals>
     <plurals name="october_street_days">
         <item quantity="one">%1$d dia</item>
@@ -39,5 +105,10 @@
     <plurals name="situation_rank">
         <item quantity="one">%d grau</item>
         <item quantity="other">%d graus</item>
+    </plurals>
+    <plurals name="wild_night_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="many">%d dias</item>
+        <item quantity="other">%d dias</item>
     </plurals>
 </resources>

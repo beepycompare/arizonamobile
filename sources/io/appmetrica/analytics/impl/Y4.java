@@ -2,19 +2,19 @@ package io.appmetrica.analytics.impl;
 
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
+import com.arizonagames.feature.minigames.ashinspection.AshInspectionProtocol;
 import com.miami.game.core.firebase.notification.NotificationStatsStore;
 import io.appmetrica.analytics.coreapi.internal.db.DatabaseScript;
 import okhttp3.internal.connection.RealConnection;
 public final class Y4 extends DatabaseScript {
-    public final int f855a = 2000;
+    public final int f858a = 2000;
     public final String b = "number";
     public final String c = "global_number";
     public final String d = "number_of_type";
     public final String e = "name";
     public final String f = "value";
-    public final String g = ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY;
-    public final String h = "time";
+    public final String g = "type";
+    public final String h = AshInspectionProtocol.REASON_TIME;
     public final String i = "session_id";
     public final String j = "error_environment";
     public final String k = "session_type";
@@ -37,7 +37,7 @@ public final class Y4 extends DatabaseScript {
         Db db;
         Long l2;
         Long l3;
-        Long l4 = c0651v7.f1248a;
+        Long l4 = c0651v7.f1251a;
         if (l4 == null || l4.longValue() < RealConnection.IDLE_CONNECTION_HEALTHY_NS || c0651v7.b == null || (l = c0651v7.c) == null || l.longValue() < 0 || (db = c0651v7.d) == null || db == Db.EVENT_TYPE_UNDEFINED || (l2 = c0651v7.e) == null || l2.longValue() < 0 || (l3 = c0651v7.f) == null || l3.longValue() < 0) {
             return false;
         }
@@ -58,7 +58,7 @@ public final class Y4 extends DatabaseScript {
         try {
             sQLiteDatabase2 = sQLiteDatabase;
             try {
-                cursor = sQLiteDatabase2.query(this.w, null, null, null, null, null, null, String.valueOf(this.f855a));
+                cursor = sQLiteDatabase2.query(this.w, null, null, null, null, null, null, String.valueOf(this.f858a));
                 while (cursor.moveToNext()) {
                     try {
                         C0651v7 a2 = a(cursor);

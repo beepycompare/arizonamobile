@@ -47,7 +47,7 @@ final class ULongProgressionIterator implements Iterator<ULong>, KMappedMarker {
             r1 = r2
         L1c:
             r3.hasNext = r1
-            long r8 = kotlin.ULong.m10155constructorimpl(r8)
+            long r8 = kotlin.ULong.m10167constructorimpl(r8)
             r3.step = r8
             boolean r8 = r3.hasNext
             if (r8 == 0) goto L29
@@ -63,7 +63,7 @@ final class ULongProgressionIterator implements Iterator<ULong>, KMappedMarker {
 
     @Override
     public ULong next() {
-        return ULong.m10149boximpl(m11251nextsVKNKU());
+        return ULong.m10161boximpl(m11263nextsVKNKU());
     }
 
     @Override
@@ -71,7 +71,7 @@ final class ULongProgressionIterator implements Iterator<ULong>, KMappedMarker {
         return this.hasNext;
     }
 
-    public long m11251nextsVKNKU() {
+    public long m11263nextsVKNKU() {
         long j = this.next;
         if (j == this.finalElement) {
             if (!this.hasNext) {
@@ -80,7 +80,7 @@ final class ULongProgressionIterator implements Iterator<ULong>, KMappedMarker {
             this.hasNext = false;
             return j;
         }
-        this.next = ULong.m10155constructorimpl(this.step + j);
+        this.next = ULong.m10167constructorimpl(this.step + j);
         return j;
     }
 }

@@ -290,16 +290,16 @@ public interface UnicodeFormat {
                 this();
             }
 
-            public abstract void mo11607addToFormat(DateTimeFormatBuilder.WithYearMonth withYearMonth);
+            public abstract void mo11619addToFormat(DateTimeFormatBuilder.WithYearMonth withYearMonth);
 
             private YearMonthBased() {
                 super(null);
             }
 
             @Override
-            public void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+            public void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                 Intrinsics.checkNotNullParameter(builder, "builder");
-                mo11607addToFormat((DateTimeFormatBuilder.WithYearMonth) builder);
+                mo11619addToFormat((DateTimeFormatBuilder.WithYearMonth) builder);
             }
 
             @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\f\n\u0002\b\u0003\n\u0002\u0010\u0001\n\u0000\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0014\u0010\b\u001a\u00020\tX\u0096D¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0010"}, d2 = {"Lkotlinx/datetime/format/UnicodeFormat$Directive$YearMonthBased$Era;", "Lkotlinx/datetime/format/UnicodeFormat$Directive$YearMonthBased;", "formatLength", "", "<init>", "(I)V", "getFormatLength", "()I", "formatLetter", "", "getFormatLetter", "()C", "addToFormat", "", "builder", "Lkotlinx/datetime/format/DateTimeFormatBuilder$WithYearMonth;", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
@@ -324,7 +324,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11607addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
+                public Void mo11619addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.localizedDirective$default(this, null, 1, null);
                     throw new KotlinNothingValueException();
@@ -353,7 +353,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11607addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
+                public void mo11619addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1) {
@@ -394,7 +394,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11607addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
+                public void mo11619addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1) {
@@ -435,7 +435,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11607addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
+                public Void mo11619addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.unsupportedDirective$default("cyclic-year", null, 2, null);
                     throw new KotlinNothingValueException();
@@ -464,7 +464,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11607addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
+                public Void mo11619addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.unsupportedDirective$default("related-gregorian-year", null, 2, null);
                     throw new KotlinNothingValueException();
@@ -493,7 +493,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11607addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
+                public void mo11619addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1) {
@@ -532,7 +532,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11607addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
+                public void mo11619addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1) {
@@ -571,7 +571,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11607addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
+                public void mo11619addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1 || formatLength == 2) {
@@ -609,7 +609,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11607addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
+                public void mo11619addToFormat(DateTimeFormatBuilder.WithYearMonth builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1 || formatLength == 2) {
@@ -632,7 +632,7 @@ public interface UnicodeFormat {
                 this();
             }
 
-            public abstract void mo11604addToFormat(DateTimeFormatBuilder.WithDate withDate);
+            public abstract void mo11616addToFormat(DateTimeFormatBuilder.WithDate withDate);
 
             private DateBased() {
                 super(null);
@@ -660,7 +660,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+                public void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1) {
@@ -696,7 +696,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+                public void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1) {
@@ -732,7 +732,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+                public Void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.unsupportedDirective$default("modified-julian-day", null, 2, null);
                     throw new KotlinNothingValueException();
@@ -761,7 +761,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+                public Void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.unsupportedDirective$default("week-based-year", null, 2, null);
                     throw new KotlinNothingValueException();
@@ -790,7 +790,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+                public Void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.unsupportedDirective$default("week-of-week-based-year", null, 2, null);
                     throw new KotlinNothingValueException();
@@ -819,7 +819,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+                public Void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.unsupportedDirective$default("week-of-month", null, 2, null);
                     throw new KotlinNothingValueException();
@@ -848,7 +848,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+                public Void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.localizedDirective$default(this, null, 1, null);
                     throw new KotlinNothingValueException();
@@ -877,7 +877,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+                public Void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.localizedDirective$default(this, null, 1, null);
                     throw new KotlinNothingValueException();
@@ -906,7 +906,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+                public Void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.localizedDirective$default(this, null, 1, null);
                     throw new KotlinNothingValueException();
@@ -935,7 +935,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11604addToFormat(DateTimeFormatBuilder.WithDate builder) {
+                public Void mo11616addToFormat(DateTimeFormatBuilder.WithDate builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.unsupportedDirective$default("day-of-week-in-month", null, 2, null);
                     throw new KotlinNothingValueException();
@@ -949,7 +949,7 @@ public interface UnicodeFormat {
                 this();
             }
 
-            public abstract void mo11606addToFormat(DateTimeFormatBuilder.WithTime withTime);
+            public abstract void mo11618addToFormat(DateTimeFormatBuilder.WithTime withTime);
 
             private TimeBased() {
                 super(null);
@@ -977,7 +977,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11606addToFormat(DateTimeFormatBuilder.WithTime builder) {
+                public Void mo11618addToFormat(DateTimeFormatBuilder.WithTime builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.localizedDirective$default(this, null, 1, null);
                     throw new KotlinNothingValueException();
@@ -1006,7 +1006,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11606addToFormat(DateTimeFormatBuilder.WithTime builder) {
+                public Void mo11618addToFormat(DateTimeFormatBuilder.WithTime builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.localizedDirective$default(this, null, 1, null);
                     throw new KotlinNothingValueException();
@@ -1035,7 +1035,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11606addToFormat(DateTimeFormatBuilder.WithTime builder) {
+                public void mo11618addToFormat(DateTimeFormatBuilder.WithTime builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1) {
@@ -1071,7 +1071,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11606addToFormat(DateTimeFormatBuilder.WithTime builder) {
+                public void mo11618addToFormat(DateTimeFormatBuilder.WithTime builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1) {
@@ -1113,7 +1113,7 @@ public interface UnicodeFormat {
                     }
 
                     @Override
-                    public void mo11606addToFormat(DateTimeFormatBuilder.WithTime builder) {
+                    public void mo11618addToFormat(DateTimeFormatBuilder.WithTime builder) {
                         Intrinsics.checkNotNullParameter(builder, "builder");
                         int formatLength = getFormatLength();
                         if (formatLength == 1) {
@@ -1160,7 +1160,7 @@ public interface UnicodeFormat {
                     }
 
                     @Override
-                    public void mo11606addToFormat(DateTimeFormatBuilder.WithTime builder) {
+                    public void mo11618addToFormat(DateTimeFormatBuilder.WithTime builder) {
                         Intrinsics.checkNotNullParameter(builder, "builder");
                         builder.secondFraction(getFormatLength());
                     }
@@ -1192,7 +1192,7 @@ public interface UnicodeFormat {
                     }
 
                     @Override
-                    public Void mo11606addToFormat(DateTimeFormatBuilder.WithTime builder) {
+                    public Void mo11618addToFormat(DateTimeFormatBuilder.WithTime builder) {
                         Intrinsics.checkNotNullParameter(builder, "builder");
                         UnicodeKt.unsupportedDirective$default("millisecond-of-day", null, 2, null);
                         throw new KotlinNothingValueException();
@@ -1221,7 +1221,7 @@ public interface UnicodeFormat {
                     }
 
                     @Override
-                    public Void mo11606addToFormat(DateTimeFormatBuilder.WithTime builder) {
+                    public Void mo11618addToFormat(DateTimeFormatBuilder.WithTime builder) {
                         Intrinsics.checkNotNullParameter(builder, "builder");
                         UnicodeKt.unsupportedDirective("nano-of-second", "Maybe you meant 'S' instead of 'n'?");
                         throw new KotlinNothingValueException();
@@ -1250,7 +1250,7 @@ public interface UnicodeFormat {
                     }
 
                     @Override
-                    public Void mo11606addToFormat(DateTimeFormatBuilder.WithTime builder) {
+                    public Void mo11618addToFormat(DateTimeFormatBuilder.WithTime builder) {
                         Intrinsics.checkNotNullParameter(builder, "builder");
                         UnicodeKt.unsupportedDirective$default("nanosecond-of-day", null, 2, null);
                         throw new KotlinNothingValueException();
@@ -1265,7 +1265,7 @@ public interface UnicodeFormat {
                 this();
             }
 
-            public abstract void mo11608addToFormat(DateTimeFormatBuilder.WithDateTimeComponents withDateTimeComponents);
+            public abstract void mo11620addToFormat(DateTimeFormatBuilder.WithDateTimeComponents withDateTimeComponents);
 
             private ZoneBased() {
                 super(null);
@@ -1293,7 +1293,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11608addToFormat(DateTimeFormatBuilder.WithDateTimeComponents builder) {
+                public void mo11620addToFormat(DateTimeFormatBuilder.WithDateTimeComponents builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     if (getFormatLength() != 2) {
                         UnicodeKt.unknownLength(this);
@@ -1326,7 +1326,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11608addToFormat(DateTimeFormatBuilder.WithDateTimeComponents builder) {
+                public Void mo11620addToFormat(DateTimeFormatBuilder.WithDateTimeComponents builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.localizedDirective$default(this, null, 1, null);
                     throw new KotlinNothingValueException();
@@ -1355,7 +1355,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11608addToFormat(DateTimeFormatBuilder.WithDateTimeComponents builder) {
+                public Void mo11620addToFormat(DateTimeFormatBuilder.WithDateTimeComponents builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.localizedDirective(this, "Format 'V' can be used to format time zone IDs in a locale-invariant manner.");
                     throw new KotlinNothingValueException();
@@ -1369,7 +1369,7 @@ public interface UnicodeFormat {
                 this();
             }
 
-            public abstract void mo11605addToFormat(DateTimeFormatBuilder.WithUtcOffset withUtcOffset);
+            public abstract void mo11617addToFormat(DateTimeFormatBuilder.WithUtcOffset withUtcOffset);
 
             public abstract WhenToOutput outputMinutes();
 
@@ -1406,7 +1406,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public Void mo11605addToFormat(DateTimeFormatBuilder.WithUtcOffset builder) {
+                public Void mo11617addToFormat(DateTimeFormatBuilder.WithUtcOffset builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     UnicodeKt.localizedDirective$default(this, null, 1, null);
                     throw new KotlinNothingValueException();
@@ -1447,7 +1447,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11605addToFormat(DateTimeFormatBuilder.WithUtcOffset builder) {
+                public void mo11617addToFormat(DateTimeFormatBuilder.WithUtcOffset builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1) {
@@ -1499,7 +1499,7 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11605addToFormat(DateTimeFormatBuilder.WithUtcOffset builder) {
+                public void mo11617addToFormat(DateTimeFormatBuilder.WithUtcOffset builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1) {
@@ -1551,13 +1551,13 @@ public interface UnicodeFormat {
                 }
 
                 @Override
-                public void mo11605addToFormat(DateTimeFormatBuilder.WithUtcOffset builder) {
+                public void mo11617addToFormat(DateTimeFormatBuilder.WithUtcOffset builder) {
                     Intrinsics.checkNotNullParameter(builder, "builder");
                     int formatLength = getFormatLength();
                     if (formatLength == 1 || formatLength == 2 || formatLength == 3) {
                         offset(builder, false, false);
                     } else if (formatLength == 4) {
-                        new LocalizedZoneOffset(4).mo11605addToFormat(builder);
+                        new LocalizedZoneOffset(4).mo11617addToFormat(builder);
                         throw new KotlinNothingValueException();
                     } else if (formatLength != 5) {
                         UnicodeKt.unknownLength(this);

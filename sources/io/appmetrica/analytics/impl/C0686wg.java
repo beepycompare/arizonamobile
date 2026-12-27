@@ -13,7 +13,7 @@ public final class C0686wg extends MessageNano {
     public static final int g = 2;
     public static final int h = 3;
     public static volatile C0686wg[] i;
-    public byte[] f1271a;
+    public byte[] f1274a;
     public long b;
     public long c;
     public int d;
@@ -34,7 +34,7 @@ public final class C0686wg extends MessageNano {
     }
 
     public final C0686wg a() {
-        this.f1271a = WireFormatNano.EMPTY_BYTES;
+        this.f1274a = WireFormatNano.EMPTY_BYTES;
         this.b = 0L;
         this.c = 0L;
         this.d = 0;
@@ -44,7 +44,7 @@ public final class C0686wg extends MessageNano {
 
     @Override
     public final int computeSerializedSize() {
-        int computeBytesSize = CodedOutputByteBufferNano.computeBytesSize(1, this.f1271a) + super.computeSerializedSize();
+        int computeBytesSize = CodedOutputByteBufferNano.computeBytesSize(1, this.f1274a) + super.computeSerializedSize();
         long j = this.b;
         if (j != 0) {
             computeBytesSize += CodedOutputByteBufferNano.computeUInt64Size(2, j);
@@ -59,7 +59,7 @@ public final class C0686wg extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeBytes(1, this.f1271a);
+        codedOutputByteBufferNano.writeBytes(1, this.f1274a);
         long j = this.b;
         if (j != 0) {
             codedOutputByteBufferNano.writeUInt64(2, j);
@@ -82,7 +82,7 @@ public final class C0686wg extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f1271a = codedInputByteBufferNano.readBytes();
+                this.f1274a = codedInputByteBufferNano.readBytes();
             } else if (readTag == 16) {
                 this.b = codedInputByteBufferNano.readUInt64();
             } else if (readTag == 24) {

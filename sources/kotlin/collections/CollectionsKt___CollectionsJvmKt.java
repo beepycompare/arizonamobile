@@ -58,14 +58,14 @@ class CollectionsKt___CollectionsJvmKt extends CollectionsKt__ReversedViewsKt {
 
     @Deprecated(message = "Use maxOrNull instead.", replaceWith = @ReplaceWith(expression = "this.maxOrNull()", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
-    public static final Double m10411max(Iterable iterable) {
+    public static final Double m10423max(Iterable iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         return CollectionsKt.maxOrNull((Iterable<? extends Double>) iterable);
     }
 
     @Deprecated(message = "Use maxOrNull instead.", replaceWith = @ReplaceWith(expression = "this.maxOrNull()", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
-    public static final Float m10412max(Iterable iterable) {
+    public static final Float m10424max(Iterable iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         return CollectionsKt.maxOrNull((Iterable<? extends Float>) iterable);
     }
@@ -87,14 +87,14 @@ class CollectionsKt___CollectionsJvmKt extends CollectionsKt__ReversedViewsKt {
 
     @Deprecated(message = "Use minOrNull instead.", replaceWith = @ReplaceWith(expression = "this.minOrNull()", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
-    public static final Double m10413min(Iterable iterable) {
+    public static final Double m10425min(Iterable iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         return CollectionsKt.minOrNull((Iterable<? extends Double>) iterable);
     }
 
     @Deprecated(message = "Use minOrNull instead.", replaceWith = @ReplaceWith(expression = "this.minOrNull()", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
-    public static final Float m10414min(Iterable iterable) {
+    public static final Float m10426min(Iterable iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         return CollectionsKt.minOrNull((Iterable<? extends Float>) iterable);
     }

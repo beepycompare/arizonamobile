@@ -9,14 +9,14 @@ public interface DeferredDeeplinkParametersListener {
         NO_REFERRER("No referrer was found"),
         UNKNOWN("Unknown error");
 
-        private final String f216a;
+        private final String f219a;
 
         Error(String str) {
-            this.f216a = str;
+            this.f219a = str;
         }
 
         public String getDescription() {
-            return this.f216a;
+            return this.f219a;
         }
     }
 

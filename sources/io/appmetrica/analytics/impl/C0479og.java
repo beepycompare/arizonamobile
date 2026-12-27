@@ -27,14 +27,14 @@ public final class C0479og implements Wo {
         L1c:
             io.appmetrica.analytics.impl.wg r2 = new io.appmetrica.analytics.impl.wg     // Catch: java.lang.Throwable -> L4d
             r2.<init>()     // Catch: java.lang.Throwable -> L4d
-            java.lang.String r0 = r3.f482a     // Catch: java.lang.Throwable -> L4d
+            java.lang.String r0 = r3.f485a     // Catch: java.lang.Throwable -> L4d
             if (r0 != 0) goto L28
             byte[] r0 = new byte[r4]     // Catch: java.lang.Throwable -> L4d
             goto L2c
         L28:
             byte[] r0 = r0.getBytes()     // Catch: java.lang.Throwable -> L4d
         L2c:
-            r2.f1271a = r0     // Catch: java.lang.Throwable -> L4d
+            r2.f1274a = r0     // Catch: java.lang.Throwable -> L4d
             long r0 = r3.b     // Catch: java.lang.Throwable -> L4d
             r2.c = r0     // Catch: java.lang.Throwable -> L4d
             long r0 = r3.c     // Catch: java.lang.Throwable -> L4d

@@ -216,10 +216,7 @@ public final class PullToRefreshKt {
     }
 
     static final float CircularArrowProgressIndicator_RPmYEkk$lambda$7$lambda$6(FloatProducer floatProducer) {
-        if (floatProducer.invoke() >= 1.0f) {
-            return 1.0f;
-        }
-        return MinAlpha;
+        return floatProducer.invoke() >= 1.0f ? 1.0f : 0.3f;
     }
 
     static final Unit CircularArrowProgressIndicator_RPmYEkk$lambda$10$lambda$9(FloatProducer floatProducer, SemanticsPropertyReceiver semanticsPropertyReceiver) {

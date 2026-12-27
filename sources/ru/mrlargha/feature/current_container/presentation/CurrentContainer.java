@@ -10,8 +10,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.media3.common.C;
 import androidx.recyclerview.widget.GridLayoutManager;
+import com.arizonagames.feature.arizona.newyearmail.NewYearMailProtocol;
+import com.arizonagames.feature.arizona.newyearmail.ui.MailCardAdapter;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.squareup.picasso.Picasso;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
@@ -37,7 +38,7 @@ import ru.mrlargha.feature.current_container.R;
 import ru.mrlargha.feature.current_container.databinding.AuctionCurrentContainerBinding;
 import ru.mrlargha.feature.current_container.domain.obj.Container;
 import ru.mrlargha.feature.current_container.domain.obj.ContainerRewards;
-@Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u000b\u0018\u0000  2\u00020\u0001:\u0002\u001f B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\u0015\u001a\u00020\u0016H\u0002J\b\u0010\u0017\u001a\u00020\u0016H\u0002J\b\u0010\u0018\u001a\u00020\u0016H\u0002J\u000e\u0010\u0019\u001a\u00020\u00162\u0006\u0010\u001a\u001a\u00020\u0014J\u0018\u0010\u001b\u001a\u00020\u00162\u0006\u0010\u001c\u001a\u00020\u00142\u0006\u0010\u001d\u001a\u00020\u0005H\u0016J\u000e\u0010\u001e\u001a\u00020\u00162\u0006\u0010\u001a\u001a\u00020\u0014R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006!"}, d2 = {"Lru/mrlargha/feature/current_container/presentation/CurrentContainer;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "activity", "Landroid/app/Activity;", "backendId", "", "<init>", "(Landroid/app/Activity;I)V", "sendServerEvent", "Lru/mrlargha/commonui/core/IBackendNotifier;", "currentContainer", "Landroidx/constraintlayout/widget/ConstraintLayout;", "timer", "Landroid/os/CountDownTimer;", "binding", "Lru/mrlargha/feature/current_container/databinding/AuctionCurrentContainerBinding;", "currentContainerAdapter", "Lru/mrlargha/feature/current_container/presentation/CurrentContainerAdapter;", "currentBetValue", FirebaseAnalytics.Param.CURRENCY, "", "createCurrentContainerItems", "", "showSetBetMenu", "hiddenSetBetMenu", "addContainer", "message", "onBackendMessageHandled", "data", "subId", "addRewards", "Spawner", "Companion", "current-container"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u000b\u0018\u0000  2\u00020\u0001:\u0002\u001f B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\u0015\u001a\u00020\u0016H\u0002J\b\u0010\u0017\u001a\u00020\u0016H\u0002J\b\u0010\u0018\u001a\u00020\u0016H\u0002J\u000e\u0010\u0019\u001a\u00020\u00162\u0006\u0010\u001a\u001a\u00020\u0014J\u0018\u0010\u001b\u001a\u00020\u00162\u0006\u0010\u001c\u001a\u00020\u00142\u0006\u0010\u001d\u001a\u00020\u0005H\u0016J\u000e\u0010\u001e\u001a\u00020\u00162\u0006\u0010\u001a\u001a\u00020\u0014R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006!"}, d2 = {"Lru/mrlargha/feature/current_container/presentation/CurrentContainer;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "activity", "Landroid/app/Activity;", "backendId", "", "<init>", "(Landroid/app/Activity;I)V", "sendServerEvent", "Lru/mrlargha/commonui/core/IBackendNotifier;", "currentContainer", "Landroidx/constraintlayout/widget/ConstraintLayout;", MailCardAdapter.PAYLOAD_TIMER, "Landroid/os/CountDownTimer;", "binding", "Lru/mrlargha/feature/current_container/databinding/AuctionCurrentContainerBinding;", "currentContainerAdapter", "Lru/mrlargha/feature/current_container/presentation/CurrentContainerAdapter;", "currentBetValue", FirebaseAnalytics.Param.CURRENCY, "", "createCurrentContainerItems", "", "showSetBetMenu", "hiddenSetBetMenu", "addContainer", "message", "onBackendMessageHandled", "data", "subId", "addRewards", "Spawner", "Companion", "current-container"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class CurrentContainer extends SAMPUIElement {
     public static final Companion Companion = new Companion(null);
     private static final String TAG = "CurrentContainer";
@@ -82,7 +83,7 @@ public final class CurrentContainer extends SAMPUIElement {
         this.binding.acExitButton.setImageResource(i);
         this.binding.acGeneralExit.setImageResource(i);
         AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 1.0f);
-        alphaAnimation.setDuration(C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS);
+        alphaAnimation.setDuration(3000L);
         this.binding.acGeneralExit.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
@@ -127,7 +128,7 @@ public final class CurrentContainer extends SAMPUIElement {
         CountDownTimer countDownTimer = currentContainer.timer;
         if (countDownTimer != null) {
             if (countDownTimer == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("timer");
+                Intrinsics.throwUninitializedPropertyAccessException(MailCardAdapter.PAYLOAD_TIMER);
                 countDownTimer = null;
             }
             countDownTimer.cancel();
@@ -232,7 +233,7 @@ public final class CurrentContainer extends SAMPUIElement {
         CountDownTimer countDownTimer = this.timer;
         if (countDownTimer != null) {
             if (countDownTimer == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("timer");
+                Intrinsics.throwUninitializedPropertyAccessException(MailCardAdapter.PAYLOAD_TIMER);
                 countDownTimer = null;
             }
             countDownTimer.cancel();
@@ -268,7 +269,7 @@ public final class CurrentContainer extends SAMPUIElement {
             public void onFinish() {
                 AuctionCurrentContainerBinding auctionCurrentContainerBinding;
                 auctionCurrentContainerBinding = currentContainer.binding;
-                auctionCurrentContainerBinding.ccItemTimeLeftTimer.setText("00:00");
+                auctionCurrentContainerBinding.ccItemTimeLeftTimer.setText(NewYearMailProtocol.MIDNIGHT_AT);
                 cancel();
             }
         };

@@ -11,4 +11,5 @@
         </androidx.cardview.widget.CardView>
     </FrameLayout>
     <ImageView android:layout_gravity="end|top" android:id="@+id/iv_new_ic" android:layout_width="@dimen/_16sdp" android:layout_height="wrap_content" android:src="@drawable/donate_category_new_ic" android:adjustViewBounds="true" android:elevation="@dimen/_2sdp"/>
+    <include android:layout_gravity="end|top" android:id="@+id/auction_badge" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/_11sdp" android:layout_marginTop="@dimen/_minus3sdp" android:elevation="@dimen/_2sdp" layout="@layout/donate_auction_chip"/>
 </FrameLayout>

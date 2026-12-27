@@ -1,12 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <plurals name="ash_inspection_start_hint">
+        <item quantity="one">Find %1$d fire trace</item>
+        <item quantity="other">Find %1$d fire traces</item>
+    </plurals>
     <plurals name="documents_health_flu_vaccine_hours_left">
         <item quantity="one">%1$d hour left</item>
         <item quantity="other">%1$d hours left</item>
     </plurals>
+    <plurals name="donate_auction_bids_count">
+        <item quantity="one">%d bid</item>
+        <item quantity="other">%d bids</item>
+    </plurals>
+    <plurals name="event_days_left">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="fish_cutting_hud_jars">
+        <item quantity="one">Up to %d jar of caviar</item>
+        <item quantity="other">Up to %d jars of caviar</item>
+    </plurals>
+    <plurals name="fish_cutting_jars_black">
+        <item quantity="one">Jar of black caviar</item>
+        <item quantity="other">Jars of black caviar</item>
+    </plurals>
+    <plurals name="fish_cutting_jars_gold">
+        <item quantity="one">Jar of golden caviar</item>
+        <item quantity="other">Jars of golden caviar</item>
+    </plurals>
+    <plurals name="fish_cutting_jars_red">
+        <item quantity="one">Jar of red caviar</item>
+        <item quantity="other">Jars of red caviar</item>
+    </plurals>
     <plurals name="ghetto_territories">
         <item quantity="one">%d territory</item>
         <item quantity="other">%d territories</item>
+    </plurals>
+    <plurals name="new_year_gifts_all_prizes_subtitle">
+        <item quantity="one">%1$d prize and an exclusive reward</item>
+        <item quantity="other">%1$d prizes and an exclusive reward</item>
+    </plurals>
+    <plurals name="new_year_gifts_inside_prizes">
+        <item quantity="one">%1$d prize inside</item>
+        <item quantity="other">%1$d prizes inside</item>
+    </plurals>
+    <plurals name="new_year_gifts_inside_prizes_wonder">
+        <item quantity="one">%1$d prize and a New Year Miracle inside</item>
+        <item quantity="other">%1$d prizes and a New Year Miracle inside</item>
+    </plurals>
+    <plurals name="new_year_gifts_prizes_count">
+        <item quantity="one">%1$s prize</item>
+        <item quantity="other">%1$s prizes</item>
+    </plurals>
+    <plurals name="new_year_mail_hours">
+        <item quantity="one">hour</item>
+        <item quantity="other">hours</item>
+    </plurals>
+    <plurals name="new_year_mail_minutes">
+        <item quantity="one">minute</item>
+        <item quantity="other">minutes</item>
+    </plurals>
+    <plurals name="new_year_mail_new_count">
+        <item quantity="one">%d new</item>
+        <item quantity="other">%d new</item>
+    </plurals>
+    <plurals name="new_year_mail_seconds">
+        <item quantity="one">second</item>
+        <item quantity="other">seconds</item>
+    </plurals>
+    <plurals name="new_year_mail_take_all_count">
+        <item quantity="one">%d letter</item>
+        <item quantity="other">%d letters</item>
     </plurals>
     <plurals name="october_street_days">
         <item quantity="one">%1$d day</item>
@@ -35,5 +99,9 @@
     <plurals name="situation_rank">
         <item quantity="one">%d rank</item>
         <item quantity="other">%d ranks</item>
+    </plurals>
+    <plurals name="wild_night_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
     </plurals>
 </resources>

@@ -112,12 +112,12 @@ class MonthsPagerAdapter extends RecyclerView.Adapter<ViewHolder> {
         materialCalendarGridView.post(new Runnable() {
             @Override
             public final void run() {
-                MonthsPagerAdapter.this.m9638x7f109e0a(materialCalendarGridView, i);
+                MonthsPagerAdapter.this.m9647x7f109e0a(materialCalendarGridView, i);
             }
         });
     }
 
-    void m9638x7f109e0a(MaterialCalendarGridView materialCalendarGridView, int i) {
+    void m9647x7f109e0a(MaterialCalendarGridView materialCalendarGridView, int i) {
         if (!materialCalendarGridView.hasFocus() || i == 0) {
             return;
         }

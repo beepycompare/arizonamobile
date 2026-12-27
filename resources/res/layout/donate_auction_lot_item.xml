@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:padding="@dimen/_3sdp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/lot_item_card" android:layout_width="match_parent" android:layout_height="wrap_content" app:borderMainColor="#14ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_6sdp" app:gradientAngle="90" app:gradientList="#1E2124, #15171A">
+        <LinearLayout android:orientation="vertical" android:padding="@dimen/_6sdp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <include android:id="@+id/lot_item_chip" layout="@layout/donate_auction_chip"/>
+            <ImageView android:id="@+id/lot_item_image" android:layout_width="match_parent" android:layout_height="@dimen/_62sdp" android:layout_marginTop="@dimen/_4sdp" android:scaleType="fitCenter" android:contentDescription="@null"/>
+            <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/lot_item_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp" android:lines="2" android:includeFontPadding="false" android:lineSpacingExtra="@dimen/_1sdp" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+            <View android:background="#14ffffff" android:layout_width="match_parent" android:layout_height="@dimen/_1sdp" android:layout_marginTop="@dimen/_5sdp"/>
+            <include android:id="@+id/lot_item_row_first" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" layout="@layout/donate_auction_lot_item_row"/>
+            <include android:id="@+id/lot_item_row_second" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" layout="@layout/donate_auction_lot_item_row"/>
+            <include android:id="@+id/lot_item_row_third" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" layout="@layout/donate_auction_lot_item_row"/>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

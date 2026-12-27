@@ -276,7 +276,7 @@ public class ConstraintSet {
         sMapToConstant.append(R.styleable.Constraint_android_id, 38);
         sMapToConstant.append(R.styleable.Constraint_motionProgress, PROGRESS);
         sMapToConstant.append(R.styleable.Constraint_layout_constraintWidth_percent, WIDTH_PERCENT);
-        sMapToConstant.append(R.styleable.Constraint_layout_constraintHeight_percent, HEIGHT_PERCENT);
+        sMapToConstant.append(R.styleable.Constraint_layout_constraintHeight_percent, 70);
         sMapToConstant.append(R.styleable.Constraint_layout_wrapBehaviorInParent, LAYOUT_WRAP_BEHAVIOR);
         sMapToConstant.append(R.styleable.Constraint_chainUseRtl, 71);
         sMapToConstant.append(R.styleable.Constraint_barrierDirection, BARRIER_DIRECTION);
@@ -284,7 +284,7 @@ public class ConstraintSet {
         sMapToConstant.append(R.styleable.Constraint_constraint_referenced_ids, CONSTRAINT_REFERENCED_IDS);
         sMapToConstant.append(R.styleable.Constraint_barrierAllowsGoneWidgets, 75);
         sMapToConstant.append(R.styleable.Constraint_pathMotionArc, PATH_MOTION_ARC);
-        sMapToConstant.append(R.styleable.Constraint_layout_constraintTag, CONSTRAINT_TAG);
+        sMapToConstant.append(R.styleable.Constraint_layout_constraintTag, 77);
         sMapToConstant.append(R.styleable.Constraint_visibilityMode, 78);
         sMapToConstant.append(R.styleable.Constraint_layout_constrainedWidth, 80);
         sMapToConstant.append(R.styleable.Constraint_layout_constrainedHeight, CONSTRAINED_HEIGHT);
@@ -354,14 +354,14 @@ public class ConstraintSet {
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_motionTarget, MOTION_TARGET);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_motionProgress, PROGRESS);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constraintWidth_percent, WIDTH_PERCENT);
-        sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constraintHeight_percent, HEIGHT_PERCENT);
+        sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constraintHeight_percent, 70);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_chainUseRtl, 71);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_barrierDirection, BARRIER_DIRECTION);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_barrierMargin, BARRIER_MARGIN);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_constraint_referenced_ids, CONSTRAINT_REFERENCED_IDS);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_barrierAllowsGoneWidgets, 75);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_pathMotionArc, PATH_MOTION_ARC);
-        sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constraintTag, CONSTRAINT_TAG);
+        sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constraintTag, 77);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_visibilityMode, 78);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constrainedWidth, 80);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constrainedHeight, CONSTRAINED_HEIGHT);
@@ -1066,7 +1066,7 @@ public class ConstraintSet {
             sMapToConstant.append(R.styleable.Layout_layout_constraintCircleRadius, 62);
             sMapToConstant.append(R.styleable.Layout_layout_constraintCircleAngle, 63);
             sMapToConstant.append(R.styleable.Layout_layout_constraintWidth_percent, WIDTH_PERCENT);
-            sMapToConstant.append(R.styleable.Layout_layout_constraintHeight_percent, HEIGHT_PERCENT);
+            sMapToConstant.append(R.styleable.Layout_layout_constraintHeight_percent, 70);
             sMapToConstant.append(R.styleable.Layout_chainUseRtl, 71);
             sMapToConstant.append(R.styleable.Layout_barrierDirection, BARRIER_DIRECTION);
             sMapToConstant.append(R.styleable.Layout_barrierMargin, BARRIER_MARGIN);
@@ -1232,7 +1232,7 @@ public class ConstraintSet {
                                     case WIDTH_PERCENT:
                                         this.widthPercent = obtainStyledAttributes.getFloat(index, 1.0f);
                                         continue;
-                                    case HEIGHT_PERCENT:
+                                    case 70:
                                         this.heightPercent = obtainStyledAttributes.getFloat(index, 1.0f);
                                         continue;
                                     case 71:
@@ -1253,7 +1253,7 @@ public class ConstraintSet {
                                     case LAYOUT_WRAP_BEHAVIOR:
                                         this.mWrapBehavior = obtainStyledAttributes.getInt(index, this.mWrapBehavior);
                                         continue;
-                                    case BASELINE_TO_TOP:
+                                    case 77:
                                         this.baselineToTop = ConstraintSet.lookupID(obtainStyledAttributes, index, this.baselineToTop);
                                         continue;
                                     case 78:
@@ -3459,8 +3459,8 @@ public class ConstraintSet {
                 case WIDTH_PERCENT:
                     delta.add(WIDTH_PERCENT, typedArray.getFloat(index, 1.0f));
                     break;
-                case HEIGHT_PERCENT:
-                    delta.add(HEIGHT_PERCENT, typedArray.getFloat(index, 1.0f));
+                case 70:
+                    delta.add(70, typedArray.getFloat(index, 1.0f));
                     break;
                 case 71:
                     Log.e(TAG, "CURRENTLY UNSUPPORTED");
@@ -3480,8 +3480,8 @@ public class ConstraintSet {
                 case PATH_MOTION_ARC:
                     delta.add(PATH_MOTION_ARC, typedArray.getInt(index, constraint.motion.mPathMotionArc));
                     break;
-                case CONSTRAINT_TAG:
-                    delta.add(CONSTRAINT_TAG, typedArray.getString(index));
+                case 77:
+                    delta.add(77, typedArray.getString(index));
                     break;
                 case 78:
                     delta.add(78, typedArray.getInt(index, constraint.propertySet.mVisibilityMode));
@@ -3644,7 +3644,7 @@ public class ConstraintSet {
                             case WIDTH_PERCENT:
                                 constraint.layout.widthPercent = f;
                                 return;
-                            case HEIGHT_PERCENT:
+                            case 70:
                                 constraint.layout.heightPercent = f;
                                 return;
                             default:
@@ -3814,7 +3814,7 @@ public class ConstraintSet {
         } else if (i == CONSTRAINT_REFERENCED_IDS) {
             constraint.layout.mReferenceIdString = str;
             constraint.layout.mReferenceIds = null;
-        } else if (i == CONSTRAINT_TAG) {
+        } else if (i == 77) {
             constraint.layout.mConstraintTag = str;
         } else if (i != UNUSED) {
             if (i == 90) {
@@ -4070,7 +4070,7 @@ public class ConstraintSet {
                 case WIDTH_PERCENT:
                     constraint.layout.widthPercent = typedArray.getFloat(index, 1.0f);
                     break;
-                case HEIGHT_PERCENT:
+                case 70:
                     constraint.layout.heightPercent = typedArray.getFloat(index, 1.0f);
                     break;
                 case 71:
@@ -4091,7 +4091,7 @@ public class ConstraintSet {
                 case PATH_MOTION_ARC:
                     constraint.motion.mPathMotionArc = typedArray.getInt(index, constraint.motion.mPathMotionArc);
                     break;
-                case CONSTRAINT_TAG:
+                case 77:
                     constraint.layout.mConstraintTag = typedArray.getString(index);
                     break;
                 case 78:

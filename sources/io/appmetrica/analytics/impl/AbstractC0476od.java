@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdType;
 public abstract class AbstractC0476od {
-    public static final int[] f1134a;
+    public static final int[] f1137a;
 
     static {
         int[] iArr = new int[ModuleAdType.values().length];
@@ -34,6 +34,6 @@ public abstract class AbstractC0476od {
             iArr[ModuleAdType.OTHER.ordinal()] = 7;
         } catch (NoSuchFieldError unused7) {
         }
-        f1134a = iArr;
+        f1137a = iArr;
     }
 }

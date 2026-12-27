@@ -17,14 +17,14 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 public final class Fj implements SdkEnvironmentProvider {
-    public final Context f554a;
+    public final Context f557a;
     public final C0371kc b = new C0371kc();
     public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
     public SdkEnvironment d;
     public String e;
 
     public Fj(Context context) {
-        this.f554a = context;
+        this.f557a = context;
         this.d = new SdkEnvironment(new AppVersionInfo(PackageManagerUtils.getAppVersionName(context), PackageManagerUtils.getAppVersionCodeString(context)), FrameworkDetector.framework(), new ScreenInfo(0, 0, 0, 0.0f), new SdkInfo("8.2.0", "50163623", Gj.a()), "phone", C0371kc.a(context.getResources().getConfiguration()));
     }
 
@@ -34,9 +34,9 @@ public final class Fj implements SdkEnvironmentProvider {
             if (!Intrinsics.areEqual(screenInfo, getSdkEnvironment().getScreenInfo())) {
                 String str = this.e;
                 if (str == null) {
-                    Context context = this.f554a;
+                    Context context = this.f557a;
                     Point point = new Point(screenInfo.getWidth(), screenInfo.getHeight());
-                    SafePackageManager safePackageManager = AbstractC0238f8.f980a;
+                    SafePackageManager safePackageManager = AbstractC0238f8.f983a;
                     try {
                         f = context.getResources().getDisplayMetrics().density;
                     } catch (Throwable unused) {

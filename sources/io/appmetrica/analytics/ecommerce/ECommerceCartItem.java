@@ -4,7 +4,7 @@ import io.appmetrica.analytics.impl.Oo;
 import java.math.BigDecimal;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public class ECommerceCartItem {
-    private final ECommerceProduct f392a;
+    private final ECommerceProduct f395a;
     private final BigDecimal b;
     private final ECommercePrice c;
     private ECommerceReferrer d;
@@ -14,7 +14,7 @@ public class ECommerceCartItem {
     }
 
     public ECommerceProduct getProduct() {
-        return this.f392a;
+        return this.f395a;
     }
 
     public BigDecimal getQuantity() {
@@ -35,7 +35,7 @@ public class ECommerceCartItem {
     }
 
     public String toString() {
-        return "ECommerceCartItem{product=" + this.f392a + ", quantity=" + this.b + ", revenue=" + this.c + ", referrer=" + this.d + AbstractJsonLexerKt.END_OBJ;
+        return "ECommerceCartItem{product=" + this.f395a + ", quantity=" + this.b + ", revenue=" + this.c + ", referrer=" + this.d + AbstractJsonLexerKt.END_OBJ;
     }
 
     public ECommerceCartItem(ECommerceProduct eCommerceProduct, ECommercePrice eCommercePrice, double d) {
@@ -43,7 +43,7 @@ public class ECommerceCartItem {
     }
 
     public ECommerceCartItem(ECommerceProduct eCommerceProduct, ECommercePrice eCommercePrice, BigDecimal bigDecimal) {
-        this.f392a = eCommerceProduct;
+        this.f395a = eCommerceProduct;
         this.b = bigDecimal;
         this.c = eCommercePrice;
     }

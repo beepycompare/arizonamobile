@@ -16,64 +16,64 @@ public final class UByte implements Comparable<UByte> {
     public static final int SIZE_BYTES = 1;
     private final byte data;
 
-    public static final UByte m9987boximpl(byte b) {
+    public static final UByte m9999boximpl(byte b) {
         return new UByte(b);
     }
 
-    public static byte m9993constructorimpl(byte b) {
+    public static byte m10005constructorimpl(byte b) {
         return b;
     }
 
-    public static boolean m9999equalsimpl(byte b, Object obj) {
-        return (obj instanceof UByte) && b == ((UByte) obj).m10043unboximpl();
+    public static boolean m10011equalsimpl(byte b, Object obj) {
+        return (obj instanceof UByte) && b == ((UByte) obj).m10055unboximpl();
     }
 
-    public static final boolean m10000equalsimpl0(byte b, byte b2) {
+    public static final boolean m10012equalsimpl0(byte b, byte b2) {
         return b == b2;
     }
 
     public static void getData$annotations() {
     }
 
-    public static int m10005hashCodeimpl(byte b) {
+    public static int m10017hashCodeimpl(byte b) {
         return Byte.hashCode(b);
     }
 
-    private static final byte m10031toByteimpl(byte b) {
+    private static final byte m10043toByteimpl(byte b) {
         return b;
     }
 
-    private static final int m10034toIntimpl(byte b) {
+    private static final int m10046toIntimpl(byte b) {
         return b & 255;
     }
 
-    private static final long m10035toLongimpl(byte b) {
+    private static final long m10047toLongimpl(byte b) {
         return b & 255;
     }
 
-    private static final short m10036toShortimpl(byte b) {
+    private static final short m10048toShortimpl(byte b) {
         return (short) (b & 255);
     }
 
-    private static final byte m10038toUBytew2LRezQ(byte b) {
+    private static final byte m10050toUBytew2LRezQ(byte b) {
         return b;
     }
 
     public boolean equals(Object obj) {
-        return m9999equalsimpl(this.data, obj);
+        return m10011equalsimpl(this.data, obj);
     }
 
     public int hashCode() {
-        return m10005hashCodeimpl(this.data);
+        return m10017hashCodeimpl(this.data);
     }
 
-    public final byte m10043unboximpl() {
+    public final byte m10055unboximpl() {
         return this.data;
     }
 
     @Override
     public int compareTo(UByte uByte) {
-        return Intrinsics.compare(m10043unboximpl() & 255, uByte.m10043unboximpl() & 255);
+        return Intrinsics.compare(m10055unboximpl() & 255, uByte.m10055unboximpl() & 255);
     }
 
     private UByte(byte b) {
@@ -90,199 +90,199 @@ public final class UByte implements Comparable<UByte> {
         }
     }
 
-    private int m9988compareTo7apg3OU(byte b) {
-        return Intrinsics.compare(m10043unboximpl() & 255, b & 255);
+    private int m10000compareTo7apg3OU(byte b) {
+        return Intrinsics.compare(m10055unboximpl() & 255, b & 255);
     }
 
-    private static int m9989compareTo7apg3OU(byte b, byte b2) {
+    private static int m10001compareTo7apg3OU(byte b, byte b2) {
         return Intrinsics.compare(b & 255, b2 & 255);
     }
 
-    private static final int m9992compareToxj2QHRw(byte b, short s) {
+    private static final int m10004compareToxj2QHRw(byte b, short s) {
         return Intrinsics.compare(b & 255, s & UShort.MAX_VALUE);
     }
 
-    private static final int m9991compareToWZ4Q5Ns(byte b, int i) {
+    private static final int m10003compareToWZ4Q5Ns(byte b, int i) {
         int compare;
-        compare = Integer.compare(UInt.m10076constructorimpl(b & 255) ^ Integer.MIN_VALUE, i ^ Integer.MIN_VALUE);
+        compare = Integer.compare(UInt.m10088constructorimpl(b & 255) ^ Integer.MIN_VALUE, i ^ Integer.MIN_VALUE);
         return compare;
     }
 
-    private static final int m9990compareToVKZWuLQ(byte b, long j) {
+    private static final int m10002compareToVKZWuLQ(byte b, long j) {
         int compare;
-        compare = Long.compare(ULong.m10155constructorimpl(b & 255) ^ Long.MIN_VALUE, j ^ Long.MIN_VALUE);
+        compare = Long.compare(ULong.m10167constructorimpl(b & 255) ^ Long.MIN_VALUE, j ^ Long.MIN_VALUE);
         return compare;
     }
 
-    private static final int m10017plus7apg3OU(byte b, byte b2) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(b & 255) + UInt.m10076constructorimpl(b2 & 255));
+    private static final int m10029plus7apg3OU(byte b, byte b2) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(b & 255) + UInt.m10088constructorimpl(b2 & 255));
     }
 
-    private static final int m10020plusxj2QHRw(byte b, short s) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(b & 255) + UInt.m10076constructorimpl(s & UShort.MAX_VALUE));
+    private static final int m10032plusxj2QHRw(byte b, short s) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(b & 255) + UInt.m10088constructorimpl(s & UShort.MAX_VALUE));
     }
 
-    private static final int m10019plusWZ4Q5Ns(byte b, int i) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(b & 255) + i);
+    private static final int m10031plusWZ4Q5Ns(byte b, int i) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(b & 255) + i);
     }
 
-    private static final long m10018plusVKZWuLQ(byte b, long j) {
-        return ULong.m10155constructorimpl(ULong.m10155constructorimpl(b & 255) + j);
+    private static final long m10030plusVKZWuLQ(byte b, long j) {
+        return ULong.m10167constructorimpl(ULong.m10167constructorimpl(b & 255) + j);
     }
 
-    private static final int m10008minus7apg3OU(byte b, byte b2) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(b & 255) - UInt.m10076constructorimpl(b2 & 255));
+    private static final int m10020minus7apg3OU(byte b, byte b2) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(b & 255) - UInt.m10088constructorimpl(b2 & 255));
     }
 
-    private static final int m10011minusxj2QHRw(byte b, short s) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(b & 255) - UInt.m10076constructorimpl(s & UShort.MAX_VALUE));
+    private static final int m10023minusxj2QHRw(byte b, short s) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(b & 255) - UInt.m10088constructorimpl(s & UShort.MAX_VALUE));
     }
 
-    private static final int m10010minusWZ4Q5Ns(byte b, int i) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(b & 255) - i);
+    private static final int m10022minusWZ4Q5Ns(byte b, int i) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(b & 255) - i);
     }
 
-    private static final long m10009minusVKZWuLQ(byte b, long j) {
-        return ULong.m10155constructorimpl(ULong.m10155constructorimpl(b & 255) - j);
+    private static final long m10021minusVKZWuLQ(byte b, long j) {
+        return ULong.m10167constructorimpl(ULong.m10167constructorimpl(b & 255) - j);
     }
 
-    private static final int m10027times7apg3OU(byte b, byte b2) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(b & 255) * UInt.m10076constructorimpl(b2 & 255));
+    private static final int m10039times7apg3OU(byte b, byte b2) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(b & 255) * UInt.m10088constructorimpl(b2 & 255));
     }
 
-    private static final int m10030timesxj2QHRw(byte b, short s) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(b & 255) * UInt.m10076constructorimpl(s & UShort.MAX_VALUE));
+    private static final int m10042timesxj2QHRw(byte b, short s) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(b & 255) * UInt.m10088constructorimpl(s & UShort.MAX_VALUE));
     }
 
-    private static final int m10029timesWZ4Q5Ns(byte b, int i) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(b & 255) * i);
+    private static final int m10041timesWZ4Q5Ns(byte b, int i) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(b & 255) * i);
     }
 
-    private static final long m10028timesVKZWuLQ(byte b, long j) {
-        return ULong.m10155constructorimpl(ULong.m10155constructorimpl(b & 255) * j);
+    private static final long m10040timesVKZWuLQ(byte b, long j) {
+        return ULong.m10167constructorimpl(ULong.m10167constructorimpl(b & 255) * j);
     }
 
-    private static final int m9995div7apg3OU(byte b, byte b2) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(b2 & 255));
+    private static final int m10007div7apg3OU(byte b, byte b2) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(b2 & 255));
     }
 
-    private static final int m9998divxj2QHRw(byte b, short s) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(s & UShort.MAX_VALUE));
+    private static final int m10010divxj2QHRw(byte b, short s) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(s & UShort.MAX_VALUE));
     }
 
-    private static final int m9997divWZ4Q5Ns(byte b, int i) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(b & 255), i);
+    private static final int m10009divWZ4Q5Ns(byte b, int i) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(b & 255), i);
     }
 
-    private static final long m9996divVKZWuLQ(byte b, long j) {
-        return UByte$$ExternalSyntheticBackportN.mNm(ULong.m10155constructorimpl(b & 255), j);
+    private static final long m10008divVKZWuLQ(byte b, long j) {
+        return UByte$$ExternalSyntheticBackportN.mNm(ULong.m10167constructorimpl(b & 255), j);
     }
 
-    private static final int m10023rem7apg3OU(byte b, byte b2) {
-        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(b2 & 255));
+    private static final int m10035rem7apg3OU(byte b, byte b2) {
+        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(b2 & 255));
     }
 
-    private static final int m10026remxj2QHRw(byte b, short s) {
-        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(s & UShort.MAX_VALUE));
+    private static final int m10038remxj2QHRw(byte b, short s) {
+        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(s & UShort.MAX_VALUE));
     }
 
-    private static final int m10025remWZ4Q5Ns(byte b, int i) {
-        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(b & 255), i);
+    private static final int m10037remWZ4Q5Ns(byte b, int i) {
+        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(b & 255), i);
     }
 
-    private static final long m10024remVKZWuLQ(byte b, long j) {
-        return UByte$$ExternalSyntheticBackportN.m$1(ULong.m10155constructorimpl(b & 255), j);
+    private static final long m10036remVKZWuLQ(byte b, long j) {
+        return UByte$$ExternalSyntheticBackportN.m$1(ULong.m10167constructorimpl(b & 255), j);
     }
 
-    private static final int m10001floorDiv7apg3OU(byte b, byte b2) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(b2 & 255));
+    private static final int m10013floorDiv7apg3OU(byte b, byte b2) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(b2 & 255));
     }
 
-    private static final int m10004floorDivxj2QHRw(byte b, short s) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(s & UShort.MAX_VALUE));
+    private static final int m10016floorDivxj2QHRw(byte b, short s) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(s & UShort.MAX_VALUE));
     }
 
-    private static final int m10003floorDivWZ4Q5Ns(byte b, int i) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(b & 255), i);
+    private static final int m10015floorDivWZ4Q5Ns(byte b, int i) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(b & 255), i);
     }
 
-    private static final long m10002floorDivVKZWuLQ(byte b, long j) {
-        return UByte$$ExternalSyntheticBackportN.mNm(ULong.m10155constructorimpl(b & 255), j);
+    private static final long m10014floorDivVKZWuLQ(byte b, long j) {
+        return UByte$$ExternalSyntheticBackportN.mNm(ULong.m10167constructorimpl(b & 255), j);
     }
 
-    private static final byte m10012mod7apg3OU(byte b, byte b2) {
-        return m9993constructorimpl((byte) UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(b2 & 255)));
+    private static final byte m10024mod7apg3OU(byte b, byte b2) {
+        return m10005constructorimpl((byte) UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(b2 & 255)));
     }
 
-    private static final short m10015modxj2QHRw(byte b, short s) {
-        return UShort.m10262constructorimpl((short) UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(s & UShort.MAX_VALUE)));
+    private static final short m10027modxj2QHRw(byte b, short s) {
+        return UShort.m10274constructorimpl((short) UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(s & UShort.MAX_VALUE)));
     }
 
-    private static final int m10014modWZ4Q5Ns(byte b, int i) {
-        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(b & 255), i);
+    private static final int m10026modWZ4Q5Ns(byte b, int i) {
+        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(b & 255), i);
     }
 
-    private static final long m10013modVKZWuLQ(byte b, long j) {
-        return UByte$$ExternalSyntheticBackportN.m$1(ULong.m10155constructorimpl(b & 255), j);
+    private static final long m10025modVKZWuLQ(byte b, long j) {
+        return UByte$$ExternalSyntheticBackportN.m$1(ULong.m10167constructorimpl(b & 255), j);
     }
 
-    private static final byte m10006incw2LRezQ(byte b) {
-        return m9993constructorimpl((byte) (b + 1));
+    private static final byte m10018incw2LRezQ(byte b) {
+        return m10005constructorimpl((byte) (b + 1));
     }
 
-    private static final byte m9994decw2LRezQ(byte b) {
-        return m9993constructorimpl((byte) (b - 1));
+    private static final byte m10006decw2LRezQ(byte b) {
+        return m10005constructorimpl((byte) (b - 1));
     }
 
-    private static final UIntRange m10021rangeTo7apg3OU(byte b, byte b2) {
-        return new UIntRange(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(b2 & 255), null);
+    private static final UIntRange m10033rangeTo7apg3OU(byte b, byte b2) {
+        return new UIntRange(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(b2 & 255), null);
     }
 
-    private static final UIntRange m10022rangeUntil7apg3OU(byte b, byte b2) {
-        return URangesKt.m11284untilJ1ME1BU(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(b2 & 255));
+    private static final UIntRange m10034rangeUntil7apg3OU(byte b, byte b2) {
+        return URangesKt.m11296untilJ1ME1BU(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(b2 & 255));
     }
 
-    private static final byte m9986and7apg3OU(byte b, byte b2) {
-        return m9993constructorimpl((byte) (b & b2));
+    private static final byte m9998and7apg3OU(byte b, byte b2) {
+        return m10005constructorimpl((byte) (b & b2));
     }
 
-    private static final byte m10016or7apg3OU(byte b, byte b2) {
-        return m9993constructorimpl((byte) (b | b2));
+    private static final byte m10028or7apg3OU(byte b, byte b2) {
+        return m10005constructorimpl((byte) (b | b2));
     }
 
-    private static final byte m10042xor7apg3OU(byte b, byte b2) {
-        return m9993constructorimpl((byte) (b ^ b2));
+    private static final byte m10054xor7apg3OU(byte b, byte b2) {
+        return m10005constructorimpl((byte) (b ^ b2));
     }
 
-    private static final byte m10007invw2LRezQ(byte b) {
-        return m9993constructorimpl((byte) (~b));
+    private static final byte m10019invw2LRezQ(byte b) {
+        return m10005constructorimpl((byte) (~b));
     }
 
-    private static final short m10041toUShortMh2AYeg(byte b) {
-        return UShort.m10262constructorimpl((short) (b & 255));
+    private static final short m10053toUShortMh2AYeg(byte b) {
+        return UShort.m10274constructorimpl((short) (b & 255));
     }
 
-    private static final int m10039toUIntpVg5ArA(byte b) {
-        return UInt.m10076constructorimpl(b & 255);
+    private static final int m10051toUIntpVg5ArA(byte b) {
+        return UInt.m10088constructorimpl(b & 255);
     }
 
-    private static final long m10040toULongsVKNKU(byte b) {
-        return ULong.m10155constructorimpl(b & 255);
+    private static final long m10052toULongsVKNKU(byte b) {
+        return ULong.m10167constructorimpl(b & 255);
     }
 
-    private static final float m10033toFloatimpl(byte b) {
+    private static final float m10045toFloatimpl(byte b) {
         return (float) UnsignedKt.uintToDouble(b & 255);
     }
 
-    private static final double m10032toDoubleimpl(byte b) {
+    private static final double m10044toDoubleimpl(byte b) {
         return UnsignedKt.uintToDouble(b & 255);
     }
 
-    public static String m10037toStringimpl(byte b) {
+    public static String m10049toStringimpl(byte b) {
         return String.valueOf(b & 255);
     }
 
     public String toString() {
-        return m10037toStringimpl(this.data);
+        return m10049toStringimpl(this.data);
     }
 }

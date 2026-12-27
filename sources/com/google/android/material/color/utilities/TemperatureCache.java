@@ -181,7 +181,7 @@ public final class TemperatureCache {
         Collections.sort(arrayList, Comparator.comparing(new Function() {
             @Override
             public final Object apply(Object obj) {
-                return TemperatureCache.this.m9633xb7a75f35((Hct) obj);
+                return TemperatureCache.this.m9642xb7a75f35((Hct) obj);
             }
         }, new Comparator() {
             @Override
@@ -195,7 +195,7 @@ public final class TemperatureCache {
         return arrayList;
     }
 
-    Double m9633xb7a75f35(Hct hct) {
+    Double m9642xb7a75f35(Hct hct) {
         return getTempsByHct().get(hct);
     }
 

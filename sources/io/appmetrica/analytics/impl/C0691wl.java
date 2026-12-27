@@ -4,7 +4,7 @@ import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import org.json.JSONObject;
 public final class C0691wl {
-    public final String f1274a;
+    public final String f1277a;
     public final String b;
     public final String c;
     public final String d;
@@ -21,7 +21,7 @@ public final class C0691wl {
     public final String o;
 
     public C0691wl(JSONObject jSONObject) {
-        this.f1274a = jSONObject.toString();
+        this.f1277a = jSONObject.toString();
         this.b = jSONObject.optString("dId", "");
         this.c = jSONObject.optString("uId", "");
         this.d = jSONObject.optString("appVer", "");

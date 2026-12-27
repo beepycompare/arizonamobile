@@ -73,18 +73,18 @@ public final class BankLotteryPageControllerKt {
     }
 
     public static final Integer parseColorOrNull(String str) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(Integer.valueOf(Color.parseColor(str)));
+            m9987constructorimpl = Result.m9987constructorimpl(Integer.valueOf(Color.parseColor(str)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = null;
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = null;
         }
-        return (Integer) m9975constructorimpl;
+        return (Integer) m9987constructorimpl;
     }
 
     public static final BankLotteryStreamPlatform resolveStreamPlatform(String str) {

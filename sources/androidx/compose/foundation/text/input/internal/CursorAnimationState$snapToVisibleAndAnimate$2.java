@@ -1,6 +1,7 @@
 package androidx.compose.foundation.text.input.internal;
 
 import androidx.compose.animation.core.MutatorMutex$$ExternalSyntheticBackportWithForwarding0;
+import com.arizonagames.feature.arizona.newyeargifts.pages.NewYearGiftsOpenPage;
 import java.util.concurrent.atomic.AtomicReference;
 import kotlin.Metadata;
 import kotlin.ResultKt;
@@ -56,7 +57,7 @@ final class CursorAnimationState$snapToVisibleAndAnimate$2 extends SuspendLambda
     }
 
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
-    @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.CursorAnimationState$snapToVisibleAndAnimate$2$1", f = "CursorAnimationState.kt", i = {}, l = {72, 77, 79, 81}, m = "invokeSuspend", n = {}, s = {}, v = 1)
+    @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.CursorAnimationState$snapToVisibleAndAnimate$2$1", f = "CursorAnimationState.kt", i = {}, l = {72, NewYearGiftsOpenPage.CLOSED_BACKGROUND_ALPHA, 79, 81}, m = "invokeSuspend", n = {}, s = {}, v = 1)
     static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         final Job $oldJob;
         int label;

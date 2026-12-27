@@ -68,7 +68,10 @@ public final class ContextsKt {
         try {
             Object systemService = ContextCompat.getSystemService(context, ActivityManager.class);
             Intrinsics.checkNotNull(systemService);
-            return ((ActivityManager) systemService).isLowRamDevice() ? LOW_MEMORY_MULTIPLIER : STANDARD_MEMORY_MULTIPLIER;
+            if (((ActivityManager) systemService).isLowRamDevice()) {
+                return 0.15d;
+            }
+            return STANDARD_MEMORY_MULTIPLIER;
         } catch (Exception unused) {
             return STANDARD_MEMORY_MULTIPLIER;
         }

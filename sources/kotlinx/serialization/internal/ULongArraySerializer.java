@@ -17,54 +17,54 @@ public final class ULongArraySerializer extends PrimitiveArraySerializer<ULong, 
 
     @Override
     public int collectionSize(Object obj) {
-        return m11678collectionSizeQwZRm1k(((ULongArray) obj).m10224unboximpl());
+        return m11690collectionSizeQwZRm1k(((ULongArray) obj).m10236unboximpl());
     }
 
     @Override
     public ULongArray empty() {
-        return ULongArray.m10208boximpl(m11679emptyY2RjT0g());
+        return ULongArray.m10220boximpl(m11691emptyY2RjT0g());
     }
 
     @Override
     public Object toBuilder(Object obj) {
-        return m11680toBuilderQwZRm1k(((ULongArray) obj).m10224unboximpl());
+        return m11692toBuilderQwZRm1k(((ULongArray) obj).m10236unboximpl());
     }
 
     @Override
     public void writeContent(CompositeEncoder compositeEncoder, ULongArray uLongArray, int i) {
-        m11681writeContent0q3Fkuo(compositeEncoder, uLongArray.m10224unboximpl(), i);
+        m11693writeContent0q3Fkuo(compositeEncoder, uLongArray.m10236unboximpl(), i);
     }
 
     private ULongArraySerializer() {
         super(BuiltinSerializersKt.serializer(ULong.Companion));
     }
 
-    protected int m11678collectionSizeQwZRm1k(long[] collectionSize) {
+    protected int m11690collectionSizeQwZRm1k(long[] collectionSize) {
         Intrinsics.checkNotNullParameter(collectionSize, "$this$collectionSize");
-        return ULongArray.m10216getSizeimpl(collectionSize);
+        return ULongArray.m10228getSizeimpl(collectionSize);
     }
 
-    protected ULongArrayBuilder m11680toBuilderQwZRm1k(long[] toBuilder) {
+    protected ULongArrayBuilder m11692toBuilderQwZRm1k(long[] toBuilder) {
         Intrinsics.checkNotNullParameter(toBuilder, "$this$toBuilder");
         return new ULongArrayBuilder(toBuilder, null);
     }
 
-    protected long[] m11679emptyY2RjT0g() {
-        return ULongArray.m10209constructorimpl(0);
+    protected long[] m11691emptyY2RjT0g() {
+        return ULongArray.m10221constructorimpl(0);
     }
 
     @Override
     public void readElement(CompositeDecoder decoder, int i, ULongArrayBuilder builder, boolean z) {
         Intrinsics.checkNotNullParameter(decoder, "decoder");
         Intrinsics.checkNotNullParameter(builder, "builder");
-        builder.m11676appendVKZWuLQ$kotlinx_serialization_core(ULong.m10155constructorimpl(decoder.decodeInlineElement(getDescriptor(), i).decodeLong()));
+        builder.m11688appendVKZWuLQ$kotlinx_serialization_core(ULong.m10167constructorimpl(decoder.decodeInlineElement(getDescriptor(), i).decodeLong()));
     }
 
-    protected void m11681writeContent0q3Fkuo(CompositeEncoder encoder, long[] content, int i) {
+    protected void m11693writeContent0q3Fkuo(CompositeEncoder encoder, long[] content, int i) {
         Intrinsics.checkNotNullParameter(encoder, "encoder");
         Intrinsics.checkNotNullParameter(content, "content");
         for (int i2 = 0; i2 < i; i2++) {
-            encoder.encodeInlineElement(getDescriptor(), i2).encodeLong(ULongArray.m10215getsVKNKU(content, i2));
+            encoder.encodeInlineElement(getDescriptor(), i2).encodeLong(ULongArray.m10227getsVKNKU(content, i2));
         }
     }
 }

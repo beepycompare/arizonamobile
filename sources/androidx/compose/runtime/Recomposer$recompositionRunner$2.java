@@ -121,7 +121,7 @@ final class Recomposer$recompositionRunner$2 extends SuspendLambda implements Fu
         }
         if (cancellableContinuation != null) {
             Result.Companion companion3 = Result.Companion;
-            cancellableContinuation.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
+            cancellableContinuation.resumeWith(Result.m9987constructorimpl(Unit.INSTANCE));
         }
         return Unit.INSTANCE;
     }

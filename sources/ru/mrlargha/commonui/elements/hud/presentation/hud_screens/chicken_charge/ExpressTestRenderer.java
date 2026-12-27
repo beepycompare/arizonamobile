@@ -12,6 +12,7 @@ import com.arizona.launcher.UpdateServiceContract;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function5;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
@@ -20,7 +21,7 @@ import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.databinding.HudElementChickenChargeExpressBinding;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-@Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\n\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u0000 )2\u00020\u0001:\u0001)B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0006\u0010\u000e\u001a\u00020\u000fJ\u000e\u0010\u0010\u001a\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u0012J\u000e\u0010\u0013\u001a\u00020\u000f2\u0006\u0010\u0014\u001a\u00020\u0015J\u0006\u0010\u0016\u001a\u00020\u000fJ\u0018\u0010\u0017\u001a\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0018\u001a\u00020\u0019H\u0002J\u0018\u0010\u001a\u001a\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u001b\u001a\u00020\u000bH\u0002J\u0018\u0010\u001c\u001a\u00020\u000f2\u0006\u0010\u001d\u001a\u00020\u000b2\u0006\u0010\u001b\u001a\u00020\u000bH\u0002J\u0018\u0010\u001e\u001a\u00020\u000f2\u0006\u0010\u001f\u001a\u00020\u000b2\u0006\u0010 \u001a\u00020\u000bH\u0002J\b\u0010!\u001a\u00020\u000fH\u0002J\u0018\u0010\"\u001a\u00020\u000f2\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010#\u001a\u00020$H\u0002J\u0010\u0010%\u001a\u00020\u000b2\u0006\u0010&\u001a\u00020\u000bH\u0002J\u0014\u0010'\u001a\u00020$*\u00020(2\u0006\u0010\u001d\u001a\u00020\u000bH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006*"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ExpressTestRenderer;", "", "binding", "Lru/mrlargha/commonui/databinding/HudElementChickenChargeExpressBinding;", "notifier", "Lru/mrlargha/commonui/core/SAMPUIElement;", "<init>", "(Lru/mrlargha/commonui/databinding/HudElementChickenChargeExpressBinding;Lru/mrlargha/commonui/core/SAMPUIElement;)V", "animator", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/PercentMover;", "lastStage", "", "lastStageTotal", "renderVersion", "showMain", "", "render", "data", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/StageState;", "showResult", CommonUrlParts.MODEL, "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/HudChickenChargeResult;", "stopAnimations", "bindAction", "isMoving", "", "renderZone", "version", "positionPointer", "percent", "renderMarkers", "stage", UpdateServiceContract.BundleKey.TOTAL, "notifyClose", "updateActionVisual", "alpha", "", "dimen", "resId", "percentToX", "Landroid/view/View;", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u000e\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u0000 .2\u00020\u0001:\u0001.B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0006\u0010\u0010\u001a\u00020\u0011J\u000e\u0010\u0012\u001a\u00020\u00112\u0006\u0010\u0013\u001a\u00020\u0014J\u000e\u0010\u0015\u001a\u00020\u00112\u0006\u0010\u0016\u001a\u00020\u0017J\u000e\u0010\u0018\u001a\u00020\u00112\u0006\u0010\u0019\u001a\u00020\u001aJ\u0006\u0010\u001b\u001a\u00020\u0011J\u0018\u0010\u001c\u001a\u00020\u00112\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u001d\u001a\u00020\u001aH\u0002J\u0018\u0010\u001e\u001a\u00020\u00112\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u001f\u001a\u00020\rH\u0002J\u0018\u0010 \u001a\u00020\u00112\u0006\u0010!\u001a\u00020\r2\u0006\u0010\u001f\u001a\u00020\rH\u0002J\u0018\u0010\"\u001a\u00020\u00112\u0006\u0010#\u001a\u00020\r2\u0006\u0010$\u001a\u00020\rH\u0002J\u0010\u0010%\u001a\u00020\u00112\u0006\u0010\u001d\u001a\u00020\u001aH\u0002J\b\u0010&\u001a\u00020\u0011H\u0002J\u0018\u0010'\u001a\u00020\u00112\u0006\u0010\u001d\u001a\u00020\u001a2\u0006\u0010(\u001a\u00020)H\u0002J\u0010\u0010*\u001a\u00020\r2\u0006\u0010+\u001a\u00020\rH\u0002J\u0014\u0010,\u001a\u00020)*\u00020-2\u0006\u0010!\u001a\u00020\rH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006/"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ExpressTestRenderer;", "", "binding", "Lru/mrlargha/commonui/databinding/HudElementChickenChargeExpressBinding;", "notifier", "Lru/mrlargha/commonui/core/SAMPUIElement;", "skin", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ExpressSkin;", "<init>", "(Lru/mrlargha/commonui/databinding/HudElementChickenChargeExpressBinding;Lru/mrlargha/commonui/core/SAMPUIElement;Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ExpressSkin;)V", "animator", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/PercentMover;", "lastStage", "", "lastStageTotal", "renderVersion", "showMain", "", "render", "data", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/StageState;", "showResult", CommonUrlParts.MODEL, "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/HudChickenChargeResult;", "setVisible", "visible", "", "stopAnimations", "bindAction", "isMoving", "renderZone", "version", "positionPointer", "percent", "renderMarkers", "stage", UpdateServiceContract.BundleKey.TOTAL, "updatePointer", "notifyClose", "updateActionVisual", "alpha", "", "dimen", "resId", "percentToX", "Landroid/view/View;", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class ExpressTestRenderer {
     @Deprecated
     public static final int CLICK_CLOSE = 92;
@@ -32,37 +33,38 @@ public final class ExpressTestRenderer {
     public static final float DISABLED_ALPHA = 0.2f;
     @Deprecated
     public static final float ENABLED_ALPHA = 1.0f;
-    @Deprecated
-    public static final float RESULT_CONTENT_ALPHA = 0.12f;
     private final PercentMover animator;
     private final HudElementChickenChargeExpressBinding binding;
     private int lastStage;
     private int lastStageTotal;
     private final SAMPUIElement notifier;
     private int renderVersion;
+    private final ExpressSkin skin;
     private static final Companion Companion = new Companion(null);
     private static final int MARKER_DONE_COLOR = Color.parseColor("#58B9A5");
     private static final int MARKER_CURRENT_COLOR = -1;
     private static final int MARKER_PENDING_COLOR = Color.parseColor("#3D8278");
-    private static final int RESULT_SUCCESS_COLOR = Color.parseColor("#A5F3B2");
-    private static final int RESULT_FAIL_COLOR = Color.parseColor("#F28489");
     private static final int ACTION_START_BACKGROUND = Color.parseColor("#000B22");
     private static final int ACTION_START_BACKGROUND_SECOND = Color.parseColor("#1C692D");
     private static final int ACTION_START_BORDER = Color.parseColor("#50DA59");
     private static final int ACTION_STOP_BACKGROUND = Color.parseColor("#000B22");
-    private static final int ACTION_STOP_BACKGROUND_SECOND = Color.parseColor("#D81C45");
-    private static final int ACTION_STOP_BORDER = Color.parseColor("#E2254E");
 
-    public ExpressTestRenderer(HudElementChickenChargeExpressBinding binding, SAMPUIElement notifier) {
+    public ExpressTestRenderer(HudElementChickenChargeExpressBinding binding, SAMPUIElement notifier, ExpressSkin skin) {
         Intrinsics.checkNotNullParameter(binding, "binding");
         Intrinsics.checkNotNullParameter(notifier, "notifier");
+        Intrinsics.checkNotNullParameter(skin, "skin");
         this.binding = binding;
         this.notifier = notifier;
+        this.skin = skin;
         FrameLayout expressProgress = binding.expressProgress;
         Intrinsics.checkNotNullExpressionValue(expressProgress, "expressProgress");
         ImageView expressPointer = binding.expressPointer;
         Intrinsics.checkNotNullExpressionValue(expressPointer, "expressPointer");
         this.animator = new PercentMover(expressProgress, expressPointer);
+    }
+
+    public ExpressTestRenderer(HudElementChickenChargeExpressBinding hudElementChickenChargeExpressBinding, SAMPUIElement sAMPUIElement, ExpressSkin expressSkin, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(hudElementChickenChargeExpressBinding, sAMPUIElement, (i & 4) != 0 ? ExpressSkin.Companion.getEXPRESS() : expressSkin);
     }
 
     public final void showMain() {
@@ -77,7 +79,8 @@ public final class ExpressTestRenderer {
         hudElementChickenChargeExpressBinding.expressHeader.setAlpha(1.0f);
         hudElementChickenChargeExpressBinding.expressProgress.setAlpha(1.0f);
         hudElementChickenChargeExpressBinding.expressAccuracy.setAlpha(1.0f);
-        hudElementChickenChargeExpressBinding.expressRound.setText(R.string.chicken_charge_express_round_initial);
+        hudElementChickenChargeExpressBinding.expressRound.setText(this.skin.getRoundInitialRes());
+        hudElementChickenChargeExpressBinding.expressInstruction.setText(this.skin.getInstructionIdleRes());
         hudElementChickenChargeExpressBinding.expressAccuracyValue.setText(R.string.chicken_charge_express_chance_initial);
         TextView expressResultSummary = hudElementChickenChargeExpressBinding.expressResultSummary;
         Intrinsics.checkNotNullExpressionValue(expressResultSummary, "expressResultSummary");
@@ -105,10 +108,11 @@ public final class ExpressTestRenderer {
                 layoutParams2.width = 0;
                 frameLayout.setLayoutParams(layoutParams2);
                 hudElementChickenChargeExpressBinding.expressPointer.setTranslationX(0.0f);
+                updatePointer(false);
                 updateActionVisual(false, 1.0f);
                 hudElementChickenChargeExpressBinding.expressActionHit.setEnabled(false);
                 hudElementChickenChargeExpressBinding.expressActionHit.setClickable(false);
-                hudElementChickenChargeExpressBinding.expressActionHit.setContentDescription(hudElementChickenChargeExpressBinding.getRoot().getContext().getString(R.string.chicken_charge_express_start));
+                hudElementChickenChargeExpressBinding.expressActionHit.setContentDescription(hudElementChickenChargeExpressBinding.getRoot().getContext().getString(this.skin.getStartDescriptionRes()));
                 hudElementChickenChargeExpressBinding.expressCloseHit.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public final void onClick(View view) {
@@ -142,9 +146,8 @@ public final class ExpressTestRenderer {
         expressResultTitle.setVisibility(8);
         this.lastStage = data.getStage();
         this.lastStageTotal = data.getStageTotal();
-        hudElementChickenChargeExpressBinding.expressRound.setText(hudElementChickenChargeExpressBinding.getRoot().getContext().getString(R.string.chicken_charge_express_round_format, Integer.valueOf(data.getStage()), Integer.valueOf(data.getStageTotal())));
+        hudElementChickenChargeExpressBinding.expressRound.setText(hudElementChickenChargeExpressBinding.getRoot().getContext().getString(this.skin.getRoundFormatRes(), Integer.valueOf(data.getStage()), Integer.valueOf(data.getStageTotal())));
         renderMarkers(data.getStage(), data.getStageTotal());
-        hudElementChickenChargeExpressBinding.expressInstruction.setText(hudElementChickenChargeExpressBinding.getRoot().getContext().getString(R.string.chicken_charge_express_instruction));
         StageUserInfo stageUserInfo = (StageUserInfo) CollectionsKt.getOrNull(data.getInfoUser(), 0);
         hudElementChickenChargeExpressBinding.expressAccuracyValue.setText(hudElementChickenChargeExpressBinding.getRoot().getContext().getString(R.string.chicken_charge_chance_value, Integer.valueOf(stageUserInfo != null ? stageUserInfo.getChance() : 0)));
         renderZone(data, i);
@@ -152,6 +155,8 @@ public final class ExpressTestRenderer {
         if (stageUserInfo == null) {
             percentMover.stop(false);
             hudElementChickenChargeExpressBinding.expressPointer.setTranslationX(0.0f);
+            hudElementChickenChargeExpressBinding.expressInstruction.setText(this.skin.getInstructionIdleRes());
+            updatePointer(false);
             bindAction(data, false);
             return;
         }
@@ -160,6 +165,10 @@ public final class ExpressTestRenderer {
         if (stageUserInfo.getMoving() != 1 || data.isMyState() != 1) {
             z = false;
         }
+        TextView textView = hudElementChickenChargeExpressBinding.expressInstruction;
+        ExpressSkin expressSkin = this.skin;
+        textView.setText(z ? expressSkin.getInstructionMovingRes() : expressSkin.getInstructionIdleRes());
+        updatePointer(z);
         PercentMover percentMover2 = this.animator;
         if (z) {
             PercentMover.start$default(percentMover2, data.getSpeed(), 0L, 2, null);
@@ -176,8 +185,6 @@ public final class ExpressTestRenderer {
     }
 
     public final void showResult(HudChickenChargeResult model) {
-        String string;
-        int i;
         Intrinsics.checkNotNullParameter(model, "model");
         HudElementChickenChargeExpressBinding hudElementChickenChargeExpressBinding = this.binding;
         this.renderVersion++;
@@ -185,28 +192,24 @@ public final class ExpressTestRenderer {
         FrameLayout root = hudElementChickenChargeExpressBinding.getRoot();
         Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
         root.setVisibility(0);
-        hudElementChickenChargeExpressBinding.expressHeader.setAlpha(0.12f);
-        hudElementChickenChargeExpressBinding.expressProgress.setAlpha(0.12f);
-        hudElementChickenChargeExpressBinding.expressAccuracy.setAlpha(0.12f);
+        hudElementChickenChargeExpressBinding.expressHeader.setAlpha(this.skin.getResultContentAlpha());
+        hudElementChickenChargeExpressBinding.expressProgress.setAlpha(this.skin.getResultContentAlpha());
+        hudElementChickenChargeExpressBinding.expressAccuracy.setAlpha(this.skin.getResultContentAlpha());
         hudElementChickenChargeExpressBinding.expressAccuracyValue.setText(hudElementChickenChargeExpressBinding.getRoot().getContext().getString(R.string.chicken_charge_chance_value, Integer.valueOf(model.getChance())));
+        boolean z = model.getSuccess() == 1;
         TextView textView = hudElementChickenChargeExpressBinding.expressResultSummary;
-        if (model.getSuccess() == 1 && this.lastStageTotal > 0) {
-            string = hudElementChickenChargeExpressBinding.getRoot().getContext().getString(R.string.chicken_charge_express_success_summary, Integer.valueOf(this.lastStageTotal), Integer.valueOf(model.getChance()));
-        } else if (model.getSuccess() != 1 && this.lastStage > 0 && this.lastStageTotal > 0) {
-            string = hudElementChickenChargeExpressBinding.getRoot().getContext().getString(R.string.chicken_charge_express_failure_summary, Integer.valueOf(this.lastStage), Integer.valueOf(this.lastStageTotal));
-        } else {
-            string = hudElementChickenChargeExpressBinding.getRoot().getContext().getString(R.string.chicken_charge_express_unknown_summary, Integer.valueOf(model.getChance()));
-        }
-        textView.setText(string);
-        TextView textView2 = hudElementChickenChargeExpressBinding.expressResultTitle;
+        Function5<Context, Boolean, Integer, Integer, Integer, String> summary = this.skin.getSummary();
         Context context = hudElementChickenChargeExpressBinding.getRoot().getContext();
-        if (model.getSuccess() == 1) {
-            i = R.string.chicken_charge_express_success;
-        } else {
-            i = R.string.chicken_charge_express_fail;
-        }
-        textView2.setText(context.getString(i));
-        hudElementChickenChargeExpressBinding.expressResultTitle.setTextColor(model.getSuccess() == 1 ? RESULT_SUCCESS_COLOR : RESULT_FAIL_COLOR);
+        Intrinsics.checkNotNullExpressionValue(context, "getContext(...)");
+        textView.setText(summary.invoke(context, Boolean.valueOf(z), Integer.valueOf(this.lastStage), Integer.valueOf(this.lastStageTotal), Integer.valueOf(model.getChance())));
+        TextView textView2 = hudElementChickenChargeExpressBinding.expressResultTitle;
+        Context context2 = hudElementChickenChargeExpressBinding.getRoot().getContext();
+        ExpressSkin expressSkin = this.skin;
+        textView2.setText(context2.getString(z ? expressSkin.getSuccessTitleRes() : expressSkin.getFailTitleRes()));
+        TextView textView3 = hudElementChickenChargeExpressBinding.expressResultTitle;
+        ExpressSkin expressSkin2 = this.skin;
+        textView3.setTextColor(z ? expressSkin2.getResultSuccessColor() : expressSkin2.getResultFailColor());
+        updatePointer(false);
         TextView expressResultSummary = hudElementChickenChargeExpressBinding.expressResultSummary;
         Intrinsics.checkNotNullExpressionValue(expressResultSummary, "expressResultSummary");
         expressResultSummary.setVisibility(0);
@@ -216,13 +219,19 @@ public final class ExpressTestRenderer {
         updateActionVisual(true, 1.0f);
         hudElementChickenChargeExpressBinding.expressActionHit.setEnabled(false);
         hudElementChickenChargeExpressBinding.expressActionHit.setClickable(false);
-        hudElementChickenChargeExpressBinding.expressActionHit.setContentDescription(hudElementChickenChargeExpressBinding.getRoot().getContext().getString(R.string.chicken_charge_express_stop));
+        hudElementChickenChargeExpressBinding.expressActionHit.setContentDescription(hudElementChickenChargeExpressBinding.getRoot().getContext().getString(this.skin.getStopDescriptionRes()));
         hudElementChickenChargeExpressBinding.expressCloseHit.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 ExpressTestRenderer.this.notifyClose();
             }
         });
+    }
+
+    public final void setVisible(boolean z) {
+        FrameLayout root = this.binding.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
+        root.setVisibility(z ? 0 : 8);
     }
 
     public final void stopAnimations() {
@@ -233,7 +242,6 @@ public final class ExpressTestRenderer {
     }
 
     private final void bindAction(final StageState stageState, boolean z) {
-        int i;
         HudElementChickenChargeExpressBinding hudElementChickenChargeExpressBinding = this.binding;
         boolean z2 = stageState.isMyState() == 1;
         updateActionVisual(z, z2 ? 1.0f : 0.2f);
@@ -241,12 +249,8 @@ public final class ExpressTestRenderer {
         hudElementChickenChargeExpressBinding.expressActionHit.setClickable(z2);
         View view = hudElementChickenChargeExpressBinding.expressActionHit;
         Context context = hudElementChickenChargeExpressBinding.getRoot().getContext();
-        if (z) {
-            i = R.string.chicken_charge_express_stop;
-        } else {
-            i = R.string.chicken_charge_express_start;
-        }
-        view.setContentDescription(context.getString(i));
+        ExpressSkin expressSkin = this.skin;
+        view.setContentDescription(context.getString(z ? expressSkin.getStopDescriptionRes() : expressSkin.getStartDescriptionRes()));
         hudElementChickenChargeExpressBinding.expressActionHit.setOnClickListener(null);
         if (z2) {
             if (z) {
@@ -382,7 +386,7 @@ public final class ExpressTestRenderer {
             linearLayout.setLayoutParams(layoutParams2);
             LinearLayout expressMarkers2 = hudElementChickenChargeExpressBinding.expressMarkers;
             Intrinsics.checkNotNullExpressionValue(expressMarkers2, "expressMarkers");
-            expressMarkers2.setVisibility(0);
+            expressMarkers2.setVisibility(this.skin.getShowMarkers() ? 0 : 8);
             int coerceAtLeast2 = RangesKt.coerceAtLeast(i - 1, 0);
             int childCount = hudElementChickenChargeExpressBinding.expressMarkers.getChildCount();
             for (int i5 = 0; i5 < childCount; i5++) {
@@ -400,6 +404,14 @@ public final class ExpressTestRenderer {
         throw new NullPointerException("null cannot be cast to non-null type android.view.ViewGroup.LayoutParams");
     }
 
+    private final void updatePointer(boolean z) {
+        ExpressSkin expressSkin = this.skin;
+        int pointerMovingRes = z ? expressSkin.getPointerMovingRes() : expressSkin.getPointerIdleRes();
+        if (pointerMovingRes != 0) {
+            this.binding.expressPointer.setImageResource(pointerMovingRes);
+        }
+    }
+
     public final void notifyClose() {
         SAMPUIElement.notifyClick$default(this.notifier, 92, 92, null, 4, null);
     }
@@ -410,8 +422,8 @@ public final class ExpressTestRenderer {
         HudElementChickenChargeExpressBinding hudElementChickenChargeExpressBinding = this.binding;
         CustomCardView expressActionBackground = hudElementChickenChargeExpressBinding.expressActionBackground;
         Intrinsics.checkNotNullExpressionValue(expressActionBackground, "expressActionBackground");
-        CustomCardView.setBackground$default(expressActionBackground, !z ? ACTION_START_BACKGROUND : ACTION_STOP_BACKGROUND, !z ? ACTION_START_BACKGROUND_SECOND : ACTION_STOP_BACKGROUND_SECOND, null, null, 12, null);
-        hudElementChickenChargeExpressBinding.expressActionBackground.setBorder(!z ? ACTION_START_BORDER : ACTION_STOP_BORDER);
+        CustomCardView.setBackground$default(expressActionBackground, !z ? ACTION_START_BACKGROUND : ACTION_STOP_BACKGROUND, !z ? ACTION_START_BACKGROUND_SECOND : this.skin.getActionStopBackgroundSecond(), null, null, 12, null);
+        hudElementChickenChargeExpressBinding.expressActionBackground.setBorder(!z ? ACTION_START_BORDER : this.skin.getActionStopBorder());
         ImageView imageView = hudElementChickenChargeExpressBinding.expressActionIcon;
         if (!z) {
             i = R.drawable.hud_chicken_charge_express_start_icon;
@@ -439,7 +451,7 @@ public final class ExpressTestRenderer {
         return (view.getWidth() * i) / 100.0f;
     }
 
-    @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u001a\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\f\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0014\u0010\u000f\u001a\u00020\u0005X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000eR\u0011\u0010\u0011\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u000eR\u0011\u0010\u0013\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u000eR\u0011\u0010\u0015\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u000eR\u0011\u0010\u0017\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u000eR\u0011\u0010\u0019\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u000eR\u0011\u0010\u001b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u000eR\u0011\u0010\u001d\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u000eR\u0011\u0010\u001f\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u000eR\u0011\u0010!\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u000e¨\u0006#"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ExpressTestRenderer$Companion;", "", "<init>", "()V", "CLICK_START", "", "CLICK_STOP", "CLICK_CLOSE", "ENABLED_ALPHA", "", "DISABLED_ALPHA", "RESULT_CONTENT_ALPHA", "MARKER_DONE_COLOR", "getMARKER_DONE_COLOR", "()I", "MARKER_CURRENT_COLOR", "getMARKER_CURRENT_COLOR", "MARKER_PENDING_COLOR", "getMARKER_PENDING_COLOR", "RESULT_SUCCESS_COLOR", "getRESULT_SUCCESS_COLOR", "RESULT_FAIL_COLOR", "getRESULT_FAIL_COLOR", "ACTION_START_BACKGROUND", "getACTION_START_BACKGROUND", "ACTION_START_BACKGROUND_SECOND", "getACTION_START_BACKGROUND_SECOND", "ACTION_START_BORDER", "getACTION_START_BORDER", "ACTION_STOP_BACKGROUND", "getACTION_STOP_BACKGROUND", "ACTION_STOP_BACKGROUND_SECOND", "getACTION_STOP_BACKGROUND_SECOND", "ACTION_STOP_BORDER", "getACTION_STOP_BORDER", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0011\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u000b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0014\u0010\u000e\u001a\u00020\u0005X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\rR\u0011\u0010\u0010\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\rR\u0011\u0010\u0012\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\rR\u0011\u0010\u0014\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\rR\u0011\u0010\u0016\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\rR\u0011\u0010\u0018\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\r¨\u0006\u001a"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ExpressTestRenderer$Companion;", "", "<init>", "()V", "CLICK_START", "", "CLICK_STOP", "CLICK_CLOSE", "ENABLED_ALPHA", "", "DISABLED_ALPHA", "MARKER_DONE_COLOR", "getMARKER_DONE_COLOR", "()I", "MARKER_CURRENT_COLOR", "getMARKER_CURRENT_COLOR", "MARKER_PENDING_COLOR", "getMARKER_PENDING_COLOR", "ACTION_START_BACKGROUND", "getACTION_START_BACKGROUND", "ACTION_START_BACKGROUND_SECOND", "getACTION_START_BACKGROUND_SECOND", "ACTION_START_BORDER", "getACTION_START_BORDER", "ACTION_STOP_BACKGROUND", "getACTION_STOP_BACKGROUND", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -460,14 +472,6 @@ public final class ExpressTestRenderer {
             return ExpressTestRenderer.MARKER_PENDING_COLOR;
         }
 
-        public final int getRESULT_SUCCESS_COLOR() {
-            return ExpressTestRenderer.RESULT_SUCCESS_COLOR;
-        }
-
-        public final int getRESULT_FAIL_COLOR() {
-            return ExpressTestRenderer.RESULT_FAIL_COLOR;
-        }
-
         public final int getACTION_START_BACKGROUND() {
             return ExpressTestRenderer.ACTION_START_BACKGROUND;
         }
@@ -482,14 +486,6 @@ public final class ExpressTestRenderer {
 
         public final int getACTION_STOP_BACKGROUND() {
             return ExpressTestRenderer.ACTION_STOP_BACKGROUND;
-        }
-
-        public final int getACTION_STOP_BACKGROUND_SECOND() {
-            return ExpressTestRenderer.ACTION_STOP_BACKGROUND_SECOND;
-        }
-
-        public final int getACTION_STOP_BORDER() {
-            return ExpressTestRenderer.ACTION_STOP_BORDER;
         }
     }
 }

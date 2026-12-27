@@ -6,7 +6,7 @@ import java.util.Map;
 public final class C0472o9 {
     public static final Map h;
     public static final C0472o9 i;
-    public final Xd f1131a;
+    public final Xd f1134a;
     public final Wo b;
     public final R8 c;
     public final N9 d;
@@ -54,7 +54,7 @@ public final class C0472o9 {
         if (a3 != null) {
             c0731y9.f = a3;
         }
-        String a4 = this.f1131a.a(c0291h9.f1014a);
+        String a4 = this.f1134a.a(c0291h9.f1017a);
         if (a4 != null) {
             c0731y9.d = a4;
         }
@@ -69,7 +69,7 @@ public final class C0472o9 {
         }
         Long l = c0291h9.c;
         if (l != null) {
-            c0731y9.f1295a = l.longValue();
+            c0731y9.f1298a = l.longValue();
         }
         Long l2 = c0291h9.d;
         if (l2 != null) {
@@ -89,7 +89,7 @@ public final class C0472o9 {
         }
         c0731y9.j = this.c.a(c0291h9.o);
         C0755z7 c0755z7 = c0291h9.g;
-        c0731y9.k = c0755z7 != null ? new C0702x6().a(c0755z7.f1313a) : -1;
+        c0731y9.k = c0755z7 != null ? new C0702x6().a(c0755z7.f1316a) : -1;
         String str2 = c0291h9.n;
         if (str2 != null) {
             c0731y9.l = str2.getBytes();
@@ -123,7 +123,7 @@ public final class C0472o9 {
     }
 
     public C0472o9(Xd xd, Wo wo, R8 r8, N9 n9, InterfaceC0708xc interfaceC0708xc, InterfaceC0658ve interfaceC0658ve, InterfaceC0318ia interfaceC0318ia) {
-        this.f1131a = xd;
+        this.f1134a = xd;
         this.b = wo;
         this.c = r8;
         this.d = n9;

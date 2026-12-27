@@ -96,7 +96,7 @@ public final class CommandBinder extends SAMPUIElement {
 
     public final void setBinderName(int i, String name) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Log.d("CommandBinder", "setBinderName: " + i + " set name to " + name);
+        Log.d(TAG, "setBinderName: " + i + " set name to " + name);
         this.bindsList.get(i).setBinderName(name);
         this.adapter.submitList(this.bindsList);
         this.adapter.notifyItemChanged(i);

@@ -122,22 +122,22 @@ public abstract class AbstractScheduledService implements Service {
             this.executorService = MoreExecutors.renamingDecorator(AbstractScheduledService.this.executor(), (Supplier<String>) new Supplier() {
                 @Override
                 public final Object get() {
-                    return AbstractScheduledService.ServiceDelegate.this.m9729xcd8af3c3();
+                    return AbstractScheduledService.ServiceDelegate.this.m9738xcd8af3c3();
                 }
             });
             this.executorService.execute(new Runnable() {
                 @Override
                 public final void run() {
-                    AbstractScheduledService.ServiceDelegate.this.m9730xfa22122();
+                    AbstractScheduledService.ServiceDelegate.this.m9739xfa22122();
                 }
             });
         }
 
-        String m9729xcd8af3c3() {
+        String m9738xcd8af3c3() {
             return AbstractScheduledService.this.serviceName() + " " + state();
         }
 
-        void m9730xfa22122() {
+        void m9739xfa22122() {
             this.lock.lock();
             try {
                 AbstractScheduledService.this.startUp();
@@ -159,12 +159,12 @@ public abstract class AbstractScheduledService implements Service {
             this.executorService.execute(new Runnable() {
                 @Override
                 public final void run() {
-                    AbstractScheduledService.ServiceDelegate.this.m9731x2d03b891();
+                    AbstractScheduledService.ServiceDelegate.this.m9740x2d03b891();
                 }
             });
         }
 
-        void m9731x2d03b891() {
+        void m9740x2d03b891() {
             try {
                 this.lock.lock();
                 if (state() == Service.State.STOPPING) {

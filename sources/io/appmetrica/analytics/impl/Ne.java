@@ -3,13 +3,13 @@ package io.appmetrica.analytics.impl;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.internal.Intrinsics;
 public abstract class Ne {
-    public final int f688a = -1;
+    public final int f691a = -1;
     public final int b = 0;
     public final int c = 1;
 
     public final int a(Boolean bool) {
         if (bool == null) {
-            return this.f688a;
+            return this.f691a;
         }
         if (Intrinsics.areEqual(bool, Boolean.FALSE)) {
             return this.b;

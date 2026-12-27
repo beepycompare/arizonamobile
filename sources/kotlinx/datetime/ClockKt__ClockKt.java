@@ -44,7 +44,7 @@ final class ClockKt__ClockKt {
 
             @Override
             public Instant now() {
-                return this.$origin.m11457plusLRDsOJo(this.startMark.mo11340elapsedNowUwyO8pc());
+                return this.$origin.m11469plusLRDsOJo(this.startMark.mo11352elapsedNowUwyO8pc());
             }
         };
     }

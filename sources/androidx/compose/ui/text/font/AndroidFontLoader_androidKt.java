@@ -25,7 +25,7 @@ public final class AndroidFontLoader_androidKt {
             @Override
             public void onFontRetrieved(android.graphics.Typeface typeface) {
                 Result.Companion companion = Result.Companion;
-                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(typeface));
+                cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(typeface));
             }
 
             @Override

@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
+import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import kotlin.Metadata;
@@ -26,14 +27,25 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
 import ru.mrlargha.commonui.R;
+import ru.mrlargha.commonui.databinding.DonateAuctionChipBinding;
 import ru.mrlargha.commonui.databinding.DonateCategoryItemBinding;
 import ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateCategoryAdapter;
+import ru.mrlargha.commonui.elements.donate.presentation.models.DonateAuctionCategory;
 import ru.mrlargha.commonui.elements.donate.presentation.models.DonateCategoryModelUi;
+import ru.mrlargha.commonui.elements.donate.presentation.models.GridTemplateType;
+import ru.mrlargha.commonui.elements.donate.utils.DonateAuctionChipStyle;
+import ru.mrlargha.commonui.elements.donate.utils.DonateAuctionPulse;
+import ru.mrlargha.commonui.elements.donate.utils.DonateAuctionUtilsKt;
 import ru.mrlargha.commonui.elements.donate.utils.DonateUtilsKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-@Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u0000 \"2\u0012\u0012\u0004\u0012\u00020\u0002\u0012\b\u0012\u00060\u0003R\u00020\u00000\u0001:\u0002!\"B*\u0012!\u0010\u0004\u001a\u001d\u0012\u0013\u0012\u00110\u0002¢\u0006\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b\u0012\u0004\u0012\u00020\t0\u0005¢\u0006\u0004\b\n\u0010\u000bJ\u0006\u0010\u0016\u001a\u00020\tJ\u0006\u0010\u0017\u001a\u00020\tJ\u000e\u0010\u0018\u001a\u00020\u00132\u0006\u0010\u0019\u001a\u00020\u000fJ\u001c\u0010\u001a\u001a\u00060\u0003R\u00020\u00002\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u000fH\u0016J\u001c\u0010\u001e\u001a\u00020\t2\n\u0010\u001f\u001a\u00060\u0003R\u00020\u00002\u0006\u0010 \u001a\u00020\u000fH\u0016R,\u0010\u0004\u001a\u001d\u0012\u0013\u0012\u00110\u0002¢\u0006\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b\u0012\u0004\u0012\u00020\t0\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0010\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0011R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006#"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateCategoryModelUi;", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter$DonateCategoryViewHolder;", "onClick", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", CommonUrlParts.MODEL, "", "<init>", "(Lkotlin/jvm/functions/Function1;)V", "getOnClick", "()Lkotlin/jvm/functions/Function1;", "selectItemPosition", "", "selectedCategoryId", "Ljava/lang/Integer;", "isRateCategory", "", "scope", "Lkotlinx/coroutines/CoroutineScope;", "rateCategory", "refreshSelectItem", "selectItemById", TtmlNode.ATTR_ID, "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "DonateCategoryViewHolder", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+import ru.mrlargha.commonui.utils.ui.CustomCardView;
+@Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010!\n\u0002\u0010\u0000\n\u0002\b\u0005\u0018\u0000 )2\u0012\u0012\u0004\u0012\u00020\u0002\u0012\b\u0012\u00060\u0003R\u00020\u00000\u0001:\u0002()B*\u0012!\u0010\u0004\u001a\u001d\u0012\u0013\u0012\u00110\u0002¢\u0006\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b\u0012\u0004\u0012\u00020\t0\u0005¢\u0006\u0004\b\n\u0010\u000bJ\u0006\u0010\u0018\u001a\u00020\tJ\u0006\u0010\u0019\u001a\u00020\tJ\u000e\u0010\u001a\u001a\u00020\u00132\u0006\u0010\u001b\u001a\u00020\u000fJ\u001c\u0010\u001c\u001a\u00060\u0003R\u00020\u00002\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u000fH\u0016J\u001c\u0010 \u001a\u00020\t2\n\u0010!\u001a\u00060\u0003R\u00020\u00002\u0006\u0010\"\u001a\u00020\u000fH\u0016J*\u0010 \u001a\u00020\t2\n\u0010!\u001a\u00060\u0003R\u00020\u00002\u0006\u0010\"\u001a\u00020\u000f2\f\u0010#\u001a\b\u0012\u0004\u0012\u00020%0$H\u0016J\u0010\u0010&\u001a\u00020\t2\b\u0010'\u001a\u0004\u0018\u00010\u0015R,\u0010\u0004\u001a\u001d\u0012\u0013\u0012\u00110\u0002¢\u0006\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b\u0012\u0004\u0012\u00020\t0\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0010\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0011R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006*"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateCategoryModelUi;", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter$DonateCategoryViewHolder;", "onClick", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", CommonUrlParts.MODEL, "", "<init>", "(Lkotlin/jvm/functions/Function1;)V", "getOnClick", "()Lkotlin/jvm/functions/Function1;", "selectItemPosition", "", "selectedCategoryId", "Ljava/lang/Integer;", "isRateCategory", "", "auctionCategory", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateAuctionCategory;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "rateCategory", "refreshSelectItem", "selectItemById", TtmlNode.ATTR_ID, "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "payloads", "", "", "setAuctionCategory", "category", "DonateCategoryViewHolder", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class DonateCategoryAdapter extends ListAdapter<DonateCategoryModelUi, DonateCategoryViewHolder> {
+    private static final float BADGE_PULSE_ALPHA = 0.55f;
+    private static final long BADGE_PULSE_HALF_PERIOD_MS = 900;
+    private static final String PAYLOAD_AUCTION_BADGE = "auction_badge";
     private static final long SELECT_ANIMATION_DURATION = 500;
+    private DonateAuctionCategory auctionCategory;
     private boolean isRateCategory;
     private final Function1<DonateCategoryModelUi, Unit> onClick;
     private final CoroutineScope scope;
@@ -58,6 +70,11 @@ public final class DonateCategoryAdapter extends ListAdapter<DonateCategoryModel
 
     public final Function1<DonateCategoryModelUi, Unit> getOnClick() {
         return this.onClick;
+    }
+
+    @Override
+    public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i, List list) {
+        onBindViewHolder((DonateCategoryViewHolder) viewHolder, i, (List<Object>) list);
     }
 
     public DonateCategoryAdapter(Function1<? super DonateCategoryModelUi, Unit> onClick) {
@@ -137,8 +154,47 @@ public final class DonateCategoryAdapter extends ListAdapter<DonateCategoryModel
         holder.onBind(donateCategoryModelUi, i);
     }
 
-    @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rJ\u0018\u0010\u000e\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002J\u0010\u0010\u000f\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0002J\u0018\u0010\u0010\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002J\u0018\u0010\u0011\u001a\u00020\u00122\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002J\u0016\u0010\u0013\u001a\u00020\t2\f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015H\u0002J\u0010\u0010\u0017\u001a\u00020\t2\u0006\u0010\f\u001a\u00020\rH\u0002J\u0010\u0010\u0018\u001a\u00020\u00122\u0006\u0010\u0019\u001a\u00020\u0016H\u0002J\b\u0010\u001a\u001a\u00020\tH\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u001b"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter$DonateCategoryViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/DonateCategoryItemBinding;", "<init>", "(Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter;Lru/mrlargha/commonui/databinding/DonateCategoryItemBinding;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/DonateCategoryItemBinding;", "onBind", "", CommonUrlParts.MODEL, "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateCategoryModelUi;", "position", "", "initItem", "isStartAnimation", "checkSelectItem", "isSelectedItem", "", "setBorders", "transfusionColorList", "", "", "setupListeners", "setSelectItem", "color", "setDefaultItem", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    public void onBindViewHolder(DonateCategoryViewHolder holder, int i, List<Object> payloads) {
+        Intrinsics.checkNotNullParameter(holder, "holder");
+        Intrinsics.checkNotNullParameter(payloads, "payloads");
+        if (payloads.isEmpty()) {
+            super.onBindViewHolder((DonateCategoryAdapter) holder, i, payloads);
+            return;
+        }
+        List<Object> list = payloads;
+        if (!(list instanceof Collection) || !list.isEmpty()) {
+            for (Object obj : list) {
+                if (!Intrinsics.areEqual(obj, PAYLOAD_AUCTION_BADGE)) {
+                    super.onBindViewHolder((DonateCategoryAdapter) holder, i, payloads);
+                    return;
+                }
+            }
+        }
+        DonateCategoryModelUi donateCategoryModelUi = getCurrentList().get(i);
+        Intrinsics.checkNotNullExpressionValue(donateCategoryModelUi, "get(...)");
+        holder.bindAuctionBadge(donateCategoryModelUi);
+    }
+
+    public final void setAuctionCategory(DonateAuctionCategory donateAuctionCategory) {
+        this.auctionCategory = donateAuctionCategory;
+        List<DonateCategoryModelUi> currentList = getCurrentList();
+        Intrinsics.checkNotNullExpressionValue(currentList, "getCurrentList(...)");
+        int i = 0;
+        for (Object obj : currentList) {
+            int i2 = i + 1;
+            if (i < 0) {
+                CollectionsKt.throwIndexOverflow();
+            }
+            if (((DonateCategoryModelUi) obj).m11936getGridTemplateType() == GridTemplateType.AUCTION) {
+                notifyItemChanged(i, PAYLOAD_AUCTION_BADGE);
+            }
+            i = i2;
+        }
+    }
+
+    @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fJ\u000e\u0010\u0010\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rJ\u0018\u0010\u0011\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u0010\u0010\u0012\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002J\u0018\u0010\u0013\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u0018\u0010\u0014\u001a\u00020\u00152\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u0016\u0010\u0016\u001a\u00020\u000b2\f\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0002J\u0010\u0010\u001a\u001a\u00020\u000b2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u0010\u0010\u001b\u001a\u00020\u00152\u0006\u0010\u001c\u001a\u00020\u0019H\u0002J\b\u0010\u001d\u001a\u00020\u000bH\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001e"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter$DonateCategoryViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/DonateCategoryItemBinding;", "<init>", "(Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter;Lru/mrlargha/commonui/databinding/DonateCategoryItemBinding;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/DonateCategoryItemBinding;", "badgePulse", "Lru/mrlargha/commonui/elements/donate/utils/DonateAuctionPulse;", "onBind", "", CommonUrlParts.MODEL, "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateCategoryModelUi;", "position", "", "bindAuctionBadge", "initItem", "isStartAnimation", "checkSelectItem", "isSelectedItem", "", "setBorders", "transfusionColorList", "", "", "setupListeners", "setSelectItem", "color", "setDefaultItem", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public final class DonateCategoryViewHolder extends RecyclerView.ViewHolder {
+        private final DonateAuctionPulse badgePulse;
         private final DonateCategoryItemBinding binding;
         final DonateCategoryAdapter this$0;
 
@@ -147,6 +203,9 @@ public final class DonateCategoryAdapter extends ListAdapter<DonateCategoryModel
             Intrinsics.checkNotNullParameter(binding, "binding");
             this.this$0 = donateCategoryAdapter;
             this.binding = binding;
+            CustomCardView root = binding.auctionBadge.getRoot();
+            Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
+            this.badgePulse = new DonateAuctionPulse(root, 0.55f, 1.0f, 900L);
         }
 
         public final DonateCategoryItemBinding getBinding() {
@@ -159,15 +218,54 @@ public final class DonateCategoryAdapter extends ListAdapter<DonateCategoryModel
             setupListeners(i);
         }
 
+        public final void bindAuctionBadge(DonateCategoryModelUi model) {
+            Intrinsics.checkNotNullParameter(model, "model");
+            DonateCategoryItemBinding donateCategoryItemBinding = this.binding;
+            DonateAuctionCategory donateAuctionCategory = this.this$0.auctionCategory;
+            boolean z = true;
+            boolean z2 = model.m11936getGridTemplateType() == GridTemplateType.AUCTION && donateAuctionCategory != null && (donateAuctionCategory.getLive() || donateAuctionCategory.getStartUnix() > 0);
+            CustomCardView root = donateCategoryItemBinding.auctionBadge.getRoot();
+            Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
+            root.setVisibility(z2 ? 0 : 8);
+            this.badgePulse.setRunning(z2 && donateAuctionCategory != null && donateAuctionCategory.getLive());
+            ImageView ivNewIc = donateCategoryItemBinding.ivNewIc;
+            Intrinsics.checkNotNullExpressionValue(ivNewIc, "ivNewIc");
+            ImageView imageView = ivNewIc;
+            if (!model.isNew() || z2) {
+                z = false;
+            }
+            imageView.setVisibility(z ? 0 : 8);
+            if (!z2 || donateAuctionCategory == null) {
+                return;
+            }
+            if (donateAuctionCategory.getLive()) {
+                DonateAuctionChipBinding auctionBadge = donateCategoryItemBinding.auctionBadge;
+                Intrinsics.checkNotNullExpressionValue(auctionBadge, "auctionBadge");
+                DonateAuctionChipStyle donateAuctionChipStyle = DonateAuctionChipStyle.LIVE;
+                String string = donateCategoryItemBinding.getRoot().getContext().getString(R.string.donate_auction_status_live);
+                Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
+                DonateAuctionUtilsKt.applyStyle(auctionBadge, donateAuctionChipStyle, string);
+                return;
+            }
+            DonateAuctionChipBinding auctionBadge2 = donateCategoryItemBinding.auctionBadge;
+            Intrinsics.checkNotNullExpressionValue(auctionBadge2, "auctionBadge");
+            DonateAuctionChipStyle donateAuctionChipStyle2 = DonateAuctionChipStyle.TIMER_RED;
+            Context context = donateCategoryItemBinding.getRoot().getContext();
+            Intrinsics.checkNotNullExpressionValue(context, "getContext(...)");
+            DonateAuctionUtilsKt.applyStyle(auctionBadge2, donateAuctionChipStyle2, DonateAuctionUtilsKt.formatAuctionStartCountdown(context, DonateAuctionUtilsKt.auctionRemainingMs(donateAuctionCategory.getStartUnix(), donateAuctionCategory.getServerOffsetMs())));
+        }
+
         private final void initItem(DonateCategoryModelUi donateCategoryModelUi, int i) {
             DonateCategoryItemBinding donateCategoryItemBinding = this.binding;
             donateCategoryItemBinding.tvCategoryTitle.setText(ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, donateCategoryModelUi.getTitle(), 0.0f, null, 3, null));
-            ImageView ivNewIc = donateCategoryItemBinding.ivNewIc;
-            Intrinsics.checkNotNullExpressionValue(ivNewIc, "ivNewIc");
-            ivNewIc.setVisibility(donateCategoryModelUi.isNew() ? 0 : 8);
-            ImageView ivItem = donateCategoryItemBinding.ivItem;
-            Intrinsics.checkNotNullExpressionValue(ivItem, "ivItem");
-            DonateUtilsKt.setImageCategorySdn(ivItem, donateCategoryModelUi.getImage());
+            bindAuctionBadge(donateCategoryModelUi);
+            if (donateCategoryModelUi.m11936getGridTemplateType() == GridTemplateType.AUCTION) {
+                donateCategoryItemBinding.ivItem.setImageResource(R.drawable.donate_auction_gavel);
+            } else {
+                ImageView ivItem = donateCategoryItemBinding.ivItem;
+                Intrinsics.checkNotNullExpressionValue(ivItem, "ivItem");
+                DonateUtilsKt.setImageCategorySdn(ivItem, donateCategoryModelUi.getImage());
+            }
             ImageView ivCategoryBg = donateCategoryItemBinding.ivCategoryBg;
             Intrinsics.checkNotNullExpressionValue(ivCategoryBg, "ivCategoryBg");
             DonateUtilsKt.setBackgroundCategorySdn(ivCategoryBg, donateCategoryModelUi.getBackground());
@@ -216,29 +314,36 @@ public final class DonateCategoryAdapter extends ListAdapter<DonateCategoryModel
             imageView.setImageDrawable(DonateUtilsKt.getGradientBorderDrawable(context, DonateUtilsKt.convertColorList(list)));
         }
 
-        private final void setupListeners(final int i) {
+        private final void setupListeners(int i) {
             final DonateCategoryItemBinding donateCategoryItemBinding = this.binding;
             final DonateCategoryAdapter donateCategoryAdapter = this.this$0;
             donateCategoryItemBinding.getRoot().setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view) {
-                    DonateCategoryAdapter.DonateCategoryViewHolder.setupListeners$lambda$0$0(DonateCategoryAdapter.this, i, this, donateCategoryItemBinding, view);
+                    DonateCategoryAdapter.DonateCategoryViewHolder.setupListeners$lambda$0$0(DonateCategoryAdapter.DonateCategoryViewHolder.this, donateCategoryAdapter, donateCategoryItemBinding, view);
                 }
             });
         }
 
-        public static final void setupListeners$lambda$0$0(DonateCategoryAdapter donateCategoryAdapter, int i, DonateCategoryViewHolder donateCategoryViewHolder, DonateCategoryItemBinding donateCategoryItemBinding, View view) {
-            List<DonateCategoryModelUi> currentList = donateCategoryAdapter.getCurrentList();
-            Intrinsics.checkNotNullExpressionValue(currentList, "getCurrentList(...)");
-            DonateCategoryModelUi donateCategoryModelUi = (DonateCategoryModelUi) CollectionsKt.getOrNull(currentList, i);
-            if (donateCategoryModelUi == null) {
-                return;
+        public static final void setupListeners$lambda$0$0(DonateCategoryViewHolder donateCategoryViewHolder, DonateCategoryAdapter donateCategoryAdapter, DonateCategoryItemBinding donateCategoryItemBinding, View view) {
+            Integer valueOf = Integer.valueOf(donateCategoryViewHolder.getBindingAdapterPosition());
+            if (valueOf.intValue() == -1) {
+                valueOf = null;
             }
-            if (!donateCategoryViewHolder.isSelectedItem(donateCategoryModelUi, i) || donateCategoryAdapter.isRateCategory) {
-                donateCategoryAdapter.isRateCategory = false;
-                donateCategoryAdapter.selectItemById(donateCategoryModelUi.getId());
-                donateCategoryAdapter.getOnClick().invoke(donateCategoryModelUi);
-                BuildersKt__Builders_commonKt.launch$default(donateCategoryAdapter.scope, null, null, new DonateCategoryAdapter$DonateCategoryViewHolder$setupListeners$1$1$1(donateCategoryItemBinding, null), 3, null);
+            if (valueOf != null) {
+                int intValue = valueOf.intValue();
+                List<DonateCategoryModelUi> currentList = donateCategoryAdapter.getCurrentList();
+                Intrinsics.checkNotNullExpressionValue(currentList, "getCurrentList(...)");
+                DonateCategoryModelUi donateCategoryModelUi = (DonateCategoryModelUi) CollectionsKt.getOrNull(currentList, intValue);
+                if (donateCategoryModelUi == null) {
+                    return;
+                }
+                if (!donateCategoryViewHolder.isSelectedItem(donateCategoryModelUi, intValue) || donateCategoryAdapter.isRateCategory) {
+                    donateCategoryAdapter.isRateCategory = false;
+                    donateCategoryAdapter.selectItemById(donateCategoryModelUi.getId());
+                    donateCategoryAdapter.getOnClick().invoke(donateCategoryModelUi);
+                    BuildersKt__Builders_commonKt.launch$default(donateCategoryAdapter.scope, null, null, new DonateCategoryAdapter$DonateCategoryViewHolder$setupListeners$1$1$1(donateCategoryItemBinding, null), 3, null);
+                }
             }
         }
 
@@ -288,7 +393,7 @@ public final class DonateCategoryAdapter extends ListAdapter<DonateCategoryModel
         }
     }
 
-    @Metadata(d1 = {"\u0000\u0019\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\b\u0003*\u0001\u0007\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\b¨\u0006\t"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter$Companion;", "", "<init>", "()V", "SELECT_ANIMATION_DURATION", "", "diffUtilCallback", "ru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter$Companion$diffUtilCallback$1", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter$Companion$diffUtilCallback$1;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000'\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\b\u0003*\u0001\f\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\r¨\u0006\u000e"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter$Companion;", "", "<init>", "()V", "SELECT_ANIMATION_DURATION", "", "PAYLOAD_AUCTION_BADGE", "", "BADGE_PULSE_ALPHA", "", "BADGE_PULSE_HALF_PERIOD_MS", "diffUtilCallback", "ru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter$Companion$diffUtilCallback$1", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateCategoryAdapter$Companion$diffUtilCallback$1;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

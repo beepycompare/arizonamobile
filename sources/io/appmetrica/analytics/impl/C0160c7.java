@@ -16,7 +16,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 public final class C0160c7 {
-    public final ReentrantReadWriteLock.ReadLock f926a;
+    public final ReentrantReadWriteLock.ReadLock f929a;
     public final ReentrantReadWriteLock.WriteLock b;
     public final C0496p7 c;
     public final Context d;
@@ -29,7 +29,7 @@ public final class C0160c7 {
 
     public C0160c7(C0442n5 c0442n5, C0496p7 c0496p7, Z6 z6, C0677w7 c0677w7) {
         ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
-        this.f926a = reentrantReadWriteLock.readLock();
+        this.f929a = reentrantReadWriteLock.readLock();
         this.b = reentrantReadWriteLock.writeLock();
         AtomicLong atomicLong = new AtomicLong();
         this.f = atomicLong;
@@ -45,36 +45,36 @@ public final class C0160c7 {
     }
 
     public final long a() {
-        this.f926a.lock();
+        this.f929a.lock();
         try {
             return this.f.get();
         } finally {
-            this.f926a.unlock();
+            this.f929a.unlock();
         }
     }
 
     public final long b() {
         long j;
         SQLiteDatabase readableDatabase;
-        this.f926a.lock();
+        this.f929a.lock();
         try {
             readableDatabase = this.c.getReadableDatabase();
         } catch (Throwable unused) {
         }
         if (readableDatabase != null) {
             j = DBUtils.queryRowsCount(readableDatabase, NotificationStatsStore.KEY_EVENTS);
-            this.f926a.unlock();
+            this.f929a.unlock();
             return j;
         }
         j = 0;
-        this.f926a.unlock();
+        this.f929a.unlock();
         return j;
     }
 
     public final void c() {
         Cursor cursor;
         Cursor cursor2;
-        this.f926a.lock();
+        this.f929a.lock();
         Cursor cursor3 = null;
         try {
             SQLiteDatabase readableDatabase = this.c.getReadableDatabase();
@@ -97,7 +97,7 @@ public final class C0160c7 {
                     cursor3 = cursor2;
                     cursor2 = cursor3;
                     cursor3 = cursor;
-                    this.f926a.unlock();
+                    this.f929a.unlock();
                     Oo.a(cursor2);
                     Oo.a(cursor3);
                 }
@@ -107,7 +107,7 @@ public final class C0160c7 {
         } catch (Throwable unused2) {
             cursor = null;
         }
-        this.f926a.unlock();
+        this.f929a.unlock();
         Oo.a(cursor2);
         Oo.a(cursor3);
     }
@@ -117,7 +117,7 @@ public final class C0160c7 {
         SQLiteDatabase readableDatabase;
         String[] strArr;
         String str;
-        this.f926a.lock();
+        this.f929a.lock();
         try {
             readableDatabase = this.c.getReadableDatabase();
         } catch (Throwable unused) {
@@ -144,11 +144,11 @@ public final class C0160c7 {
                 str = sb.toString();
             }
             j = DatabaseUtils.queryNumEntries(readableDatabase, NotificationStatsStore.KEY_EVENTS, str, strArr);
-            this.f926a.unlock();
+            this.f929a.unlock();
             return j;
         }
         j = 0;
-        this.f926a.unlock();
+        this.f929a.unlock();
         return j;
     }
 
@@ -172,7 +172,7 @@ public final class C0160c7 {
     }
 
     public final X6 a(SQLiteDatabase sQLiteDatabase, String str, C0380kl c0380kl) {
-        return this.h.a(sQLiteDatabase, str, new String[]{Long.toString(c0380kl.f1074a), Integer.toString(c0380kl.b), Long.toString(c0380kl.c)}, 1, this.e.b.b, c0380kl.d);
+        return this.h.a(sQLiteDatabase, str, new String[]{Long.toString(c0380kl.f1077a), Integer.toString(c0380kl.b), Long.toString(c0380kl.c)}, 1, this.e.b.b, c0380kl.d);
     }
 
     /*
@@ -185,7 +185,7 @@ public final class C0160c7 {
             java.lang.String r0 = "report_request_parameters"
             android.content.ContentValues r1 = new android.content.ContentValues
             r1.<init>()
-            java.util.concurrent.locks.ReentrantReadWriteLock$ReadLock r2 = r13.f926a
+            java.util.concurrent.locks.ReentrantReadWriteLock$ReadLock r2 = r13.f929a
             r2.lock()
             r2 = 0
             io.appmetrica.analytics.impl.p7 r3 = r13.c     // Catch: java.lang.Throwable -> L4d
@@ -203,7 +203,7 @@ public final class C0160c7 {
             java.lang.String r10 = java.lang.String.valueOf(r14)     // Catch: java.lang.Throwable -> L4d
             r9[r8] = r10     // Catch: java.lang.Throwable -> L4d
             r8 = r16
-            int r8 = r8.f467a     // Catch: java.lang.Throwable -> L4d
+            int r8 = r8.f470a     // Catch: java.lang.Throwable -> L4d
             java.lang.String r8 = java.lang.String.valueOf(r8)     // Catch: java.lang.Throwable -> L4d
             r9[r3] = r8     // Catch: java.lang.Throwable -> L4d
             java.lang.String r12 = "1"
@@ -223,7 +223,7 @@ public final class C0160c7 {
             r3 = r2
         L4e:
             io.appmetrica.analytics.impl.Oo.a(r3)
-            java.util.concurrent.locks.ReentrantReadWriteLock$ReadLock r13 = r13.f926a
+            java.util.concurrent.locks.ReentrantReadWriteLock$ReadLock r13 = r13.f929a
             r13.unlock()
             java.lang.String r13 = r1.getAsString(r0)     // Catch: java.lang.Throwable -> L6b
             boolean r0 = io.appmetrica.analytics.coreutils.internal.StringUtils.isNullOrEmpty(r13)     // Catch: java.lang.Throwable -> L6b

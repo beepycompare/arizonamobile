@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -818,7 +819,7 @@ public final class WildNightRatingPage {
             holder.bind(this.items.get(i), this.global);
         }
 
-        @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightRatingPage$WildNightRatingAdapter$Holder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "itemView", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "place", "Landroid/widget/TextView;", "medal", "Landroid/widget/ImageView;", "name", "server", "levels", "prize", "awarded", "bind", "", "item", "Lru/mrlargha/feature/battlepassWinter2025/data/ArizonaLeaderboardRow;", ArizonaBattlePassLeaderboardController.GLOBAL_SCOPE, "", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
+        @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightRatingPage$WildNightRatingAdapter$Holder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "itemView", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "place", "Landroid/widget/TextView;", "medal", "Landroid/widget/ImageView;", "name", "server", "levels", "prize", "awarded", "bind", "", FishingGameProtocol.CATCH_TYPE_ITEM, "Lru/mrlargha/feature/battlepassWinter2025/data/ArizonaLeaderboardRow;", ArizonaBattlePassLeaderboardController.GLOBAL_SCOPE, "", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
         public static final class Holder extends RecyclerView.ViewHolder {
             private final View awarded;
             private final TextView levels;
@@ -878,7 +879,7 @@ public final class WildNightRatingPage {
                 this.medal.setVisibility(valueOf != null ? 0 : 8);
                 this.place.setVisibility(valueOf == null ? 0 : 8);
                 this.place.setText(String.valueOf(item.getRank()));
-                this.place.setTextColor(ContextCompat.getColor(context, isViewer ? R.color.wild_night_action : R.color.wild_night_rating_rank));
+                this.place.setTextColor(ContextCompat.getColor(context, isViewer ? R.color.wild_night_gold : R.color.wild_night_rating_rank));
                 TextView textView = this.name;
                 if (isViewer) {
                     nickname = context.getString(R.string.wild_night_rating_page_name_you, item.getNickname(), context.getString(R.string.wild_night_rating_page_you));
@@ -886,7 +887,7 @@ public final class WildNightRatingPage {
                     nickname = item.getNickname();
                 }
                 textView.setText(nickname);
-                int color = ContextCompat.getColor(context, isViewer ? R.color.wild_night_action : R.color.wild_night_text);
+                int color = ContextCompat.getColor(context, isViewer ? R.color.wild_night_gold : R.color.wild_night_text);
                 this.name.setTextColor(color);
                 TextView textView2 = this.server;
                 String serverName = item.getServerName();

@@ -3,7 +3,7 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.networktasks.internal.ArgumentsMerger;
 import io.appmetrica.analytics.networktasks.internal.BaseRequestConfig;
 public abstract class E5 implements Ej {
-    public BaseRequestConfig f525a;
+    public BaseRequestConfig f528a;
     public final BaseRequestConfig.RequestConfigLoader b;
     public C0133b6 c;
 
@@ -22,17 +22,17 @@ public abstract class E5 implements Ej {
     }
 
     public final synchronized Hm c() {
-        return this.c.f906a;
+        return this.c.f909a;
     }
 
     public final void d() {
         synchronized (this) {
-            this.f525a = null;
+            this.f528a = null;
         }
     }
 
     public final synchronized void e() {
-        this.f525a = null;
+        this.f528a = null;
     }
 
     public synchronized void a(Object obj) {
@@ -48,9 +48,9 @@ public abstract class E5 implements Ej {
     }
 
     public final synchronized BaseRequestConfig a() {
-        if (this.f525a == null) {
-            this.f525a = this.b.load(this.c);
+        if (this.f528a == null) {
+            this.f528a = this.b.load(this.c);
         }
-        return this.f525a;
+        return this.f528a;
     }
 }

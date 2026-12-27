@@ -18,12 +18,12 @@ public final class DurationSerializer implements KSerializer<Duration> {
 
     @Override
     public Object deserialize(Decoder decoder) {
-        return Duration.m11350boximpl(m11654deserialize5sfh64U(decoder));
+        return Duration.m11362boximpl(m11666deserialize5sfh64U(decoder));
     }
 
     @Override
     public void serialize(Encoder encoder, Object obj) {
-        m11655serializeHG0u8IE(encoder, ((Duration) obj).m11398unboximpl());
+        m11667serializeHG0u8IE(encoder, ((Duration) obj).m11410unboximpl());
     }
 
     @Override
@@ -31,13 +31,13 @@ public final class DurationSerializer implements KSerializer<Duration> {
         return descriptor;
     }
 
-    public void m11655serializeHG0u8IE(Encoder encoder, long j) {
+    public void m11667serializeHG0u8IE(Encoder encoder, long j) {
         Intrinsics.checkNotNullParameter(encoder, "encoder");
-        encoder.encodeString(Duration.m11390toIsoStringimpl(j));
+        encoder.encodeString(Duration.m11402toIsoStringimpl(j));
     }
 
-    public long m11654deserialize5sfh64U(Decoder decoder) {
+    public long m11666deserialize5sfh64U(Decoder decoder) {
         Intrinsics.checkNotNullParameter(decoder, "decoder");
-        return Duration.Companion.m11449parseIsoStringUwyO8pc(decoder.decodeString());
+        return Duration.Companion.m11461parseIsoStringUwyO8pc(decoder.decodeString());
     }
 }

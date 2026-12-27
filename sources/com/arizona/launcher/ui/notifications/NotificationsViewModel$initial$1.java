@@ -1,7 +1,6 @@
 package com.arizona.launcher.ui.notifications;
 
 import androidx.compose.ui.spatial.RectListKt;
-import androidx.media3.common.C;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -93,7 +92,7 @@ final class NotificationsViewModel$initial$1 extends SuspendLambda implements Fu
             if (i == 0) {
                 ResultKt.throwOnFailure(obj);
                 this.label = 1;
-                if (DelayKt.delay(C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS, this) == coroutine_suspended) {
+                if (DelayKt.delay(3000L, this) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } else if (i != 1) {

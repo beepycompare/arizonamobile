@@ -85,7 +85,7 @@ public final class DelayKt {
         cancellableContinuationImpl.initCancellability();
         CancellableContinuationImpl cancellableContinuationImpl2 = cancellableContinuationImpl;
         if (j < Long.MAX_VALUE) {
-            getDelay(cancellableContinuationImpl2.getContext()).mo11572scheduleResumeAfterDelay(j, cancellableContinuationImpl2);
+            getDelay(cancellableContinuationImpl2.getContext()).mo11584scheduleResumeAfterDelay(j, cancellableContinuationImpl2);
         }
         Object result = cancellableContinuationImpl.getResult();
         if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
@@ -94,8 +94,8 @@ public final class DelayKt {
         return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
     }
 
-    public static final Object m11499delayVtjQ1oo(long j, Continuation<? super Unit> continuation) {
-        Object delay = delay(m11500toDelayMillisLRDsOJo(j), continuation);
+    public static final Object m11511delayVtjQ1oo(long j, Continuation<? super Unit> continuation) {
+        Object delay = delay(m11512toDelayMillisLRDsOJo(j), continuation);
         return delay == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? delay : Unit.INSTANCE;
     }
 
@@ -105,12 +105,12 @@ public final class DelayKt {
         return delay == null ? DefaultExecutorKt.getDefaultDelay() : delay;
     }
 
-    public static final long m11500toDelayMillisLRDsOJo(long j) {
-        boolean m11379isPositiveimpl = Duration.m11379isPositiveimpl(j);
-        if (m11379isPositiveimpl) {
+    public static final long m11512toDelayMillisLRDsOJo(long j) {
+        boolean m11391isPositiveimpl = Duration.m11391isPositiveimpl(j);
+        if (m11391isPositiveimpl) {
             Duration.Companion companion = Duration.Companion;
-            return Duration.m11363getInWholeMillisecondsimpl(Duration.m11381plusLRDsOJo(j, DurationKt.toDuration(999999L, DurationUnit.NANOSECONDS)));
-        } else if (m11379isPositiveimpl) {
+            return Duration.m11375getInWholeMillisecondsimpl(Duration.m11393plusLRDsOJo(j, DurationKt.toDuration(999999L, DurationUnit.NANOSECONDS)));
+        } else if (m11391isPositiveimpl) {
             throw new NoWhenBranchMatchedException();
         } else {
             return 0L;

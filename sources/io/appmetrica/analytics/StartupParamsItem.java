@@ -2,12 +2,12 @@ package io.appmetrica.analytics;
 
 import java.util.Objects;
 public final class StartupParamsItem {
-    private final String f226a;
+    private final String f229a;
     private final StartupParamsItemStatus b;
     private final String c;
 
     public StartupParamsItem(String str, StartupParamsItemStatus startupParamsItemStatus, String str2) {
-        this.f226a = str;
+        this.f229a = str;
         this.b = startupParamsItemStatus;
         this.c = str2;
     }
@@ -18,7 +18,7 @@ public final class StartupParamsItem {
         }
         if (obj != null && StartupParamsItem.class == obj.getClass()) {
             StartupParamsItem startupParamsItem = (StartupParamsItem) obj;
-            if (Objects.equals(this.f226a, startupParamsItem.f226a) && this.b == startupParamsItem.b && Objects.equals(this.c, startupParamsItem.c)) {
+            if (Objects.equals(this.f229a, startupParamsItem.f229a) && this.b == startupParamsItem.b && Objects.equals(this.c, startupParamsItem.c)) {
                 return true;
             }
         }
@@ -30,7 +30,7 @@ public final class StartupParamsItem {
     }
 
     public String getId() {
-        return this.f226a;
+        return this.f229a;
     }
 
     public StartupParamsItemStatus getStatus() {
@@ -38,10 +38,10 @@ public final class StartupParamsItem {
     }
 
     public int hashCode() {
-        return Objects.hash(this.f226a, this.b, this.c);
+        return Objects.hash(this.f229a, this.b, this.c);
     }
 
     public String toString() {
-        return "StartupParamsItem{id='" + this.f226a + "', status=" + this.b + ", errorDetails='" + this.c + "'}";
+        return "StartupParamsItem{id='" + this.f229a + "', status=" + this.b + ", errorDetails='" + this.c + "'}";
     }
 }

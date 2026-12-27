@@ -72,12 +72,12 @@ final class DefaultCallAdapterFactory extends CallAdapter.Factory {
                 executor.execute(new Runnable() {
                     @Override
                     public final void run() {
-                        DefaultCallAdapterFactory.ExecutorCallbackCall.AnonymousClass1.this.m11877xddacc936(callback, response);
+                        DefaultCallAdapterFactory.ExecutorCallbackCall.AnonymousClass1.this.m11889xddacc936(callback, response);
                     }
                 });
             }
 
-            void m11877xddacc936(Callback callback, Response response) {
+            void m11889xddacc936(Callback callback, Response response) {
                 boolean isCanceled = ExecutorCallbackCall.this.delegate.isCanceled();
                 ExecutorCallbackCall executorCallbackCall = ExecutorCallbackCall.this;
                 if (isCanceled) {
@@ -87,7 +87,7 @@ final class DefaultCallAdapterFactory extends CallAdapter.Factory {
                 }
             }
 
-            void m11876x714e864(Callback callback, Throwable th) {
+            void m11888x714e864(Callback callback, Throwable th) {
                 callback.onFailure(ExecutorCallbackCall.this, th);
             }
 
@@ -98,7 +98,7 @@ final class DefaultCallAdapterFactory extends CallAdapter.Factory {
                 executor.execute(new Runnable() {
                     @Override
                     public final void run() {
-                        DefaultCallAdapterFactory.ExecutorCallbackCall.AnonymousClass1.this.m11876x714e864(callback, th);
+                        DefaultCallAdapterFactory.ExecutorCallbackCall.AnonymousClass1.this.m11888x714e864(callback, th);
                     }
                 });
             }
@@ -126,7 +126,7 @@ final class DefaultCallAdapterFactory extends CallAdapter.Factory {
 
         @Override
         public Call<T> clone() {
-            return new ExecutorCallbackCall(this.callbackExecutor, this.delegate.mo9841clone());
+            return new ExecutorCallbackCall(this.callbackExecutor, this.delegate.mo9850clone());
         }
 
         @Override

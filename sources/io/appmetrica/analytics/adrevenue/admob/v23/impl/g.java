@@ -13,7 +13,7 @@ public final class g extends e {
     @Override
     public final boolean process(Object... objArr) {
         if (ReflectionUtils.isArgumentsOfClasses(objArr, AdValue.class, NativeAd.class)) {
-            this.f229a.getClass();
+            this.f232a.getClass();
             a(b.a((AdValue) objArr[0], ModuleAdType.NATIVE, "nativeAd", ((NativeAd) objArr[1]).getResponseInfo(), null));
             return true;
         }

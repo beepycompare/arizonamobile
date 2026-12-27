@@ -6,7 +6,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 import androidx.media3.extractor.text.ttml.TtmlNode;
@@ -90,16 +89,16 @@ public final class TradersAdapter extends RecyclerView.Adapter<TraderViewHolder>
             EventReward eventReward = rewards != null ? (EventReward) CollectionsKt.getOrNull(rewards, i2) : null;
             eventPriseItemEventBinding.getRoot().setVisibility(eventReward != null ? 0 : 4);
             if (eventReward != null) {
-                LinearLayout root = eventPriseItemEventBinding.getRoot();
+                FrameLayout root = eventPriseItemEventBinding.getRoot();
                 Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
-                LinearLayout linearLayout = root;
+                FrameLayout frameLayout = root;
                 FrameLayout bg = eventPriseItemEventBinding.bg;
                 Intrinsics.checkNotNullExpressionValue(bg, "bg");
                 View rarity = eventPriseItemEventBinding.rarity;
                 Intrinsics.checkNotNullExpressionValue(rarity, "rarity");
                 ImageView imagePrise = eventPriseItemEventBinding.imagePrise;
                 Intrinsics.checkNotNullExpressionValue(imagePrise, "imagePrise");
-                UtilKt.bindEventReward(linearLayout, bg, rarity, imagePrise, eventReward.getImg(), eventReward.getColor(), eventReward.getName(), this.onRewardInfo);
+                UtilKt.bindEventReward(frameLayout, bg, rarity, imagePrise, eventReward.getImg(), eventReward.getColor(), eventReward.getName(), this.onRewardInfo);
             }
             i2 = i3;
         }

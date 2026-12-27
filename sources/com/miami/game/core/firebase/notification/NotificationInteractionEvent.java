@@ -185,22 +185,22 @@ public final class NotificationInteractionEvent {
         }
 
         public final NotificationInteractionEvent fromJson(JSONObject json) {
-            Object m9975constructorimpl;
+            Object m9987constructorimpl;
             Intrinsics.checkNotNullParameter(json, "json");
             try {
                 Result.Companion companion = Result.Companion;
                 Companion companion2 = this;
                 String optString = json.optString("type");
                 Intrinsics.checkNotNullExpressionValue(optString, "optString(...)");
-                m9975constructorimpl = Result.m9975constructorimpl(NotificationInteractionType.valueOf(optString));
+                m9987constructorimpl = Result.m9987constructorimpl(NotificationInteractionType.valueOf(optString));
             } catch (Throwable th) {
                 Result.Companion companion3 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                m9975constructorimpl = null;
+            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                m9987constructorimpl = null;
             }
-            NotificationInteractionType notificationInteractionType = (NotificationInteractionType) m9975constructorimpl;
+            NotificationInteractionType notificationInteractionType = (NotificationInteractionType) m9987constructorimpl;
             if (notificationInteractionType == null) {
                 return null;
             }

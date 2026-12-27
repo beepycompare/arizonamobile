@@ -8,12 +8,12 @@ import java.util.List;
 import java.util.Map;
 import kotlin.collections.CollectionsKt;
 public final class c implements BillingInfoManager {
-    public final BillingInfoStorage f295a;
+    public final BillingInfoStorage f298a;
     public boolean b;
     public final LinkedHashMap c;
 
     public c(BillingInfoStorage billingInfoStorage) {
-        this.f295a = billingInfoStorage;
+        this.f298a = billingInfoStorage;
         this.b = billingInfoStorage.isFirstInappCheckOccurred();
         List<BillingInfo> billingInfo = billingInfoStorage.getBillingInfo();
         LinkedHashMap linkedHashMap = new LinkedHashMap();
@@ -39,7 +39,7 @@ public final class c implements BillingInfoManager {
             return;
         }
         this.b = true;
-        this.f295a.saveInfo(CollectionsKt.toList(this.c.values()), this.b);
+        this.f298a.saveInfo(CollectionsKt.toList(this.c.values()), this.b);
     }
 
     @Override
@@ -47,6 +47,6 @@ public final class c implements BillingInfoManager {
         for (BillingInfo billingInfo : map.values()) {
             this.c.put(billingInfo.productId, billingInfo);
         }
-        this.f295a.saveInfo(CollectionsKt.toList(this.c.values()), this.b);
+        this.f298a.saveInfo(CollectionsKt.toList(this.c.values()), this.b);
     }
 }

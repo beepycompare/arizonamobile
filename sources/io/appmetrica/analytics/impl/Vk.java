@@ -8,7 +8,7 @@ public final class Vk {
         c0236f6.d = serviceModuleCounterReport.getType();
         String name = serviceModuleCounterReport.getName();
         if (name != null) {
-            c0236f6.f979a = name;
+            c0236f6.f982a = name;
         }
         if (serviceModuleCounterReport.getValueBytes() == null && (value = serviceModuleCounterReport.getValue()) != null) {
             c0236f6.b = value;

@@ -52,9 +52,9 @@ public final class LocalOverrideSettings implements SettingsProvider {
     }
 
     @Override
-    public Duration mo9823getSessionRestartTimeoutFghU774() {
+    public Duration mo9832getSessionRestartTimeoutFghU774() {
         if (this.metadata.containsKey(SESSION_RESTART_TIMEOUT)) {
-            return Duration.m11350boximpl(DurationKt.toDuration(this.metadata.getInt(SESSION_RESTART_TIMEOUT), DurationUnit.SECONDS));
+            return Duration.m11362boximpl(DurationKt.toDuration(this.metadata.getInt(SESSION_RESTART_TIMEOUT), DurationUnit.SECONDS));
         }
         return null;
     }

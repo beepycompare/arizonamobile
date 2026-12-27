@@ -7,12 +7,12 @@ import kotlin.Pair;
 import kotlin.TuplesKt;
 import kotlin.collections.MapsKt;
 public final class Pd implements Converter {
-    public final Zk f720a = Na.k().p();
+    public final Zk f723a = Na.k().p();
 
     @Override
     public final Um[] fromModel(Map<String, ? extends Object> map) {
         Um um;
-        Map<String, C0735yd> b = this.f720a.b();
+        Map<String, C0735yd> b = this.f723a.b();
         ArrayList arrayList = new ArrayList();
         for (Map.Entry<String, ? extends Object> entry : map.entrySet()) {
             String key = entry.getKey();
@@ -22,7 +22,7 @@ public final class Pd implements Converter {
                 um = null;
             } else {
                 um = new Um();
-                um.f802a = key;
+                um.f805a = key;
                 um.b = (byte[]) c0735yd.c.fromModel(value);
             }
             if (um != null) {
@@ -34,11 +34,11 @@ public final class Pd implements Converter {
 
     @Override
     public final Map<String, Object> toModel(Um[] umArr) {
-        Map<String, C0735yd> b = this.f720a.b();
+        Map<String, C0735yd> b = this.f723a.b();
         ArrayList arrayList = new ArrayList();
         for (Um um : umArr) {
-            C0735yd c0735yd = b.get(um.f802a);
-            Pair pair = c0735yd != null ? TuplesKt.to(um.f802a, c0735yd.c.toModel(um.b)) : null;
+            C0735yd c0735yd = b.get(um.f805a);
+            Pair pair = c0735yd != null ? TuplesKt.to(um.f805a, c0735yd.c.toModel(um.b)) : null;
             if (pair != null) {
                 arrayList.add(pair);
             }

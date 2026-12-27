@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:paddingBottom="@dimen/_3sdp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/card" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="@dimen/_35sdp" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_6sdp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_5sdp" android:paddingEnd="@dimen/_5sdp">
+            <FrameLayout android:clipChildren="false" android:layout_width="@dimen/_22sdp" android:layout_height="@dimen/_22sdp">
+                <ImageView android:layout_gravity="start|bottom" android:id="@+id/iv_envelope" android:layout_width="@dimen/_21sdp" android:layout_height="@dimen/_21sdp"/>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="end|top" android:id="@+id/dot_new" android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" app:borderMainColor="#ff162a22" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_3sdp"/>
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/_5sdp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="@dimen/_7sdp" android:ellipsize="end" android:id="@+id/tv_sender" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium"/>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/card_rare" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_3sdp" app:backgroundMainColor="#ffc76df0" app:corners="@dimen/_3sdp">
+                        <TextView android:textSize="@dimen/_4sdp" android:textColor="#ffffffff" android:paddingTop="@dimen/_1sdp" android:paddingBottom="@dimen/_1sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_year_mail_rare" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:paddingStart="@dimen/_3sdp" android:paddingEnd="@dimen/_3sdp" android:letterSpacing="0.04"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                </LinearLayout>
+                <TextView android:textSize="@dimen/_6sdp" android:id="@+id/tv_kind" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="end" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_3sdp">
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/card_count" android:layout_width="wrap_content" android:layout_height="wrap_content" app:corners="@dimen/_3sdp">
+                    <TextView android:textSize="@dimen/_5sdp" android:id="@+id/tv_count" android:paddingTop="@dimen/_2sdp" android:paddingBottom="@dimen/_2sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium" android:paddingStart="@dimen/_3sdp" android:paddingEnd="@dimen/_3sdp"/>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/card_timer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" app:corners="@dimen/_3sdp">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="@dimen/_2sdp" android:paddingBottom="@dimen/_2sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/_3sdp" android:paddingEnd="@dimen/_3sdp">
+                        <ImageView android:id="@+id/iv_timer" android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" android:src="@drawable/new_year_mail_ic_clock"/>
+                        <TextView android:textSize="@dimen/_5sdp" android:id="@+id/tv_timer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium" android:layout_marginStart="@dimen/_2sdp"/>
+                    </LinearLayout>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="start|center_vertical" android:id="@+id/accent" android:layout_width="@dimen/_2sdp" android:layout_height="@dimen/_17sdp" android:layout_marginBottom="@dimen/_1sdp" app:cornerBottomRight="@dimen/_2sdp" app:cornerTopRight="@dimen/_2sdp"/>
+</FrameLayout>

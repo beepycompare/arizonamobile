@@ -540,13 +540,13 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
             runAfterLayout(this.viewRef.get(), new Runnable() {
                 @Override
                 public final void run() {
-                    SideSheetBehavior.this.m9673xc0f1d0a9(i);
+                    SideSheetBehavior.this.m9682xc0f1d0a9(i);
                 }
             });
         }
     }
 
-    void m9673xc0f1d0a9(int i) {
+    void m9682xc0f1d0a9(int i) {
         WeakReference<V> weakReference = this.viewRef;
         V v = weakReference != null ? weakReference.get() : null;
         if (v != null) {
@@ -813,12 +813,12 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                SideSheetBehavior.this.m9672xc3af8fb4(marginLayoutParams, coplanarSiblingAdjacentMargin, coplanarSiblingView, valueAnimator);
+                SideSheetBehavior.this.m9681xc3af8fb4(marginLayoutParams, coplanarSiblingAdjacentMargin, coplanarSiblingView, valueAnimator);
             }
         };
     }
 
-    void m9672xc3af8fb4(ViewGroup.MarginLayoutParams marginLayoutParams, int i, View view, ValueAnimator valueAnimator) {
+    void m9681xc3af8fb4(ViewGroup.MarginLayoutParams marginLayoutParams, int i, View view, ValueAnimator valueAnimator) {
         this.sheetDelegate.updateCoplanarSiblingAdjacentMargin(marginLayoutParams, AnimationUtils.lerp(i, 0, valueAnimator.getAnimatedFraction()));
         view.requestLayout();
     }
@@ -840,7 +840,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         private final Runnable continueSettlingRunnable = new Runnable() {
             @Override
             public final void run() {
-                SideSheetBehavior.StateSettlingTracker.this.m9674xe5f914a3();
+                SideSheetBehavior.StateSettlingTracker.this.m9683xe5f914a3();
             }
         };
         private boolean isContinueSettlingRunnablePosted;
@@ -849,7 +849,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         StateSettlingTracker() {
         }
 
-        void m9674xe5f914a3() {
+        void m9683xe5f914a3() {
             this.isContinueSettlingRunnablePosted = false;
             if (SideSheetBehavior.this.viewDragHelper == null || !SideSheetBehavior.this.viewDragHelper.continueSettling(true)) {
                 if (SideSheetBehavior.this.state == 2) {
@@ -950,12 +950,12 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return new AccessibilityViewCommand() {
             @Override
             public final boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
-                return SideSheetBehavior.this.m9671x564aa398(i, view, commandArguments);
+                return SideSheetBehavior.this.m9680x564aa398(i, view, commandArguments);
             }
         };
     }
 
-    boolean m9671x564aa398(int i, View view, AccessibilityViewCommand.CommandArguments commandArguments) {
+    boolean m9680x564aa398(int i, View view, AccessibilityViewCommand.CommandArguments commandArguments) {
         setState(i);
         return true;
     }

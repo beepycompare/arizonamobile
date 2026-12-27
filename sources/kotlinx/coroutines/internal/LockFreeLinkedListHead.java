@@ -12,7 +12,7 @@ public class LockFreeLinkedListHead extends LockFreeLinkedListNode {
     }
 
     @Override
-    public boolean mo11570remove() {
+    public boolean mo11582remove() {
         return ((Boolean) remove()).booleanValue();
     }
 

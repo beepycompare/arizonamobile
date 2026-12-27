@@ -43,11 +43,11 @@ public final class ChildPagesKt {
     }
 
     public static final Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> defaultHorizontalPager() {
-        return ComposableSingletons$ChildPagesKt.INSTANCE.m9520getLambda1$extensions_compose_release();
+        return ComposableSingletons$ChildPagesKt.INSTANCE.m9529getLambda1$extensions_compose_release();
     }
 
     public static final Function6<Modifier, PagerState, Function1<? super Integer, ? extends Object>, Function4<? super PagerScope, ? super Integer, ? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> defaultVerticalPager() {
-        return ComposableSingletons$ChildPagesKt.INSTANCE.m9521getLambda2$extensions_compose_release();
+        return ComposableSingletons$ChildPagesKt.INSTANCE.m9530getLambda2$extensions_compose_release();
     }
 
     /*

@@ -58,10 +58,8 @@ final class DialogBankHistoryAdapter extends RecyclerView.Adapter<ViewHolder> {
             DialogBankHistoryItemBinding dialogBankHistoryItemBinding = this.binding;
             TextView textView = dialogBankHistoryItemBinding.dialogBankHistoryItemId;
             String id = row.getId();
-            boolean isBlank = StringsKt.isBlank(id);
-            String str = EMPTY_CELL;
-            if (isBlank) {
-                id = EMPTY_CELL;
+            if (StringsKt.isBlank(id)) {
+                id = "-";
             }
             textView.setText(id);
             dialogBankHistoryItemBinding.dialogBankHistoryItemIcon.setImageResource(row.operationIconRes());
@@ -76,16 +74,13 @@ final class DialogBankHistoryAdapter extends RecyclerView.Adapter<ViewHolder> {
             TextView textView3 = dialogBankHistoryItemBinding.dialogBankHistoryItemTarget;
             String target = row.getTarget();
             if (StringsKt.isBlank(target)) {
-                target = EMPTY_CELL;
+                target = "-";
             }
             textView3.setText(target);
             dialogBankHistoryItemBinding.dialogBankHistoryItemAmount.setText(row.amountText());
             TextView textView4 = dialogBankHistoryItemBinding.dialogBankHistoryItemDate;
             String date = row.getDate();
-            if (!StringsKt.isBlank(date)) {
-                str = date;
-            }
-            textView4.setText(str);
+            textView4.setText(StringsKt.isBlank(date) ? "-" : date);
         }
 
         @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogBankHistoryAdapter$ViewHolder$Companion;", "", "<init>", "()V", "EMPTY_CELL", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)

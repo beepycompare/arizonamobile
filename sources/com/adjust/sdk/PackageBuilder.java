@@ -40,7 +40,7 @@ public class PackageBuilder {
     long installBeginTimeServerInSeconds = -1;
 
     public static class ActivityStateCopy {
-        public final int f173a;
+        public final int f175a;
         public final int b;
         public final int c;
         public final long d;
@@ -49,7 +49,7 @@ public class PackageBuilder {
         public final String g;
 
         public ActivityStateCopy(ActivityState activityState) {
-            this.f173a = -1;
+            this.f175a = -1;
             this.b = -1;
             this.c = -1;
             this.d = -1L;
@@ -59,7 +59,7 @@ public class PackageBuilder {
             if (activityState == null) {
                 return;
             }
-            this.f173a = activityState.eventCount;
+            this.f175a = activityState.eventCount;
             this.b = activityState.sessionCount;
             this.c = activityState.subsessionCount;
             this.d = activityState.timeSpent;
@@ -1083,7 +1083,7 @@ public class PackageBuilder {
         addString(hashMap, "display_width", this.deviceInfo.displayWidth);
         addString(hashMap, "environment", this.adjustConfig.environment);
         addString(hashMap, "event_callback_id", adjustEvent.callbackId);
-        addLong(hashMap, "event_count", this.activityStateCopy.f173a);
+        addLong(hashMap, "event_count", this.activityStateCopy.f175a);
         addString(hashMap, "event_token", adjustEvent.eventToken);
         addString(hashMap, "external_device_id", this.adjustConfig.externalDeviceId);
         addString(hashMap, "fb_id", this.deviceInfo.fbAttributionId);

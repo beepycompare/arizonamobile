@@ -11,9 +11,8 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.channels.Channel;
-import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = 48)
-@DebugMetadata(c = "androidx.compose.material3.internal.AnimatedShapeKt$rememberAnimatedShape$3$1", f = "AnimatedShape.kt", i = {0}, l = {TrainSpeedGaugeView.MAX_SPEED_KMH}, m = "invokeSuspend", n = {"$this$LaunchedEffect"}, s = {"L$0"})
+@DebugMetadata(c = "androidx.compose.material3.internal.AnimatedShapeKt$rememberAnimatedShape$3$1", f = "AnimatedShape.kt", i = {0}, l = {140}, m = "invokeSuspend", n = {"$this$LaunchedEffect"}, s = {"L$0"})
 final class AnimatedShapeKt$rememberAnimatedShape$3$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final Channel<RoundedCornerShape> $channel;
     final AnimatedShapeState $state;
@@ -86,8 +85,8 @@ final class AnimatedShapeKt$rememberAnimatedShape$3$1 extends SuspendLambda impl
             java.lang.Object r10 = r1.next()
             androidx.compose.foundation.shape.RoundedCornerShape r10 = (androidx.compose.foundation.shape.RoundedCornerShape) r10
             kotlinx.coroutines.channels.Channel<androidx.compose.foundation.shape.RoundedCornerShape> r4 = r9.$channel
-            java.lang.Object r4 = r4.mo11517tryReceivePtdJZtk()
-            java.lang.Object r4 = kotlinx.coroutines.channels.ChannelResult.m11528getOrNullimpl(r4)
+            java.lang.Object r4 = r4.mo11529tryReceivePtdJZtk()
+            java.lang.Object r4 = kotlinx.coroutines.channels.ChannelResult.m11540getOrNullimpl(r4)
             androidx.compose.foundation.shape.RoundedCornerShape r4 = (androidx.compose.foundation.shape.RoundedCornerShape) r4
             if (r4 != 0) goto L5a
             goto L5b

@@ -5,16 +5,16 @@ import kotlin.jvm.internal.Lambda;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 public final class b extends Lambda implements Function0 {
-    public final Response f1383a;
+    public final Response f1386a;
 
     public b(Response response) {
         super(0);
-        this.f1383a = response;
+        this.f1386a = response;
     }
 
     @Override
     public final Object invoke() {
-        ResponseBody body = this.f1383a.body();
+        ResponseBody body = this.f1386a.body();
         if (body != null) {
             return body.byteStream();
         }

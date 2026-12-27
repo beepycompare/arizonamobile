@@ -20,7 +20,7 @@ class URangesKt___URangesKt {
         if (uIntProgression.isEmpty()) {
             throw new NoSuchElementException("Progression " + uIntProgression + " is empty.");
         }
-        return uIntProgression.m11239getFirstpVg5ArA();
+        return uIntProgression.m11251getFirstpVg5ArA();
     }
 
     public static final long first(ULongProgression uLongProgression) {
@@ -28,7 +28,7 @@ class URangesKt___URangesKt {
         if (uLongProgression.isEmpty()) {
             throw new NoSuchElementException("Progression " + uLongProgression + " is empty.");
         }
-        return uLongProgression.m11248getFirstsVKNKU();
+        return uLongProgression.m11260getFirstsVKNKU();
     }
 
     public static final UInt firstOrNull(UIntProgression uIntProgression) {
@@ -36,7 +36,7 @@ class URangesKt___URangesKt {
         if (uIntProgression.isEmpty()) {
             return null;
         }
-        return UInt.m10070boximpl(uIntProgression.m11239getFirstpVg5ArA());
+        return UInt.m10082boximpl(uIntProgression.m11251getFirstpVg5ArA());
     }
 
     public static final ULong firstOrNull(ULongProgression uLongProgression) {
@@ -44,7 +44,7 @@ class URangesKt___URangesKt {
         if (uLongProgression.isEmpty()) {
             return null;
         }
-        return ULong.m10149boximpl(uLongProgression.m11248getFirstsVKNKU());
+        return ULong.m10161boximpl(uLongProgression.m11260getFirstsVKNKU());
     }
 
     public static final int last(UIntProgression uIntProgression) {
@@ -52,7 +52,7 @@ class URangesKt___URangesKt {
         if (uIntProgression.isEmpty()) {
             throw new NoSuchElementException("Progression " + uIntProgression + " is empty.");
         }
-        return uIntProgression.m11240getLastpVg5ArA();
+        return uIntProgression.m11252getLastpVg5ArA();
     }
 
     public static final long last(ULongProgression uLongProgression) {
@@ -60,7 +60,7 @@ class URangesKt___URangesKt {
         if (uLongProgression.isEmpty()) {
             throw new NoSuchElementException("Progression " + uLongProgression + " is empty.");
         }
-        return uLongProgression.m11249getLastsVKNKU();
+        return uLongProgression.m11261getLastsVKNKU();
     }
 
     public static final UInt lastOrNull(UIntProgression uIntProgression) {
@@ -68,7 +68,7 @@ class URangesKt___URangesKt {
         if (uIntProgression.isEmpty()) {
             return null;
         }
-        return UInt.m10070boximpl(uIntProgression.m11240getLastpVg5ArA());
+        return UInt.m10082boximpl(uIntProgression.m11252getLastpVg5ArA());
     }
 
     public static final ULong lastOrNull(ULongProgression uLongProgression) {
@@ -76,7 +76,7 @@ class URangesKt___URangesKt {
         if (uLongProgression.isEmpty()) {
             return null;
         }
-        return ULong.m10149boximpl(uLongProgression.m11249getLastsVKNKU());
+        return ULong.m10161boximpl(uLongProgression.m11261getLastsVKNKU());
     }
 
     private static final int random(UIntRange uIntRange) {
@@ -125,7 +125,7 @@ class URangesKt___URangesKt {
         if (uIntRange.isEmpty()) {
             return null;
         }
-        return UInt.m10070boximpl(URandomKt.nextUInt(random, uIntRange));
+        return UInt.m10082boximpl(URandomKt.nextUInt(random, uIntRange));
     }
 
     public static final ULong randomOrNull(ULongRange uLongRange, Random random) {
@@ -134,168 +134,168 @@ class URangesKt___URangesKt {
         if (uLongRange.isEmpty()) {
             return null;
         }
-        return ULong.m10149boximpl(URandomKt.nextULong(random, uLongRange));
+        return ULong.m10161boximpl(URandomKt.nextULong(random, uLongRange));
     }
 
-    private static final boolean m11276containsbiwQdVI(UIntRange contains, UInt uInt) {
+    private static final boolean m11288containsbiwQdVI(UIntRange contains, UInt uInt) {
         Intrinsics.checkNotNullParameter(contains, "$this$contains");
-        return uInt != null && contains.m11244containsWZ4Q5Ns(uInt.m10128unboximpl());
+        return uInt != null && contains.m11256containsWZ4Q5Ns(uInt.m10140unboximpl());
     }
 
-    private static final boolean m11272containsGYNo2lE(ULongRange contains, ULong uLong) {
+    private static final boolean m11284containsGYNo2lE(ULongRange contains, ULong uLong) {
         Intrinsics.checkNotNullParameter(contains, "$this$contains");
-        return uLong != null && contains.m11253containsVKZWuLQ(uLong.m10207unboximpl());
+        return uLong != null && contains.m11265containsVKZWuLQ(uLong.m10219unboximpl());
     }
 
-    public static final boolean m11271contains68kG9v0(UIntRange contains, byte b) {
+    public static final boolean m11283contains68kG9v0(UIntRange contains, byte b) {
         Intrinsics.checkNotNullParameter(contains, "$this$contains");
-        return contains.m11244containsWZ4Q5Ns(UInt.m10076constructorimpl(b & 255));
+        return contains.m11256containsWZ4Q5Ns(UInt.m10088constructorimpl(b & 255));
     }
 
-    public static final boolean m11274containsULbyJY(ULongRange contains, byte b) {
+    public static final boolean m11286containsULbyJY(ULongRange contains, byte b) {
         Intrinsics.checkNotNullParameter(contains, "$this$contains");
-        return contains.m11253containsVKZWuLQ(ULong.m10155constructorimpl(b & 255));
+        return contains.m11265containsVKZWuLQ(ULong.m10167constructorimpl(b & 255));
     }
 
-    public static final boolean m11273containsGab390E(ULongRange contains, int i) {
+    public static final boolean m11285containsGab390E(ULongRange contains, int i) {
         Intrinsics.checkNotNullParameter(contains, "$this$contains");
-        return contains.m11253containsVKZWuLQ(ULong.m10155constructorimpl(i & 4294967295L));
+        return contains.m11265containsVKZWuLQ(ULong.m10167constructorimpl(i & 4294967295L));
     }
 
-    public static final boolean m11277containsfz5IDCE(UIntRange contains, long j) {
+    public static final boolean m11289containsfz5IDCE(UIntRange contains, long j) {
         Intrinsics.checkNotNullParameter(contains, "$this$contains");
-        return ULong.m10155constructorimpl(j >>> 32) == 0 && contains.m11244containsWZ4Q5Ns(UInt.m10076constructorimpl((int) j));
+        return ULong.m10167constructorimpl(j >>> 32) == 0 && contains.m11256containsWZ4Q5Ns(UInt.m10088constructorimpl((int) j));
     }
 
-    public static final boolean m11275containsZsK3CEQ(UIntRange contains, short s) {
+    public static final boolean m11287containsZsK3CEQ(UIntRange contains, short s) {
         Intrinsics.checkNotNullParameter(contains, "$this$contains");
-        return contains.m11244containsWZ4Q5Ns(UInt.m10076constructorimpl(s & UShort.MAX_VALUE));
+        return contains.m11256containsWZ4Q5Ns(UInt.m10088constructorimpl(s & UShort.MAX_VALUE));
     }
 
-    public static final boolean m11278containsuhHAxoY(ULongRange contains, short s) {
+    public static final boolean m11290containsuhHAxoY(ULongRange contains, short s) {
         Intrinsics.checkNotNullParameter(contains, "$this$contains");
-        return contains.m11253containsVKZWuLQ(ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX));
+        return contains.m11265containsVKZWuLQ(ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX));
     }
 
-    public static final UIntProgression m11281downToKr8caGY(byte b, byte b2) {
-        return UIntProgression.Companion.m11241fromClosedRangeNkh28Cs(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(b2 & 255), -1);
+    public static final UIntProgression m11293downToKr8caGY(byte b, byte b2) {
+        return UIntProgression.Companion.m11253fromClosedRangeNkh28Cs(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(b2 & 255), -1);
     }
 
-    public static final UIntProgression m11280downToJ1ME1BU(int i, int i2) {
-        return UIntProgression.Companion.m11241fromClosedRangeNkh28Cs(i, i2, -1);
+    public static final UIntProgression m11292downToJ1ME1BU(int i, int i2) {
+        return UIntProgression.Companion.m11253fromClosedRangeNkh28Cs(i, i2, -1);
     }
 
-    public static final ULongProgression m11282downToeb3DHEI(long j, long j2) {
-        return ULongProgression.Companion.m11250fromClosedRange7ftBX0g(j, j2, -1L);
+    public static final ULongProgression m11294downToeb3DHEI(long j, long j2) {
+        return ULongProgression.Companion.m11262fromClosedRange7ftBX0g(j, j2, -1L);
     }
 
-    public static final UIntProgression m11279downTo5PvTz6A(short s, short s2) {
-        return UIntProgression.Companion.m11241fromClosedRangeNkh28Cs(UInt.m10076constructorimpl(s & UShort.MAX_VALUE), UInt.m10076constructorimpl(s2 & UShort.MAX_VALUE), -1);
+    public static final UIntProgression m11291downTo5PvTz6A(short s, short s2) {
+        return UIntProgression.Companion.m11253fromClosedRangeNkh28Cs(UInt.m10088constructorimpl(s & UShort.MAX_VALUE), UInt.m10088constructorimpl(s2 & UShort.MAX_VALUE), -1);
     }
 
     public static final UIntProgression reversed(UIntProgression uIntProgression) {
         Intrinsics.checkNotNullParameter(uIntProgression, "<this>");
-        return UIntProgression.Companion.m11241fromClosedRangeNkh28Cs(uIntProgression.m11240getLastpVg5ArA(), uIntProgression.m11239getFirstpVg5ArA(), -uIntProgression.getStep());
+        return UIntProgression.Companion.m11253fromClosedRangeNkh28Cs(uIntProgression.m11252getLastpVg5ArA(), uIntProgression.m11251getFirstpVg5ArA(), -uIntProgression.getStep());
     }
 
     public static final ULongProgression reversed(ULongProgression uLongProgression) {
         Intrinsics.checkNotNullParameter(uLongProgression, "<this>");
-        return ULongProgression.Companion.m11250fromClosedRange7ftBX0g(uLongProgression.m11249getLastsVKNKU(), uLongProgression.m11248getFirstsVKNKU(), -uLongProgression.getStep());
+        return ULongProgression.Companion.m11262fromClosedRange7ftBX0g(uLongProgression.m11261getLastsVKNKU(), uLongProgression.m11260getFirstsVKNKU(), -uLongProgression.getStep());
     }
 
     public static final UIntProgression step(UIntProgression uIntProgression, int i) {
         Intrinsics.checkNotNullParameter(uIntProgression, "<this>");
         RangesKt.checkStepIsPositive(i > 0, Integer.valueOf(i));
         UIntProgression.Companion companion = UIntProgression.Companion;
-        int m11239getFirstpVg5ArA = uIntProgression.m11239getFirstpVg5ArA();
-        int m11240getLastpVg5ArA = uIntProgression.m11240getLastpVg5ArA();
+        int m11251getFirstpVg5ArA = uIntProgression.m11251getFirstpVg5ArA();
+        int m11252getLastpVg5ArA = uIntProgression.m11252getLastpVg5ArA();
         if (uIntProgression.getStep() <= 0) {
             i = -i;
         }
-        return companion.m11241fromClosedRangeNkh28Cs(m11239getFirstpVg5ArA, m11240getLastpVg5ArA, i);
+        return companion.m11253fromClosedRangeNkh28Cs(m11251getFirstpVg5ArA, m11252getLastpVg5ArA, i);
     }
 
     public static final ULongProgression step(ULongProgression uLongProgression, long j) {
         Intrinsics.checkNotNullParameter(uLongProgression, "<this>");
         RangesKt.checkStepIsPositive(j > 0, Long.valueOf(j));
         ULongProgression.Companion companion = ULongProgression.Companion;
-        long m11248getFirstsVKNKU = uLongProgression.m11248getFirstsVKNKU();
-        long m11249getLastsVKNKU = uLongProgression.m11249getLastsVKNKU();
+        long m11260getFirstsVKNKU = uLongProgression.m11260getFirstsVKNKU();
+        long m11261getLastsVKNKU = uLongProgression.m11261getLastsVKNKU();
         if (uLongProgression.getStep() <= 0) {
             j = -j;
         }
-        return companion.m11250fromClosedRange7ftBX0g(m11248getFirstsVKNKU, m11249getLastsVKNKU, j);
+        return companion.m11262fromClosedRange7ftBX0g(m11260getFirstsVKNKU, m11261getLastsVKNKU, j);
     }
 
-    public static final UIntRange m11285untilKr8caGY(byte b, byte b2) {
+    public static final UIntRange m11297untilKr8caGY(byte b, byte b2) {
         int i = b2 & 255;
-        return Intrinsics.compare(i, 0) <= 0 ? UIntRange.Companion.getEMPTY() : new UIntRange(UInt.m10076constructorimpl(b & 255), UInt.m10076constructorimpl(UInt.m10076constructorimpl(i) - 1), null);
+        return Intrinsics.compare(i, 0) <= 0 ? UIntRange.Companion.getEMPTY() : new UIntRange(UInt.m10088constructorimpl(b & 255), UInt.m10088constructorimpl(UInt.m10088constructorimpl(i) - 1), null);
     }
 
-    public static final UIntRange m11284untilJ1ME1BU(int i, int i2) {
+    public static final UIntRange m11296untilJ1ME1BU(int i, int i2) {
         int compare;
         compare = Integer.compare(i2 ^ Integer.MIN_VALUE, 0 ^ Integer.MIN_VALUE);
-        return compare <= 0 ? UIntRange.Companion.getEMPTY() : new UIntRange(i, UInt.m10076constructorimpl(i2 - 1), null);
+        return compare <= 0 ? UIntRange.Companion.getEMPTY() : new UIntRange(i, UInt.m10088constructorimpl(i2 - 1), null);
     }
 
-    public static final ULongRange m11286untileb3DHEI(long j, long j2) {
+    public static final ULongRange m11298untileb3DHEI(long j, long j2) {
         int compare;
         compare = Long.compare(j2 ^ Long.MIN_VALUE, 0 ^ Long.MIN_VALUE);
-        return compare <= 0 ? ULongRange.Companion.getEMPTY() : new ULongRange(j, ULong.m10155constructorimpl(j2 - ULong.m10155constructorimpl(1L)), null);
+        return compare <= 0 ? ULongRange.Companion.getEMPTY() : new ULongRange(j, ULong.m10167constructorimpl(j2 - ULong.m10167constructorimpl(1L)), null);
     }
 
-    public static final UIntRange m11283until5PvTz6A(short s, short s2) {
+    public static final UIntRange m11295until5PvTz6A(short s, short s2) {
         int i = s2 & UShort.MAX_VALUE;
-        return Intrinsics.compare(i, 0) <= 0 ? UIntRange.Companion.getEMPTY() : new UIntRange(UInt.m10076constructorimpl(s & UShort.MAX_VALUE), UInt.m10076constructorimpl(UInt.m10076constructorimpl(i) - 1), null);
+        return Intrinsics.compare(i, 0) <= 0 ? UIntRange.Companion.getEMPTY() : new UIntRange(UInt.m10088constructorimpl(s & UShort.MAX_VALUE), UInt.m10088constructorimpl(UInt.m10088constructorimpl(i) - 1), null);
     }
 
-    public static final int m11258coerceAtLeastJ1ME1BU(int i, int i2) {
+    public static final int m11270coerceAtLeastJ1ME1BU(int i, int i2) {
         int compare;
         compare = Integer.compare(i ^ Integer.MIN_VALUE, i2 ^ Integer.MIN_VALUE);
         return compare < 0 ? i2 : i;
     }
 
-    public static final long m11260coerceAtLeasteb3DHEI(long j, long j2) {
+    public static final long m11272coerceAtLeasteb3DHEI(long j, long j2) {
         int compare;
         compare = Long.compare(j ^ Long.MIN_VALUE, j2 ^ Long.MIN_VALUE);
         return compare < 0 ? j2 : j;
     }
 
-    public static final byte m11259coerceAtLeastKr8caGY(byte b, byte b2) {
+    public static final byte m11271coerceAtLeastKr8caGY(byte b, byte b2) {
         return Intrinsics.compare(b & 255, b2 & 255) < 0 ? b2 : b;
     }
 
-    public static final short m11257coerceAtLeast5PvTz6A(short s, short s2) {
+    public static final short m11269coerceAtLeast5PvTz6A(short s, short s2) {
         return Intrinsics.compare(s & UShort.MAX_VALUE, 65535 & s2) < 0 ? s2 : s;
     }
 
-    public static final int m11262coerceAtMostJ1ME1BU(int i, int i2) {
+    public static final int m11274coerceAtMostJ1ME1BU(int i, int i2) {
         int compare;
         compare = Integer.compare(i ^ Integer.MIN_VALUE, i2 ^ Integer.MIN_VALUE);
         return compare > 0 ? i2 : i;
     }
 
-    public static final long m11264coerceAtMosteb3DHEI(long j, long j2) {
+    public static final long m11276coerceAtMosteb3DHEI(long j, long j2) {
         int compare;
         compare = Long.compare(j ^ Long.MIN_VALUE, j2 ^ Long.MIN_VALUE);
         return compare > 0 ? j2 : j;
     }
 
-    public static final byte m11263coerceAtMostKr8caGY(byte b, byte b2) {
+    public static final byte m11275coerceAtMostKr8caGY(byte b, byte b2) {
         return Intrinsics.compare(b & 255, b2 & 255) > 0 ? b2 : b;
     }
 
-    public static final short m11261coerceAtMost5PvTz6A(short s, short s2) {
+    public static final short m11273coerceAtMost5PvTz6A(short s, short s2) {
         return Intrinsics.compare(s & UShort.MAX_VALUE, 65535 & s2) > 0 ? s2 : s;
     }
 
-    public static final int m11267coerceInWZ9TVnA(int i, int i2, int i3) {
+    public static final int m11279coerceInWZ9TVnA(int i, int i2, int i3) {
         int compare;
         int compare2;
         int compare3;
         compare = Integer.compare(i2 ^ Integer.MIN_VALUE, i3 ^ Integer.MIN_VALUE);
         if (compare > 0) {
-            throw new IllegalArgumentException("Cannot coerce value to an empty range: maximum " + ((Object) UInt.m10122toStringimpl(i3)) + " is less than minimum " + ((Object) UInt.m10122toStringimpl(i2)) + '.');
+            throw new IllegalArgumentException("Cannot coerce value to an empty range: maximum " + ((Object) UInt.m10134toStringimpl(i3)) + " is less than minimum " + ((Object) UInt.m10134toStringimpl(i2)) + '.');
         }
         compare2 = Integer.compare(i ^ Integer.MIN_VALUE, i2 ^ Integer.MIN_VALUE);
         if (compare2 < 0) {
@@ -305,13 +305,13 @@ class URangesKt___URangesKt {
         return compare3 > 0 ? i3 : i;
     }
 
-    public static final long m11269coerceInsambcqE(long j, long j2, long j3) {
+    public static final long m11281coerceInsambcqE(long j, long j2, long j3) {
         int compare;
         int compare2;
         int compare3;
         compare = Long.compare(j2 ^ Long.MIN_VALUE, j3 ^ Long.MIN_VALUE);
         if (compare > 0) {
-            throw new IllegalArgumentException("Cannot coerce value to an empty range: maximum " + ((Object) ULong.m10201toStringimpl(j3)) + " is less than minimum " + ((Object) ULong.m10201toStringimpl(j2)) + '.');
+            throw new IllegalArgumentException("Cannot coerce value to an empty range: maximum " + ((Object) ULong.m10213toStringimpl(j3)) + " is less than minimum " + ((Object) ULong.m10213toStringimpl(j2)) + '.');
         }
         compare2 = Long.compare(j ^ Long.MIN_VALUE, j2 ^ Long.MIN_VALUE);
         if (compare2 < 0) {
@@ -321,59 +321,59 @@ class URangesKt___URangesKt {
         return compare3 > 0 ? j3 : j;
     }
 
-    public static final byte m11268coerceInb33U2AM(byte b, byte b2, byte b3) {
+    public static final byte m11280coerceInb33U2AM(byte b, byte b2, byte b3) {
         int i = b2 & 255;
         int i2 = b3 & 255;
         if (Intrinsics.compare(i, i2) <= 0) {
             int i3 = b & 255;
             return Intrinsics.compare(i3, i) < 0 ? b2 : Intrinsics.compare(i3, i2) > 0 ? b3 : b;
         }
-        throw new IllegalArgumentException("Cannot coerce value to an empty range: maximum " + ((Object) UByte.m10037toStringimpl(b3)) + " is less than minimum " + ((Object) UByte.m10037toStringimpl(b2)) + '.');
+        throw new IllegalArgumentException("Cannot coerce value to an empty range: maximum " + ((Object) UByte.m10049toStringimpl(b3)) + " is less than minimum " + ((Object) UByte.m10049toStringimpl(b2)) + '.');
     }
 
-    public static final short m11266coerceInVKSA0NQ(short s, short s2, short s3) {
+    public static final short m11278coerceInVKSA0NQ(short s, short s2, short s3) {
         int i = s2 & UShort.MAX_VALUE;
         int i2 = s3 & UShort.MAX_VALUE;
         if (Intrinsics.compare(i, i2) <= 0) {
             int i3 = 65535 & s;
             return Intrinsics.compare(i3, i) < 0 ? s2 : Intrinsics.compare(i3, i2) > 0 ? s3 : s;
         }
-        throw new IllegalArgumentException("Cannot coerce value to an empty range: maximum " + ((Object) UShort.m10306toStringimpl(s3)) + " is less than minimum " + ((Object) UShort.m10306toStringimpl(s2)) + '.');
+        throw new IllegalArgumentException("Cannot coerce value to an empty range: maximum " + ((Object) UShort.m10318toStringimpl(s3)) + " is less than minimum " + ((Object) UShort.m10318toStringimpl(s2)) + '.');
     }
 
-    public static final int m11270coerceInwuiCnnA(int i, ClosedRange<UInt> range) {
+    public static final int m11282coerceInwuiCnnA(int i, ClosedRange<UInt> range) {
         int compare;
         int compare2;
         Intrinsics.checkNotNullParameter(range, "range");
         if (range instanceof ClosedFloatingPointRange) {
-            return ((UInt) RangesKt.coerceIn(UInt.m10070boximpl(i), (ClosedFloatingPointRange<UInt>) range)).m10128unboximpl();
+            return ((UInt) RangesKt.coerceIn(UInt.m10082boximpl(i), (ClosedFloatingPointRange<UInt>) range)).m10140unboximpl();
         }
         if (range.isEmpty()) {
             throw new IllegalArgumentException("Cannot coerce value to an empty range: " + range + '.');
         }
-        compare = Integer.compare(i ^ Integer.MIN_VALUE, range.getStart().m10128unboximpl() ^ Integer.MIN_VALUE);
+        compare = Integer.compare(i ^ Integer.MIN_VALUE, range.getStart().m10140unboximpl() ^ Integer.MIN_VALUE);
         if (compare < 0) {
-            return range.getStart().m10128unboximpl();
+            return range.getStart().m10140unboximpl();
         }
-        compare2 = Integer.compare(i ^ Integer.MIN_VALUE, range.getEndInclusive().m10128unboximpl() ^ Integer.MIN_VALUE);
-        return compare2 > 0 ? range.getEndInclusive().m10128unboximpl() : i;
+        compare2 = Integer.compare(i ^ Integer.MIN_VALUE, range.getEndInclusive().m10140unboximpl() ^ Integer.MIN_VALUE);
+        return compare2 > 0 ? range.getEndInclusive().m10140unboximpl() : i;
     }
 
-    public static final long m11265coerceInJPwROB0(long j, ClosedRange<ULong> range) {
+    public static final long m11277coerceInJPwROB0(long j, ClosedRange<ULong> range) {
         int compare;
         int compare2;
         Intrinsics.checkNotNullParameter(range, "range");
         if (range instanceof ClosedFloatingPointRange) {
-            return ((ULong) RangesKt.coerceIn(ULong.m10149boximpl(j), (ClosedFloatingPointRange<ULong>) range)).m10207unboximpl();
+            return ((ULong) RangesKt.coerceIn(ULong.m10161boximpl(j), (ClosedFloatingPointRange<ULong>) range)).m10219unboximpl();
         }
         if (range.isEmpty()) {
             throw new IllegalArgumentException("Cannot coerce value to an empty range: " + range + '.');
         }
-        compare = Long.compare(j ^ Long.MIN_VALUE, range.getStart().m10207unboximpl() ^ Long.MIN_VALUE);
+        compare = Long.compare(j ^ Long.MIN_VALUE, range.getStart().m10219unboximpl() ^ Long.MIN_VALUE);
         if (compare < 0) {
-            return range.getStart().m10207unboximpl();
+            return range.getStart().m10219unboximpl();
         }
-        compare2 = Long.compare(j ^ Long.MIN_VALUE, range.getEndInclusive().m10207unboximpl() ^ Long.MIN_VALUE);
-        return compare2 > 0 ? range.getEndInclusive().m10207unboximpl() : j;
+        compare2 = Long.compare(j ^ Long.MIN_VALUE, range.getEndInclusive().m10219unboximpl() ^ Long.MIN_VALUE);
+        return compare2 > 0 ? range.getEndInclusive().m10219unboximpl() : j;
     }
 }

@@ -17,23 +17,23 @@ import java.util.List;
 import java.util.Map;
 public final class AppMetrica {
     public static void activate(Context context, AppMetricaConfig appMetricaConfig) {
-        AbstractC0671w1.f1260a.a(context, appMetricaConfig);
+        AbstractC0671w1.f1263a.a(context, appMetricaConfig);
     }
 
     public static void activateReporter(Context context, ReporterConfig reporterConfig) {
-        AbstractC0671w1.f1260a.a(context, reporterConfig);
+        AbstractC0671w1.f1263a.a(context, reporterConfig);
     }
 
     public static void clearAppEnvironment() {
-        AbstractC0671w1.f1260a.a();
+        AbstractC0671w1.f1263a.a();
     }
 
     public static void enableActivityAutoTracking(Application application) {
-        AbstractC0671w1.f1260a.a(application);
+        AbstractC0671w1.f1263a.a(application);
     }
 
     public static String getDeviceId(Context context) {
-        return AbstractC0671w1.f1260a.a(context);
+        return AbstractC0671w1.f1263a.a(context);
     }
 
     public static int getLibraryApiLevel() {
@@ -45,91 +45,91 @@ public final class AppMetrica {
     }
 
     public static AppMetricaPlugins getPluginExtension() {
-        return M0.f659a;
+        return M0.f662a;
     }
 
     public static IReporter getReporter(Context context, String str) {
-        return AbstractC0671w1.f1260a.a(context, str);
+        return AbstractC0671w1.f1263a.a(context, str);
     }
 
     public static String getUuid(Context context) {
-        return AbstractC0671w1.f1260a.b(context).id;
+        return AbstractC0671w1.f1263a.b(context).id;
     }
 
     public static void initWebViewReporting(WebView webView) {
-        AbstractC0671w1.f1260a.a(webView);
+        AbstractC0671w1.f1263a.a(webView);
     }
 
     public static void pauseSession(Activity activity) {
-        AbstractC0671w1.f1260a.a(activity);
+        AbstractC0671w1.f1263a.a(activity);
     }
 
     public static void putAppEnvironmentValue(String str, String str2) {
-        AbstractC0671w1.f1260a.a(str, str2);
+        AbstractC0671w1.f1263a.a(str, str2);
     }
 
     public static void putErrorEnvironmentValue(String str, String str2) {
-        AbstractC0671w1.f1260a.b(str, str2);
+        AbstractC0671w1.f1263a.b(str, str2);
     }
 
     public static void registerAnrListener(AnrListener anrListener) {
-        AbstractC0671w1.f1260a.a(anrListener);
+        AbstractC0671w1.f1263a.a(anrListener);
     }
 
     public static void reportAdRevenue(AdRevenue adRevenue) {
-        AbstractC0671w1.f1260a.a(adRevenue);
+        AbstractC0671w1.f1263a.a(adRevenue);
     }
 
     public static void reportAnr(Map<Thread, StackTraceElement[]> map) {
-        AbstractC0671w1.f1260a.a(map);
+        AbstractC0671w1.f1263a.a(map);
     }
 
     public static void reportAppOpen(Activity activity) {
-        AbstractC0671w1.f1260a.b(activity);
+        AbstractC0671w1.f1263a.b(activity);
     }
 
     public static void reportECommerce(ECommerceEvent eCommerceEvent) {
-        AbstractC0671w1.f1260a.a(eCommerceEvent);
+        AbstractC0671w1.f1263a.a(eCommerceEvent);
     }
 
     public static void reportError(String str, String str2) {
-        AbstractC0671w1.f1260a.a(str, str2, (Throwable) null);
+        AbstractC0671w1.f1263a.a(str, str2, (Throwable) null);
     }
 
     public static void reportEvent(String str) {
-        AbstractC0671w1.f1260a.b(str);
+        AbstractC0671w1.f1263a.b(str);
     }
 
     public static void reportExternalAdRevenue(Object... objArr) {
-        AbstractC0671w1.f1260a.b(objArr);
+        AbstractC0671w1.f1263a.b(objArr);
     }
 
     public static void reportExternalAttribution(ExternalAttribution externalAttribution) {
-        AbstractC0671w1.f1260a.a(externalAttribution);
+        AbstractC0671w1.f1263a.a(externalAttribution);
     }
 
     public static void reportRevenue(Revenue revenue) {
-        AbstractC0671w1.f1260a.a(revenue);
+        AbstractC0671w1.f1263a.a(revenue);
     }
 
     public static void reportUnhandledException(Throwable th) {
-        AbstractC0671w1.f1260a.a(th);
+        AbstractC0671w1.f1263a.a(th);
     }
 
     public static void reportUserProfile(UserProfile userProfile) {
-        AbstractC0671w1.f1260a.a(userProfile);
+        AbstractC0671w1.f1263a.a(userProfile);
     }
 
     public static void requestDeferredDeeplink(DeferredDeeplinkListener deferredDeeplinkListener) {
-        AbstractC0671w1.f1260a.a(deferredDeeplinkListener);
+        AbstractC0671w1.f1263a.a(deferredDeeplinkListener);
     }
 
     public static void requestDeferredDeeplinkParameters(DeferredDeeplinkParametersListener deferredDeeplinkParametersListener) {
-        AbstractC0671w1.f1260a.a(deferredDeeplinkParametersListener);
+        AbstractC0671w1.f1263a.a(deferredDeeplinkParametersListener);
     }
 
     public static void requestStartupParams(Context context, StartupParamsCallback startupParamsCallback, List<String> list) {
-        C0645v1 c0645v1 = AbstractC0671w1.f1260a;
+        C0645v1 c0645v1 = AbstractC0671w1.f1263a;
         if (list.isEmpty()) {
             list = Arrays.asList(StartupParamsCallback.APPMETRICA_UUID, StartupParamsCallback.APPMETRICA_DEVICE_ID, StartupParamsCallback.APPMETRICA_DEVICE_ID_HASH);
         }
@@ -137,54 +137,54 @@ public final class AppMetrica {
     }
 
     public static void resumeSession(Activity activity) {
-        AbstractC0671w1.f1260a.c(activity);
+        AbstractC0671w1.f1263a.c(activity);
     }
 
     public static void sendEventsBuffer() {
-        AbstractC0671w1.f1260a.e();
+        AbstractC0671w1.f1263a.e();
     }
 
     public static void setAdvIdentifiersTracking(boolean z) {
-        AbstractC0671w1.f1260a.a(z);
+        AbstractC0671w1.f1263a.a(z);
     }
 
     public static void setDataSendingEnabled(boolean z) {
-        AbstractC0671w1.f1260a.b(z);
+        AbstractC0671w1.f1263a.b(z);
     }
 
     public static void setLocation(Location location) {
-        AbstractC0671w1.f1260a.a(location);
+        AbstractC0671w1.f1263a.a(location);
     }
 
     public static void setLocationTracking(boolean z) {
-        AbstractC0671w1.f1260a.c(z);
+        AbstractC0671w1.f1263a.c(z);
     }
 
     public static void setUserProfileID(String str) {
-        AbstractC0671w1.f1260a.d(str);
+        AbstractC0671w1.f1263a.d(str);
     }
 
     public static void reportAppOpen(Intent intent) {
-        AbstractC0671w1.f1260a.a(intent);
+        AbstractC0671w1.f1263a.a(intent);
     }
 
     public static void reportError(String str, String str2, Throwable th) {
-        AbstractC0671w1.f1260a.a(str, str2, th);
+        AbstractC0671w1.f1263a.a(str, str2, th);
     }
 
     public static void reportEvent(String str, String str2) {
-        AbstractC0671w1.f1260a.c(str, str2);
+        AbstractC0671w1.f1263a.c(str, str2);
     }
 
     public static void reportAppOpen(String str) {
-        AbstractC0671w1.f1260a.a(str);
+        AbstractC0671w1.f1263a.a(str);
     }
 
     public static void reportError(String str, Throwable th) {
-        AbstractC0671w1.f1260a.a(str, th);
+        AbstractC0671w1.f1263a.a(str, th);
     }
 
     public static void reportEvent(String str, Map<String, Object> map) {
-        AbstractC0671w1.f1260a.a(str, map);
+        AbstractC0671w1.f1263a.a(str, map);
     }
 }

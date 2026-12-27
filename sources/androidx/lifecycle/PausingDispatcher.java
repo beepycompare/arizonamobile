@@ -19,7 +19,7 @@ public final class PausingDispatcher extends CoroutineDispatcher {
     }
 
     @Override
-    public void mo11571dispatch(CoroutineContext context, Runnable block) {
+    public void mo11583dispatch(CoroutineContext context, Runnable block) {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(block, "block");
         this.dispatchQueue.dispatchAndEnqueue(context, block);

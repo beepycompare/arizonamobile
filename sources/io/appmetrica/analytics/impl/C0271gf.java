@@ -14,7 +14,7 @@ public final class C0271gf implements FunctionWithThrowable {
         }
         NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
         if (activeNetworkInfo != null && activeNetworkInfo.isConnected()) {
-            return (NetworkType) AbstractC0297hf.f1019a.a(Integer.valueOf(activeNetworkInfo.getType()));
+            return (NetworkType) AbstractC0297hf.f1022a.a(Integer.valueOf(activeNetworkInfo.getType()));
         }
         return NetworkType.OFFLINE;
     }

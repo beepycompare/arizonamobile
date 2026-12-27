@@ -194,14 +194,14 @@ public final class FieldArray implements Cloneable {
         return true;
     }
 
-    public final FieldArray m9967clone() {
+    public final FieldArray m9979clone() {
         int size = size();
         FieldArray fieldArray = new FieldArray(size);
         System.arraycopy(this.mFieldNumbers, 0, fieldArray.mFieldNumbers, 0, size);
         for (int i = 0; i < size; i++) {
             FieldData fieldData = this.mData[i];
             if (fieldData != null) {
-                fieldArray.mData[i] = fieldData.m9968clone();
+                fieldArray.mData[i] = fieldData.m9980clone();
             }
         }
         fieldArray.mSize = size;

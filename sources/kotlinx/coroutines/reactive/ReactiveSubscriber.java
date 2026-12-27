@@ -53,7 +53,7 @@ final class ReactiveSubscriber<T> implements Subscriber<T> {
             if (r2 != r3) goto L30
             kotlin.ResultKt.throwOnFailure(r5)
             kotlinx.coroutines.channels.ChannelResult r5 = (kotlinx.coroutines.channels.ChannelResult) r5
-            java.lang.Object r4 = r5.m11535unboximpl()
+            java.lang.Object r4 = r5.m11547unboximpl()
             goto L46
         L30:
             java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
@@ -64,15 +64,15 @@ final class ReactiveSubscriber<T> implements Subscriber<T> {
             kotlin.ResultKt.throwOnFailure(r5)
             kotlinx.coroutines.channels.Channel<T> r4 = r4.channel
             r0.label = r3
-            java.lang.Object r4 = r4.mo11516receiveCatchingJP2dKIU(r0)
+            java.lang.Object r4 = r4.mo11528receiveCatchingJP2dKIU(r0)
             if (r4 != r1) goto L46
             return r1
         L46:
-            java.lang.Throwable r5 = kotlinx.coroutines.channels.ChannelResult.m11527exceptionOrNullimpl(r4)
+            java.lang.Throwable r5 = kotlinx.coroutines.channels.ChannelResult.m11539exceptionOrNullimpl(r4)
             if (r5 != 0) goto L55
             boolean r5 = r4 instanceof kotlinx.coroutines.channels.ChannelResult.Failed
             if (r5 == 0) goto L54
-            kotlinx.coroutines.channels.ChannelResult.m11527exceptionOrNullimpl(r4)
+            kotlinx.coroutines.channels.ChannelResult.m11539exceptionOrNullimpl(r4)
             r4 = 0
         L54:
             return r4
@@ -84,7 +84,7 @@ final class ReactiveSubscriber<T> implements Subscriber<T> {
 
     @Override
     public void onNext(T t) {
-        if (!ChannelResult.m11533isSuccessimpl(this.channel.mo9057trySendJP2dKIU(t))) {
+        if (!ChannelResult.m11545isSuccessimpl(this.channel.mo9057trySendJP2dKIU(t))) {
             throw new IllegalArgumentException(("Element " + t + " was not added to channel because it was full, " + this.channel).toString());
         }
     }

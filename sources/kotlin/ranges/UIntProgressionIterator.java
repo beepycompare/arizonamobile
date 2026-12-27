@@ -45,7 +45,7 @@ final class UIntProgressionIterator implements Iterator<UInt>, KMappedMarker {
             r0 = r1
         L18:
             r3.hasNext = r0
-            int r6 = kotlin.UInt.m10076constructorimpl(r6)
+            int r6 = kotlin.UInt.m10088constructorimpl(r6)
             r3.step = r6
             boolean r6 = r3.hasNext
             if (r6 == 0) goto L25
@@ -61,7 +61,7 @@ final class UIntProgressionIterator implements Iterator<UInt>, KMappedMarker {
 
     @Override
     public UInt next() {
-        return UInt.m10070boximpl(m11242nextpVg5ArA());
+        return UInt.m10082boximpl(m11254nextpVg5ArA());
     }
 
     @Override
@@ -69,7 +69,7 @@ final class UIntProgressionIterator implements Iterator<UInt>, KMappedMarker {
         return this.hasNext;
     }
 
-    public int m11242nextpVg5ArA() {
+    public int m11254nextpVg5ArA() {
         int i = this.next;
         if (i == this.finalElement) {
             if (!this.hasNext) {
@@ -78,7 +78,7 @@ final class UIntProgressionIterator implements Iterator<UInt>, KMappedMarker {
             this.hasNext = false;
             return i;
         }
-        this.next = UInt.m10076constructorimpl(this.step + i);
+        this.next = UInt.m10088constructorimpl(this.step + i);
         return i;
     }
 }

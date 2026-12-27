@@ -12,7 +12,7 @@ import io.appmetrica.analytics.coreutils.internal.collection.CollectionUtils;
 import io.appmetrica.analytics.coreutils.internal.system.ConstantDeviceInfo;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public class BaseRequestConfig {
-    private String f1393a;
+    private String f1396a;
     private SdkEnvironment b;
     private SdkIdentifiers c;
     private AppSetId d;
@@ -22,18 +22,18 @@ public class BaseRequestConfig {
     }
 
     public static abstract class ComponentLoader<T extends BaseRequestConfig, A extends BaseRequestArguments, D extends DataSource<A>> implements RequestConfigLoader<T, D> {
-        final Context f1394a;
+        final Context f1397a;
         final String b;
 
         protected ComponentLoader(Context context, String str) {
-            this.f1394a = context;
+            this.f1397a = context;
             this.b = str;
         }
 
         protected abstract T createBlankConfig();
 
         public Context getContext() {
-            return this.f1394a;
+            return this.f1397a;
         }
 
         public String getPackageName() {
@@ -168,7 +168,7 @@ public class BaseRequestConfig {
     }
 
     public String getPackageName() {
-        return this.f1393a;
+        return this.f1396a;
     }
 
     public String getProtocolVersion() {
@@ -238,7 +238,7 @@ public class BaseRequestConfig {
     }
 
     protected void setPackageName(String str) {
-        this.f1393a = str;
+        this.f1396a = str;
     }
 
     public void setRetryPolicyConfig(RetryPolicyConfig retryPolicyConfig) {
@@ -254,7 +254,7 @@ public class BaseRequestConfig {
     }
 
     public String toString() {
-        return "BaseRequestConfig{mPackageName='" + this.f1393a + "', sdkEnvironment=" + this.b + ", mProtocolVersion='2', sdkIdentifiers=" + this.c + ", retryPolicyConfig=" + this.e + AbstractJsonLexerKt.END_OBJ;
+        return "BaseRequestConfig{mPackageName='" + this.f1396a + "', sdkEnvironment=" + this.b + ", mProtocolVersion='2', sdkIdentifiers=" + this.c + ", retryPolicyConfig=" + this.e + AbstractJsonLexerKt.END_OBJ;
     }
 
     public String getLocale() {

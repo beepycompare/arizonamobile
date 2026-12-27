@@ -4,7 +4,7 @@ import android.util.SparseArray;
 import coil3.util.UtilsKt;
 public final class C0295hd {
     public static final SparseArray c;
-    public final String f1017a;
+    public final String f1020a;
     public final String b;
 
     static {
@@ -23,7 +23,7 @@ public final class C0295hd {
     }
 
     public C0295hd(String str, String str2) {
-        this.f1017a = str;
+        this.f1020a = str;
         this.b = str2;
     }
 }

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 public final class Sa {
-    public final HashMap f767a;
+    public final HashMap f770a;
     public final boolean b;
 
     public Sa() {
@@ -13,22 +13,22 @@ public final class Sa {
 
     public final void a(Object obj, Object obj2) {
         ArrayList arrayList;
-        Collection collection = (Collection) this.f767a.get(obj);
+        Collection collection = (Collection) this.f770a.get(obj);
         if (collection == null) {
             arrayList = new ArrayList();
         } else {
             arrayList = new ArrayList(collection);
         }
         arrayList.add(obj2);
-        Collection collection2 = (Collection) this.f767a.put(obj, arrayList);
+        Collection collection2 = (Collection) this.f770a.put(obj, arrayList);
     }
 
     public final String toString() {
-        return this.f767a.toString();
+        return this.f770a.toString();
     }
 
     public Sa(boolean z) {
-        this.f767a = new HashMap();
+        this.f770a = new HashMap();
         this.b = z;
     }
 }

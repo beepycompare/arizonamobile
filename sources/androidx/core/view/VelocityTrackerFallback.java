@@ -69,7 +69,7 @@ class VelocityTrackerFallback {
         while (true) {
             jArr = this.mEventTimes;
             j = jArr[i4];
-            int i5 = ((j2 - j) > RANGE_MS ? 1 : ((j2 - j) == RANGE_MS ? 0 : -1));
+            int i5 = ((j2 - j) > 100L ? 1 : ((j2 - j) == 100L ? 0 : -1));
             i = this.mDataPointsBufferSize;
             if (i5 <= 0) {
                 break;

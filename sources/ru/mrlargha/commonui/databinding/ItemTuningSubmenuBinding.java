@@ -11,14 +11,16 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 public final class ItemTuningSubmenuBinding implements ViewBinding {
     public final View backView;
+    public final ImageView ivLock;
     public final ImageView ivSubMenuIcon;
     public final ConstraintLayout parentLayout;
     private final ConstraintLayout rootView;
     public final TextView tvMenuName;
 
-    private ItemTuningSubmenuBinding(ConstraintLayout rootView, View backView, ImageView ivSubMenuIcon, ConstraintLayout parentLayout, TextView tvMenuName) {
+    private ItemTuningSubmenuBinding(ConstraintLayout rootView, View backView, ImageView ivLock, ImageView ivSubMenuIcon, ConstraintLayout parentLayout, TextView tvMenuName) {
         this.rootView = rootView;
         this.backView = backView;
+        this.ivLock = ivLock;
         this.ivSubMenuIcon = ivSubMenuIcon;
         this.parentLayout = parentLayout;
         this.tvMenuName = tvMenuName;
@@ -45,14 +47,18 @@ public final class ItemTuningSubmenuBinding implements ViewBinding {
         int i = R.id.backView;
         View findChildViewById = ViewBindings.findChildViewById(rootView, i);
         if (findChildViewById != null) {
-            i = R.id.ivSubMenuIcon;
+            i = R.id.ivLock;
             ImageView imageView = (ImageView) ViewBindings.findChildViewById(rootView, i);
             if (imageView != null) {
-                ConstraintLayout constraintLayout = (ConstraintLayout) rootView;
-                i = R.id.tvMenuName;
-                TextView textView = (TextView) ViewBindings.findChildViewById(rootView, i);
-                if (textView != null) {
-                    return new ItemTuningSubmenuBinding(constraintLayout, findChildViewById, imageView, constraintLayout, textView);
+                i = R.id.ivSubMenuIcon;
+                ImageView imageView2 = (ImageView) ViewBindings.findChildViewById(rootView, i);
+                if (imageView2 != null) {
+                    ConstraintLayout constraintLayout = (ConstraintLayout) rootView;
+                    i = R.id.tvMenuName;
+                    TextView textView = (TextView) ViewBindings.findChildViewById(rootView, i);
+                    if (textView != null) {
+                        return new ItemTuningSubmenuBinding(constraintLayout, findChildViewById, imageView, imageView2, constraintLayout, textView);
+                    }
                 }
             }
         }

@@ -6,12 +6,12 @@ import io.appmetrica.analytics.coreapi.internal.servicecomponents.ServiceModuleR
 import io.appmetrica.analytics.coreapi.internal.servicecomponents.applicationstate.ApplicationState;
 import io.appmetrica.analytics.modulesapi.internal.service.ServiceContext;
 public final class m implements ServiceModuleReporterComponentLifecycleListener {
-    public final ServiceContext f271a;
+    public final ServiceContext f274a;
     public B b;
     public BillingMonitor c;
 
     public m(ServiceContext serviceContext, B b) {
-        this.f271a = serviceContext;
+        this.f274a = serviceContext;
         this.b = b;
     }
 
@@ -21,7 +21,7 @@ public final class m implements ServiceModuleReporterComponentLifecycleListener 
         if (billingMonitor != null) {
             if (b != null) {
                 A a2 = b.b;
-                billingConfig = new BillingConfig(a2.f261a, a2.b);
+                billingConfig = new BillingConfig(a2.f264a, a2.b);
             } else {
                 billingConfig = null;
             }

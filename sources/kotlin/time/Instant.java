@@ -80,16 +80,16 @@ public final class Instant implements Comparable<Instant>, Serializable {
         return Long.MIN_VALUE;
     }
 
-    public final Instant m11455minusLRDsOJo(long j) {
-        return m11457plusLRDsOJo(Duration.m11396unaryMinusUwyO8pc(j));
+    public final Instant m11467minusLRDsOJo(long j) {
+        return m11469plusLRDsOJo(Duration.m11408unaryMinusUwyO8pc(j));
     }
 
-    public final long m11456minusUwyO8pc(Instant other) {
+    public final long m11468minusUwyO8pc(Instant other) {
         Intrinsics.checkNotNullParameter(other, "other");
         Duration.Companion companion = Duration.Companion;
         long duration = DurationKt.toDuration(this.epochSeconds - other.epochSeconds, DurationUnit.SECONDS);
         Duration.Companion companion2 = Duration.Companion;
-        return Duration.m11381plusLRDsOJo(duration, DurationKt.toDuration(this.nanosecondsOfSecond - other.nanosecondsOfSecond, DurationUnit.NANOSECONDS));
+        return Duration.m11393plusLRDsOJo(duration, DurationKt.toDuration(this.nanosecondsOfSecond - other.nanosecondsOfSecond, DurationUnit.NANOSECONDS));
     }
 
     @Override
@@ -213,17 +213,17 @@ public final class Instant implements Comparable<Instant>, Serializable {
         }
     }
 
-    public final Instant m11457plusLRDsOJo(long j) {
-        long m11366getInWholeSecondsimpl = Duration.m11366getInWholeSecondsimpl(j);
-        int m11368getNanosecondsComponentimpl = Duration.m11368getNanosecondsComponentimpl(j);
-        if (m11366getInWholeSecondsimpl == 0 && m11368getNanosecondsComponentimpl == 0) {
+    public final Instant m11469plusLRDsOJo(long j) {
+        long m11378getInWholeSecondsimpl = Duration.m11378getInWholeSecondsimpl(j);
+        int m11380getNanosecondsComponentimpl = Duration.m11380getNanosecondsComponentimpl(j);
+        if (m11378getInWholeSecondsimpl == 0 && m11380getNanosecondsComponentimpl == 0) {
             return this;
         }
         long j2 = this.epochSeconds;
-        long j3 = j2 + m11366getInWholeSecondsimpl;
-        if ((j2 ^ j3) >= 0 || (m11366getInWholeSecondsimpl ^ j2) < 0) {
-            return Companion.fromEpochSeconds(j3, this.nanosecondsOfSecond + m11368getNanosecondsComponentimpl);
+        long j3 = j2 + m11378getInWholeSecondsimpl;
+        if ((j2 ^ j3) >= 0 || (m11378getInWholeSecondsimpl ^ j2) < 0) {
+            return Companion.fromEpochSeconds(j3, this.nanosecondsOfSecond + m11380getNanosecondsComponentimpl);
         }
-        return Duration.m11379isPositiveimpl(j) ? MAX : MIN;
+        return Duration.m11391isPositiveimpl(j) ? MAX : MIN;
     }
 }

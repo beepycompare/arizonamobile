@@ -8,13 +8,13 @@ import io.appmetrica.analytics.coreutils.internal.parsing.ParseUtils;
 import io.appmetrica.analytics.coreutils.internal.services.PackageManagerUtils;
 import org.json.JSONObject;
 public final class Jf implements InterfaceC0663vj {
-    public final Context f616a;
+    public final Context f619a;
     public final String b = "content://" + a() + "/preload_info";
     public final String c = "tracking_id";
     public final String d = "additional_parameters";
 
     public Jf(Context context) {
-        this.f616a = context;
+        this.f619a = context;
     }
 
     public final String a() {
@@ -25,12 +25,12 @@ public final class Jf implements InterfaceC0663vj {
     public final Qf invoke() {
         Cursor cursor;
         JSONObject jSONObject;
-        if (!PackageManagerUtils.hasContentProvider(this.f616a, "com.yandex.preinstallsatellite.appmetrica.provider")) {
+        if (!PackageManagerUtils.hasContentProvider(this.f619a, "com.yandex.preinstallsatellite.appmetrica.provider")) {
             Gj.a("Satellite content provider with preload info was not found.", new Object[0]);
             return null;
         }
         try {
-            cursor = this.f616a.getContentResolver().query(Uri.parse(this.b), null, null, null, null);
+            cursor = this.f619a.getContentResolver().query(Uri.parse(this.b), null, null, null, null);
             try {
                 if (cursor != null) {
                     if (cursor.moveToFirst()) {

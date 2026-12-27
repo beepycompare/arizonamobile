@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<drawable xmlns:android="http://schemas.android.com/apk/res/android" android:src="@drawable/hud_counter_lumina_bg" class="ru.mrlargha.commonui.utils.ui.LazyBitmapDrawable"/>

@@ -10,13 +10,13 @@ import io.appmetrica.analytics.coreapi.internal.servicecomponents.batteryinfo.Ch
 import java.util.ArrayList;
 public final class C0207e3 implements ChargeTypeProvider {
     public static final ChargeType d = ChargeType.UNKNOWN;
-    public final ICommonExecutor f960a;
+    public final ICommonExecutor f963a;
     public volatile BatteryInfo b;
     public final ArrayList c = new ArrayList();
 
     public C0207e3(ICommonExecutor iCommonExecutor, C0130b3 c0130b3) {
         C0182d3 c0182d3 = new C0182d3(this);
-        this.f960a = iCommonExecutor;
+        this.f963a = iCommonExecutor;
         this.b = a(c0130b3.a(c0182d3));
     }
 

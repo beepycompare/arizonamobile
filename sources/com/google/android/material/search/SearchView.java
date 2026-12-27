@@ -293,12 +293,12 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         this.editText.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public final void onFocusChange(View view, boolean z) {
-                SearchView.this.m9657xbd0827b2(view, z);
+                SearchView.this.m9666xbd0827b2(view, z);
             }
         });
     }
 
-    void m9657xbd0827b2(View view, boolean z) {
+    void m9666xbd0827b2(View view, boolean z) {
         if (z) {
             return;
         }
@@ -314,7 +314,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         materialToolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                SearchView.this.m9654xb663d695(view);
+                SearchView.this.m9663xb663d695(view);
             }
         });
         if (z) {
@@ -324,7 +324,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         }
     }
 
-    void m9654xb663d695(View view) {
+    void m9663xb663d695(View view) {
         hide();
     }
 
@@ -332,7 +332,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         this.clearButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                SearchView.this.m9655x6a21427c(view);
+                SearchView.this.m9664x6a21427c(view);
             }
         });
         this.editText.addTextChangedListener(new TextWatcher() {
@@ -351,7 +351,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         });
     }
 
-    void m9655x6a21427c(View view) {
+    void m9664x6a21427c(View view) {
         clearText();
         requestFocusAndShowKeyboardIfNeeded();
     }
@@ -364,12 +364,12 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         this.contentContainer.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
-                return SearchView.this.m9656x924cf7d9(view, motionEvent);
+                return SearchView.this.m9665x924cf7d9(view, motionEvent);
             }
         });
     }
 
-    boolean m9656x924cf7d9(View view, MotionEvent motionEvent) {
+    boolean m9665x924cf7d9(View view, MotionEvent motionEvent) {
         if (isAdjustNothingSoftInputMode()) {
             this.editText.clearFocus();
             return false;
@@ -440,12 +440,12 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         ViewUtils.doOnApplyWindowInsets(this.toolbar, new ViewUtils.OnApplyWindowInsetsListener() {
             @Override
             public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat, ViewUtils.RelativePadding relativePadding) {
-                return SearchView.this.m9659xe8ebe595(view, windowInsetsCompat, relativePadding);
+                return SearchView.this.m9668xe8ebe595(view, windowInsetsCompat, relativePadding);
             }
         });
     }
 
-    WindowInsetsCompat m9659xe8ebe595(View view, WindowInsetsCompat windowInsetsCompat, ViewUtils.RelativePadding relativePadding) {
+    WindowInsetsCompat m9668xe8ebe595(View view, WindowInsetsCompat windowInsetsCompat, ViewUtils.RelativePadding relativePadding) {
         boolean isLayoutRtl = ViewUtils.isLayoutRtl(this.toolbar);
         int i = isLayoutRtl ? relativePadding.end : relativePadding.start;
         int i2 = isLayoutRtl ? relativePadding.start : relativePadding.end;
@@ -459,12 +459,12 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         ViewCompat.setOnApplyWindowInsetsListener(this.statusBarSpacer, new OnApplyWindowInsetsListener() {
             @Override
             public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
-                return SearchView.this.m9658x995aa44(view, windowInsetsCompat);
+                return SearchView.this.m9667x995aa44(view, windowInsetsCompat);
             }
         });
     }
 
-    WindowInsetsCompat m9658x995aa44(View view, WindowInsetsCompat windowInsetsCompat) {
+    WindowInsetsCompat m9667x995aa44(View view, WindowInsetsCompat windowInsetsCompat) {
         int i = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()).top;
         setUpStatusBarSpacer(i);
         if (!this.statusBarSpacerEnabledOverride) {
@@ -503,7 +503,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
             searchBar.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view) {
-                    SearchView.this.m9660xde0bd27(view);
+                    SearchView.this.m9669xde0bd27(view);
                 }
             });
             if (Build.VERSION.SDK_INT >= 34) {
@@ -524,7 +524,7 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         updateListeningForBackCallbacks(getCurrentTransitionState());
     }
 
-    void m9660xde0bd27(View view) {
+    void m9669xde0bd27(View view) {
         show();
     }
 
@@ -781,13 +781,13 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
             this.editText.postDelayed(new Runnable() {
                 @Override
                 public final void run() {
-                    SearchView.this.m9653xad3c716a();
+                    SearchView.this.m9662xad3c716a();
                 }
-            }, TALKBACK_FOCUS_CHANGE_DELAY_MS);
+            }, 100L);
         }
     }
 
-    void m9653xad3c716a() {
+    void m9662xad3c716a() {
         if (this.editText.requestFocus()) {
             this.editText.sendAccessibilityEvent(8);
         }
@@ -797,12 +797,12 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         this.editText.postDelayed(new Runnable() {
             @Override
             public final void run() {
-                SearchView.this.m9652x2938873c();
+                SearchView.this.m9661x2938873c();
             }
-        }, TALKBACK_FOCUS_CHANGE_DELAY_MS);
+        }, 100L);
     }
 
-    void m9652x2938873c() {
+    void m9661x2938873c() {
         if (this.editText.requestFocus()) {
             this.editText.sendAccessibilityEvent(8);
         }
@@ -813,12 +813,12 @@ public class SearchView extends FrameLayout implements CoordinatorLayout.Attache
         this.editText.post(new Runnable() {
             @Override
             public final void run() {
-                SearchView.this.m9651x1729451a();
+                SearchView.this.m9660x1729451a();
             }
         });
     }
 
-    void m9651x1729451a() {
+    void m9660x1729451a() {
         this.editText.clearFocus();
         ViewUtils.hideKeyboard(this.editText, this.useWindowInsetsController);
     }

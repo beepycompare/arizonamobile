@@ -9,10 +9,10 @@ public final class C0719xn extends Wi {
 
     @Override
     public final Object a(int i) {
-        return this.f831a.getString(i);
+        return this.f834a.getString(i);
     }
 
     public final String b(int i) {
-        return this.f831a.getString(i);
+        return this.f834a.getString(i);
     }
 }

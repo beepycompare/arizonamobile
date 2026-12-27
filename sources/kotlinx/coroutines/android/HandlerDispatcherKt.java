@@ -58,15 +58,15 @@ public final class HandlerDispatcherKt {
     }
 
     static {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(new HandlerContext(asHandler(Looper.getMainLooper(), true), null, 2, null));
+            m9987constructorimpl = Result.m9987constructorimpl(new HandlerContext(asHandler(Looper.getMainLooper(), true), null, 2, null));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Main = Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+        Main = Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
     }
 
     public static final Object awaitFrame(Continuation<? super Long> continuation) {
@@ -110,7 +110,7 @@ public final class HandlerDispatcherKt {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             updateChoreographerAndPostFrameCallback(cancellableContinuationImpl2);
         } else {
-            Dispatchers.getMain().mo11571dispatch(cancellableContinuationImpl2.getContext(), new Runnable() {
+            Dispatchers.getMain().mo11583dispatch(cancellableContinuationImpl2.getContext(), new Runnable() {
                 @Override
                 public final void run() {
                     HandlerDispatcherKt.updateChoreographerAndPostFrameCallback(cancellableContinuationImpl2);

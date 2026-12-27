@@ -2,7 +2,6 @@ package io.appmetrica.analytics.impl;
 
 import android.content.ContentValues;
 import android.database.sqlite.SQLiteDatabase;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import io.appmetrica.analytics.coreutils.internal.ApiKeyUtils;
 import io.appmetrica.analytics.coreutils.internal.io.GZIPCompressor;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
@@ -24,7 +23,7 @@ import kotlin.collections.ArraysKt;
 import kotlin.ranges.IntRange;
 import org.json.JSONObject;
 public final class Nh implements UnderlyingNetworkTask {
-    public final C0442n5 f691a;
+    public final C0442n5 f694a;
     public C7 c;
     public final Oh d;
     public Vf e;
@@ -43,7 +42,7 @@ public final class Nh implements UnderlyingNetworkTask {
     public Nh(C0442n5 c0442n5, C0609th c0609th, C0113ac c0113ac, FullUrlFormer<Eh> fullUrlFormer, RequestDataHolder requestDataHolder, ResponseDataHolder responseDataHolder, RequestBodyEncrypter requestBodyEncrypter) {
         this.m = new SendingDataTaskHelper(requestBodyEncrypter, new GZIPCompressor(), requestDataHolder, responseDataHolder, new DefaultNetworkResponseHandler());
         this.h = c0609th;
-        this.f691a = c0442n5;
+        this.f694a = c0442n5;
         Oh oh = new Oh(c0442n5);
         this.d = oh;
         PublicLogger p = c0442n5.p();
@@ -61,17 +60,17 @@ public final class Nh implements UnderlyingNetworkTask {
         int i3;
         Oh oh = this.d;
         Vf vf = this.e;
-        A9[] a9Arr = vf.f814a.f514a;
+        A9[] a9Arr = vf.f817a.f517a;
         List list = vf.b;
         int i4 = this.n;
         ap apVar = oh.c;
         synchronized (apVar) {
-            JSONObject a2 = apVar.f898a.a();
+            JSONObject a2 = apVar.f901a.a();
             if (a2.optInt("report_request_id", -1) != i4) {
-                apVar.f898a.a(a2.put("report_request_id", i4));
+                apVar.f901a.a(a2.put("report_request_id", i4));
             }
-            bp bpVar = apVar.f898a;
-            bp.a(bpVar.f918a);
+            bp bpVar = apVar.f901a;
+            bp.a(bpVar.f921a);
             bp.a(bpVar.b);
         }
         ArrayList arrayList = new ArrayList(a9Arr.length);
@@ -98,13 +97,13 @@ public final class Nh implements UnderlyingNetworkTask {
             } else {
                 i2 = i5;
                 i3 = i6;
-                Long valueOf = Long.valueOf(c0731y9Arr[i5].f1295a);
+                Long valueOf = Long.valueOf(c0731y9Arr[i5].f1298a);
                 ?? it = new IntRange(1, ArraysKt.getLastIndex(c0731y9Arr)).iterator();
                 l = valueOf;
                 while (it.hasNext()) {
                     List list2 = list;
                     A9[] a9Arr2 = a9Arr;
-                    Long valueOf2 = Long.valueOf(c0731y9Arr[it.nextInt()].f1295a);
+                    Long valueOf2 = Long.valueOf(c0731y9Arr[it.nextInt()].f1298a);
                     if (l.compareTo(valueOf2) < 0) {
                         l = valueOf2;
                     }
@@ -122,7 +121,7 @@ public final class Nh implements UnderlyingNetworkTask {
                     C0731y9 c0731y9 = c0731y9Arr2[i9];
                 }
             }
-            arrayList.add(new C0380kl(longValue, al.f467a, longValue2, z));
+            arrayList.add(new C0380kl(longValue, al.f470a, longValue2, z));
             i6 = i3 + 1;
             a9Arr = a9Arr3;
             i7 = i8;
@@ -130,7 +129,7 @@ public final class Nh implements UnderlyingNetworkTask {
             list = list3;
         }
         int i10 = i5;
-        C0160c7 c0160c7 = oh.f708a;
+        C0160c7 c0160c7 = oh.f711a;
         long a3 = oh.b.a();
         c0160c7.getClass();
         ArrayList arrayList2 = new ArrayList();
@@ -139,7 +138,7 @@ public final class Nh implements UnderlyingNetworkTask {
         try {
             SQLiteDatabase writableDatabase = c0160c7.c.getWritableDatabase();
             if (writableDatabase != null) {
-                if (M5.f662a.booleanValue()) {
+                if (M5.f665a.booleanValue()) {
                     c0160c7.c();
                 }
                 writableDatabase.beginTransaction();
@@ -161,20 +160,20 @@ public final class Nh implements UnderlyingNetworkTask {
         int i11 = i10;
         while (it3.hasNext()) {
             X6 x6 = (X6) it3.next();
-            if (x6.f841a != null) {
+            if (x6.f844a != null) {
                 ArrayList arrayList3 = new ArrayList();
-                for (ContentValues contentValues : x6.f841a) {
-                    arrayList3.add(Integer.valueOf(contentValues.getAsInteger(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY).intValue()));
+                for (ContentValues contentValues : x6.f844a) {
+                    arrayList3.add(Integer.valueOf(contentValues.getAsInteger("type").intValue()));
                 }
                 Iterator it4 = c0160c7.g.iterator();
                 while (it4.hasNext()) {
                     ((InterfaceC0420m9) it4.next()).b(arrayList3);
                 }
-                List list4 = x6.f841a;
+                List list4 = x6.f844a;
                 int i12 = i10;
                 while (i12 < list4.size()) {
                     ContentValues contentValues2 = (ContentValues) list4.get(i12);
-                    Integer asInteger = contentValues2.getAsInteger(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
+                    Integer asInteger = contentValues2.getAsInteger("type");
                     if (Q9.d.contains(Db.a(asInteger != null ? asInteger.intValue() : -1))) {
                         C0651v7 model = new C0677w7(null, 1, null).toModel(contentValues2);
                         PublicLogger publicLogger = c0160c7.e.m;
@@ -198,7 +197,7 @@ public final class Nh implements UnderlyingNetworkTask {
 
     @Override
     public final String description() {
-        return "ReportTask_" + ApiKeyUtils.createPartialApiKey(this.f691a.b.b);
+        return "ReportTask_" + ApiKeyUtils.createPartialApiKey(this.f694a.b.b);
     }
 
     @Override
@@ -218,7 +217,7 @@ public final class Nh implements UnderlyingNetworkTask {
 
     @Override
     public final RetryPolicyConfig getRetryPolicyConfig() {
-        return ((Eh) this.f691a.k.a()).getRetryPolicyConfig();
+        return ((Eh) this.f694a.k.a()).getRetryPolicyConfig();
     }
 
     @Override
@@ -255,7 +254,7 @@ public final class Nh implements UnderlyingNetworkTask {
             a(true);
         }
         if (z) {
-            for (A9 a9 : this.e.f814a.f514a) {
+            for (A9 a9 : this.e.f817a.f517a) {
                 for (C0731y9 c0731y9 : a9.c) {
                     if (c0731y9 != null && (a2 = AbstractC0556rg.a(c0731y9)) != null) {
                         this.g.info(a2, new Object[0]);
@@ -286,7 +285,7 @@ public final class Nh implements UnderlyingNetworkTask {
 
     @Override
     public final void onTaskAdded() {
-        ((A5) this.f691a.p).d.set(false);
+        ((A5) this.f694a.p).d.set(false);
     }
 
     @Override
@@ -295,9 +294,9 @@ public final class Nh implements UnderlyingNetworkTask {
 
     @Override
     public final void onTaskRemoved() {
-        ((A5) this.f691a.p).d.set(true);
+        ((A5) this.f694a.p).d.set(true);
         if (this.o) {
-            ((A5) this.f691a.p).f();
+            ((A5) this.f694a.p).f();
         }
     }
 

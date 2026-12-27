@@ -8,8 +8,8 @@ public final class Xf extends Ra {
 
     @Override
     public final void a(List<AbstractC0299hh> list) {
-        list.add(this.f747a.n);
-        list.add(this.f747a.h);
-        list.add(this.f747a.d);
+        list.add(this.f750a.n);
+        list.add(this.f750a.h);
+        list.add(this.f750a.d);
     }
 }

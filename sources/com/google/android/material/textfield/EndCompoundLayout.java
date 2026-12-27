@@ -119,13 +119,13 @@ class EndCompoundLayout extends LinearLayout {
         createIconView.setOnFocusableChangedListener(new CheckableImageButton.OnFocusableChangedListener() {
             @Override
             public final void onFocusableChanged(View view, boolean z) {
-                EndCompoundLayout.this.m9692x75feeb9b(view, z);
+                EndCompoundLayout.this.m9701x75feeb9b(view, z);
             }
         });
         createIconView2.setOnFocusableChangedListener(new CheckableImageButton.OnFocusableChangedListener() {
             @Override
             public final void onFocusableChanged(View view, boolean z) {
-                EndCompoundLayout.this.m9693x9b92f49c(view, z);
+                EndCompoundLayout.this.m9702x9b92f49c(view, z);
             }
         });
         textInputLayout.addOnEditTextAttachedListener(onEditTextAttachedListener);
@@ -142,12 +142,12 @@ class EndCompoundLayout extends LinearLayout {
         });
     }
 
-    void m9692x75feeb9b(View view, boolean z) {
+    void m9701x75feeb9b(View view, boolean z) {
         CheckableImageButton checkableImageButton = this.errorIconView;
         IconHelper.updateIconTooltip(checkableImageButton, this.errorIconOnLongClickListener, checkableImageButton.getContentDescription());
     }
 
-    void m9693x9b92f49c(View view, boolean z) {
+    void m9702x9b92f49c(View view, boolean z) {
         IconHelper.updateIconTooltip(this.endIconView, this.endIconOnLongClickListener, getEndIconContentDescription());
     }
 

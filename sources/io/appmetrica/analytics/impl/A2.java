@@ -8,11 +8,11 @@ public final class A2 implements ProtobufConverter {
     public final Pm fromModel(C0750z2 c0750z2) {
         Nm nm;
         Pm pm = new Pm();
-        pm.f725a = new Om[c0750z2.f1309a.size()];
-        for (int i = 0; i < c0750z2.f1309a.size(); i++) {
+        pm.f728a = new Om[c0750z2.f1312a.size()];
+        for (int i = 0; i < c0750z2.f1312a.size(); i++) {
             Om om = new Om();
-            Pair pair = (Pair) c0750z2.f1309a.get(i);
-            om.f712a = (String) pair.first;
+            Pair pair = (Pair) c0750z2.f1312a.get(i);
+            om.f715a = (String) pair.first;
             if (pair.second != null) {
                 om.b = new Nm();
                 C0724y2 c0724y2 = (C0724y2) pair.second;
@@ -20,12 +20,12 @@ public final class A2 implements ProtobufConverter {
                     nm = null;
                 } else {
                     Nm nm2 = new Nm();
-                    nm2.f694a = c0724y2.f1289a;
+                    nm2.f697a = c0724y2.f1292a;
                     nm = nm2;
                 }
                 om.b = nm;
             }
-            pm.f725a[i] = om;
+            pm.f728a[i] = om;
         }
         return pm;
     }
@@ -34,10 +34,10 @@ public final class A2 implements ProtobufConverter {
     public final C0750z2 toModel(Pm pm) {
         Om[] omArr;
         ArrayList arrayList = new ArrayList();
-        for (Om om : pm.f725a) {
-            String str = om.f712a;
+        for (Om om : pm.f728a) {
+            String str = om.f715a;
             Nm nm = om.b;
-            arrayList.add(new Pair(str, nm == null ? null : new C0724y2(nm.f694a)));
+            arrayList.add(new Pair(str, nm == null ? null : new C0724y2(nm.f697a)));
         }
         return new C0750z2(arrayList);
     }

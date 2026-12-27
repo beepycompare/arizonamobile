@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/backgroundImage" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/atm_lamps_bg" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+    <ImageView android:id="@+id/bgResult" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:alpha="0" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_gravity="start|top" android:orientation="vertical" android:id="@+id/leftPanel" android:layout_width="@dimen/_170sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_12sdp" android:layout_marginStart="@dimen/_13sdp">
+        <TextView android:textSize="@dimen/_17sdp" android:textColor="@color/white" android:id="@+id/titleText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/atm_lamps_title" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+        <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/infoCard" android:layout_width="@dimen/_107sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_7sdp" app:backgroundMainColor="#a6000000" app:backgroundSecondColor="#a6000000" app:borderMainColor="#29ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_2sdp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="@dimen/_5sdp" android:paddingBottom="@dimen/_5sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/_6sdp" android:paddingEnd="@dimen/_6sdp">
+                <ImageView android:id="@+id/infoIcon" android:layout_width="@dimen/_7sdp" android:layout_height="@dimen/_7sdp" android:src="@drawable/atm_info_ic" android:importantForAccessibility="no"/>
+                <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/white" android:id="@+id/infoText" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/atm_lamps_hint" android:layout_weight="1" android:lineSpacingExtra="@dimen/_1sdp" android:fontFamily="@font/heading_now_64_regular" android:layout_marginStart="@dimen/_5sdp"/>
+            </LinearLayout>
+        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    </LinearLayout>
+    <LinearLayout android:layout_gravity="top|center_horizontal" android:orientation="horizontal" android:id="@+id/slotsRow" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_46sdp">
+        <FrameLayout android:id="@+id/slot1Container" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_61sdp" android:layout_height="@dimen/_123sdp">
+            <include layout="@layout/item_atm_slot_lamps"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/slot10Container" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_61sdp" android:layout_height="@dimen/_123sdp" android:layout_marginStart="@dimen/_3sdp">
+            <include layout="@layout/item_atm_slot_lamps"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/slot50Container" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_61sdp" android:layout_height="@dimen/_123sdp" android:layout_marginStart="@dimen/_3sdp">
+            <include layout="@layout/item_atm_slot_lamps"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/slot100Container" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_61sdp" android:layout_height="@dimen/_123sdp" android:layout_marginStart="@dimen/_3sdp">
+            <include layout="@layout/item_atm_slot_lamps"/>
+        </FrameLayout>
+    </LinearLayout>
+    <FrameLayout android:layout_gravity="top|center_horizontal" android:id="@+id/statusPanel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_19sdp">
+        <TextView android:textSize="@dimen/_14sdp" android:textColor="#ff3b45" android:id="@+id/statusText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+    </FrameLayout>
+    <View android:layout_gravity="end|top" android:id="@+id/close" android:background="@drawable/btn_close" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" android:layout_margin="@dimen/_16sdp" android:contentDescription="@string/atm_lamps_close"/>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="end|top" android:orientation="horizontal" android:id="@+id/progressBlock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:layout_marginEnd="@dimen/_46sdp">
+        <ImageView android:id="@+id/progressIcon" android:layout_width="@dimen/_41sdp" android:layout_height="@dimen/_41sdp" android:src="@drawable/atm_lamps_progress_icon" android:importantForAccessibility="no"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/white" android:id="@+id/progressTitleText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/atm_lamps_progress_title" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+            <TextView android:textSize="@dimen/_16sdp" android:textColor="#b2ff60" android:id="@+id/progressText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="0/30" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+        </LinearLayout>
+    </LinearLayout>
+    <FrameLayout android:layout_gravity="bottom|center_horizontal" android:id="@+id/bottomArea" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_333sdp" android:layout_height="@dimen/_144sdp">
+        <ImageView android:id="@+id/bagImage" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/atm_lamps_source" android:scaleType="fitXY" android:contentDescription="@string/atm_lamps_source"/>
+        <View android:layout_gravity="bottom|center_horizontal" android:id="@+id/bagTouchArea" android:background="@android:color/transparent" android:layout_width="@dimen/_267sdp" android:layout_height="@dimen/_112sdp" android:layout_marginBottom="@dimen/_8sdp"/>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/dragLayer" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent"/>
+</FrameLayout>

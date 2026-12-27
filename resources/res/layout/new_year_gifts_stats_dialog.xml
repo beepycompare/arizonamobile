@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <View android:id="@+id/overlay" android:background="#d9080a16" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/_10sdp" android:layout_marginBottom="@dimen/_10sdp" android:layout_marginStart="@dimen/_31sdp" android:layout_marginEnd="@dimen/_30sdp" app:backgroundMainColor="#ff0f0f1b" app:backgroundSecondColor="#ff0f0f1b" app:borderMainColor="#1fffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_10sdp" app:gradientAngle="90">
+        <LinearLayout android:orientation="vertical" android:paddingTop="@dimen/_9sdp" android:paddingBottom="@dimen/_11sdp" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_12sdp" android:paddingEnd="@dimen/_9sdp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/_13sdp" android:textColor="@color/white" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/new_year_gifts_stats_title" android:maxLines="1" android:includeFontPadding="false" android:layout_weight="1" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/btn_reset" android:paddingLeft="@dimen/_7sdp" android:paddingRight="@dimen/_7sdp" android:layout_width="wrap_content" android:layout_height="@dimen/_22sdp" android:layout_marginEnd="@dimen/_8sdp" android:paddingHorizontal="@dimen/_7sdp" app:backgroundMainColor="#ff1d1d2b" app:borderMainColor="#26ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_5sdp">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent">
+                        <ImageView android:layout_width="@dimen/_7sdp" android:layout_height="@dimen/_7sdp" android:src="@drawable/new_year_gifts_ic_reset"/>
+                        <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_year_gifts_reset_stats" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_5sdp"/>
+                    </LinearLayout>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                <include android:id="@+id/btn_back" android:layout_width="@dimen/_23sdp" android:layout_height="@dimen/_23sdp" layout="@layout/new_year_gifts_close_button"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp">
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_4sdp" android:layout_height="@dimen/_4sdp" app:backgroundMainColor="#ffb13b" app:corners="@dimen/_2sdp"/>
+                <TextView android:textSize="@dimen/_6sdp" android:textColor="#99ffffff" android:text="@string/new_year_gifts_stats_overall" android:layout_marginStart="@dimen/_4sdp" style="@style/NewYearGiftsCaption"/>
+            </LinearLayout>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="match_parent" android:layout_height="@dimen/_40sdp" android:layout_marginTop="@dimen/_5sdp" app:backgroundMainColor="#ff171723" app:borderMainColor="#14ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_7sdp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_10sdp" android:paddingEnd="@dimen/_4sdp">
+                    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="0.7">
+                        <TextView android:textSize="@dimen/_6sdp" android:text="@string/new_year_gifts_opened_gifts" style="@style/NewYearGiftsCaption"/>
+                        <TextView android:textSize="@dimen/_11sdp" android:id="@+id/tv_opened_gifts" android:layout_marginTop="@dimen/_4sdp" style="@style/NewYearGiftsMoneyText"/>
+                    </LinearLayout>
+                    <View android:background="#14ffffff" android:layout_width="@dimen/_1sdp" android:layout_height="@dimen/_24sdp" android:layout_marginEnd="@dimen/_10sdp"/>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="0.7">
+                        <TextView android:textSize="@dimen/_6sdp" android:text="@string/new_year_gifts_received_prizes" style="@style/NewYearGiftsCaption"/>
+                        <TextView android:textSize="@dimen/_11sdp" android:id="@+id/tv_received_prizes" android:layout_marginTop="@dimen/_4sdp" style="@style/NewYearGiftsMoneyText"/>
+                    </LinearLayout>
+                    <View android:background="#14ffffff" android:layout_width="@dimen/_1sdp" android:layout_height="@dimen/_24sdp" android:layout_marginEnd="@dimen/_10sdp"/>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.9">
+                        <TextView android:textSize="@dimen/_6sdp" android:text="@string/new_year_gifts_earned_total" style="@style/NewYearGiftsCaption"/>
+                        <include android:id="@+id/earned_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" layout="@layout/new_year_gifts_money_row"/>
+                    </LinearLayout>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:paddingLeft="@dimen/_6sdp" android:paddingRight="@dimen/_6sdp" android:layout_width="@dimen/_107sdp" android:layout_height="@dimen/_31sdp" android:paddingHorizontal="@dimen/_6sdp" app:backgroundMainColor="#ff1d1d2b" app:borderMainColor="#1affffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_6sdp">
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <ImageView android:id="@+id/iv_best_prize" android:background="@drawable/new_year_gifts_dashed_border" android:padding="@dimen/_1sdp" android:layout_width="@dimen/_21sdp" android:layout_height="@dimen/_21sdp" android:scaleType="fitCenter"/>
+                            <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/_5sdp">
+                                <TextView android:textSize="@dimen/_5sdp" android:textColor="#ffb13b" android:text="@string/new_year_gifts_best_prize" style="@style/NewYearGiftsCaption"/>
+                                <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/tv_best_prize" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:maxLines="2" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                </LinearLayout>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/_9sdp" android:layout_weight="1">
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_176sdp" android:layout_height="match_parent" app:backgroundMainColor="#ff171723" app:borderMainColor="#14ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_8sdp">
+                    <LinearLayout android:orientation="vertical" android:padding="@dimen/_6sdp" android:layout_width="match_parent" android:layout_height="match_parent">
+                        <TextView android:textSize="@dimen/_6sdp" android:layout_marginBottom="@dimen/_4sdp" android:text="@string/new_year_gifts_gifts" android:layout_marginStart="@dimen/_6sdp" style="@style/NewYearGiftsCaption"/>
+                        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_gifts" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+                    </LinearLayout>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/_11sdp" app:backgroundMainColor="#ff171723" app:borderMainColor="#14ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_8sdp">
+                    <LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/_10sdp" android:paddingTop="@dimen/_6sdp" android:paddingRight="@dimen/_10sdp" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="@dimen/_10sdp">
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                            <include android:id="@+id/gift_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" layout="@layout/new_year_gifts_gift_title"/>
+                            <ImageView android:id="@+id/iv_gift" android:layout_width="@dimen/_38sdp" android:layout_height="@dimen/_43sdp" android:scaleType="fitCenter"/>
+                        </LinearLayout>
+                        <ru.mrlargha.commonui.utils.ui.CustomCardView android:paddingLeft="@dimen/_10sdp" android:paddingRight="@dimen/_10sdp" android:layout_width="match_parent" android:layout_height="@dimen/_24sdp" android:layout_marginTop="@dimen/_3sdp" android:paddingHorizontal="@dimen/_10sdp" app:backgroundMainColor="#ff1d1d2b" app:corners="@dimen/_6sdp">
+                            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+                                <TextView android:textSize="@dimen/_6sdp" android:layout_width="0dp" android:text="@string/new_year_gifts_earned" android:layout_weight="1" style="@style/NewYearGiftsCaption"/>
+                                <include android:id="@+id/earned" layout="@layout/new_year_gifts_money_row"/>
+                            </LinearLayout>
+                        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp">
+                            <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/white" android:layout_width="0dp" android:text="@string/new_year_gifts_won_prizes" android:layout_weight="1" style="@style/NewYearGiftsCaption"/>
+                            <TextView android:textSize="@dimen/_6sdp" android:id="@+id/tv_prizes_count" style="@style/NewYearGiftsCaption"/>
+                        </LinearLayout>
+                        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/_4sdp" android:layout_weight="1">
+                            <androidx.recyclerview.widget.RecyclerView android:scrollbarSize="@dimen/_2sdp" android:scrollbarThumbVertical="@drawable/new_year_gifts_scroll_thumb" android:id="@+id/rv_prizes" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never" app:layoutManager="androidx.recyclerview.widget.GridLayoutManager" app:spanCount="5"/>
+                            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/empty_state" android:paddingBottom="@dimen/_5sdp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+                                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/new_year_gifts_dashed_border" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp" app:backgroundMainColor="#66ffb13b" app:backgroundSecondColor="#00ffb13b" app:corners="@dimen/_15sdp" app:gradientType="radial" app:radialGradientRadius="@dimen/_15sdp">
+                                        <ImageView android:layout_gravity="center" android:layout_width="@dimen/_13sdp" android:layout_height="@dimen/_13sdp" android:src="@drawable/new_year_gifts_ic_gift"/>
+                                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:text="@string/new_year_gifts_empty_title" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+                                </LinearLayout>
+                                <TextView android:textSize="@dimen/_6sdp" android:textColor="#80ffffff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:text="@string/new_year_gifts_empty_subtitle" android:includeFontPadding="false" android:fontFamily="@font/inter_medium"/>
+                            </LinearLayout>
+                            <TextView android:textSize="@dimen/_8sdp" android:textColor="#80ffffff" android:layout_gravity="center" android:id="@+id/tv_details_loading" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_year_gifts_loading" android:includeFontPadding="false" android:fontFamily="@font/inter_medium"/>
+                        </FrameLayout>
+                    </LinearLayout>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

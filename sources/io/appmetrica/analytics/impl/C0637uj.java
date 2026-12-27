@@ -9,13 +9,13 @@ import io.appmetrica.analytics.coreutils.internal.services.PackageManagerUtils;
 import io.appmetrica.analytics.logger.appmetrica.internal.ImportantLogger;
 import java.util.LinkedHashMap;
 public final class C0637uj implements InterfaceC0663vj {
-    public final Context f1239a;
+    public final Context f1242a;
     public final String b = "content://" + a() + "/clids";
     public final String c = "clid_key";
     public final String d = "clid_value";
 
     public C0637uj(Context context) {
-        this.f1239a = context;
+        this.f1242a = context;
     }
 
     public final String a() {
@@ -26,12 +26,12 @@ public final class C0637uj implements InterfaceC0663vj {
     public final I3 invoke() {
         Throwable th;
         Cursor cursor;
-        if (!PackageManagerUtils.hasContentProvider(this.f1239a, "com.yandex.preinstallsatellite.appmetrica.provider")) {
+        if (!PackageManagerUtils.hasContentProvider(this.f1242a, "com.yandex.preinstallsatellite.appmetrica.provider")) {
             Gj.a("Satellite content provider with clids was not found.", new Object[0]);
             return null;
         }
         try {
-            cursor = this.f1239a.getContentResolver().query(Uri.parse(this.b), null, null, null, null);
+            cursor = this.f1242a.getContentResolver().query(Uri.parse(this.b), null, null, null, null);
             try {
             } catch (Throwable th2) {
                 th = th2;

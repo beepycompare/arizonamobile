@@ -5,12 +5,12 @@ import io.appmetrica.analytics.networktasks.internal.NetworkTask;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 public class Mn implements Nk, P9 {
-    public final InterfaceC0267gb f674a;
+    public final InterfaceC0267gb f677a;
     public final InterfaceC0433mm b;
     public final AtomicBoolean c = new AtomicBoolean(false);
 
     public Mn(InterfaceC0267gb interfaceC0267gb, InterfaceC0433mm interfaceC0433mm) {
-        this.f674a = interfaceC0267gb;
+        this.f677a = interfaceC0267gb;
         this.b = interfaceC0433mm;
         Objects.toString(interfaceC0267gb.a());
     }
@@ -34,7 +34,7 @@ public class Mn implements Nk, P9 {
     }
 
     public final InterfaceC0267gb d() {
-        return this.f674a;
+        return this.f677a;
     }
 
     public final boolean e() {

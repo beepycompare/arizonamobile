@@ -4,9 +4,9 @@ public enum G9 {
     JS(1),
     SYSTEM(2);
 
-    public final int f566a;
+    public final int f569a;
 
     G9(int i) {
-        this.f566a = i;
+        this.f569a = i;
     }
 }

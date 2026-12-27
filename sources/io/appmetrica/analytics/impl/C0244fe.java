@@ -2,11 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.backport.Function;
 public final class C0244fe implements Function {
-    public final C0296he f984a;
+    public final C0296he f987a;
     public final C0218ee b;
 
     public C0244fe(C0296he c0296he, C0218ee c0218ee) {
-        this.f984a = c0296he;
+        this.f987a = c0296he;
         this.b = c0218ee;
     }
 
@@ -51,7 +51,7 @@ public final class C0244fe implements Function {
             if (r1 == 0) goto L41
             io.appmetrica.analytics.impl.ee r4 = r3.b     // Catch: java.lang.Throwable -> L41
             io.appmetrica.analytics.impl.ke r2 = new io.appmetrica.analytics.impl.ke     // Catch: java.lang.Throwable -> L41
-            io.appmetrica.analytics.impl.he r3 = r3.f984a     // Catch: java.lang.Throwable -> L41
+            io.appmetrica.analytics.impl.he r3 = r3.f987a     // Catch: java.lang.Throwable -> L41
             r2.<init>(r1, r3)     // Catch: java.lang.Throwable -> L41
             io.appmetrica.analytics.impl.l6 r3 = r4.fromModel(r2)     // Catch: java.lang.Throwable -> L41
             byte[] r3 = io.appmetrica.analytics.protobuf.nano.MessageNano.toByteArray(r3)     // Catch: java.lang.Throwable -> L41

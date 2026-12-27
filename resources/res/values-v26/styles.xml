@@ -28,6 +28,19 @@
         <item name="borderWidth">@dimen/_1sdp</item>
         <item name="corners">@dimen/_6sdp</item>
     </style>
+    <style name="EventCardButton" parent="">
+        <item name="android:textSize">@dimen/_9sdp</item>
+        <item name="android:textColor">@color/event_button_text</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/event_event_btn_bg</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/_28sdp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_65_medium</item>
+        <item name="android:paddingHorizontal">@dimen/_6sdp</item>
+    </style>
     <style name="Widget.Design.AppBarLayout" parent="@android:style/Widget">
         <item name="android:background">?attr/colorPrimary</item>
         <item name="android:stateListAnimator">@animator/design_appbar_state_list_animator</item>

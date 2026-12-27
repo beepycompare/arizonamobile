@@ -141,7 +141,7 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                DeterminateDrawable.this.m9648x8c297d3e(baseProgressIndicatorSpec, valueAnimator2);
+                DeterminateDrawable.this.m9657x8c297d3e(baseProgressIndicatorSpec, valueAnimator2);
             }
         });
         if (baseProgressIndicatorSpec.hasWavyEffect(true) && baseProgressIndicatorSpec.waveSpeed != 0) {
@@ -150,7 +150,7 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         setGrowFraction(1.0f);
     }
 
-    void m9648x8c297d3e(BaseProgressIndicatorSpec baseProgressIndicatorSpec, ValueAnimator valueAnimator) {
+    void m9657x8c297d3e(BaseProgressIndicatorSpec baseProgressIndicatorSpec, ValueAnimator valueAnimator) {
         if (baseProgressIndicatorSpec.hasWavyEffect(true) && baseProgressIndicatorSpec.waveSpeed != 0 && isVisible()) {
             invalidateSelf();
         }
@@ -170,12 +170,12 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         this.amplitudeAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                DeterminateDrawable.this.m9647x5e685e4b(valueAnimator2);
+                DeterminateDrawable.this.m9656x5e685e4b(valueAnimator2);
             }
         });
     }
 
-    void m9647x5e685e4b(ValueAnimator valueAnimator) {
+    void m9656x5e685e4b(ValueAnimator valueAnimator) {
         this.activeIndicator.amplitudeFraction = this.amplitudeInterpolator.getInterpolation(this.amplitudeAnimator.getAnimatedFraction());
     }
 

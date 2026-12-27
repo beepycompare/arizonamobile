@@ -5,7 +5,7 @@ import android.database.sqlite.SQLiteDatabase;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.io.Closeable;
 public final class Bc implements Q6 {
-    public final Context f479a;
+    public final Context f482a;
     public final String b;
     public final Jn c;
     public final C0628ua d;
@@ -20,7 +20,7 @@ public final class Bc implements Q6 {
         C0496p7 c0496p7;
         try {
             this.d.a();
-            c0496p7 = new C0496p7(this.f479a, this.b, this.c, PublicLogger.getAnonymousInstance());
+            c0496p7 = new C0496p7(this.f482a, this.b, this.c, PublicLogger.getAnonymousInstance());
             this.e = c0496p7;
         } catch (Throwable unused) {
             return null;
@@ -29,7 +29,7 @@ public final class Bc implements Q6 {
     }
 
     public Bc(Context context, String str, C0628ua c0628ua, Jn jn) {
-        this.f479a = context;
+        this.f482a = context;
         this.b = str;
         this.d = c0628ua;
         this.c = jn;

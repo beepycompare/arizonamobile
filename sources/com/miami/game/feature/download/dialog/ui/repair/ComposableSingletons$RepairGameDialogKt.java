@@ -19,15 +19,15 @@ public final class ComposableSingletons$RepairGameDialogKt {
             return ComposableSingletons$RepairGameDialogKt.lambda_2083110520$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<BoxScope, Composer, Integer, Unit> f57lambda$692702417 = ComposableLambdaKt.composableLambdaInstance(-692702417, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f59lambda$692702417 = ComposableLambdaKt.composableLambdaInstance(-692702417, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$RepairGameDialogKt.lambda__692702417$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9858getLambda$692702417$dialogs() {
-        return f57lambda$692702417;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9867getLambda$692702417$dialogs() {
+        return f59lambda$692702417;
     }
 
     public final Function3<BoxScope, Composer, Integer, Unit> getLambda$2083110520$dialogs() {

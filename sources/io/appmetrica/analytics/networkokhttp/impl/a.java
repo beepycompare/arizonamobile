@@ -2,7 +2,7 @@ package io.appmetrica.analytics.networkokhttp.impl;
 
 import io.appmetrica.analytics.networkapi.Request;
 public abstract class a {
-    public static final int[] f1382a;
+    public static final int[] f1385a;
 
     static {
         int[] iArr = new int[Request.Method.values().length];
@@ -34,6 +34,6 @@ public abstract class a {
             iArr[Request.Method.OPTIONS.ordinal()] = 7;
         } catch (NoSuchFieldError unused7) {
         }
-        f1382a = iArr;
+        f1385a = iArr;
     }
 }

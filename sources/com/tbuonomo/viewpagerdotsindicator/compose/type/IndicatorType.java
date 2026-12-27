@@ -10,5 +10,5 @@ import kotlin.jvm.functions.Function1;
 public abstract class IndicatorType {
     public static final int $stable = 0;
 
-    public abstract void mo9951IndicatorTypeComposablejt2gSs(Function0<Float> function0, Modifier modifier, int i, float f, Function1<? super Integer, Unit> function1, Composer composer, int i2);
+    public abstract void mo9963IndicatorTypeComposablejt2gSs(Function0<Float> function0, Modifier modifier, int i, float f, Function1<? super Integer, Unit> function1, Composer composer, int i2);
 }

@@ -9,7 +9,6 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.arizona.common.utils.EasyAnimation;
 import com.arizona.common.utils.GridItemDecoration;
 import com.arizonagames.feature.minigames.fishing.FishingAdapter;
@@ -34,7 +33,7 @@ import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.core.cache.UIElementEvictionReason;
 import ru.mrlargha.commonui.utils.MapperKt;
-@Metadata(d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010#\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0019\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u0000 ?2\u00020\u0001:\u0002?@B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0002J\u0010\u0010\u001e\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020\u0017H\u0002J\b\u0010 \u001a\u00020\u0005H\u0002J\b\u0010!\u001a\u00020\u0005H\u0002J\b\u0010\"\u001a\u00020\u0005H\u0002J\b\u0010#\u001a\u00020\u0005H\u0002J\b\u0010$\u001a\u00020\u0005H\u0002J\b\u0010%\u001a\u00020\u0005H\u0002J\b\u0010&\u001a\u00020\u0005H\u0002J\b\u0010'\u001a\u00020\u0005H\u0002J\b\u0010(\u001a\u00020\u0005H\u0002J\b\u0010)\u001a\u00020\u0005H\u0002J\b\u0010*\u001a\u00020\u0005H\u0002J\b\u0010+\u001a\u00020\u0005H\u0002J\b\u0010,\u001a\u00020\u0005H\u0002J\b\u0010-\u001a\u00020\u0005H\u0002J\b\u0010.\u001a\u00020\u0005H\u0002J\b\u0010/\u001a\u00020\u0005H\u0002J\b\u00100\u001a\u00020\u0005H\u0002J\b\u00101\u001a\u00020\u0005H\u0002J\b\u00102\u001a\u00020\u0005H\u0002J\b\u00103\u001a\u00020\u0005H\u0002J\b\u00104\u001a\u00020\u0005H\u0002J\u0018\u00105\u001a\u00020\u001b2\u0006\u00106\u001a\u0002072\u0006\u00108\u001a\u00020\u0005H\u0016J\u0010\u00109\u001a\u00020\u001b2\u0006\u0010:\u001a\u00020\u0005H\u0002J\u0010\u0010;\u001a\u00020\u001b2\u0006\u0010<\u001a\u00020=H\u0016J\b\u0010>\u001a\u00020\u001bH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00050\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0013\u001a\n \u0015*\u0004\u0018\u00010\u00140\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006A"}, d2 = {"Lcom/arizonagames/feature/minigames/fishing/FishingScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "layout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lcom/arizonagames/feature/minigames/fishing/databinding/FishingLayoutBinding;", "fishingAdapter", "Lcom/arizonagames/feature/minigames/fishing/FishingAdapter;", "defaultGridContainerLayoutParams", "Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;", "totalFishCount", "successIds", "", "soundPool", "Landroid/media/SoundPool;", "kotlin.jvm.PlatformType", "isSoundPoolReleased", "", "correctSoundId", "wrongSoundId", "setItems", "", "info", "Lcom/arizonagames/feature/minigames/fishing/FishingScreen$Companion$ScreenInfo;", "configureGrid", "isComputerFolderMode", "getRandomTrashImage", "getRandomFishImage", "getRandomFactoryTrashImage", "getRandomFactoryDetailsImage", "getRandomFarmHayImage", "getRandomFarmTrashImage", "getRandomSearchDocsImage", "getRandomSearchDocsTrashImage", "getRandomRoadRepairImage", "getRandomRoadRepairTrashImage", "getRandomRanchImage", "getRandomRanchTrashImage", "getRandomSpaceImage", "getRandomHalloweenImage", "getRandomHalloweenTrashIImage", "getRandomSpaceTrashImage", "getRandomNewYearItem", "getRandomNewYearTrash", "getComputerClosedFolderImage", "getRandomMailItem", "getRandomMailTrash", "onBackendMessageHandled", "data", "", "subId", "playSound", "soundId", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "releaseSoundPool", "Companion", "Spawner", "fishing"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010#\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u001a\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u0000 @2\u00020\u0001:\u0002@AB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0002J\u0010\u0010\u001e\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020\u0017H\u0002J\b\u0010 \u001a\u00020\u0005H\u0002J\b\u0010!\u001a\u00020\u0005H\u0002J\b\u0010\"\u001a\u00020\u0005H\u0002J\b\u0010#\u001a\u00020\u0005H\u0002J\b\u0010$\u001a\u00020\u0005H\u0002J\b\u0010%\u001a\u00020\u0005H\u0002J\b\u0010&\u001a\u00020\u0005H\u0002J\b\u0010'\u001a\u00020\u0005H\u0002J\b\u0010(\u001a\u00020\u0005H\u0002J\b\u0010)\u001a\u00020\u0005H\u0002J\b\u0010*\u001a\u00020\u0005H\u0002J\b\u0010+\u001a\u00020\u0005H\u0002J\b\u0010,\u001a\u00020\u0005H\u0002J\b\u0010-\u001a\u00020\u0005H\u0002J\b\u0010.\u001a\u00020\u0005H\u0002J\b\u0010/\u001a\u00020\u0005H\u0002J\b\u00100\u001a\u00020\u0005H\u0002J\b\u00101\u001a\u00020\u0005H\u0002J\b\u00102\u001a\u00020\u0005H\u0002J\b\u00103\u001a\u00020\u0005H\u0002J\b\u00104\u001a\u00020\u0005H\u0002J\b\u00105\u001a\u00020\u0005H\u0002J\u0018\u00106\u001a\u00020\u001b2\u0006\u00107\u001a\u0002082\u0006\u00109\u001a\u00020\u0005H\u0016J\u0010\u0010:\u001a\u00020\u001b2\u0006\u0010;\u001a\u00020\u0005H\u0002J\u0010\u0010<\u001a\u00020\u001b2\u0006\u0010=\u001a\u00020>H\u0016J\b\u0010?\u001a\u00020\u001bH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00050\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0013\u001a\n \u0015*\u0004\u0018\u00010\u00140\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006B"}, d2 = {"Lcom/arizonagames/feature/minigames/fishing/FishingScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "layout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lcom/arizonagames/feature/minigames/fishing/databinding/FishingLayoutBinding;", "fishingAdapter", "Lcom/arizonagames/feature/minigames/fishing/FishingAdapter;", "defaultGridContainerLayoutParams", "Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;", "totalFishCount", "successIds", "", "soundPool", "Landroid/media/SoundPool;", "kotlin.jvm.PlatformType", "isSoundPoolReleased", "", "correctSoundId", "wrongSoundId", "setItems", "", "info", "Lcom/arizonagames/feature/minigames/fishing/FishingScreen$Companion$ScreenInfo;", "configureGrid", "isComputerFolderMode", "getRandomTrashImage", "getRandomFishImage", "getRandomFactoryTrashImage", "getRandomFactoryDetailsImage", "getRandomFarmHayImage", "getRandomFarmTrashImage", "getRandomSearchDocsImage", "getRandomSearchDocsTrashImage", "getRandomRoadRepairImage", "getRandomRoadRepairTrashImage", "getRandomRanchImage", "getRandomRanchTrashImage", "getRandomSpaceImage", "getRandomHalloweenImage", "getRandomHalloweenTrashIImage", "getRandomSpaceTrashImage", "getRandomNewYearItem", "getRandomNewYearTrash", "getComputerClosedFolderImage", "getRandomMailItem", "getNewYearMailItem", "getRandomMailTrash", "onBackendMessageHandled", "data", "", "subId", "playSound", "soundId", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "releaseSoundPool", "Companion", "Spawner", "fishing"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class FishingScreen extends SAMPUIElement {
     private static final String COMPUTER_GRID_ASPECT_RATIO = "W,1615:1080";
     private static final float COMPUTER_GRID_HEIGHT_PERCENT = 0.81f;
@@ -125,11 +124,22 @@ public final class FishingScreen extends SAMPUIElement {
     }
 
     private final void setItems(Companion.ScreenInfo screenInfo) {
-        boolean z = screenInfo.getType() == Companion.FishingId.COMPUTER.getId();
-        boolean z2 = screenInfo.getType() == Companion.FishingId.MAIL.getId();
-        configureGrid(z);
-        this.fishingAdapter.setComputerFolderMode(z);
-        this.fishingAdapter.setHideMode(z2, z2 ? R.drawable.fishing_mail_item : 0);
+        int i;
+        boolean z = true;
+        boolean z2 = screenInfo.getType() == Companion.FishingId.COMPUTER.getId();
+        boolean z3 = screenInfo.getType() == Companion.FishingId.NEW_YEAR_MAIL.getId();
+        if (screenInfo.getType() != Companion.FishingId.MAIL.getId() && !z3) {
+            z = false;
+        }
+        configureGrid(z2);
+        this.fishingAdapter.setComputerFolderMode(z2);
+        FishingAdapter fishingAdapter = this.fishingAdapter;
+        if (z3) {
+            i = R.drawable.fishing_new_year_mail_item;
+        } else {
+            i = z ? R.drawable.fishing_mail_item : 0;
+        }
+        fishingAdapter.setHideMode(z, i);
         int type = screenInfo.getType();
         if (type == Companion.FishingId.FISH.getId()) {
             this.binding.fishingLayout.setBackgroundResource(R.drawable.fishing_bg);
@@ -153,6 +163,8 @@ public final class FishingScreen extends SAMPUIElement {
             this.binding.fishingLayout.setBackgroundResource(R.drawable.fishing_computer_bg);
         } else if (type == Companion.FishingId.MAIL.getId()) {
             this.binding.fishingLayout.setBackgroundResource(R.drawable.fishing_mail_bg);
+        } else if (type == Companion.FishingId.NEW_YEAR_MAIL.getId()) {
+            this.binding.fishingLayout.setBackgroundResource(R.drawable.fishing_new_year_mail_bg);
         }
         this.binding.mainTitle.setText(screenInfo.getName());
         this.binding.description.setText(screenInfo.getDesc());
@@ -160,72 +172,74 @@ public final class FishingScreen extends SAMPUIElement {
         this.totalFishCount = screenInfo.getItemsCount();
         int itemsCount = (int) (screenInfo.getItemsCount() * 1.2f);
         ArrayList arrayList = new ArrayList();
-        int i = 0;
-        while (i != screenInfo.getItemsCount()) {
+        int i2 = 0;
+        while (i2 != screenInfo.getItemsCount()) {
             int type2 = screenInfo.getType();
             if (type2 == Companion.FishingId.FISH.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getRandomFishImage(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getRandomFishImage(), false));
             } else if (type2 == Companion.FishingId.FACTORY.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getRandomFactoryDetailsImage(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getRandomFactoryDetailsImage(), false));
             } else if (type2 == Companion.FishingId.FARM.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getRandomFarmHayImage(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getRandomFarmHayImage(), false));
             } else if (type2 == Companion.FishingId.SEARCH_DOCS.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getRandomSearchDocsImage(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getRandomSearchDocsImage(), false));
             } else if (type2 == Companion.FishingId.ROAD_REPAIR.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getRandomRoadRepairImage(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getRandomRoadRepairImage(), false));
             } else if (type2 == Companion.FishingId.RANCH.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getRandomRanchImage(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getRandomRanchImage(), false));
             } else if (type2 == Companion.FishingId.SPACE.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getRandomSpaceImage(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getRandomSpaceImage(), false));
             } else if (type2 == Companion.FishingId.HALLOWEEN.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getRandomHalloweenImage(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getRandomHalloweenImage(), false));
             } else if (type2 == Companion.FishingId.NEW_YEAR.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getRandomNewYearItem(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getRandomNewYearItem(), false));
             } else if (type2 == Companion.FishingId.COMPUTER.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getComputerClosedFolderImage(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getComputerClosedFolderImage(), false));
             } else if (type2 == Companion.FishingId.MAIL.getId()) {
-                arrayList.add(new Companion.FishInfo(i, RIGHT_ELEMENT, getRandomMailItem(), false));
-            }
-            i++;
-        }
-        int i2 = 0;
-        while (i2 != itemsCount) {
-            int type3 = screenInfo.getType();
-            if (type3 == Companion.FishingId.FISH.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomTrashImage(), false));
-            } else if (type3 == Companion.FishingId.FACTORY.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomFactoryTrashImage(), false));
-            } else if (type3 == Companion.FishingId.FARM.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomFarmTrashImage(), false));
-            } else if (type3 == Companion.FishingId.SEARCH_DOCS.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomSearchDocsTrashImage(), false));
-            } else if (type3 == Companion.FishingId.ROAD_REPAIR.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomRoadRepairTrashImage(), false));
-            } else if (type3 == Companion.FishingId.RANCH.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomRanchTrashImage(), false));
-            } else if (type3 == Companion.FishingId.SPACE.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomSpaceTrashImage(), false));
-            } else if (type3 == Companion.FishingId.HALLOWEEN.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomHalloweenTrashIImage(), false));
-            } else if (type3 == Companion.FishingId.NEW_YEAR.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomNewYearTrash(), false));
-            } else if (type3 == Companion.FishingId.COMPUTER.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getComputerClosedFolderImage(), false));
-            } else if (type3 == Companion.FishingId.MAIL.getId()) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomMailTrash(), false));
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getRandomMailItem(), false));
+            } else if (type2 == Companion.FishingId.NEW_YEAR_MAIL.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, RIGHT_ELEMENT, getNewYearMailItem(), false));
             }
             i2++;
-            i++;
+        }
+        int i3 = 0;
+        while (i3 != itemsCount) {
+            int type3 = screenInfo.getType();
+            if (type3 == Companion.FishingId.FISH.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomTrashImage(), false));
+            } else if (type3 == Companion.FishingId.FACTORY.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomFactoryTrashImage(), false));
+            } else if (type3 == Companion.FishingId.FARM.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomFarmTrashImage(), false));
+            } else if (type3 == Companion.FishingId.SEARCH_DOCS.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomSearchDocsTrashImage(), false));
+            } else if (type3 == Companion.FishingId.ROAD_REPAIR.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomRoadRepairTrashImage(), false));
+            } else if (type3 == Companion.FishingId.RANCH.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomRanchTrashImage(), false));
+            } else if (type3 == Companion.FishingId.SPACE.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomSpaceTrashImage(), false));
+            } else if (type3 == Companion.FishingId.HALLOWEEN.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomHalloweenTrashIImage(), false));
+            } else if (type3 == Companion.FishingId.NEW_YEAR.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomNewYearTrash(), false));
+            } else if (type3 == Companion.FishingId.COMPUTER.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getComputerClosedFolderImage(), false));
+            } else if (type3 == Companion.FishingId.MAIL.getId() || type3 == Companion.FishingId.NEW_YEAR_MAIL.getId()) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomMailTrash(), false));
+            }
+            i3++;
+            i2++;
         }
         while (arrayList.size() < 28) {
-            if (z) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getComputerClosedFolderImage(), false));
-            } else if (z2) {
-                arrayList.add(new Companion.FishInfo(i, TRASH_ELEMENT, getRandomMailTrash(), false));
+            if (z2) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getComputerClosedFolderImage(), false));
+            } else if (z) {
+                arrayList.add(new Companion.FishInfo(i2, TRASH_ELEMENT, getRandomMailTrash(), false));
             } else {
-                arrayList.add(new Companion.FishInfo(i, EMPTY_ELEMENT, 0, false));
+                arrayList.add(new Companion.FishInfo(i2, EMPTY_ELEMENT, 0, false));
             }
-            i++;
+            i2++;
         }
         Collections.shuffle(arrayList);
         this.fishingAdapter.addItems(arrayList);
@@ -345,6 +359,10 @@ public final class FishingScreen extends SAMPUIElement {
         return R.drawable.fishing_mail_document;
     }
 
+    private final int getNewYearMailItem() {
+        return R.drawable.fishing_new_year_mail_document;
+    }
+
     private final int getRandomMailTrash() {
         return R.drawable.fishing_mail_trash;
     }
@@ -385,7 +403,7 @@ public final class FishingScreen extends SAMPUIElement {
         private Companion() {
         }
 
-        @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\u0010\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000fj\u0002\b\u0010j\u0002\b\u0011j\u0002\b\u0012¨\u0006\u0013"}, d2 = {"Lcom/arizonagames/feature/minigames/fishing/FishingScreen$Companion$FishingId;", "", TtmlNode.ATTR_ID, "", "<init>", "(Ljava/lang/String;II)V", "getId", "()I", "FISH", "FACTORY", "FARM", "SEARCH_DOCS", "ROAD_REPAIR", "RANCH", "SPACE", "HALLOWEEN", "NEW_YEAR", "COMPUTER", "MAIL", "fishing"}, k = 1, mv = {2, 4, 0}, xi = 48)
+        @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\u0011\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000fj\u0002\b\u0010j\u0002\b\u0011j\u0002\b\u0012j\u0002\b\u0013¨\u0006\u0014"}, d2 = {"Lcom/arizonagames/feature/minigames/fishing/FishingScreen$Companion$FishingId;", "", TtmlNode.ATTR_ID, "", "<init>", "(Ljava/lang/String;II)V", "getId", "()I", "FISH", "FACTORY", "FARM", "SEARCH_DOCS", "ROAD_REPAIR", "RANCH", "SPACE", "HALLOWEEN", "NEW_YEAR", "COMPUTER", "MAIL", "NEW_YEAR_MAIL", "fishing"}, k = 1, mv = {2, 4, 0}, xi = 48)
         private static final class FishingId {
             private static final EnumEntries $ENTRIES;
             private static final FishingId[] $VALUES;
@@ -401,9 +419,10 @@ public final class FishingScreen extends SAMPUIElement {
             public static final FishingId NEW_YEAR = new FishingId("NEW_YEAR", 8, 8);
             public static final FishingId COMPUTER = new FishingId("COMPUTER", 9, 9);
             public static final FishingId MAIL = new FishingId("MAIL", 10, 10);
+            public static final FishingId NEW_YEAR_MAIL = new FishingId("NEW_YEAR_MAIL", 11, 11);
 
             private static final FishingId[] $values() {
-                return new FishingId[]{FISH, FACTORY, FARM, SEARCH_DOCS, ROAD_REPAIR, RANCH, SPACE, HALLOWEEN, NEW_YEAR, COMPUTER, MAIL};
+                return new FishingId[]{FISH, FACTORY, FARM, SEARCH_DOCS, ROAD_REPAIR, RANCH, SPACE, HALLOWEEN, NEW_YEAR, COMPUTER, MAIL, NEW_YEAR_MAIL};
             }
 
             public static EnumEntries<FishingId> getEntries() {
@@ -433,7 +452,7 @@ public final class FishingScreen extends SAMPUIElement {
             }
         }
 
-        @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0018\b\u0086\b\u0018\u00002\u00020\u0001B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\bHÆ\u0003J1\u0010\u001b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0014\u0010\u001c\u001a\u00020\b2\b\u0010\u001d\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001e\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001f\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0006\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\f\"\u0004\b\u0012\u0010\u0013R\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\u0014\"\u0004\b\u0015\u0010\u0016¨\u0006 "}, d2 = {"Lcom/arizonagames/feature/minigames/fishing/FishingScreen$Companion$FishInfo;", "", TtmlNode.ATTR_ID, "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "img", "isPressed", "", "<init>", "(ILjava/lang/String;IZ)V", "getId", "()I", "getType", "()Ljava/lang/String;", "setType", "(Ljava/lang/String;)V", "getImg", "setImg", "(I)V", "()Z", "setPressed", "(Z)V", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "toString", "fishing"}, k = 1, mv = {2, 4, 0}, xi = 48)
+        @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0018\b\u0086\b\u0018\u00002\u00020\u0001B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\bHÆ\u0003J1\u0010\u001b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0014\u0010\u001c\u001a\u00020\b2\b\u0010\u001d\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001e\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001f\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0006\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\f\"\u0004\b\u0012\u0010\u0013R\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\u0014\"\u0004\b\u0015\u0010\u0016¨\u0006 "}, d2 = {"Lcom/arizonagames/feature/minigames/fishing/FishingScreen$Companion$FishInfo;", "", TtmlNode.ATTR_ID, "", "type", "", "img", "isPressed", "", "<init>", "(ILjava/lang/String;IZ)V", "getId", "()I", "getType", "()Ljava/lang/String;", "setType", "(Ljava/lang/String;)V", "getImg", "setImg", "(I)V", "()Z", "setPressed", "(Z)V", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "toString", "fishing"}, k = 1, mv = {2, 4, 0}, xi = 48)
         public static final class FishInfo {
             private final int id;
             private int img;
@@ -541,7 +560,7 @@ public final class FishingScreen extends SAMPUIElement {
             }
         }
 
-        @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0006HÆ\u0003J1\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u0006HÆ\u0001J\u0014\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0018\u001a\u00020\u0006HÖ\u0081\u0004J\n\u0010\u0019\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000e¨\u0006\u001a"}, d2 = {"Lcom/arizonagames/feature/minigames/fishing/FishingScreen$Companion$ScreenInfo;", "", "name", "", "desc", "itemsCount", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "<init>", "(Ljava/lang/String;Ljava/lang/String;II)V", "getName", "()Ljava/lang/String;", "getDesc", "getItemsCount", "()I", "getType", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "toString", "fishing"}, k = 1, mv = {2, 4, 0}, xi = 48)
+        @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0006HÆ\u0003J1\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u0006HÆ\u0001J\u0014\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0018\u001a\u00020\u0006HÖ\u0081\u0004J\n\u0010\u0019\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000e¨\u0006\u001a"}, d2 = {"Lcom/arizonagames/feature/minigames/fishing/FishingScreen$Companion$ScreenInfo;", "", "name", "", "desc", "itemsCount", "", "type", "<init>", "(Ljava/lang/String;Ljava/lang/String;II)V", "getName", "()Ljava/lang/String;", "getDesc", "getItemsCount", "()I", "getType", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "toString", "fishing"}, k = 1, mv = {2, 4, 0}, xi = 48)
         public static final class ScreenInfo {
             private final String desc;
             private final int itemsCount;

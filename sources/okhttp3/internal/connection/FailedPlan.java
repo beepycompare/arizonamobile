@@ -14,12 +14,12 @@ public final class FailedPlan implements RoutePlanner.Plan {
     }
 
     @Override
-    public RealConnection mo11843handleSuccess() {
+    public RealConnection mo11855handleSuccess() {
         return (RealConnection) handleSuccess();
     }
 
     @Override
-    public RoutePlanner.Plan mo11844retry() {
+    public RoutePlanner.Plan mo11856retry() {
         return (RoutePlanner.Plan) retry();
     }
 
@@ -33,12 +33,12 @@ public final class FailedPlan implements RoutePlanner.Plan {
     }
 
     @Override
-    public RoutePlanner.ConnectResult mo11846connectTcp() {
+    public RoutePlanner.ConnectResult mo11858connectTcp() {
         return this.result;
     }
 
     @Override
-    public RoutePlanner.ConnectResult mo11847connectTlsEtc() {
+    public RoutePlanner.ConnectResult mo11859connectTlsEtc() {
         return this.result;
     }
 
@@ -47,7 +47,7 @@ public final class FailedPlan implements RoutePlanner.Plan {
     }
 
     @Override
-    public Void mo11842cancel() {
+    public Void mo11854cancel() {
         throw new IllegalStateException("unexpected cancel".toString());
     }
 

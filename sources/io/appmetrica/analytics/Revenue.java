@@ -13,7 +13,7 @@ public class Revenue {
 
     public static class Builder {
         private static final C0306ho g = new C0306ho(new Ce("revenue currency"));
-        final long f224a;
+        final long f227a;
         final Currency b;
         Integer c;
         String d;
@@ -50,7 +50,7 @@ public class Revenue {
 
         private Builder(long j, Currency currency) {
             g.a(currency);
-            this.f224a = j;
+            this.f227a = j;
             this.b = currency;
         }
     }
@@ -60,7 +60,7 @@ public class Revenue {
         public final String signature;
 
         public static class Builder {
-            private String f225a;
+            private String f228a;
             private String b;
 
             Builder(int i) {
@@ -72,7 +72,7 @@ public class Revenue {
             }
 
             public Builder withData(String str) {
-                this.f225a = str;
+                this.f228a = str;
                 return this;
             }
 
@@ -94,7 +94,7 @@ public class Revenue {
         }
 
         private Receipt(Builder builder) {
-            this.data = builder.f225a;
+            this.data = builder.f228a;
             this.signature = builder.b;
         }
     }
@@ -108,7 +108,7 @@ public class Revenue {
     }
 
     private Revenue(Builder builder) {
-        this.priceMicros = builder.f224a;
+        this.priceMicros = builder.f227a;
         this.currency = builder.b;
         this.quantity = builder.c;
         this.productID = builder.d;

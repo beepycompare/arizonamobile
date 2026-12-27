@@ -2,11 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import kotlin.jvm.internal.Intrinsics;
 public final class Q7 {
-    public final InterfaceC0370kb f731a;
+    public final InterfaceC0370kb f734a;
     public String b = "";
 
     public Q7(InterfaceC0370kb interfaceC0370kb) {
-        this.f731a = interfaceC0370kb;
+        this.f734a = interfaceC0370kb;
     }
 
     public final void a(String str, boolean z) {
@@ -15,7 +15,7 @@ public final class Q7 {
                 return;
             }
             this.b = str;
-            this.f731a.a(str, z);
+            this.f734a.a(str, z);
         }
     }
 }

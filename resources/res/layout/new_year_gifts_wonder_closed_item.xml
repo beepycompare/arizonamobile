@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/card" android:background="@drawable/new_year_gifts_wonder_cell_bg" android:layout_width="@dimen/_108sdp" android:layout_height="@dimen/_108sdp">
+    <TextView android:textSize="@dimen/_40sdp" android:textColor="#ffd447" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="?" android:includeFontPadding="false" android:shadowColor="#99ffb800" android:shadowRadius="12" android:fontFamily="@font/heading_now_66_bold"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="end|top" android:paddingLeft="@dimen/_4sdp" android:paddingRight="@dimen/_4sdp" android:layout_width="wrap_content" android:layout_height="@dimen/_14sdp" android:layout_margin="@dimen/_7sdp" android:paddingHorizontal="@dimen/_4sdp" app:corners="@dimen/_3sdp" app:gradientAngle="0" app:gradientList="#FF7AD9,#FFC46B,#7CF0FF">
+        <TextView android:textSize="@dimen/_7sdp" android:textColor="#22152e" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_year_gifts_wonder" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="bottom|center_horizontal" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_2sdp" android:layout_marginBottom="@dimen/_6sdp" app:backgroundMainColor="#f3d27c" app:corners="@dimen/_1sdp"/>
+</FrameLayout>

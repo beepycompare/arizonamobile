@@ -12,7 +12,7 @@ public final class UnitSerializer implements KSerializer<Unit> {
     public static final UnitSerializer INSTANCE = new UnitSerializer();
     private final ObjectSerializer<Unit> $$delegate_0 = new ObjectSerializer<>("kotlin.Unit", Unit.INSTANCE);
 
-    public void m11692deserialize(Decoder decoder) {
+    public void m11704deserialize(Decoder decoder) {
         Intrinsics.checkNotNullParameter(decoder, "decoder");
         this.$$delegate_0.deserialize(decoder);
     }
@@ -34,7 +34,7 @@ public final class UnitSerializer implements KSerializer<Unit> {
 
     @Override
     public Object deserialize(Decoder decoder) {
-        m11692deserialize(decoder);
+        m11704deserialize(decoder);
         return Unit.INSTANCE;
     }
 }

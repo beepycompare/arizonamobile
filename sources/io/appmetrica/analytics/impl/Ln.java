@@ -8,21 +8,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 public final class Ln implements Kn {
-    public final HashMap f656a;
+    public final HashMap f659a;
 
     public Ln(String str, HashMap<String, List<String>> hashMap) {
-        this.f656a = hashMap;
+        this.f659a = hashMap;
     }
 
     public final HashMap<String, List<String>> a() {
-        return this.f656a;
+        return this.f659a;
     }
 
     @Override
     public final boolean a(SQLiteDatabase sQLiteDatabase) {
         try {
             boolean z = true;
-            for (Map.Entry entry : this.f656a.entrySet()) {
+            for (Map.Entry entry : this.f659a.entrySet()) {
                 SQLiteDatabase sQLiteDatabase2 = sQLiteDatabase;
                 Cursor query = sQLiteDatabase2.query((String) entry.getKey(), null, null, null, null, null, null);
                 if (query == null) {

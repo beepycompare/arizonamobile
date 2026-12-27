@@ -58,7 +58,7 @@ public final class TlsVersion {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "javaName", imports = {}))
-    public final String m11840deprecated_javaName() {
+    public final String m11852deprecated_javaName() {
         return this.javaName;
     }
 

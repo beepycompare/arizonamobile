@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class Bm extends BaseRequestConfig.BaseRequestArguments {
-    public final String f486a;
+    public final String f489a;
     public final String b;
     public final Map<String, String> c;
     public final boolean d;
@@ -22,7 +22,7 @@ public final class Bm extends BaseRequestConfig.BaseRequestArguments {
 
     @Override
     public final Bm mergeFrom(Bm bm) {
-        return new Bm((String) WrapUtils.getOrDefaultNullable(this.f486a, bm.f486a), (String) WrapUtils.getOrDefaultNullable(this.b, bm.b), (Map) WrapUtils.getOrDefaultNullable(this.c, bm.c), this.d || bm.d, bm.d ? bm.e : this.e);
+        return new Bm((String) WrapUtils.getOrDefaultNullable(this.f489a, bm.f489a), (String) WrapUtils.getOrDefaultNullable(this.b, bm.b), (Map) WrapUtils.getOrDefaultNullable(this.c, bm.c), this.d || bm.d, bm.d ? bm.e : this.e);
     }
 
     @Override
@@ -32,11 +32,11 @@ public final class Bm extends BaseRequestConfig.BaseRequestArguments {
     }
 
     public final String toString() {
-        return "Arguments{distributionReferrer='" + this.f486a + "', installReferrerSource='" + this.b + "', clientClids=" + this.c + ", hasNewCustomHosts=" + this.d + ", newCustomHosts=" + this.e + AbstractJsonLexerKt.END_OBJ;
+        return "Arguments{distributionReferrer='" + this.f489a + "', installReferrerSource='" + this.b + "', clientClids=" + this.c + ", hasNewCustomHosts=" + this.d + ", newCustomHosts=" + this.e + AbstractJsonLexerKt.END_OBJ;
     }
 
     public Bm(String str, String str2, Map<String, String> map, boolean z, List<String> list) {
-        this.f486a = str;
+        this.f489a = str;
         this.b = str2;
         this.c = map;
         this.d = z;

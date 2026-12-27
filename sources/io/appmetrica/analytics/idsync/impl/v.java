@@ -1,7 +1,6 @@
 package io.appmetrica.analytics.idsync.impl;
 
 import android.util.Base64;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.google.android.gms.common.internal.ImagesContract;
 import java.util.Collection;
 import java.util.List;
@@ -13,7 +12,7 @@ public final class v {
     public static String a(D d) {
         String encodeToString;
         JSONObject jSONObject = new JSONObject();
-        jSONObject.put(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, d.f419a);
+        jSONObject.put("type", d.f422a);
         jSONObject.put(ImagesContract.URL, d.c);
         jSONObject.put("responseCode", d.e);
         byte[] bArr = d.f;

@@ -580,7 +580,7 @@ public class SearchBar extends Toolbar {
         setOrClearDefaultScrollFlags();
     }
 
-    void m9649x9ebe9dc4() {
+    void m9658x9ebe9dc4() {
         this.searchBarAnimationHelper.startOnLoadAnimation(this);
     }
 
@@ -588,7 +588,7 @@ public class SearchBar extends Toolbar {
         post(new Runnable() {
             @Override
             public final void run() {
-                SearchBar.this.m9649x9ebe9dc4();
+                SearchBar.this.m9658x9ebe9dc4();
             }
         });
     }

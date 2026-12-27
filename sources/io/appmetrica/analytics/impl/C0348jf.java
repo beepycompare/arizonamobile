@@ -16,7 +16,7 @@ public final class C0348jf implements Converter {
         for (Map.Entry<String, String> entry : map.entrySet()) {
             C0339j6 c0339j6 = c0339j6Arr[i];
             Charset charset = Charsets.UTF_8;
-            c0339j6.f1051a = entry.getKey().getBytes(charset);
+            c0339j6.f1054a = entry.getKey().getBytes(charset);
             c0339j6Arr[i].b = entry.getValue().getBytes(charset);
             i++;
         }

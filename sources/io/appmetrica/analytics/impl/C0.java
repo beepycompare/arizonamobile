@@ -3,19 +3,19 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.AppMetricaConfig;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 public final class C0 implements Xc {
-    public final E0 f488a;
+    public final E0 f491a;
     public final AppMetricaConfig b;
     public final PublicLogger c;
 
     public C0(E0 e0, AppMetricaConfig appMetricaConfig, PublicLogger publicLogger) {
-        this.f488a = e0;
+        this.f491a = e0;
         this.b = appMetricaConfig;
         this.c = publicLogger;
     }
 
     @Override
     public final Jc a() {
-        E0 e0 = this.f488a;
+        E0 e0 = this.f491a;
         Di di = e0.g;
         AppMetricaConfig appMetricaConfig = this.b;
         PublicLogger publicLogger = this.c;

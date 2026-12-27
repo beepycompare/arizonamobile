@@ -9,7 +9,7 @@ import io.appmetrica.analytics.coreutils.internal.system.SystemServiceUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
 public final class C0232f2 implements ActivityLifecycleListener {
-    public final ArrayList f977a = new ArrayList();
+    public final ArrayList f980a = new ArrayList();
     public volatile Q7 b = null;
 
     public final void a(Q7 q7) {
@@ -43,7 +43,7 @@ public final class C0232f2 implements ActivityLifecycleListener {
         synchronized (this) {
             Q7 q7 = this.b;
             if (q7 == null) {
-                this.f977a.add(c0206e2);
+                this.f980a.add(c0206e2);
             } else {
                 ((U9) C0570s4.l().c.a()).b.post(new RunnableC0155c2(c0206e2, q7));
             }
@@ -52,8 +52,8 @@ public final class C0232f2 implements ActivityLifecycleListener {
 
     public final synchronized ArrayList a() {
         ArrayList arrayList;
-        arrayList = new ArrayList(this.f977a);
-        this.f977a.clear();
+        arrayList = new ArrayList(this.f980a);
+        this.f980a.clear();
         return arrayList;
     }
 }

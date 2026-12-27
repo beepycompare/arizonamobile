@@ -10,7 +10,7 @@ public interface SettingsProvider {
 
     Boolean getSessionEnabled();
 
-    Duration mo9823getSessionRestartTimeoutFghU774();
+    Duration mo9832getSessionRestartTimeoutFghU774();
 
     boolean isSettingsStale();
 

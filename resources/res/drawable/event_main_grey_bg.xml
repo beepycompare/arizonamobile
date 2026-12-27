@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#cc1f2329"/>
-    <corners android:radius="@dimen/_10sdp"/>
+    <gradient android:startColor="@color/event_panel_start" android:endColor="@color/event_panel_end" android:angle="270"/>
+    <stroke android:width="@dimen/_1sdp" android:color="@color/event_panel_border"/>
+    <corners android:radius="@dimen/_9sdp"/>
 </shape>

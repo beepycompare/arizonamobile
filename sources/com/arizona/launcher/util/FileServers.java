@@ -229,6 +229,7 @@ public final class FileServers {
     static final Unit createPool$lambda$4(String str, String server) {
         Intrinsics.checkNotNullParameter(server, "server");
         Log.w(TAG, "File server[" + str + "]: No reachable server found, use - " + server);
+        FirebaseConfigHelper.INSTANCE.onAllHostsUnreachable();
         return Unit.INSTANCE;
     }
 

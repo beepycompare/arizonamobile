@@ -131,14 +131,14 @@ public class FirebaseInstallations implements FirebaseInstallationsApi {
         this.backgroundExecutor.execute(new Runnable() {
             @Override
             public final void run() {
-                FirebaseInstallations.this.m9784xc18eb11d();
+                FirebaseInstallations.this.m9793xc18eb11d();
             }
         });
         return addGetIdListener;
     }
 
-    void m9784xc18eb11d() {
-        m9785x7147f7aa(false);
+    void m9793xc18eb11d() {
+        m9794x7147f7aa(false);
     }
 
     @Override
@@ -148,7 +148,7 @@ public class FirebaseInstallations implements FirebaseInstallationsApi {
         this.backgroundExecutor.execute(new Runnable() {
             @Override
             public final void run() {
-                FirebaseInstallations.this.m9785x7147f7aa(z);
+                FirebaseInstallations.this.m9794x7147f7aa(z);
             }
         });
         return addGetAuthTokenListener;
@@ -232,7 +232,7 @@ public class FirebaseInstallations implements FirebaseInstallationsApi {
         return this.cachedFid;
     }
 
-    public final void m9785x7147f7aa(final boolean z) {
+    public final void m9794x7147f7aa(final boolean z) {
         PersistedInstallationEntry prefsWithGeneratedIdMultiProcessSafe = getPrefsWithGeneratedIdMultiProcessSafe();
         if (z) {
             prefsWithGeneratedIdMultiProcessSafe = prefsWithGeneratedIdMultiProcessSafe.withClearedAuthToken();
@@ -241,7 +241,7 @@ public class FirebaseInstallations implements FirebaseInstallationsApi {
         this.networkExecutor.execute(new Runnable() {
             @Override
             public final void run() {
-                FirebaseInstallations.this.m9783x5a306a82(z);
+                FirebaseInstallations.this.m9792x5a306a82(z);
             }
         });
     }
@@ -254,7 +254,7 @@ public class FirebaseInstallations implements FirebaseInstallationsApi {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void m9783x5a306a82(boolean r3) {
+    public void m9792x5a306a82(boolean r3) {
         /*
             r2 = this;
             com.google.firebase.installations.local.PersistedInstallationEntry r0 = r2.getMultiProcessSafePrefs()
@@ -307,7 +307,7 @@ public class FirebaseInstallations implements FirebaseInstallationsApi {
             r2.triggerOnException(r3)
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.installations.FirebaseInstallations.m9783x5a306a82(boolean):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.installations.FirebaseInstallations.m9792x5a306a82(boolean):void");
     }
 
     private synchronized void updateFidListener(PersistedInstallationEntry persistedInstallationEntry, PersistedInstallationEntry persistedInstallationEntry2) {

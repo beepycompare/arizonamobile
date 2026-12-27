@@ -2,7 +2,7 @@ package io.appmetrica.analytics.billing.impl;
 
 import io.appmetrica.analytics.billinginterface.internal.ProductType;
 public abstract class h {
-    public static final int[] f267a;
+    public static final int[] f270a;
 
     static {
         int[] iArr = new int[ProductType.values().length];
@@ -14,6 +14,6 @@ public abstract class h {
             iArr[ProductType.SUBS.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
-        f267a = iArr;
+        f270a = iArr;
     }
 }

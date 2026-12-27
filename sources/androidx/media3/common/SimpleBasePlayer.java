@@ -164,7 +164,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
                 this.isLoading = false;
                 this.seekBackIncrementMs = 5000L;
                 this.seekForwardIncrementMs = 15000L;
-                this.maxSeekToPreviousPositionMs = C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS;
+                this.maxSeekToPreviousPositionMs = 3000L;
                 this.playbackParameters = PlaybackParameters.DEFAULT;
                 this.trackSelectionParameters = TrackSelectionParameters.DEFAULT;
                 this.audioAttributes = AudioAttributes.DEFAULT;

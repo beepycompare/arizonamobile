@@ -100,7 +100,7 @@ public final class BpEventChoiceScreen extends SAMPUIElement implements Interfac
 
     @Override
     public void onBackendMessageHandled(String data, int i) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         Intrinsics.checkNotNullParameter(data, "data");
         if (i != 0) {
             if (i != 1) {
@@ -114,14 +114,14 @@ public final class BpEventChoiceScreen extends SAMPUIElement implements Interfac
             BpEventChoiceScreen bpEventChoiceScreen = this;
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
         if (MapperKt.isJsonValid(data)) {
-            m9975constructorimpl = Result.m9975constructorimpl((ChoiceData) MapperKt.getGson().fromJson(data, (Class<Object>) ChoiceData.class));
-            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                m9975constructorimpl = null;
+            m9987constructorimpl = Result.m9987constructorimpl((ChoiceData) MapperKt.getGson().fromJson(data, (Class<Object>) ChoiceData.class));
+            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                m9987constructorimpl = null;
             }
-            ChoiceData choiceData = (ChoiceData) m9975constructorimpl;
+            ChoiceData choiceData = (ChoiceData) m9987constructorimpl;
             if (!UtilsKt.isArizonaType() || !UtilsKt.isBrazilType()) {
                 setDefaultImages();
             } else if (choiceData != null) {
@@ -153,7 +153,7 @@ public final class BpEventChoiceScreen extends SAMPUIElement implements Interfac
     private final void setupCaptions() {
         LinearLayout bpChoiceCaptions = this.binding.bpChoiceCaptions;
         Intrinsics.checkNotNullExpressionValue(bpChoiceCaptions, "bpChoiceCaptions");
-        bpChoiceCaptions.setVisibility(UtilsKt.isArizonaType() && !UtilsKt.isBrazilType() ? 0 : 8);
+        bpChoiceCaptions.setVisibility(8);
         getEventCaption().setText(R.string.bp_event_choice_event_caption);
         getMainCaption().setText(R.string.bp_event_choice_main_caption);
     }

@@ -1,7 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import android.support.v4.media.session.PlaybackStateCompat;
-import androidx.media3.common.C;
 import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor;
 import com.adjust.sdk.Constants;
 import kotlin.time.DurationKt;
@@ -26,7 +25,7 @@ public final class zzagu implements zzagt {
 
     @Override
     public final long zzD() {
-        return ((Long) zza.zzb(30, "measurement.rb.attribution.notify_app_delay_millis", C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS).get()).longValue();
+        return ((Long) zza.zzb(30, "measurement.rb.attribution.notify_app_delay_millis", 3000L).get()).longValue();
     }
 
     @Override

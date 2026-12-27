@@ -15,7 +15,7 @@ public final class C0391l6 extends MessageNano {
     public static volatile C0391l6[] m;
     public static byte[] n;
     public static volatile boolean o;
-    public C0546r6 f1079a;
+    public C0546r6 f1082a;
     public C0288h6 b;
     public String c;
     public int d;
@@ -50,7 +50,7 @@ public final class C0391l6 extends MessageNano {
     }
 
     public final C0391l6 a() {
-        this.f1079a = null;
+        this.f1082a = null;
         this.b = null;
         this.c = "";
         this.d = -1;
@@ -67,7 +67,7 @@ public final class C0391l6 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        C0546r6 c0546r6 = this.f1079a;
+        C0546r6 c0546r6 = this.f1082a;
         if (c0546r6 != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, c0546r6);
         }
@@ -131,7 +131,7 @@ public final class C0391l6 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        C0546r6 c0546r6 = this.f1079a;
+        C0546r6 c0546r6 = this.f1082a;
         if (c0546r6 != null) {
             codedOutputByteBufferNano.writeMessage(1, c0546r6);
         }
@@ -205,10 +205,10 @@ public final class C0391l6 extends MessageNano {
                 case 0:
                     break;
                 case 10:
-                    if (this.f1079a == null) {
-                        this.f1079a = new C0546r6();
+                    if (this.f1082a == null) {
+                        this.f1082a = new C0546r6();
                     }
-                    codedInputByteBufferNano.readMessage(this.f1079a);
+                    codedInputByteBufferNano.readMessage(this.f1082a);
                     break;
                 case 18:
                     if (this.b == null) {

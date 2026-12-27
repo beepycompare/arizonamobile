@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.UUID;
 import kotlin.text.StringsKt;
 public final class C0142bf {
-    public final Context f912a;
+    public final Context f915a;
     public final Ro b;
     public final So c;
 
@@ -23,7 +23,7 @@ public final class C0142bf {
                 this.b.getClass();
                 str = StringsKt.replace$default(UUID.randomUUID().toString(), "-", "", false, 4, (Object) null).toLowerCase(Locale.US);
             }
-            File fileFromSdkStorage = FileUtils.getFileFromSdkStorage(this.f912a, "uuid.dat");
+            File fileFromSdkStorage = FileUtils.getFileFromSdkStorage(this.f915a, "uuid.dat");
             if (fileFromSdkStorage != null && str != null) {
                 AbstractC0396lb.a(str, new FileOutputStream(fileFromSdkStorage));
             }
@@ -34,15 +34,15 @@ public final class C0142bf {
     }
 
     public C0142bf(Context context, Ro ro, So so) {
-        this.f912a = context;
+        this.f915a = context;
         this.b = ro;
         this.c = so;
     }
 
     public final void a() {
         File fileFromAppStorage;
-        File fileFromSdkStorage = FileUtils.getFileFromSdkStorage(this.f912a, "uuid.dat");
-        if (fileFromSdkStorage == null || fileFromSdkStorage.exists() || (fileFromAppStorage = FileUtils.getFileFromAppStorage(this.f912a, "uuid.dat")) == null || !fileFromAppStorage.exists()) {
+        File fileFromSdkStorage = FileUtils.getFileFromSdkStorage(this.f915a, "uuid.dat");
+        if (fileFromSdkStorage == null || fileFromSdkStorage.exists() || (fileFromAppStorage = FileUtils.getFileFromAppStorage(this.f915a, "uuid.dat")) == null || !fileFromAppStorage.exists()) {
             return;
         }
         FileUtils.copyToNullable(fileFromAppStorage, fileFromSdkStorage);

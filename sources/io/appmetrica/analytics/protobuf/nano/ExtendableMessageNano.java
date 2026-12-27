@@ -91,8 +91,8 @@ public abstract class ExtendableMessageNano<M extends ExtendableMessageNano<M>> 
     }
 
     @Override
-    public M mo9966clone() throws CloneNotSupportedException {
-        M m = (M) super.mo9966clone();
+    public M mo9978clone() throws CloneNotSupportedException {
+        M m = (M) super.mo9978clone();
         InternalNano.cloneUnknownFieldData(this, m);
         return m;
     }

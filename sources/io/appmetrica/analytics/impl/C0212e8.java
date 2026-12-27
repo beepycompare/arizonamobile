@@ -11,17 +11,17 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
 import kotlin.text.StringsKt;
 public final class C0212e8 {
-    public final W f963a;
+    public final W f966a;
     public final C0439n2 b;
 
     public C0212e8(W w, C0439n2 c0439n2) {
-        this.f963a = w;
+        this.f966a = w;
         this.b = c0439n2;
     }
 
     public final String a() {
         byte[] bArr;
-        AdTrackingInfoResult yandex = this.f963a.getIdentifiers().getYandex();
+        AdTrackingInfoResult yandex = this.f966a.getIdentifiers().getYandex();
         if (yandex.isValid()) {
             AdTrackingInfo adTrackingInfo = yandex.mAdTrackingInfo;
             Intrinsics.checkNotNull(adTrackingInfo);

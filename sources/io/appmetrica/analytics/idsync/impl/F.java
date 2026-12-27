@@ -1,6 +1,5 @@
 package io.appmetrica.analytics.idsync.impl;
 
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -10,8 +9,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.json.JSONArray;
 import org.json.JSONObject;
 public final class F implements Converter {
-    public final String f421a = "request_state";
-    public final String b = ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY;
+    public final String f424a = "request_state";
+    public final String b = "type";
     public final String c = "last_attempt";
     public final String d = "prev_attempt_result";
 
@@ -20,15 +19,15 @@ public final class F implements Converter {
         Collection emptyList;
         JSONObject jSONObject;
         JSONObject jSONObject2 = new JSONObject();
-        String str = this.f421a;
+        String str = this.f424a;
         if (list != null) {
             emptyList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
             for (E e : list) {
                 try {
                     jSONObject = new JSONObject();
-                    jSONObject.put(this.b, e.f420a);
+                    jSONObject.put(this.b, e.f423a);
                     jSONObject.put(this.c, e.b);
-                    jSONObject.put(this.d, e.c.f417a);
+                    jSONObject.put(this.d, e.c.f420a);
                 } catch (Throwable unused) {
                     jSONObject = new JSONObject();
                 }
@@ -47,7 +46,7 @@ public final class F implements Converter {
         E a2;
         try {
             ArrayList arrayList = new ArrayList();
-            if (str != null && (optJSONArray = new JSONObject(str).optJSONArray(this.f421a)) != null) {
+            if (str != null && (optJSONArray = new JSONObject(str).optJSONArray(this.f424a)) != null) {
                 int length = optJSONArray.length();
                 for (int i = 0; i < length; i++) {
                     JSONObject optJSONObject = optJSONArray.optJSONObject(i);
@@ -79,7 +78,7 @@ public final class F implements Converter {
                     break;
                 }
                 a2 = values[i];
-                if (Intrinsics.areEqual(a2.f417a, string2)) {
+                if (Intrinsics.areEqual(a2.f420a, string2)) {
                     break;
                 }
                 i++;

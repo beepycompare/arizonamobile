@@ -1,6 +1,5 @@
 package com.arizona.launcher.updater.archive.download;
 
-import com.google.android.gms.measurement.api.AppMeasurementSdk;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.io.File;
 import java.util.concurrent.ConcurrentHashMap;
@@ -9,7 +8,7 @@ import kotlin.Result;
 import kotlin.ResultKt;
 import kotlin.io.FilesKt;
 import kotlin.jvm.internal.Intrinsics;
-@Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0007J\u0016\u0010\f\u001a\u00020\r2\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0007J\u000e\u0010\n\u001a\u00020\u00062\u0006\u0010\u000e\u001a\u00020\u000fR\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0010"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveDownloadDestinationRegistry;", "", "<init>", "()V", AppMeasurementSdk.ConditionalUserProperty.ACTIVE, "Ljava/util/concurrent/ConcurrentHashMap;", "", "Lcom/arizona/launcher/updater/archive/download/ArchiveOwnedDownloadSession;", "tryAcquire", "", "destinationKey", "session", "release", "", FirebaseAnalytics.Param.DESTINATION, "Ljava/io/File;", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0007J\u0016\u0010\f\u001a\u00020\r2\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0007J\u000e\u0010\n\u001a\u00020\u00062\u0006\u0010\u000e\u001a\u00020\u000fR\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0010"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveDownloadDestinationRegistry;", "", "<init>", "()V", "active", "Ljava/util/concurrent/ConcurrentHashMap;", "", "Lcom/arizona/launcher/updater/archive/download/ArchiveOwnedDownloadSession;", "tryAcquire", "", "destinationKey", "session", "release", "", FirebaseAnalytics.Param.DESTINATION, "Ljava/io/File;", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class ArchiveDownloadDestinationRegistry {
     public static final int $stable = 0;
     public static final ArchiveDownloadDestinationRegistry INSTANCE = new ArchiveDownloadDestinationRegistry();
@@ -31,22 +30,22 @@ public final class ArchiveDownloadDestinationRegistry {
     }
 
     public final String destinationKey(File destination) {
-        String m9975constructorimpl;
+        String m9987constructorimpl;
         Intrinsics.checkNotNullParameter(destination, "destination");
         try {
             Result.Companion companion = Result.Companion;
             ArchiveDownloadDestinationRegistry archiveDownloadDestinationRegistry = this;
-            m9975constructorimpl = Result.m9975constructorimpl(destination.getCanonicalFile().getPath());
+            m9987constructorimpl = Result.m9987constructorimpl(destination.getCanonicalFile().getPath());
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9978exceptionOrNullimpl(m9975constructorimpl) != null) {
+        if (Result.m9990exceptionOrNullimpl(m9987constructorimpl) != null) {
             File absoluteFile = destination.getAbsoluteFile();
             Intrinsics.checkNotNullExpressionValue(absoluteFile, "getAbsoluteFile(...)");
-            m9975constructorimpl = FilesKt.normalize(absoluteFile).getPath();
+            m9987constructorimpl = FilesKt.normalize(absoluteFile).getPath();
         }
-        Intrinsics.checkNotNullExpressionValue(m9975constructorimpl, "getOrElse(...)");
-        return (String) m9975constructorimpl;
+        Intrinsics.checkNotNullExpressionValue(m9987constructorimpl, "getOrElse(...)");
+        return (String) m9987constructorimpl;
     }
 }

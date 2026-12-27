@@ -21,7 +21,7 @@ public final class C0428mh extends AbstractC0299hh {
     public final boolean a(io.appmetrica.analytics.impl.C0236f6 r9) {
         /*
             r8 = this;
-            io.appmetrica.analytics.impl.n5 r0 = r8.f1021a
+            io.appmetrica.analytics.impl.n5 r0 = r8.f1024a
             io.appmetrica.analytics.impl.ap r1 = r0.t
             boolean r1 = r1.c()
             r2 = 0
@@ -29,7 +29,7 @@ public final class C0428mh extends AbstractC0299hh {
             boolean r1 = r0.y()
             if (r1 == 0) goto Lc1
             io.appmetrica.analytics.impl.wf r1 = r0.c
-            io.appmetrica.analytics.impl.n5 r3 = r8.f1021a
+            io.appmetrica.analytics.impl.n5 r3 = r8.f1024a
             io.appmetrica.analytics.impl.wf r3 = r3.c
             java.lang.String r3 = r3.e()
             boolean r4 = android.text.TextUtils.isEmpty(r3)
@@ -71,7 +71,7 @@ public final class C0428mh extends AbstractC0299hh {
             org.json.JSONObject r5 = new org.json.JSONObject     // Catch: java.lang.Throwable -> Lc1
             r5.<init>()     // Catch: java.lang.Throwable -> Lc1
             java.lang.String r6 = "name"
-            java.lang.String r7 = r4.f1098a     // Catch: java.lang.Throwable -> Lc1
+            java.lang.String r7 = r4.f1101a     // Catch: java.lang.Throwable -> Lc1
             org.json.JSONObject r5 = r5.put(r6, r7)     // Catch: java.lang.Throwable -> Lc1
             java.lang.String r6 = "required"
             boolean r7 = r4.c     // Catch: java.lang.Throwable -> Lc1
@@ -99,7 +99,7 @@ public final class C0428mh extends AbstractC0299hh {
             r9.a(r8, r0)     // Catch: java.lang.Throwable -> Lc1
             int r8 = r9.j     // Catch: java.lang.Throwable -> Lc1
             r9.l = r8     // Catch: java.lang.Throwable -> Lc1
-            io.appmetrica.analytics.impl.wf r9 = r9.f529a     // Catch: java.lang.Throwable -> Lc1
+            io.appmetrica.analytics.impl.wf r9 = r9.f532a     // Catch: java.lang.Throwable -> Lc1
             r9.a(r8)     // Catch: java.lang.Throwable -> Lc1
             java.lang.String r8 = r3.toString()     // Catch: java.lang.Throwable -> Lc1
             r1.i(r8)     // Catch: java.lang.Throwable -> Lc1
@@ -113,9 +113,9 @@ public final class C0428mh extends AbstractC0299hh {
         AbstractC0395la c0369ka;
         FeatureInfo[] featureInfoArr;
         try {
-            C0442n5 c0442n5 = this.f1021a;
+            C0442n5 c0442n5 = this.f1024a;
             SafePackageManager safePackageManager = this.b;
-            Context context = c0442n5.f1113a;
+            Context context = c0442n5.f1116a;
             PackageInfo packageInfo = safePackageManager.getPackageInfo(context, context.getPackageName(), 16384);
             ArrayList arrayList = new ArrayList();
             if (AndroidUtils.isApiAchieved(24)) {

@@ -62,12 +62,12 @@ public class ListItemLayout extends FrameLayout {
             this.continueSettlingRunnable = new Runnable() {
                 @Override
                 public final void run() {
-                    ListItemLayout.StateSettlingTracker.this.m9642x75cf24c1();
+                    ListItemLayout.StateSettlingTracker.this.m9651x75cf24c1();
                 }
             };
         }
 
-        void m9642x75cf24c1() {
+        void m9651x75cf24c1() {
             this.isContinueSettlingRunnablePosted = false;
             if (ListItemLayout.this.viewDragHelper == null || !ListItemLayout.this.viewDragHelper.continueSettling(true)) {
                 if (ListItemLayout.this.swipeState == 2) {
@@ -589,7 +589,7 @@ public class ListItemLayout extends FrameLayout {
         Runnable runnable = new Runnable() {
             @Override
             public final void run() {
-                ListItemLayout.this.m9641x6b76121b(z, i, i2);
+                ListItemLayout.this.m9650x6b76121b(z, i, i2);
             }
         };
         if (isLaidOut()) {
@@ -599,7 +599,7 @@ public class ListItemLayout extends FrameLayout {
         }
     }
 
-    void m9641x6b76121b(boolean z, int i, int i2) {
+    void m9650x6b76121b(boolean z, int i, int i2) {
         if (!z) {
             ViewDragHelper viewDragHelper = this.viewDragHelper;
             if (viewDragHelper != null) {

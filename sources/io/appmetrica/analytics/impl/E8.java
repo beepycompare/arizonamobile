@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class E8 extends MessageNano {
     public static volatile E8[] c;
-    public D8[] f528a;
+    public D8[] f531a;
     public int b;
 
     public E8() {
@@ -28,7 +28,7 @@ public final class E8 extends MessageNano {
     }
 
     public final E8 a() {
-        this.f528a = D8.b();
+        this.f531a = D8.b();
         this.b = 0;
         this.cachedSize = -1;
         return this;
@@ -37,11 +37,11 @@ public final class E8 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        D8[] d8Arr = this.f528a;
+        D8[] d8Arr = this.f531a;
         if (d8Arr != null && d8Arr.length > 0) {
             int i = 0;
             while (true) {
-                D8[] d8Arr2 = this.f528a;
+                D8[] d8Arr2 = this.f531a;
                 if (i >= d8Arr2.length) {
                     break;
                 }
@@ -58,11 +58,11 @@ public final class E8 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        D8[] d8Arr = this.f528a;
+        D8[] d8Arr = this.f531a;
         if (d8Arr != null && d8Arr.length > 0) {
             int i = 0;
             while (true) {
-                D8[] d8Arr2 = this.f528a;
+                D8[] d8Arr2 = this.f531a;
                 if (i >= d8Arr2.length) {
                     break;
                 }
@@ -88,7 +88,7 @@ public final class E8 extends MessageNano {
                 break;
             } else if (readTag == 10) {
                 int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 10);
-                D8[] d8Arr = this.f528a;
+                D8[] d8Arr = this.f531a;
                 int length = d8Arr == null ? 0 : d8Arr.length;
                 int i = repeatedFieldArrayLength + length;
                 D8[] d8Arr2 = new D8[i];
@@ -105,7 +105,7 @@ public final class E8 extends MessageNano {
                 D8 d82 = new D8();
                 d8Arr2[length] = d82;
                 codedInputByteBufferNano.readMessage(d82);
-                this.f528a = d8Arr2;
+                this.f531a = d8Arr2;
             } else if (readTag != 16) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

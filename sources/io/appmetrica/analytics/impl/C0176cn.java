@@ -10,16 +10,16 @@ import java.util.List;
 import java.util.Map;
 import kotlin.jvm.internal.Intrinsics;
 public final class C0176cn {
-    public final C0202dn f937a;
+    public final C0202dn f940a;
     public final Object b = new Object();
     public volatile NetworkTask c;
 
     public C0176cn(C0202dn c0202dn) {
-        this.f937a = c0202dn;
+        this.f940a = c0202dn;
     }
 
     public final Context b() {
-        return this.f937a.f954a;
+        return this.f940a.f957a;
     }
 
     public final NetworkTask c() {
@@ -39,42 +39,42 @@ public final class C0176cn {
     }
 
     public final Dm d() {
-        return (Dm) this.f937a.l.a();
+        return (Dm) this.f940a.l.a();
     }
 
     public final Hm e() {
         Hm hm;
-        C0381km c0381km = this.f937a.l;
+        C0381km c0381km = this.f940a.l;
         synchronized (c0381km) {
-            hm = c0381km.c.f906a;
+            hm = c0381km.c.f909a;
         }
         return hm;
     }
 
     public final void f() {
         Hm hm;
-        C0381km c0381km = this.f937a.l;
+        C0381km c0381km = this.f940a.l;
         synchronized (c0381km) {
-            hm = c0381km.c.f906a;
+            hm = c0381km.c.f909a;
         }
         Lm lm = hm.c;
         Km a2 = lm.a(lm.m);
-        String str = hm.f586a;
+        String str = hm.f589a;
         String str2 = hm.b;
-        String str3 = this.f937a.m.a().id;
+        String str3 = this.f940a.m.a().id;
         if (str3 == null || (StringUtils.isNotNullOrEmpty(hm.d) && !Intrinsics.areEqual(str3, hm.d))) {
-            Oj.f710a.reportError((str3 == null ? "null_uuid" : "wrong_uuid").concat("_on_service"), "The only true uuid: " + str3 + "; backup uuid: " + hm.d);
+            Oj.f713a.reportError((str3 == null ? "null_uuid" : "wrong_uuid").concat("_on_service"), "The only true uuid: " + str3 + "; backup uuid: " + hm.d);
         }
         if (str3 == null) {
             str3 = hm.d;
         }
-        a2.f637a = str3;
-        String str4 = hm.f586a;
+        a2.f640a = str3;
+        String str4 = hm.f589a;
         if (str4 == null || str4.length() == 0) {
-            str = this.f937a.h.a();
+            str = this.f940a.h.a();
             str2 = "";
         }
-        List<String> list = this.f937a.c.e;
+        List<String> list = this.f940a.c.e;
         a2.g = (list == null || list.isEmpty()) ? null : null;
         Hm hm2 = new Hm(str, str2, new Lm(a2));
         b(hm2);
@@ -96,13 +96,13 @@ public final class C0176cn {
             return r1
         Le:
             io.appmetrica.analytics.impl.Hm r0 = r8.e()
-            java.util.Set r2 = io.appmetrica.analytics.impl.Em.f536a
+            java.util.Set r2 = io.appmetrica.analytics.impl.Em.f539a
             boolean r2 = r0.w
             r3 = 1
             if (r2 != 0) goto L2e
             long r4 = r0.o
             io.appmetrica.analytics.impl.en r2 = r0.z
-            int r2 = r2.f973a
+            int r2 = r2.f976a
             long r6 = (long) r2
             long r4 = r4 + r6
             io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider r2 = io.appmetrica.analytics.impl.Em.b
@@ -120,7 +120,7 @@ public final class C0176cn {
             java.lang.String r2 = r0.d
             boolean r2 = io.appmetrica.analytics.impl.Em.a(r2)
             if (r2 == 0) goto L4a
-            java.lang.String r2 = r0.f586a
+            java.lang.String r2 = r0.f589a
             boolean r2 = io.appmetrica.analytics.impl.Em.a(r2)
             if (r2 == 0) goto L4a
             java.lang.String r2 = r0.b
@@ -129,11 +129,11 @@ public final class C0176cn {
             r1 = r3
         L4a:
             r2 = r1 ^ 1
-            io.appmetrica.analytics.impl.dn r4 = r8.f937a
+            io.appmetrica.analytics.impl.dn r4 = r8.f940a
             io.appmetrica.analytics.impl.T3 r4 = r4.k
             io.appmetrica.analytics.impl.Dm r5 = r8.d()
             java.util.Map r5 = r5.h
-            io.appmetrica.analytics.impl.dn r8 = r8.f937a
+            io.appmetrica.analytics.impl.dn r8 = r8.f940a
             io.appmetrica.analytics.impl.Q3 r8 = r8.j
             r4.getClass()
             boolean r8 = io.appmetrica.analytics.impl.T3.a(r5, r0, r8)
@@ -147,19 +147,19 @@ public final class C0176cn {
     }
 
     public final C0261g5 a() {
-        return this.f937a.f;
+        return this.f940a.f;
     }
 
     public final void b(Hm hm) {
-        this.f937a.l.a(hm);
-        Gm gm = this.f937a.g;
-        gm.b.a(hm.f586a);
+        this.f940a.l.a(hm);
+        Gm gm = this.f940a.g;
+        gm.b.a(hm.f589a);
         gm.b.b(hm.b);
-        bp bpVar = gm.b.f880a;
-        bp.a(bpVar.f918a);
+        bp bpVar = gm.b.f883a;
+        bp.a(bpVar.f921a);
         bp.a(bpVar.b);
-        gm.f570a.save(hm.c);
-        this.f937a.e.a(hm);
+        gm.f573a.save(hm.c);
+        this.f940a.e.a(hm);
     }
 
     public final boolean a(List<String> list, Map<String, String> map) {
@@ -180,13 +180,13 @@ public final class C0176cn {
 
     public final void a(Hm hm) {
         ArrayList arrayList;
-        C0202dn c0202dn = this.f937a;
+        C0202dn c0202dn = this.f940a;
         C0304hm c0304hm = c0202dn.d;
         String str = c0202dn.b;
-        synchronized (c0304hm.f1026a.b) {
-            C0355jm c0355jm = c0304hm.f1026a;
+        synchronized (c0304hm.f1029a.b) {
+            C0355jm c0355jm = c0304hm.f1029a;
             c0355jm.c = hm;
-            Collection collection = (Collection) c0355jm.f1059a.f767a.get(str);
+            Collection collection = (Collection) c0355jm.f1062a.f770a.get(str);
             if (collection == null) {
                 arrayList = new ArrayList();
             } else {
@@ -202,12 +202,12 @@ public final class C0176cn {
     public final void a(EnumC0407lm enumC0407lm) {
         ArrayList arrayList;
         this.c = null;
-        C0202dn c0202dn = this.f937a;
+        C0202dn c0202dn = this.f940a;
         C0304hm c0304hm = c0202dn.d;
-        String str = c0202dn.f.f997a;
+        String str = c0202dn.f.f1000a;
         Hm e = e();
-        synchronized (c0304hm.f1026a.b) {
-            Collection collection = (Collection) c0304hm.f1026a.f1059a.f767a.get(str);
+        synchronized (c0304hm.f1029a.b) {
+            Collection collection = (Collection) c0304hm.f1029a.f1062a.f770a.get(str);
             if (collection == null) {
                 arrayList = new ArrayList();
             } else {
@@ -221,7 +221,7 @@ public final class C0176cn {
     }
 
     public final void a(Bm bm) {
-        this.f937a.l.a(bm);
+        this.f940a.l.a(bm);
         Dm d = d();
         if (d.k) {
             List list = d.j;
@@ -232,7 +232,7 @@ public final class C0176cn {
                 Hm e = e();
                 Lm lm = e.c;
                 Km a2 = lm.a(lm.m);
-                String str = e.f586a;
+                String str = e.f589a;
                 String str2 = e.b;
                 a2.g = list;
                 Hm hm = new Hm(str, str2, new Lm(a2));
@@ -247,7 +247,7 @@ public final class C0176cn {
             Hm e2 = e();
             Lm lm2 = e2.c;
             Km a3 = lm2.a(lm2.m);
-            String str3 = e2.f586a;
+            String str3 = e2.f589a;
             String str4 = e2.b;
             a3.g = null;
             Hm hm2 = new Hm(str3, str4, new Lm(a3));
@@ -292,7 +292,7 @@ public final class C0176cn {
             r2 = 0
         L3c:
             java.lang.Long r7 = r5.l
-            io.appmetrica.analytics.impl.zk r0 = io.appmetrica.analytics.impl.AbstractC0742yk.f1303a
+            io.appmetrica.analytics.impl.zk r0 = io.appmetrica.analytics.impl.AbstractC0742yk.f1306a
             r0.a(r2, r7)
             io.appmetrica.analytics.impl.Hm r5 = r4.a(r5, r6, r2)
             r4.c = r1

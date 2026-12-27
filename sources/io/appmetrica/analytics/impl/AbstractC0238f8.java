@@ -7,7 +7,7 @@ import io.appmetrica.analytics.coreutils.internal.AndroidUtils;
 import io.appmetrica.analytics.coreutils.internal.services.SafePackageManager;
 import io.appmetrica.analytics.coreutils.internal.system.SystemServiceUtils;
 public abstract class AbstractC0238f8 {
-    public static final SafePackageManager f980a = new SafePackageManager();
+    public static final SafePackageManager f983a = new SafePackageManager();
 
     public static boolean a(Context context) {
         Object systemService = context.getSystemService("uimode");
@@ -18,7 +18,7 @@ public abstract class AbstractC0238f8 {
             }
         });
         boolean z = num != null && num.intValue() == 4;
-        SafePackageManager safePackageManager = f980a;
+        SafePackageManager safePackageManager = f983a;
         return z || safePackageManager.hasSystemFeature(context, "android.software.leanback") || (AndroidUtils.isApiAchieved(26) ? safePackageManager.hasSystemFeature(context, "android.software.leanback_only") : false);
     }
 

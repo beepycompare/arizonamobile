@@ -124,12 +124,12 @@ public final class DurationKt {
         return durationOfMillisNormalized(MathKt.roundToLong(DurationUnitKt.convertDurationUnit(d, unit, DurationUnit.MILLISECONDS)));
     }
 
-    private static final long m11454timesmvk6XK0(int i, long j) {
-        return Duration.m11383timesUwyO8pc(j, i);
+    private static final long m11466timesmvk6XK0(int i, long j) {
+        return Duration.m11395timesUwyO8pc(j, i);
     }
 
-    private static final long m11453timeskIfJnKk(double d, long j) {
-        return Duration.m11382timesUwyO8pc(j, d);
+    private static final long m11465timeskIfJnKk(double d, long j) {
+        return Duration.m11394timesUwyO8pc(j, d);
     }
 
     static long parseDuration$default(String str, boolean z, boolean z2, int i, Object obj) {
@@ -147,7 +147,7 @@ public final class DurationKt {
             if (z2) {
                 throw new IllegalArgumentException("The string is empty");
             }
-            return Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib();
+            return Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib();
         }
         char charAt = str.charAt(0);
         if (charAt != '+') {
@@ -162,7 +162,7 @@ public final class DurationKt {
             if (z2) {
                 throw new IllegalArgumentException("No components");
             }
-            return Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib();
+            return Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib();
         }
         if (str.charAt(i2) == 'P') {
             parseDefaultStringFormat = parseIsoStringFormat(str, i2 + 1, z2);
@@ -170,13 +170,13 @@ public final class DurationKt {
             if (z2) {
                 throw new IllegalArgumentException("");
             }
-            return Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib();
+            return Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib();
         } else if (StringsKt.regionMatches(str, i2, INFINITY_STRING, 0, Math.max(str.length() - i2, 8), true)) {
-            parseDefaultStringFormat = Duration.Companion.m11444getINFINITEUwyO8pc();
+            parseDefaultStringFormat = Duration.Companion.m11456getINFINITEUwyO8pc();
         } else {
             parseDefaultStringFormat = parseDefaultStringFormat(str, i2, z3, z2);
         }
-        return (i == 0 || Duration.m11357equalsimpl0(parseDefaultStringFormat, Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib())) ? parseDefaultStringFormat : Duration.m11396unaryMinusUwyO8pc(parseDefaultStringFormat);
+        return (i == 0 || Duration.m11369equalsimpl0(parseDefaultStringFormat, Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib())) ? parseDefaultStringFormat : Duration.m11408unaryMinusUwyO8pc(parseDefaultStringFormat);
     }
 
     /*
@@ -225,18 +225,18 @@ public final class DurationKt {
         if (z) {
             throw new IllegalArgumentException(str);
         }
-        return Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib();
+        return Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib();
     }
 
     private static final long handleError(boolean z, String str) {
         if (z) {
             throw new IllegalArgumentException(str);
         }
-        return Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib();
+        return Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib();
     }
 
-    private static final Duration m11452onInvalidge6A_vg(long j, Function0<Duration> function0) {
-        return Duration.m11357equalsimpl0(j, Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib()) ? function0.invoke() : Duration.m11350boximpl(j);
+    private static final Duration m11464onInvalidge6A_vg(long j, Function0<Duration> function0) {
+        return Duration.m11369equalsimpl0(j, Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib()) ? function0.invoke() : Duration.m11362boximpl(j);
     }
 
     private static final DurationUnit defaultDurationUnitByShortNameOrNull(String str, int i) {
@@ -327,15 +327,15 @@ public final class DurationKt {
     }
 
     public static final long durationOfNanos(long j) {
-        return Duration.Companion.m11443fromRawValueUwyO8pc$kotlin_stdlib(j << 1);
+        return Duration.Companion.m11455fromRawValueUwyO8pc$kotlin_stdlib(j << 1);
     }
 
     public static final long durationOfMillis(long j) {
-        return Duration.Companion.m11443fromRawValueUwyO8pc$kotlin_stdlib((j << 1) + 1);
+        return Duration.Companion.m11455fromRawValueUwyO8pc$kotlin_stdlib((j << 1) + 1);
     }
 
     public static final long durationOf(long j, int i) {
-        return Duration.Companion.m11443fromRawValueUwyO8pc$kotlin_stdlib((j << 1) + i);
+        return Duration.Companion.m11455fromRawValueUwyO8pc$kotlin_stdlib((j << 1) + i);
     }
 
     public static final long durationOfNanosNormalized(long j) {

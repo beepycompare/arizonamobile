@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 public final class C0681wb implements Parcelable {
     public static final Parcelable.Creator<C0681wb> CREATOR = new C0655vb();
-    public final ResultReceiver f1267a;
+    public final ResultReceiver f1270a;
     public final List b;
     public final HashMap c;
     public final boolean d;
@@ -18,7 +18,7 @@ public final class C0681wb implements Parcelable {
     public C0681wb(T6 t6, List list, Map map, boolean z) {
         HashMap hashMap;
         this.b = list;
-        this.f1267a = t6;
+        this.f1270a = t6;
         if (map == null) {
             hashMap = new HashMap();
         } else {
@@ -36,7 +36,7 @@ public final class C0681wb implements Parcelable {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         Bundle bundle = new Bundle();
-        bundle.putParcelable("io.appmetrica.analytics.internal.CounterConfiguration.receiver", this.f1267a);
+        bundle.putParcelable("io.appmetrica.analytics.internal.CounterConfiguration.receiver", this.f1270a);
         if (this.b != null) {
             bundle.putStringArrayList("io.appmetrica.analytics.internal.CounterConfiguration.identifiersList", new ArrayList<>(this.b));
         }
@@ -51,7 +51,7 @@ public final class C0681wb implements Parcelable {
     public C0681wb(Parcel parcel) {
         Bundle readBundle = parcel.readBundle(T6.class.getClassLoader());
         if (readBundle != null) {
-            this.f1267a = (ResultReceiver) readBundle.getParcelable("io.appmetrica.analytics.internal.CounterConfiguration.receiver");
+            this.f1270a = (ResultReceiver) readBundle.getParcelable("io.appmetrica.analytics.internal.CounterConfiguration.receiver");
             this.b = readBundle.getStringArrayList("io.appmetrica.analytics.internal.CounterConfiguration.identifiersList");
             this.c = AbstractC0305hn.a(readBundle.getString("io.appmetrica.analytics.internal.CounterConfiguration.clidsForVerification"));
             this.d = readBundle.getBoolean("io.appmetrica.analytics.internal.CounterConfiguration.forceRefreshConfiguration");

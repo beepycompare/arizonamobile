@@ -1896,7 +1896,7 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
     */
     private static boolean evaluateDeviceNeedsSetOutputSurfaceWorkaround() {
         /*
-            Method dump skipped, instructions count: 3196
+            Method dump skipped, instructions count: 3194
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.video.MediaCodecVideoRenderer.evaluateDeviceNeedsSetOutputSurfaceWorkaround():boolean");

@@ -283,7 +283,7 @@ public final class ModsInstructionsDialogKt {
                 composer.updateRememberedValue(rememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            TextKt.m3157TextNvy7gAk(stringResource, SemanticsModifierKt.semantics$default(companion, false, (Function1) rememberedValue, 1, null), MaterialTheme.INSTANCE.getColorScheme(composer, 6).m2322getPrimary0d7_KjU(), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(36.0f), composer, 6), null, null, null, 0L, null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(40.0f), composer, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer, 6).getBodyMedium(), composer, 0, 0, 129000);
+            TextKt.m3157TextNvy7gAk(stringResource, SemanticsModifierKt.semantics$default(companion, false, (Function1) rememberedValue, 1, null), MaterialTheme.INSTANCE.getColorScheme(composer, 6).m2322getPrimary0d7_KjU(), null, TypeKt.m9936dpToSp8Feqmps(Dp.m8160constructorimpl(36.0f), composer, 6), null, null, null, 0L, null, null, TypeKt.m9936dpToSp8Feqmps(Dp.m8160constructorimpl(40.0f), composer, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer, 6).getBodyMedium(), composer, 0, 0, 129000);
             Composer composer2 = composer;
             Modifier m1052paddingVpY3zN4$default = PaddingKt.m1052paddingVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.Companion, 0.0f, 1, null), Dp.m8160constructorimpl(28.0f), 0.0f, 2, null);
             ComposerKt.sourceInformationMarkerStart(composer2, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
@@ -326,7 +326,7 @@ public final class ModsInstructionsDialogKt {
                 i2 = 0;
                 str = "CC(Layout)N(content,modifier,measurePolicy)81@3355L27,84@3521L415:Layout.kt#80mrfh";
                 str2 = "CC(ReusableComposeNode)N(factory,update,content)410@16187L9:Composables.kt#9igjgp";
-                TextKt.m3157TextNvy7gAk(StringResources_androidKt.stringResource(R.string.mods_instructions_folder, composer2, 0), null, Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.8f, 0.0f, 0.0f, 0.0f, 14, null), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), composer2, 6), null, null, null, 0L, null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), composer2, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer2, 6).getDisplaySmall(), composer, RendererCapabilities.DECODER_SUPPORT_MASK, 0, 129002);
+                TextKt.m3157TextNvy7gAk(StringResources_androidKt.stringResource(R.string.mods_instructions_folder, composer2, 0), null, Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.8f, 0.0f, 0.0f, 0.0f, 14, null), null, TypeKt.m9936dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), composer2, 6), null, null, null, 0L, null, null, TypeKt.m9936dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), composer2, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer2, 6).getDisplaySmall(), composer, RendererCapabilities.DECODER_SUPPORT_MASK, 0, 129002);
                 composer2 = composer;
                 ModsInstructionParagraph(R.string.mods_instructions_textures_title, StringResources_androidKt.stringResource(R.string.mods_instructions_textures, composer2, 0), composer2, 0);
                 ModsInstructionParagraph(R.string.mods_instructions_repair_title, StringResources_androidKt.stringResource(R.string.mods_instructions_repair, composer2, 0), composer2, 0);
@@ -356,7 +356,7 @@ public final class ModsInstructionsDialogKt {
                     composer2.updateRememberedValue(rememberedValue2);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer2);
-                DialogButtonKt.DialogButtonNo((Function0) rememberedValue2, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9891getLambda$160609614$settings(), composer2, 48);
+                DialogButtonKt.DialogButtonNo((Function0) rememberedValue2, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9900getLambda$160609614$settings(), composer2, 48);
                 composer2.endReplaceGroup();
             } else {
                 composer2.startReplaceGroup(-86318342);
@@ -405,8 +405,8 @@ public final class ModsInstructionsDialogKt {
                     composer2.updateRememberedValue(rememberedValue3);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer2);
-                DialogButtonKt.DialogButtonNo((Function0) rememberedValue3, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9893getLambda$70836385$settings(), composer2, 48);
-                DialogButtonKt.DialogButtonYes(function0, false, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9892getLambda$1983831800$settings(), composer2, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
+                DialogButtonKt.DialogButtonNo((Function0) rememberedValue3, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9902getLambda$70836385$settings(), composer2, 48);
+                DialogButtonKt.DialogButtonYes(function0, false, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9901getLambda$1983831800$settings(), composer2, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
                 if (function02 != null) {
                     composer2.startReplaceGroup(-160998684);
                     ComposerKt.sourceInformation(composer2, "137@6115L399");
@@ -506,7 +506,7 @@ public final class ModsInstructionsDialogKt {
                 String stringResource3 = StringResources_androidKt.stringResource(z ? R.string.mods_structure_tree : R.string.mods_structure_rodina_tree, new Object[]{StringResources_androidKt.stringResource(R.string.mods_structure_selected_folder, startRestartGroup, 0)}, startRestartGroup, 0);
                 Modifier weight$default = RowScope.weight$default(rowScopeInstance, Modifier.Companion, 0.56f, false, 2, null);
                 GenericFontFamily monospace = FontFamily.Companion.getMonospace();
-                TextKt.m3157TextNvy7gAk(stringResource3, weight$default, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(14.0f), startRestartGroup, 6), null, null, monospace, TextUnitKt.getSp(0), null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), startRestartGroup, 6), 0, false, 0, 0, null, null, startRestartGroup, 100663680, 0, 259688);
+                TextKt.m3157TextNvy7gAk(stringResource3, weight$default, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9936dpToSp8Feqmps(Dp.m8160constructorimpl(14.0f), startRestartGroup, 6), null, null, monospace, TextUnitKt.getSp(0), null, null, TypeKt.m9936dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), startRestartGroup, 6), 0, false, 0, 0, null, null, startRestartGroup, 100663680, 0, 259688);
                 startRestartGroup = startRestartGroup;
                 Modifier weight$default2 = RowScope.weight$default(rowScopeInstance, Modifier.Companion, 0.44f, false, 2, null);
                 ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
@@ -628,7 +628,7 @@ public final class ModsInstructionsDialogKt {
             AnnotatedString.Builder builder = new AnnotatedString.Builder(0, 1, null);
             startRestartGroup.startReplaceGroup(-594405362);
             ComposerKt.sourceInformation(startRestartGroup, "*215@9067L21");
-            int pushStyle = builder.pushStyle(TextStyle.m7621copyp1EtxEg$default(MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getBodySmall(), Color.Companion.m5385getWhite0d7_KjU(), TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), startRestartGroup, 6), null, null, null, null, null, 0L, null, null, null, 0L, null, null, null, 0, 0, 0L, null, null, null, 0, 0, null, 16777212, null).toSpanStyle());
+            int pushStyle = builder.pushStyle(TextStyle.m7621copyp1EtxEg$default(MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getBodySmall(), Color.Companion.m5385getWhite0d7_KjU(), TypeKt.m9936dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), startRestartGroup, 6), null, null, null, null, null, 0L, null, null, null, 0L, null, null, null, 0, 0, 0L, null, null, null, 0, 0, null, 16777212, null).toSpanStyle());
             try {
                 builder.append(StringResources_androidKt.stringResource(i, startRestartGroup, i3 & 14));
                 Unit unit = Unit.INSTANCE;
@@ -640,7 +640,7 @@ public final class ModsInstructionsDialogKt {
                 startRestartGroup.endReplaceGroup();
                 TextStyle displaySmall = MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getDisplaySmall();
                 composer2 = startRestartGroup;
-                TextKt.m3158TextZ58ophY(annotatedString2, null, Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.8f, 0.0f, 0.0f, 0.0f, 14, null), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), startRestartGroup, 6), null, null, null, 0L, null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), startRestartGroup, 6), 0, false, 0, 0, null, null, displaySmall, composer2, RendererCapabilities.DECODER_SUPPORT_MASK, 0, 260074);
+                TextKt.m3158TextZ58ophY(annotatedString2, null, Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.8f, 0.0f, 0.0f, 0.0f, 14, null), null, TypeKt.m9936dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), startRestartGroup, 6), null, null, null, 0L, null, null, TypeKt.m9936dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), startRestartGroup, 6), 0, false, 0, 0, null, null, displaySmall, composer2, RendererCapabilities.DECODER_SUPPORT_MASK, 0, 260074);
                 if (ComposerKt.isTraceInProgress()) {
                     ComposerKt.traceEventEnd();
                 }

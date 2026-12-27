@@ -25,14 +25,14 @@ class CustomThreadFactory implements ThreadFactory {
         Thread newThread = DEFAULT.newThread(new Runnable() {
             @Override
             public final void run() {
-                CustomThreadFactory.this.m9739x29e2b42(runnable);
+                CustomThreadFactory.this.m9748x29e2b42(runnable);
             }
         });
         newThread.setName(String.format(Locale.ROOT, "%s Thread #%d", this.namePrefix, Long.valueOf(this.threadCount.getAndIncrement())));
         return newThread;
     }
 
-    void m9739x29e2b42(Runnable runnable) {
+    void m9748x29e2b42(Runnable runnable) {
         Process.setThreadPriority(this.priority);
         StrictMode.ThreadPolicy threadPolicy = this.policy;
         if (threadPolicy != null) {

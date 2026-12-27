@@ -591,15 +591,15 @@ public final class UserInputDialog extends AbstractDialog {
                 r3 = r2
             L2f:
                 ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel r3 = (ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel) r3     // Catch: java.lang.Throwable -> L36
-                java.lang.Object r3 = kotlin.Result.m9975constructorimpl(r3)     // Catch: java.lang.Throwable -> L36
+                java.lang.Object r3 = kotlin.Result.m9987constructorimpl(r3)     // Catch: java.lang.Throwable -> L36
                 goto L41
             L36:
                 r3 = move-exception
                 kotlin.Result$Companion r0 = kotlin.Result.Companion
                 java.lang.Object r3 = kotlin.ResultKt.createFailure(r3)
-                java.lang.Object r3 = kotlin.Result.m9975constructorimpl(r3)
+                java.lang.Object r3 = kotlin.Result.m9987constructorimpl(r3)
             L41:
-                boolean r0 = kotlin.Result.m9981isFailureimpl(r3)
+                boolean r0 = kotlin.Result.m9993isFailureimpl(r3)
                 if (r0 == 0) goto L48
                 goto L49
             L48:
@@ -663,22 +663,22 @@ public final class UserInputDialog extends AbstractDialog {
         }
 
         public final long calculateCommission(long j, int i) {
-            Long m9975constructorimpl;
+            Long m9987constructorimpl;
             if (j <= 0 || i <= 0) {
                 return 0L;
             }
             try {
                 Result.Companion companion = Result.Companion;
                 Companion companion2 = this;
-                m9975constructorimpl = Result.m9975constructorimpl(Long.valueOf(Math.multiplyExact(j, i) / 100));
+                m9987constructorimpl = Result.m9987constructorimpl(Long.valueOf(Math.multiplyExact(j, i) / 100));
             } catch (Throwable th) {
                 Result.Companion companion3 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                m9975constructorimpl = Long.MAX_VALUE;
+            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                m9987constructorimpl = Long.MAX_VALUE;
             }
-            return ((Number) m9975constructorimpl).longValue();
+            return ((Number) m9987constructorimpl).longValue();
         }
     }
 }

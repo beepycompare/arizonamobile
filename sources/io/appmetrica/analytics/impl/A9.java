@@ -22,7 +22,7 @@ public final class A9 extends MessageNano {
     public static final int o = 11;
     public static final int p = 12;
     public static volatile A9[] q;
-    public long f459a;
+    public long f462a;
     public C0757z9 b;
     public C0731y9[] c;
 
@@ -42,7 +42,7 @@ public final class A9 extends MessageNano {
     }
 
     public final A9 a() {
-        this.f459a = 0L;
+        this.f462a = 0L;
         this.b = null;
         this.c = C0731y9.b();
         this.cachedSize = -1;
@@ -51,7 +51,7 @@ public final class A9 extends MessageNano {
 
     @Override
     public final int computeSerializedSize() {
-        int computeUInt64Size = CodedOutputByteBufferNano.computeUInt64Size(1, this.f459a) + super.computeSerializedSize();
+        int computeUInt64Size = CodedOutputByteBufferNano.computeUInt64Size(1, this.f462a) + super.computeSerializedSize();
         C0757z9 c0757z9 = this.b;
         if (c0757z9 != null) {
             computeUInt64Size += CodedOutputByteBufferNano.computeMessageSize(2, c0757z9);
@@ -76,7 +76,7 @@ public final class A9 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeUInt64(1, this.f459a);
+        codedOutputByteBufferNano.writeUInt64(1, this.f462a);
         C0757z9 c0757z9 = this.b;
         if (c0757z9 != null) {
             codedOutputByteBufferNano.writeMessage(2, c0757z9);
@@ -106,7 +106,7 @@ public final class A9 extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f459a = codedInputByteBufferNano.readUInt64();
+                this.f462a = codedInputByteBufferNano.readUInt64();
             } else if (readTag == 18) {
                 if (this.b == null) {
                     this.b = new C0757z9();

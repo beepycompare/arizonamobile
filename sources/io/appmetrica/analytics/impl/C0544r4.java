@@ -6,7 +6,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Iterator;
 public final class C0544r4 {
-    public final Object f1180a;
+    public final Object f1183a;
     public final C0597t5 b;
     public final HashMap c;
     public final Sa d;
@@ -19,7 +19,7 @@ public final class C0544r4 {
 
     public final InterfaceC0674w4 a(C0260g4 c0260g4, G4 g4) {
         InterfaceC0674w4 interfaceC0674w4;
-        synchronized (this.f1180a) {
+        synchronized (this.f1183a) {
             interfaceC0674w4 = (InterfaceC0674w4) this.c.get(c0260g4);
             if (interfaceC0674w4 == null) {
                 this.f.getClass();
@@ -32,7 +32,7 @@ public final class C0544r4 {
     }
 
     public C0544r4(Context context, C0597t5 c0597t5, C0752z4 c0752z4) {
-        this.f1180a = new Object();
+        this.f1183a = new Object();
         this.c = new HashMap();
         this.d = new Sa();
         this.e = context.getApplicationContext();
@@ -41,9 +41,9 @@ public final class C0544r4 {
     }
 
     public final void a(String str, Integer num, String str2) {
-        synchronized (this.f1180a) {
+        synchronized (this.f1183a) {
             Sa sa = this.d;
-            Collection<C0260g4> collection = (Collection) sa.f767a.remove(new C0519q4(str, num, str2));
+            Collection<C0260g4> collection = (Collection) sa.f770a.remove(new C0519q4(str, num, str2));
             if (!Oo.a(collection)) {
                 collection.size();
                 ArrayList arrayList = new ArrayList(collection.size());

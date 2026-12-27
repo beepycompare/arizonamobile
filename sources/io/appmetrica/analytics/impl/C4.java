@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class C4 {
-    public final boolean f491a;
+    public final boolean f494a;
     public final boolean b;
     public final boolean c;
     public final boolean d;
@@ -16,8 +16,8 @@ public final class C4 {
         boolean z4;
         boolean z5;
         Boolean bool;
-        z = a4.f454a;
-        this.f491a = z;
+        z = a4.f457a;
+        this.f494a = z;
         z2 = a4.b;
         this.b = z2;
         z3 = a4.c;
@@ -36,7 +36,7 @@ public final class C4 {
         }
         if (obj != null && C4.class == obj.getClass()) {
             C4 c4 = (C4) obj;
-            if (this.f491a != c4.f491a || this.b != c4.b || this.c != c4.c || this.d != c4.d || this.e != c4.e) {
+            if (this.f494a != c4.f494a || this.b != c4.b || this.c != c4.c || this.d != c4.d || this.e != c4.e) {
                 return false;
             }
             Boolean bool = this.f;
@@ -51,12 +51,12 @@ public final class C4 {
     }
 
     public final int hashCode() {
-        int i = (((((((((this.f491a ? 1 : 0) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31;
+        int i = (((((((((this.f494a ? 1 : 0) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31;
         Boolean bool = this.f;
         return i + (bool != null ? bool.hashCode() : 0);
     }
 
     public final String toString() {
-        return "CollectingFlags{permissionsCollectingEnabled=" + this.f491a + ", featuresCollectingEnabled=" + this.b + ", googleAid=" + this.c + ", simInfo=" + this.d + ", huaweiOaid=" + this.e + ", sslPinning=" + this.f + AbstractJsonLexerKt.END_OBJ;
+        return "CollectingFlags{permissionsCollectingEnabled=" + this.f494a + ", featuresCollectingEnabled=" + this.b + ", googleAid=" + this.c + ", simInfo=" + this.d + ", huaweiOaid=" + this.e + ", sslPinning=" + this.f + AbstractJsonLexerKt.END_OBJ;
     }
 }

@@ -194,12 +194,12 @@ class SearchBarAnimationHelper {
         view.post(new Runnable() {
             @Override
             public final void run() {
-                SearchBarAnimationHelper.this.m9650x1b96b119(searchBar, view, appBarLayout, z);
+                SearchBarAnimationHelper.this.m9659x1b96b119(searchBar, view, appBarLayout, z);
             }
         });
     }
 
-    void m9650x1b96b119(SearchBar searchBar, View view, AppBarLayout appBarLayout, boolean z) {
+    void m9659x1b96b119(SearchBar searchBar, View view, AppBarLayout appBarLayout, boolean z) {
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playSequentially(getFadeOutChildrenAnimator(searchBar, view), getExpandAnimator(searchBar, view, appBarLayout));
         animatorSet.addListener(new AnimatorListenerAdapter() {
@@ -336,7 +336,7 @@ class SearchBarAnimationHelper {
         List<View> fadeChildren = getFadeChildren(searchBar);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat.addUpdateListener(MultiViewUpdateListener.alphaListener(fadeChildren));
-        ofFloat.setDuration(COLLAPSE_FADE_IN_CHILDREN_DURATION_MS);
+        ofFloat.setDuration(100L);
         ofFloat.setInterpolator(AnimationUtils.LINEAR_INTERPOLATOR);
         return ofFloat;
     }

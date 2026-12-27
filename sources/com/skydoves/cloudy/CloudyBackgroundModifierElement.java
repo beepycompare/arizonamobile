@@ -21,7 +21,7 @@ final class CloudyBackgroundModifierElement extends ModifierNodeElement<CloudyBa
         this(sky, i, cloudyProgressive, j, z, function1);
     }
 
-    public static CloudyBackgroundModifierElement m9925copyBx497Mc$default(CloudyBackgroundModifierElement cloudyBackgroundModifierElement, Sky sky, int i, CloudyProgressive cloudyProgressive, long j, boolean z, Function1 function1, int i2, Object obj) {
+    public static CloudyBackgroundModifierElement m9937copyBx497Mc$default(CloudyBackgroundModifierElement cloudyBackgroundModifierElement, Sky sky, int i, CloudyProgressive cloudyProgressive, long j, boolean z, Function1 function1, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             sky = cloudyBackgroundModifierElement.sky;
         }
@@ -43,7 +43,7 @@ final class CloudyBackgroundModifierElement extends ModifierNodeElement<CloudyBa
         }
         long j2 = j;
         CloudyProgressive cloudyProgressive2 = cloudyProgressive;
-        return cloudyBackgroundModifierElement.m9927copyBx497Mc(sky, i, cloudyProgressive2, j2, z, function12);
+        return cloudyBackgroundModifierElement.m9939copyBx497Mc(sky, i, cloudyProgressive2, j2, z, function12);
     }
 
     public final Sky component1() {
@@ -58,7 +58,7 @@ final class CloudyBackgroundModifierElement extends ModifierNodeElement<CloudyBa
         return this.progressive;
     }
 
-    public final long m9926component40d7_KjU() {
+    public final long m9938component40d7_KjU() {
         return this.tint;
     }
 
@@ -70,7 +70,7 @@ final class CloudyBackgroundModifierElement extends ModifierNodeElement<CloudyBa
         return this.onStateChanged;
     }
 
-    public final CloudyBackgroundModifierElement m9927copyBx497Mc(Sky sky, int i, CloudyProgressive progressive, long j, boolean z, Function1<? super CloudyState, Unit> onStateChanged) {
+    public final CloudyBackgroundModifierElement m9939copyBx497Mc(Sky sky, int i, CloudyProgressive progressive, long j, boolean z, Function1<? super CloudyState, Unit> onStateChanged) {
         Intrinsics.checkNotNullParameter(sky, "sky");
         Intrinsics.checkNotNullParameter(progressive, "progressive");
         Intrinsics.checkNotNullParameter(onStateChanged, "onStateChanged");
@@ -122,7 +122,7 @@ final class CloudyBackgroundModifierElement extends ModifierNodeElement<CloudyBa
         return this.progressive;
     }
 
-    public final long m9928getTint0d7_KjU() {
+    public final long m9940getTint0d7_KjU() {
         return this.tint;
     }
 
@@ -153,6 +153,6 @@ final class CloudyBackgroundModifierElement extends ModifierNodeElement<CloudyBa
     @Override
     public void update(CloudyBackgroundModifierNode node) {
         Intrinsics.checkNotNullParameter(node, "node");
-        node.m9929updateBx497Mc(this.sky, this.radius, this.progressive, this.tint, this.cpuBlurEnabled, this.onStateChanged);
+        node.m9941updateBx497Mc(this.sky, this.radius, this.progressive, this.tint, this.cpuBlurEnabled, this.onStateChanged);
     }
 }

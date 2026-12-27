@@ -8,7 +8,7 @@ import io.appmetrica.analytics.coreapi.internal.identifiers.AppSetIdScope;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 public final class C0439n2 implements AppSetIdProvider {
-    public final Context f1110a;
+    public final Context f1113a;
     public final IAppSetIdRetriever b;
     public volatile AppSetId c;
     public CountDownLatch d;
@@ -16,7 +16,7 @@ public final class C0439n2 implements AppSetIdProvider {
     public final C0413m2 f;
 
     public C0439n2(Context context, IAppSetIdRetriever iAppSetIdRetriever) {
-        this.f1110a = context;
+        this.f1113a = context;
         this.b = iAppSetIdRetriever;
         this.d = new CountDownLatch(1);
         this.e = 20L;
@@ -29,7 +29,7 @@ public final class C0439n2 implements AppSetIdProvider {
         if (this.c == null) {
             try {
                 this.d = new CountDownLatch(1);
-                this.b.retrieveAppSetId(this.f1110a, this.f);
+                this.b.retrieveAppSetId(this.f1113a, this.f);
                 this.d.await(this.e, TimeUnit.SECONDS);
             } catch (Throwable unused) {
             }

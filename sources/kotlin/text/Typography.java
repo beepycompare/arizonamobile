@@ -12,7 +12,7 @@ public final class Typography {
     public static final char bullet = 8226;
     public static final char cent = 162;
     public static final char copyright = 169;
-    public static final char f1434dagger = 8224;
+    public static final char f1437dagger = 8224;
     public static final char degree = 176;
     public static final char dollar = '$';
     public static final char doubleDagger = 8225;

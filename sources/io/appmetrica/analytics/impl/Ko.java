@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.util.Arrays;
 public final class Ko extends MessageNano {
     public static volatile Ko[] e;
-    public byte[] f638a;
+    public byte[] f641a;
     public double b;
     public double c;
     public boolean d;
@@ -32,7 +32,7 @@ public final class Ko extends MessageNano {
     }
 
     public final Ko a() {
-        this.f638a = WireFormatNano.EMPTY_BYTES;
+        this.f641a = WireFormatNano.EMPTY_BYTES;
         this.b = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
         this.c = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
         this.d = false;
@@ -43,8 +43,8 @@ public final class Ko extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!Arrays.equals(this.f638a, WireFormatNano.EMPTY_BYTES)) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f638a);
+        if (!Arrays.equals(this.f641a, WireFormatNano.EMPTY_BYTES)) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f641a);
         }
         if (Double.doubleToLongBits(this.b) != Double.doubleToLongBits(FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE)) {
             computeSerializedSize += CodedOutputByteBufferNano.computeDoubleSize(2, this.b);
@@ -58,8 +58,8 @@ public final class Ko extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!Arrays.equals(this.f638a, WireFormatNano.EMPTY_BYTES)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f638a);
+        if (!Arrays.equals(this.f641a, WireFormatNano.EMPTY_BYTES)) {
+            codedOutputByteBufferNano.writeBytes(1, this.f641a);
         }
         if (Double.doubleToLongBits(this.b) != Double.doubleToLongBits(FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE)) {
             codedOutputByteBufferNano.writeDouble(2, this.b);
@@ -81,7 +81,7 @@ public final class Ko extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f638a = codedInputByteBufferNano.readBytes();
+                this.f641a = codedInputByteBufferNano.readBytes();
             } else if (readTag == 17) {
                 this.b = codedInputByteBufferNano.readDouble();
             } else if (readTag == 25) {

@@ -14,25 +14,25 @@ public final class TimedValue<T> {
         this(obj, j);
     }
 
-    public static TimedValue m11488copyRFiDyg4$default(TimedValue timedValue, Object obj, long j, int i, Object obj2) {
+    public static TimedValue m11500copyRFiDyg4$default(TimedValue timedValue, Object obj, long j, int i, Object obj2) {
         if ((i & 1) != 0) {
             obj = timedValue.value;
         }
         if ((i & 2) != 0) {
             j = timedValue.duration;
         }
-        return timedValue.m11490copyRFiDyg4(obj, j);
+        return timedValue.m11502copyRFiDyg4(obj, j);
     }
 
     public final T component1() {
         return this.value;
     }
 
-    public final long m11489component2UwyO8pc() {
+    public final long m11501component2UwyO8pc() {
         return this.duration;
     }
 
-    public final TimedValue<T> m11490copyRFiDyg4(T t, long j) {
+    public final TimedValue<T> m11502copyRFiDyg4(T t, long j) {
         return new TimedValue<>(t, j, null);
     }
 
@@ -42,18 +42,18 @@ public final class TimedValue<T> {
         }
         if (obj instanceof TimedValue) {
             TimedValue timedValue = (TimedValue) obj;
-            return Intrinsics.areEqual(this.value, timedValue.value) && Duration.m11357equalsimpl0(this.duration, timedValue.duration);
+            return Intrinsics.areEqual(this.value, timedValue.value) && Duration.m11369equalsimpl0(this.duration, timedValue.duration);
         }
         return false;
     }
 
     public int hashCode() {
         T t = this.value;
-        return ((t == null ? 0 : t.hashCode()) * 31) + Duration.m11373hashCodeimpl(this.duration);
+        return ((t == null ? 0 : t.hashCode()) * 31) + Duration.m11385hashCodeimpl(this.duration);
     }
 
     public String toString() {
-        return "TimedValue(value=" + this.value + ", duration=" + ((Object) Duration.m11392toStringimpl(this.duration)) + ')';
+        return "TimedValue(value=" + this.value + ", duration=" + ((Object) Duration.m11404toStringimpl(this.duration)) + ')';
     }
 
     private TimedValue(T t, long j) {
@@ -61,7 +61,7 @@ public final class TimedValue<T> {
         this.duration = j;
     }
 
-    public final long m11491getDurationUwyO8pc() {
+    public final long m11503getDurationUwyO8pc() {
         return this.duration;
     }
 

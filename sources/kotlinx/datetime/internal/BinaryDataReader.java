@@ -28,8 +28,8 @@ public final class BinaryDataReader {
         return bArr[i];
     }
 
-    public final byte m11609readUnsignedBytew2LRezQ() {
-        return UByte.m9993constructorimpl(readByte());
+    public final byte m11621readUnsignedBytew2LRezQ() {
+        return UByte.m10005constructorimpl(readByte());
     }
 
     public final int readInt() {

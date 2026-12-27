@@ -1,6 +1,6 @@
 package io.appmetrica.analytics.impl;
 public final class C0625u7 {
-    public final Integer f1231a;
+    public final Integer f1234a;
     public final String b;
     public final String c;
     public final Long d;
@@ -20,7 +20,7 @@ public final class C0625u7 {
     public final byte[] r;
 
     public C0625u7(Integer num, String str, String str2, Long l, C0755z7 c0755z7, String str3, String str4, Long l2, Integer num2, Integer num3, String str5, EnumC0162c9 enumC0162c9, String str6, Aa aa, G9 g9, Boolean bool, Integer num4, byte[] bArr) {
-        this.f1231a = num;
+        this.f1234a = num;
         this.b = str;
         this.c = str2;
         this.d = l;
@@ -61,7 +61,7 @@ public final class C0625u7 {
     }
 
     public final Integer f() {
-        return this.f1231a;
+        return this.f1234a;
     }
 
     public final EnumC0162c9 g() {

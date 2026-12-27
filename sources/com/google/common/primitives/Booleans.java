@@ -90,32 +90,32 @@ public final class Booleans {
             com.google.common.base.Preconditions.checkNotNull(r6, r0)
             int r0 = r6.length
             r1 = 0
-            if (r0 != 0) goto Lf
+            if (r0 != 0) goto L10
             return r1
-        Lf:
-            r0 = r1
         L10:
+            r0 = r1
+        L11:
             int r2 = r5.length
             int r3 = r6.length
             int r2 = r2 - r3
             int r2 = r2 + 1
-            if (r0 >= r2) goto L2a
+            if (r0 >= r2) goto L2b
             r2 = r1
-        L18:
+        L19:
             int r3 = r6.length
-            if (r2 >= r3) goto L29
+            if (r2 >= r3) goto L2a
             int r3 = r0 + r2
             boolean r3 = r5[r3]
             boolean r4 = r6[r2]
-            if (r3 == r4) goto L26
+            if (r3 == r4) goto L27
             int r0 = r0 + 1
-            goto L10
-        L26:
+            goto L11
+        L27:
             int r2 = r2 + 1
-            goto L18
-        L29:
-            return r0
+            goto L19
         L2a:
+            return r0
+        L2b:
             r5 = -1
             return r5
         */

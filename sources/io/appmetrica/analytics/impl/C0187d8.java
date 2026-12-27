@@ -5,13 +5,13 @@ import io.appmetrica.analytics.DeferredDeeplinkParametersListener;
 import io.appmetrica.analytics.coreutils.internal.WrapUtils;
 import java.util.Map;
 public final class C0187d8 {
-    public final boolean f945a;
+    public final boolean f948a;
     public DeferredDeeplinkListener b;
     public DeferredDeeplinkParametersListener c;
     public C0135b8 d;
 
     public C0187d8(boolean z) {
-        this.f945a = z;
+        this.f948a = z;
     }
 
     public final void a(int i) {
@@ -69,10 +69,10 @@ public final class C0187d8 {
                     deferredDeeplinkListener.onDeeplinkLoaded(str);
                     this.b = null;
                 }
-                boolean a2 = Oo.a(this.d.f908a);
+                boolean a2 = Oo.a(this.d.f911a);
                 C0135b8 c0135b82 = this.d;
                 if (!a2) {
-                    Map<String, String> map = c0135b82.f908a;
+                    Map<String, String> map = c0135b82.f911a;
                     DeferredDeeplinkParametersListener deferredDeeplinkParametersListener = this.c;
                     if (deferredDeeplinkParametersListener != null) {
                         deferredDeeplinkParametersListener.onParametersLoaded(map);

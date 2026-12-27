@@ -112,10 +112,10 @@ public final class NumberSpanParserOperation<Output> implements ParserOperation<
     }
 
     @Override
-    public Object mo11610consumeFANa98k(Output output, CharSequence input, int i) {
+    public Object mo11622consumeFANa98k(Output output, CharSequence input, int i) {
         Intrinsics.checkNotNullParameter(input, "input");
         if (this.minLength + i > input.length()) {
-            return ParseResult.Companion.m11620ErrorRg3Co2E(i, new Function0() {
+            return ParseResult.Companion.m11632ErrorRg3Co2E(i, new Function0() {
                 @Override
                 public final Object invoke() {
                     return NumberSpanParserOperation.consume_FANa98k$lambda$8(NumberSpanParserOperation.this);
@@ -128,7 +128,7 @@ public final class NumberSpanParserOperation<Output> implements ParserOperation<
             int i2 = intRef.element;
         }
         if (intRef.element < this.minLength) {
-            return ParseResult.Companion.m11620ErrorRg3Co2E(i, new Function0() {
+            return ParseResult.Companion.m11632ErrorRg3Co2E(i, new Function0() {
                 @Override
                 public final Object invoke() {
                     return NumberSpanParserOperation.consume_FANa98k$lambda$9(Ref.IntRef.this, this);
@@ -143,7 +143,7 @@ public final class NumberSpanParserOperation<Output> implements ParserOperation<
             final NumberConsumptionError consume = this.consumers.get(i3).consume(output, input, i, intValue);
             if (consume != null) {
                 final String obj = input.subSequence(i, intValue).toString();
-                return ParseResult.Companion.m11620ErrorRg3Co2E(i, new Function0() {
+                return ParseResult.Companion.m11632ErrorRg3Co2E(i, new Function0() {
                     @Override
                     public final Object invoke() {
                         return NumberSpanParserOperation.consume_FANa98k$lambda$10(obj, this, i3, consume);
@@ -153,7 +153,7 @@ public final class NumberSpanParserOperation<Output> implements ParserOperation<
             i3++;
             i = intValue;
         }
-        return ParseResult.Companion.m11621OkQi1bsqg(i);
+        return ParseResult.Companion.m11633OkQi1bsqg(i);
     }
 
     static final String consume_FANa98k$lambda$8(NumberSpanParserOperation numberSpanParserOperation) {

@@ -8,6 +8,6 @@ public final class C0582sg extends Ra {
 
     @Override
     public final void a(List<AbstractC0299hh> list) {
-        list.add(this.f747a.f653a);
+        list.add(this.f750a.f656a);
     }
 }

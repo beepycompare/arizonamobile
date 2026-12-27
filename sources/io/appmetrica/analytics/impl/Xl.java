@@ -4,10 +4,10 @@ import io.appmetrica.analytics.modulesapi.internal.network.NetworkClientWithCach
 import io.appmetrica.analytics.modulesapi.internal.network.SimpleNetworkApi;
 import io.appmetrica.analytics.networktasks.internal.CacheControlHttpsConnectionPerformer;
 public final class Xl implements SimpleNetworkApi {
-    public final CacheControlHttpsConnectionPerformer f846a = new CacheControlHttpsConnectionPerformer(((C0175cm) Na.k().z()).getSslSocketFactory());
+    public final CacheControlHttpsConnectionPerformer f849a = new CacheControlHttpsConnectionPerformer(((C0175cm) Na.k().z()).getSslSocketFactory());
 
     @Override
     public final void performRequestWithCacheControl(String str, NetworkClientWithCacheControl networkClientWithCacheControl) {
-        this.f846a.performConnection(str, new C0621u3(networkClientWithCacheControl));
+        this.f849a.performConnection(str, new C0621u3(networkClientWithCacheControl));
     }
 }

@@ -12,7 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import kotlin.collections.CollectionsKt;
 public final class Di implements InterfaceC0526qb {
-    public final Context f518a;
+    public final Context f521a;
     public final C0169cg b;
     public final Qi c;
     public final Handler d;
@@ -25,7 +25,7 @@ public final class Di implements InterfaceC0526qb {
     public B6 k;
 
     public Di(Context context, C0169cg c0169cg, Qi qi, Handler handler, C0537qm c0537qm) {
-        this.f518a = context;
+        this.f521a = context;
         this.b = c0169cg;
         this.c = qi;
         this.d = handler;
@@ -113,7 +113,7 @@ public final class Di implements InterfaceC0526qb {
             if (!this.i.contains(reporterConfig.apiKey)) {
                 this.e.i();
             }
-            Context context = this.f518a;
+            Context context = this.f521a;
             Zc zc2 = new Zc(context, this.b, reporterConfig, this.c, new C0292ha(context));
             zc2.i = new Qb(this.d, zc2);
             C0537qm c0537qm = this.e;

@@ -1,6 +1,5 @@
 package androidx.room;
 
-import androidx.media3.common.C;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import androidx.room.BaseRoomConnectionManager;
 import androidx.room.RoomDatabase;
@@ -125,7 +124,7 @@ public abstract class BaseRoomConnectionManager {
     }
 
     public final void configureDatabase(SQLiteConnection sQLiteConnection) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         configureBusyTimeout(sQLiteConnection);
         configureJournalMode(sQLiteConnection);
         configureSynchronousFlag(sQLiteConnection);
@@ -146,19 +145,19 @@ public abstract class BaseRoomConnectionManager {
                         onMigrate(sQLiteConnection, i, getOpenDelegate().getVersion());
                     }
                     SQLite.execSQL(sQLiteConnection, "PRAGMA user_version = " + getOpenDelegate().getVersion());
-                    m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
+                    m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                    m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
                 }
-                if (Result.m9982isSuccessimpl(m9975constructorimpl)) {
-                    Unit unit = (Unit) m9975constructorimpl;
+                if (Result.m9994isSuccessimpl(m9987constructorimpl)) {
+                    Unit unit = (Unit) m9987constructorimpl;
                     SQLite.execSQL(sQLiteConnection, "END TRANSACTION");
                 }
-                Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-                if (m9978exceptionOrNullimpl != null) {
+                Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+                if (m9990exceptionOrNullimpl != null) {
                     SQLite.execSQL(sQLiteConnection, "ROLLBACK TRANSACTION");
-                    throw m9978exceptionOrNullimpl;
+                    throw m9990exceptionOrNullimpl;
                 }
             }
             onOpen(sQLiteConnection);
@@ -195,7 +194,7 @@ public abstract class BaseRoomConnectionManager {
             sQLiteStatement.step();
             long j = sQLiteStatement.getLong(0);
             AutoCloseableKt.closeFinally(prepare, null);
-            if (j < C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS) {
+            if (j < 3000) {
                 SQLite.execSQL(sQLiteConnection, "PRAGMA busy_timeout = 3000");
             }
         } catch (Throwable th) {
@@ -309,7 +308,7 @@ public abstract class BaseRoomConnectionManager {
     }
 
     private final void checkIdentity(SQLiteConnection sQLiteConnection) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         RoomOpenDelegate.ValidationResult onValidateSchema;
         if (hasRoomMasterTable(sQLiteConnection)) {
             SQLiteStatement prepare = sQLiteConnection.prepare(RoomMasterTable.READ_QUERY);
@@ -337,24 +336,24 @@ public abstract class BaseRoomConnectionManager {
             onValidateSchema = getOpenDelegate().onValidateSchema(sQLiteConnection);
         } catch (Throwable th3) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th3));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th3));
         }
         if (!onValidateSchema.isValid) {
             throw new IllegalStateException(("Pre-packaged database has an invalid schema: " + onValidateSchema.expectedFoundMsg).toString());
         }
         getOpenDelegate().onPostMigrate(sQLiteConnection);
         updateIdentity(sQLiteConnection);
-        m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
-        if (Result.m9982isSuccessimpl(m9975constructorimpl)) {
-            Unit unit = (Unit) m9975constructorimpl;
+        m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
+        if (Result.m9994isSuccessimpl(m9987constructorimpl)) {
+            Unit unit = (Unit) m9987constructorimpl;
             SQLite.execSQL(sQLiteConnection, "END TRANSACTION");
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
             SQLite.execSQL(sQLiteConnection, "ROLLBACK TRANSACTION");
-            throw m9978exceptionOrNullimpl;
+            throw m9990exceptionOrNullimpl;
         } else {
-            Result.m9974boximpl(m9975constructorimpl);
+            Result.m9986boximpl(m9987constructorimpl);
         }
     }
 

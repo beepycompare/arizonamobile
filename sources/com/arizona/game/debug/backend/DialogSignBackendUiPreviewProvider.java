@@ -40,7 +40,7 @@ final class DialogSignBackendUiPreviewProvider implements BackendUiPreviewProvid
     @Override
     public boolean preview(GTASA gtasa, BackendFixture fixture) {
         String message;
-        Boolean m9975constructorimpl;
+        Boolean m9987constructorimpl;
         Intrinsics.checkNotNullParameter(gtasa, "gtasa");
         Intrinsics.checkNotNullParameter(fixture, "fixture");
         BackendFixtureEvent backendFixtureEvent = (BackendFixtureEvent) CollectionsKt.firstOrNull((List<? extends Object>) fixture.getEvents());
@@ -76,19 +76,19 @@ final class DialogSignBackendUiPreviewProvider implements BackendUiPreviewProvid
                     byte[] bytes5 = optString5.getBytes(Charsets.UTF_8);
                     Intrinsics.checkNotNullExpressionValue(bytes5, "getBytes(...)");
                     gtasa.showPlayerDialog(optInt, optInt2, bytes, bytes2, bytes3, bytes4, bytes5);
-                    m9975constructorimpl = Result.m9975constructorimpl(true);
+                    m9987constructorimpl = Result.m9987constructorimpl(true);
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                    m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
                 }
-                Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-                if (m9978exceptionOrNullimpl != null) {
-                    Log.e(TAG, "Unable to preview dialog sign fixture '" + fixture.getName() + "'", m9978exceptionOrNullimpl);
+                Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+                if (m9990exceptionOrNullimpl != null) {
+                    Log.e(TAG, "Unable to preview dialog sign fixture '" + fixture.getName() + "'", m9990exceptionOrNullimpl);
                 }
-                if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                    m9975constructorimpl = false;
+                if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                    m9987constructorimpl = false;
                 }
-                return ((Boolean) m9975constructorimpl).booleanValue();
+                return ((Boolean) m9987constructorimpl).booleanValue();
             }
         }
         return false;

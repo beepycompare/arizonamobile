@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ru.mrlargha.commonui.utils.ui.CustomCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/card" android:layout_width="match_parent" android:layout_height="@dimen/_31sdp" android:layout_marginBottom="@dimen/_3sdp" app:backgroundMainColor="#99ba55d3" app:backgroundSecondColor="#4d12151c" app:borderMainColor="#80ba55d3" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_6sdp" app:gradientAngle="0">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_7sdp" android:paddingEnd="@dimen/_3sdp">
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="@dimen/_5sdp" android:textColor="#ccffffff" android:id="@+id/tv_rarity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_65_medium"/>
+            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/tv_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/iv_prize" android:layout_width="@dimen/_35sdp" android:layout_height="@dimen/_26sdp" android:scaleType="fitCenter" android:layout_marginStart="@dimen/_4sdp"/>
+    </LinearLayout>
+</ru.mrlargha.commonui.utils.ui.CustomCardView>

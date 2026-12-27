@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.Arrays;
 public final class C0365k6 extends MessageNano {
     public static volatile C0365k6[] c;
-    public byte[] f1067a;
+    public byte[] f1070a;
     public C0469o6 b;
 
     public C0365k6() {
@@ -29,7 +29,7 @@ public final class C0365k6 extends MessageNano {
     }
 
     public final C0365k6 a() {
-        this.f1067a = WireFormatNano.EMPTY_BYTES;
+        this.f1070a = WireFormatNano.EMPTY_BYTES;
         this.b = null;
         this.cachedSize = -1;
         return this;
@@ -38,8 +38,8 @@ public final class C0365k6 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!Arrays.equals(this.f1067a, WireFormatNano.EMPTY_BYTES)) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f1067a);
+        if (!Arrays.equals(this.f1070a, WireFormatNano.EMPTY_BYTES)) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f1070a);
         }
         C0469o6 c0469o6 = this.b;
         return c0469o6 != null ? CodedOutputByteBufferNano.computeMessageSize(2, c0469o6) + computeSerializedSize : computeSerializedSize;
@@ -47,8 +47,8 @@ public final class C0365k6 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!Arrays.equals(this.f1067a, WireFormatNano.EMPTY_BYTES)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f1067a);
+        if (!Arrays.equals(this.f1070a, WireFormatNano.EMPTY_BYTES)) {
+            codedOutputByteBufferNano.writeBytes(1, this.f1070a);
         }
         C0469o6 c0469o6 = this.b;
         if (c0469o6 != null) {
@@ -64,7 +64,7 @@ public final class C0365k6 extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f1067a = codedInputByteBufferNano.readBytes();
+                this.f1070a = codedInputByteBufferNano.readBytes();
             } else if (readTag != 18) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

@@ -8,11 +8,11 @@ public final class MonthKt {
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "This overload is only kept for binary compatibility")
     public static final java.time.Month Month(int i) {
         java.time.Month javaMonth;
-        javaMonth = ConvertersKt.toJavaMonth(m11602Month(i));
+        javaMonth = ConvertersKt.toJavaMonth(m11614Month(i));
         return javaMonth;
     }
 
-    public static final Month m11602Month(int i) {
+    public static final Month m11614Month(int i) {
         return MonthKt__MonthKt.Month(i);
     }
 

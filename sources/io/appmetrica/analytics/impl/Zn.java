@@ -4,7 +4,7 @@ import io.appmetrica.analytics.coreutils.internal.collection.CollectionUtils;
 import java.util.Collections;
 import java.util.List;
 public final class Zn {
-    public final String f879a;
+    public final String f882a;
     public final int b;
     public final long c;
     public final String d;
@@ -12,7 +12,7 @@ public final class Zn {
     public final List f;
 
     public Zn(String str, int i, long j, String str2, Integer num, List list) {
-        this.f879a = str;
+        this.f882a = str;
         this.b = i;
         this.c = j;
         this.d = str2;

@@ -64,6 +64,8 @@ public final class ArizonaBattlePassPurchaseController {
     public static final int PREMIUM_PLUS = 2;
     @Deprecated
     public static final int REMAINING_HINT_LEVEL = 80;
+    @Deprecated
+    public static final int SELECTED_OPTION_GRADIENT_ANGLE = 90;
     private static final Set<Integer> SUPPORTED_LEVELS;
     private long cooldownDeadline;
     private Job cooldownTimerJob;
@@ -746,14 +748,14 @@ public final class ArizonaBattlePassPurchaseController {
             return;
         }
         Context context = ((CustomCardView) wildNightPremiumOptionViews.getRoot()).getContext();
-        int color = ContextCompat.getColor(context, z ? R.color.wild_night_premium_plus_chip_selected : R.color.wild_night_premium_plus_chip);
-        int color2 = ContextCompat.getColor(context, z ? R.color.wild_night_action : R.color.wild_night_premium_plus_text);
-        customCardView.setBackground(color);
         if (z) {
-            color = color2;
+            CustomCardView.setBackground$default(customCardView, ContextCompat.getColor(context, R.color.wild_night_action_start), ContextCompat.getColor(context, R.color.wild_night_action_end), 90, null, 8, null);
+        } else {
+            customCardView.setBackground(ContextCompat.getColor(context, R.color.wild_night_premium_plus_chip));
         }
-        customCardView.setBorder(color);
-        wildNightPremiumOptionViews.getLevelsText().setTextColor(color2);
+        int color = ContextCompat.getColor(context, z ? R.color.wild_night_action_start : R.color.wild_night_premium_plus_chip_border);
+        CustomCardView.setBorder$default(customCardView, color, color, null, 4, null);
+        wildNightPremiumOptionViews.getLevelsText().setTextColor(ContextCompat.getColor(context, R.color.wild_night_premium_plus_text));
     }
 
     public final String optionLabel(int i) {
@@ -1100,7 +1102,7 @@ public final class ArizonaBattlePassPurchaseController {
 
     private final String modalImageUrl(BpModalWindowModel bpModalWindowModel) {
         String image;
-        String str = StringsKt.trimEnd(FirebaseConfigHelper.INSTANCE.getProjectResourceUrl(false), '/') + "/";
+        String str = StringsKt.trimEnd(FirebaseConfigHelper.getProjectResourceUrl$default(FirebaseConfigHelper.INSTANCE, false, 1, null), '/') + "/";
         if (bpModalWindowModel.getItemID() == null || bpModalWindowModel.getItemID().intValue() <= 0) {
             String imageSrc = bpModalWindowModel.getImageSrc();
             if (imageSrc != null && !StringsKt.isBlank(imageSrc)) {
@@ -1323,7 +1325,7 @@ public final class ArizonaBattlePassPurchaseController {
         return arrayList;
     }
 
-    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0010\"\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0017\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\u00050\f¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0017\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00050\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012¨\u0006\u0013"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/ArizonaBattlePassPurchaseController$Companion;", "", "<init>", "()V", "DEFAULT_LEVELS", "", "PREMIUM_AVAILABLE", "PREMIUM_PLUS", "OPTION_AVAILABLE", "LEVEL_PACKAGE_AVAILABLE", "REMAINING_HINT_LEVEL", "LEVEL_OPTIONS", "", "getLEVEL_OPTIONS", "()Ljava/util/List;", "SUPPORTED_LEVELS", "", "getSUPPORTED_LEVELS", "()Ljava/util/Set;", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0010\"\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0017\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u00050\r¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0017\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00050\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013¨\u0006\u0014"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/ArizonaBattlePassPurchaseController$Companion;", "", "<init>", "()V", "SELECTED_OPTION_GRADIENT_ANGLE", "", "DEFAULT_LEVELS", "PREMIUM_AVAILABLE", "PREMIUM_PLUS", "OPTION_AVAILABLE", "LEVEL_PACKAGE_AVAILABLE", "REMAINING_HINT_LEVEL", "LEVEL_OPTIONS", "", "getLEVEL_OPTIONS", "()Ljava/util/List;", "SUPPORTED_LEVELS", "", "getSUPPORTED_LEVELS", "()Ljava/util/Set;", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

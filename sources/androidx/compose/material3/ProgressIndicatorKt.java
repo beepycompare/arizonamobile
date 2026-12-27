@@ -27,7 +27,6 @@ import androidx.compose.ui.unit.Dp;
 import androidx.compose.ui.unit.LayoutDirection;
 import androidx.media3.exoplayer.RendererCapabilities;
 import androidx.window.core.layout.WindowSizeClass;
-import com.arizona.game.BuildConfig;
 import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
 import kotlin.Metadata;
@@ -604,7 +603,7 @@ public final class ProgressIndicatorKt {
         keyframesSpecConfig.using(keyframesSpecConfig.at((KeyframesSpec.KeyframesSpecConfig) valueOf, 300), MotionTokens.INSTANCE.getEasingEmphasizedDecelerateCubicBezier());
         keyframesSpecConfig.at((KeyframesSpec.KeyframesSpecConfig) valueOf, 1500);
         Float valueOf2 = Float.valueOf(180.0f);
-        keyframesSpecConfig.at((KeyframesSpec.KeyframesSpecConfig) valueOf2, BuildConfig.VERSION_CODE);
+        keyframesSpecConfig.at((KeyframesSpec.KeyframesSpecConfig) valueOf2, 1800);
         keyframesSpecConfig.at((KeyframesSpec.KeyframesSpecConfig) valueOf2, 3000);
         Float valueOf3 = Float.valueOf(270.0f);
         keyframesSpecConfig.at((KeyframesSpec.KeyframesSpecConfig) valueOf3, 3300);

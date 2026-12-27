@@ -79,7 +79,7 @@ public final class SelectOldKt {
             return;
         }
         Result.Companion companion = Result.Companion;
-        cancellableContinuation.resumeWith(Result.m9975constructorimpl(t));
+        cancellableContinuation.resumeWith(Result.m9987constructorimpl(t));
     }
 
     public static final void resumeUndispatchedWithException(CancellableContinuation<?> cancellableContinuation, Throwable th) {
@@ -90,6 +90,6 @@ public final class SelectOldKt {
             return;
         }
         Result.Companion companion = Result.Companion;
-        cancellableContinuation.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(th)));
+        cancellableContinuation.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(th)));
     }
 }

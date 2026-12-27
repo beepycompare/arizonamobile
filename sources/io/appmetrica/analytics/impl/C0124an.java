@@ -8,7 +8,7 @@ import io.appmetrica.analytics.networktasks.internal.RetryPolicyConfig;
 import io.appmetrica.analytics.networktasks.internal.UnderlyingNetworkTask;
 import javax.net.ssl.SSLSocketFactory;
 public final class C0124an implements UnderlyingNetworkTask {
-    public final C0176cn f896a;
+    public final C0176cn f899a;
     public Fm b;
     public EnumC0407lm c;
     public final RequestDataHolder d;
@@ -23,7 +23,7 @@ public final class C0124an implements UnderlyingNetworkTask {
 
     @Override
     public final String description() {
-        return "Startup task for component: " + this.f896a.f937a.f.toString();
+        return "Startup task for component: " + this.f899a.f940a.f.toString();
     }
 
     @Override
@@ -55,7 +55,7 @@ public final class C0124an implements UnderlyingNetworkTask {
     @Override
     public final boolean onCreateTask() {
         this.d.setHeader("Accept-Encoding", "encrypted");
-        return this.f896a.g();
+        return this.f899a.g();
     }
 
     @Override
@@ -92,7 +92,7 @@ public final class C0124an implements UnderlyingNetworkTask {
         if (this.b == null || this.f.getResponseHeaders() == null) {
             return;
         }
-        this.f896a.a(this.b, (Dm) this.e.getConfig(), this.f.getResponseHeaders());
+        this.f899a.a(this.b, (Dm) this.e.getConfig(), this.f.getResponseHeaders());
     }
 
     @Override
@@ -112,11 +112,11 @@ public final class C0124an implements UnderlyingNetworkTask {
         if (this.c == null) {
             this.c = EnumC0407lm.UNKNOWN;
         }
-        this.f896a.a(this.c);
+        this.f899a.a(this.c);
     }
 
     public C0124an(C0176cn c0176cn, C0614tm c0614tm, FullUrlFormer fullUrlFormer, RequestDataHolder requestDataHolder, ResponseDataHolder responseDataHolder, ConfigProvider configProvider) {
-        this.f896a = c0176cn;
+        this.f899a = c0176cn;
         this.h = c0614tm;
         this.d = requestDataHolder;
         this.f = responseDataHolder;

@@ -13,15 +13,15 @@ import kotlin.jvm.internal.Intrinsics;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
 public final class ComposableSingletons$NoNetworkErrorDialogKt {
     public static final ComposableSingletons$NoNetworkErrorDialogKt INSTANCE = new ComposableSingletons$NoNetworkErrorDialogKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> f56lambda$1799389996 = ComposableLambdaKt.composableLambdaInstance(-1799389996, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f58lambda$1799389996 = ComposableLambdaKt.composableLambdaInstance(-1799389996, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$NoNetworkErrorDialogKt.lambda__1799389996$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9852getLambda$1799389996$dialogs() {
-        return f56lambda$1799389996;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9861getLambda$1799389996$dialogs() {
+        return f58lambda$1799389996;
     }
 
     static final Unit lambda__1799389996$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {

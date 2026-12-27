@@ -169,12 +169,12 @@ public abstract class NavigationBarItemView extends FrameLayout implements Navig
         linearLayout.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
             @Override
             public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-                NavigationBarItemView.this.m9643xe6e25373(view, i, i2, i3, i4, i5, i6, i7, i8);
+                NavigationBarItemView.this.m9652xe6e25373(view, i, i2, i3, i4, i5, i6, i7, i8);
             }
         });
     }
 
-    void m9643xe6e25373(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    void m9652xe6e25373(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         boolean z;
         if (this.icon.getVisibility() == 0) {
             tryUpdateBadgeBounds(this.icon);

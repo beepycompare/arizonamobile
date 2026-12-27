@@ -2,6 +2,7 @@ package com.google.gson.internal.bind;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.media3.extractor.text.ttml.TtmlNode;
+import com.arizonagames.feature.minigames.ashinspection.AshInspectionProtocol;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.TypeAdapter;
@@ -229,14 +230,14 @@ final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier {
                     nextName.hashCode();
                     if (nextName.equals("date")) {
                         localDate = (LocalDate) TypeAdapter.this.read(jsonReader);
-                    } else if (nextName.equals("time")) {
+                    } else if (nextName.equals(AshInspectionProtocol.REASON_TIME)) {
                         localTime = (LocalTime) adapter2.read(jsonReader);
                     } else {
                         jsonReader.skipValue();
                     }
                 }
                 jsonReader.endObject();
-                return LocalDateTime.of((LocalDate) JavaTimeTypeAdapters.requireNonNullField(localDate, "date", jsonReader), (LocalTime) JavaTimeTypeAdapters.requireNonNullField(localTime, "time", jsonReader));
+                return LocalDateTime.of((LocalDate) JavaTimeTypeAdapters.requireNonNullField(localDate, "date", jsonReader), (LocalTime) JavaTimeTypeAdapters.requireNonNullField(localTime, AshInspectionProtocol.REASON_TIME, jsonReader));
             }
 
             @Override
@@ -244,7 +245,7 @@ final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier {
                 jsonWriter.beginObject();
                 jsonWriter.name("date");
                 TypeAdapter.this.write(jsonWriter, localDateTime.toLocalDate());
-                jsonWriter.name("time");
+                jsonWriter.name(AshInspectionProtocol.REASON_TIME);
                 adapter2.write(jsonWriter, localDateTime.toLocalTime());
                 jsonWriter.endObject();
             }
@@ -301,20 +302,20 @@ final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier {
                     nextName.hashCode();
                     if (nextName.equals(TypedValues.CycleType.S_WAVE_OFFSET)) {
                         zoneOffset = (ZoneOffset) adapter2.read(jsonReader);
-                    } else if (nextName.equals("time")) {
+                    } else if (nextName.equals(AshInspectionProtocol.REASON_TIME)) {
                         localTime = (LocalTime) TypeAdapter.this.read(jsonReader);
                     } else {
                         jsonReader.skipValue();
                     }
                 }
                 jsonReader.endObject();
-                return OffsetTime.of((LocalTime) JavaTimeTypeAdapters.requireNonNullField(localTime, "time", jsonReader), (ZoneOffset) JavaTimeTypeAdapters.requireNonNullField(zoneOffset, TypedValues.CycleType.S_WAVE_OFFSET, jsonReader));
+                return OffsetTime.of((LocalTime) JavaTimeTypeAdapters.requireNonNullField(localTime, AshInspectionProtocol.REASON_TIME, jsonReader), (ZoneOffset) JavaTimeTypeAdapters.requireNonNullField(zoneOffset, TypedValues.CycleType.S_WAVE_OFFSET, jsonReader));
             }
 
             @Override
             public void write(JsonWriter jsonWriter, OffsetTime offsetTime) throws IOException {
                 jsonWriter.beginObject();
-                jsonWriter.name("time");
+                jsonWriter.name(AshInspectionProtocol.REASON_TIME);
                 TypeAdapter.this.write(jsonWriter, offsetTime.toLocalTime());
                 jsonWriter.name(TypedValues.CycleType.S_WAVE_OFFSET);
                 adapter2.write(jsonWriter, offsetTime.getOffset());

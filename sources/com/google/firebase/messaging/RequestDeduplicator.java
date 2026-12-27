@@ -32,14 +32,14 @@ class RequestDeduplicator {
         Task continueWithTask = getTokenRequest.start().continueWithTask(this.executor, new Continuation() {
             @Override
             public final Object then(Task task2) {
-                return RequestDeduplicator.this.m9803x7161fc54(str, task2);
+                return RequestDeduplicator.this.m9812x7161fc54(str, task2);
             }
         });
         this.getTokenRequests.put(str, continueWithTask);
         return continueWithTask;
     }
 
-    Task m9803x7161fc54(String str, Task task) throws Exception {
+    Task m9812x7161fc54(String str, Task task) throws Exception {
         synchronized (this) {
             this.getTokenRequests.remove(str);
         }

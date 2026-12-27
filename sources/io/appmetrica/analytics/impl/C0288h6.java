@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class C0288h6 extends MessageNano {
     public static volatile C0288h6[] d;
-    public C0521q6 f1012a;
+    public C0521q6 f1015a;
     public C0521q6[] b;
     public String c;
 
@@ -29,7 +29,7 @@ public final class C0288h6 extends MessageNano {
     }
 
     public final C0288h6 a() {
-        this.f1012a = null;
+        this.f1015a = null;
         this.b = C0521q6.b();
         this.c = "";
         this.cachedSize = -1;
@@ -39,7 +39,7 @@ public final class C0288h6 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        C0521q6 c0521q6 = this.f1012a;
+        C0521q6 c0521q6 = this.f1015a;
         if (c0521q6 != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, c0521q6);
         }
@@ -63,7 +63,7 @@ public final class C0288h6 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        C0521q6 c0521q6 = this.f1012a;
+        C0521q6 c0521q6 = this.f1015a;
         if (c0521q6 != null) {
             codedOutputByteBufferNano.writeMessage(1, c0521q6);
         }
@@ -95,10 +95,10 @@ public final class C0288h6 extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                if (this.f1012a == null) {
-                    this.f1012a = new C0521q6();
+                if (this.f1015a == null) {
+                    this.f1015a = new C0521q6();
                 }
-                codedInputByteBufferNano.readMessage(this.f1012a);
+                codedInputByteBufferNano.readMessage(this.f1015a);
             } else if (readTag == 18) {
                 int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 18);
                 C0521q6[] c0521q6Arr = this.b;

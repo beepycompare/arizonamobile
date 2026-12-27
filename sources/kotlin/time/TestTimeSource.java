@@ -16,33 +16,33 @@ public final class TestTimeSource extends AbstractLongTimeSource {
         return this.reading;
     }
 
-    public final void m11466plusAssignLRDsOJo(long j) {
-        long m11391toLongimpl = Duration.m11391toLongimpl(j, getUnit());
-        if (((m11391toLongimpl - 1) | 1) != Long.MAX_VALUE) {
+    public final void m11478plusAssignLRDsOJo(long j) {
+        long m11403toLongimpl = Duration.m11403toLongimpl(j, getUnit());
+        if (((m11403toLongimpl - 1) | 1) != Long.MAX_VALUE) {
             long j2 = this.reading;
-            long j3 = j2 + m11391toLongimpl;
-            if ((m11391toLongimpl ^ j2) >= 0 && (j2 ^ j3) < 0) {
-                m11465overflowLRDsOJo(j);
+            long j3 = j2 + m11403toLongimpl;
+            if ((m11403toLongimpl ^ j2) >= 0 && (j2 ^ j3) < 0) {
+                m11477overflowLRDsOJo(j);
             }
             this.reading = j3;
             return;
         }
-        long m11355divUwyO8pc = Duration.m11355divUwyO8pc(j, 2);
-        if ((1 | (Duration.m11391toLongimpl(m11355divUwyO8pc, getUnit()) - 1)) != Long.MAX_VALUE) {
+        long m11367divUwyO8pc = Duration.m11367divUwyO8pc(j, 2);
+        if ((1 | (Duration.m11403toLongimpl(m11367divUwyO8pc, getUnit()) - 1)) != Long.MAX_VALUE) {
             long j4 = this.reading;
             try {
-                m11466plusAssignLRDsOJo(m11355divUwyO8pc);
-                m11466plusAssignLRDsOJo(Duration.m11380minusLRDsOJo(j, m11355divUwyO8pc));
+                m11478plusAssignLRDsOJo(m11367divUwyO8pc);
+                m11478plusAssignLRDsOJo(Duration.m11392minusLRDsOJo(j, m11367divUwyO8pc));
                 return;
             } catch (IllegalStateException e) {
                 this.reading = j4;
                 throw e;
             }
         }
-        m11465overflowLRDsOJo(j);
+        m11477overflowLRDsOJo(j);
     }
 
-    private final void m11465overflowLRDsOJo(long j) {
-        throw new IllegalStateException("TestTimeSource will overflow if its reading " + this.reading + DurationUnitKt.shortName(getUnit()) + " is advanced by " + ((Object) Duration.m11392toStringimpl(j)) + '.');
+    private final void m11477overflowLRDsOJo(long j) {
+        throw new IllegalStateException("TestTimeSource will overflow if its reading " + this.reading + DurationUnitKt.shortName(getUnit()) + " is advanced by " + ((Object) Duration.m11404toStringimpl(j)) + '.');
     }
 }

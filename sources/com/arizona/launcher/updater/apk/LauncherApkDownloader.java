@@ -4,6 +4,7 @@ import androidx.media3.extractor.text.ttml.TtmlNode;
 import coil3.util.UtilsKt;
 import com.arizona.launcher.UpdateServiceContract;
 import com.arizona.launcher.updater.apk.LauncherApkDownloadError;
+import com.arizonagames.feature.minigames.cupgame.CupGameProtocol;
 import com.google.android.gms.common.internal.ImagesContract;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
@@ -287,7 +288,7 @@ public final class LauncherApkDownloader {
     */
     public final java.lang.Object executeAttempt(com.arizona.launcher.updater.apk.LauncherApkDownloader.ValidatedRequest r16, com.arizona.launcher.updater.apk.LauncherApkDownloader.PartialPreparation r17, int r18, com.arizona.launcher.updater.apk.LauncherApkDownloadObserver r19, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.apk.LauncherApkDownloader.AttemptOutcome> r20) {
         /*
-            Method dump skipped, instructions count: 319
+            Method dump skipped, instructions count: 317
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.apk.LauncherApkDownloader.executeAttempt(com.arizona.launcher.updater.apk.LauncherApkDownloader$ValidatedRequest, com.arizona.launcher.updater.apk.LauncherApkDownloader$PartialPreparation, int, com.arizona.launcher.updater.apk.LauncherApkDownloadObserver, kotlin.coroutines.Continuation):java.lang.Object");
@@ -409,7 +410,7 @@ public final class LauncherApkDownloader {
     */
     private final com.arizona.launcher.updater.apk.LauncherApkDownloader.AttemptOutcome writeAndCommit(okhttp3.Response r31, com.arizona.launcher.updater.apk.LauncherApkDownloader.ValidatedRequest r32, long r33, java.lang.Long r35, com.arizona.launcher.updater.apk.LauncherApkResumeMetadata r36, int r37, com.arizona.launcher.updater.apk.LauncherApkDownloadObserver r38, kotlin.jvm.functions.Function0<java.lang.Boolean> r39) {
         /*
-            Method dump skipped, instructions count: 618
+            Method dump skipped, instructions count: 617
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.apk.LauncherApkDownloader.writeAndCommit(okhttp3.Response, com.arizona.launcher.updater.apk.LauncherApkDownloader$ValidatedRequest, long, java.lang.Long, com.arizona.launcher.updater.apk.LauncherApkResumeMetadata, int, com.arizona.launcher.updater.apk.LauncherApkDownloadObserver, kotlin.jvm.functions.Function0):com.arizona.launcher.updater.apk.LauncherApkDownloader$AttemptOutcome");
@@ -516,7 +517,7 @@ public final class LauncherApkDownloader {
 
     public final ValidatedRequest validateRequest(LauncherApkDownloadRequest launcherApkDownloadRequest) {
         String str;
-        Boolean m9975constructorimpl;
+        Boolean m9987constructorimpl;
         String obj;
         HttpUrl parse = HttpUrl.Companion.parse(launcherApkDownloadRequest.getUrl());
         if (parse == null) {
@@ -550,15 +551,15 @@ public final class LauncherApkDownloader {
                             try {
                                 Result.Companion companion = Result.Companion;
                                 LauncherApkDownloader launcherApkDownloader = this;
-                                m9975constructorimpl = Result.m9975constructorimpl(Boolean.valueOf(!Intrinsics.areEqual(absoluteFile.getCanonicalPath(), file.getAbsolutePath())));
+                                m9987constructorimpl = Result.m9987constructorimpl(Boolean.valueOf(!Intrinsics.areEqual(absoluteFile.getCanonicalPath(), file.getAbsolutePath())));
                             } catch (Throwable th) {
                                 Result.Companion companion2 = Result.Companion;
-                                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
                             }
-                            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                                m9975constructorimpl = true;
+                            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                                m9987constructorimpl = true;
                             }
-                            if (((Boolean) m9975constructorimpl).booleanValue()) {
+                            if (((Boolean) m9987constructorimpl).booleanValue()) {
                                 return null;
                             }
                         }
@@ -618,10 +619,10 @@ public final class LauncherApkDownloader {
             Result.Companion companion = Result.Companion;
             LauncherApkDownloader launcherApkDownloader = this;
             discardArtifacts(file);
-            Result.m9975constructorimpl(Unit.INSTANCE);
+            Result.m9987constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            Result.m9975constructorimpl(ResultKt.createFailure(th));
+            Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
     }
 
@@ -662,16 +663,16 @@ public final class LauncherApkDownloader {
             r3 = r0
         L2d:
             java.lang.Boolean r3 = java.lang.Boolean.valueOf(r3)     // Catch: java.lang.Throwable -> L36
-            java.lang.Object r3 = kotlin.Result.m9975constructorimpl(r3)     // Catch: java.lang.Throwable -> L36
+            java.lang.Object r3 = kotlin.Result.m9987constructorimpl(r3)     // Catch: java.lang.Throwable -> L36
             goto L41
         L36:
             r3 = move-exception
             kotlin.Result$Companion r4 = kotlin.Result.Companion
             java.lang.Object r3 = kotlin.ResultKt.createFailure(r3)
-            java.lang.Object r3 = kotlin.Result.m9975constructorimpl(r3)
+            java.lang.Object r3 = kotlin.Result.m9987constructorimpl(r3)
         L41:
             java.lang.Boolean r4 = java.lang.Boolean.valueOf(r0)
-            boolean r0 = kotlin.Result.m9981isFailureimpl(r3)
+            boolean r0 = kotlin.Result.m9993isFailureimpl(r3)
             if (r0 == 0) goto L4c
             r3 = r4
         L4c:
@@ -737,7 +738,7 @@ public final class LauncherApkDownloader {
 
     private final LauncherApkDownloadError toDownloadError(IOException iOException) {
         String message;
-        if ((iOException instanceof SocketTimeoutException) || ((iOException instanceof InterruptedIOException) && (message = iOException.getMessage()) != null && StringsKt.contains((CharSequence) message, (CharSequence) "timeout", true))) {
+        if ((iOException instanceof SocketTimeoutException) || ((iOException instanceof InterruptedIOException) && (message = iOException.getMessage()) != null && StringsKt.contains((CharSequence) message, (CharSequence) CupGameProtocol.REASON_TIMEOUT, true))) {
             return new LauncherApkDownloadError.Timeout(iOException);
         }
         return new LauncherApkDownloadError.Network(iOException);
@@ -758,10 +759,10 @@ public final class LauncherApkDownloader {
             Result.Companion companion = Result.Companion;
             LauncherApkDownloader launcherApkDownloader = this;
             launcherApkDownloadObserver.onProgress(launcherApkProgress);
-            Result.m9975constructorimpl(Unit.INSTANCE);
+            Result.m9987constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            Result.m9975constructorimpl(ResultKt.createFailure(th));
+            Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
     }
 
@@ -770,10 +771,10 @@ public final class LauncherApkDownloader {
             Result.Companion companion = Result.Companion;
             LauncherApkDownloader launcherApkDownloader = this;
             launcherApkDownloadObserver.onRetry(launcherApkRetry);
-            Result.m9975constructorimpl(Unit.INSTANCE);
+            Result.m9987constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            Result.m9975constructorimpl(ResultKt.createFailure(th));
+            Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
     }
 

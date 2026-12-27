@@ -20,13 +20,13 @@ public final class UByteArrayBuilder extends PrimitiveArrayBuilder<UByteArray> {
     private UByteArrayBuilder(byte[] bufferWithData) {
         Intrinsics.checkNotNullParameter(bufferWithData, "bufferWithData");
         this.buffer = bufferWithData;
-        this.position = UByteArray.m10058getSizeimpl(bufferWithData);
+        this.position = UByteArray.m10070getSizeimpl(bufferWithData);
         ensureCapacity$kotlinx_serialization_core(10);
     }
 
     @Override
     public UByteArray build$kotlinx_serialization_core() {
-        return UByteArray.m10050boximpl(m11661buildTcUX1vc$kotlinx_serialization_core());
+        return UByteArray.m10062boximpl(m11673buildTcUX1vc$kotlinx_serialization_core());
     }
 
     @Override
@@ -36,25 +36,25 @@ public final class UByteArrayBuilder extends PrimitiveArrayBuilder<UByteArray> {
 
     @Override
     public void ensureCapacity$kotlinx_serialization_core(int i) {
-        if (UByteArray.m10058getSizeimpl(this.buffer) < i) {
+        if (UByteArray.m10070getSizeimpl(this.buffer) < i) {
             byte[] bArr = this.buffer;
-            byte[] copyOf = Arrays.copyOf(bArr, RangesKt.coerceAtLeast(i, UByteArray.m10058getSizeimpl(bArr) * 2));
+            byte[] copyOf = Arrays.copyOf(bArr, RangesKt.coerceAtLeast(i, UByteArray.m10070getSizeimpl(bArr) * 2));
             Intrinsics.checkNotNullExpressionValue(copyOf, "copyOf(...)");
-            this.buffer = UByteArray.m10052constructorimpl(copyOf);
+            this.buffer = UByteArray.m10064constructorimpl(copyOf);
         }
     }
 
-    public final void m11660append7apg3OU$kotlinx_serialization_core(byte b) {
+    public final void m11672append7apg3OU$kotlinx_serialization_core(byte b) {
         PrimitiveArrayBuilder.ensureCapacity$kotlinx_serialization_core$default(this, 0, 1, null);
         byte[] bArr = this.buffer;
         int position$kotlinx_serialization_core = getPosition$kotlinx_serialization_core();
         this.position = position$kotlinx_serialization_core + 1;
-        UByteArray.m10062setVurrAj0(bArr, position$kotlinx_serialization_core, b);
+        UByteArray.m10074setVurrAj0(bArr, position$kotlinx_serialization_core, b);
     }
 
-    public byte[] m11661buildTcUX1vc$kotlinx_serialization_core() {
+    public byte[] m11673buildTcUX1vc$kotlinx_serialization_core() {
         byte[] copyOf = Arrays.copyOf(this.buffer, getPosition$kotlinx_serialization_core());
         Intrinsics.checkNotNullExpressionValue(copyOf, "copyOf(...)");
-        return UByteArray.m10052constructorimpl(copyOf);
+        return UByteArray.m10064constructorimpl(copyOf);
     }
 }

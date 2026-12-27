@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class Nm extends MessageNano {
     public static volatile Nm[] b;
-    public String f694a;
+    public String f697a;
 
     public Nm() {
         a();
@@ -27,7 +27,7 @@ public final class Nm extends MessageNano {
     }
 
     public final Nm a() {
-        this.f694a = "";
+        this.f697a = "";
         this.cachedSize = -1;
         return this;
     }
@@ -35,13 +35,13 @@ public final class Nm extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        return !this.f694a.equals("") ? CodedOutputByteBufferNano.computeStringSize(1, this.f694a) + computeSerializedSize : computeSerializedSize;
+        return !this.f697a.equals("") ? CodedOutputByteBufferNano.computeStringSize(1, this.f697a) + computeSerializedSize : computeSerializedSize;
     }
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f694a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f694a);
+        if (!this.f697a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f697a);
         }
         super.writeTo(codedOutputByteBufferNano);
     }
@@ -57,7 +57,7 @@ public final class Nm extends MessageNano {
                     break;
                 }
             } else {
-                this.f694a = codedInputByteBufferNano.readString();
+                this.f697a = codedInputByteBufferNano.readString();
             }
         }
         return this;

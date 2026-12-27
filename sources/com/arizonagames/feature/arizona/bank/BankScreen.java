@@ -335,7 +335,7 @@ public final class BankScreen extends SAMPUIElement {
 
     @Override
     public void onBackendMessageHandled(String data, int i) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         Intrinsics.checkNotNullParameter(data, "data");
         super.onBackendMessageHandled(data, i);
         if (i == BankReceiveSubId.ROOT_STATE.getSubId()) {
@@ -397,15 +397,15 @@ public final class BankScreen extends SAMPUIElement {
             try {
                 Result.Companion companion4 = Result.Companion;
                 BankScreen bankScreen = this;
-                m9975constructorimpl = Result.m9975constructorimpl((BankLotteryDailyTasksInfo) MapperKt.getGson().fromJson(data, (Class<Object>) BankLotteryDailyTasksInfo.class));
+                m9987constructorimpl = Result.m9987constructorimpl((BankLotteryDailyTasksInfo) MapperKt.getGson().fromJson(data, (Class<Object>) BankLotteryDailyTasksInfo.class));
             } catch (Throwable th) {
                 Result.Companion companion5 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                m9975constructorimpl = null;
+            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                m9987constructorimpl = null;
             }
-            this.lotteryPageController.bindDailyTasks((BankLotteryDailyTasksInfo) m9975constructorimpl);
+            this.lotteryPageController.bindDailyTasks((BankLotteryDailyTasksInfo) m9987constructorimpl);
         }
     }
 
@@ -618,7 +618,7 @@ public final class BankScreen extends SAMPUIElement {
     }
 
     private final boolean applyWrappedPartialPayload(String str, String str2) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         String json;
         String obj = StringsKt.trim((CharSequence) str2).toString();
         int hashCode = obj.hashCode();
@@ -628,15 +628,15 @@ public final class BankScreen extends SAMPUIElement {
             try {
                 Result.Companion companion = Result.Companion;
                 BankScreen bankScreen = this;
-                m9975constructorimpl = Result.m9975constructorimpl((JsonObject) MapperKt.getGson().fromJson(str2, (Class<Object>) JsonObject.class));
+                m9987constructorimpl = Result.m9987constructorimpl((JsonObject) MapperKt.getGson().fromJson(str2, (Class<Object>) JsonObject.class));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                m9975constructorimpl = null;
+            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                m9987constructorimpl = null;
             }
-            JsonObject jsonObject = (JsonObject) m9975constructorimpl;
+            JsonObject jsonObject = (JsonObject) m9987constructorimpl;
             if (jsonObject == null) {
                 return false;
             }

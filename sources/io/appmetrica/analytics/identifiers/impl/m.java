@@ -3,10 +3,10 @@ package io.appmetrica.analytics.identifiers.impl;
 import android.os.IBinder;
 import android.os.Parcel;
 public final class m implements o {
-    public final IBinder f411a;
+    public final IBinder f414a;
 
     public m(IBinder iBinder) {
-        this.f411a = iBinder;
+        this.f414a = iBinder;
     }
 
     public final String a() {
@@ -14,7 +14,7 @@ public final class m implements o {
         Parcel obtain2 = Parcel.obtain();
         try {
             obtain.writeInterfaceToken("com.uodis.opendevice.aidl.OpenDeviceIdentifierService");
-            this.f411a.transact(1, obtain, obtain2, 0);
+            this.f414a.transact(1, obtain, obtain2, 0);
             obtain2.readException();
             return obtain2.readString();
         } finally {
@@ -25,7 +25,7 @@ public final class m implements o {
 
     @Override
     public final IBinder asBinder() {
-        return this.f411a;
+        return this.f414a;
     }
 
     public final boolean b() {
@@ -33,7 +33,7 @@ public final class m implements o {
         Parcel obtain2 = Parcel.obtain();
         try {
             obtain.writeInterfaceToken("com.uodis.opendevice.aidl.OpenDeviceIdentifierService");
-            this.f411a.transact(2, obtain, obtain2, 0);
+            this.f414a.transact(2, obtain, obtain2, 0);
             obtain2.readException();
             return obtain2.readInt() != 0;
         } finally {

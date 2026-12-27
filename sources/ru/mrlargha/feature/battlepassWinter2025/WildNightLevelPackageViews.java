@@ -4,6 +4,7 @@ import android.content.Context;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
+import androidx.core.content.ContextCompat;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.List;
 import kotlin.Metadata;
@@ -13,7 +14,7 @@ import kotlin.jvm.internal.Intrinsics;
 @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0080\b\u0018\u0000 32\u00020\u0001:\u000223BO\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\u0007\u0012\u0006\u0010\t\u001a\u00020\u0007\u0012\u0006\u0010\n\u001a\u00020\u0007\u0012\u0006\u0010\u000b\u001a\u00020\u0007\u0012\u0006\u0010\f\u001a\u00020\u0003\u0012\u0006\u0010\r\u001a\u00020\u0007¢\u0006\u0004\b\u000e\u0010\u000fJ\u001d\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001f2\b\u0010 \u001a\u0004\u0018\u00010\u001f¢\u0006\u0002\u0010!J\t\u0010\"\u001a\u00020\u0003HÆ\u0003J\t\u0010#\u001a\u00020\u0005HÆ\u0003J\t\u0010$\u001a\u00020\u0007HÆ\u0003J\t\u0010%\u001a\u00020\u0007HÆ\u0003J\t\u0010&\u001a\u00020\u0007HÆ\u0003J\t\u0010'\u001a\u00020\u0007HÆ\u0003J\t\u0010(\u001a\u00020\u0007HÆ\u0003J\t\u0010)\u001a\u00020\u0003HÆ\u0003J\t\u0010*\u001a\u00020\u0007HÆ\u0003Jc\u0010+\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\u00072\b\b\u0002\u0010\t\u001a\u00020\u00072\b\b\u0002\u0010\n\u001a\u00020\u00072\b\b\u0002\u0010\u000b\u001a\u00020\u00072\b\b\u0002\u0010\f\u001a\u00020\u00032\b\b\u0002\u0010\r\u001a\u00020\u0007HÆ\u0001J\u0014\u0010,\u001a\u00020-2\b\u0010.\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010/\u001a\u00020\u001fHÖ\u0081\u0004J\n\u00100\u001a\u000201HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0011\u0010\b\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0015R\u0011\u0010\t\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0015R\u0011\u0010\n\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0015R\u0011\u0010\u000b\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0015R\u0011\u0010\f\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0011R\u0011\u0010\r\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0015¨\u00064"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightLevelPackageViews;", "", "root", "Landroid/view/View;", "icon", "Landroid/widget/ImageView;", "countText", "Landroid/widget/TextView;", "descriptionText", "priceText", "basePriceText", "discountText", "buyButton", "buyText", "<init>", "(Landroid/view/View;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/view/View;Landroid/widget/TextView;)V", "getRoot", "()Landroid/view/View;", "getIcon", "()Landroid/widget/ImageView;", "getCountText", "()Landroid/widget/TextView;", "getDescriptionText", "getPriceText", "getBasePriceText", "getDiscountText", "getBuyButton", "getBuyText", "bind", "", FirebaseAnalytics.Param.INDEX, "", "count", "(ILjava/lang/Integer;)V", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "copy", "equals", "", "other", "hashCode", "toString", "", "Tier", "Companion", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class WildNightLevelPackageViews {
     private static final Companion Companion = new Companion(null);
-    private static final List<Tier> LEVEL_PACKAGE_TIERS = CollectionsKt.listOf((Object[]) new Tier[]{new Tier(R.string.wild_night_level_package_silver, R.drawable.wild_night_level_ticket_5), new Tier(R.string.wild_night_level_package_gold, R.drawable.wild_night_level_ticket_10), new Tier(R.string.wild_night_level_package_influential, R.drawable.wild_night_level_ticket_20), new Tier(R.string.wild_night_level_package_legendary, R.drawable.wild_night_level_ticket_90)});
+    private static final List<Tier> LEVEL_PACKAGE_TIERS = CollectionsKt.listOf((Object[]) new Tier[]{new Tier(R.string.wild_night_level_package_silver, R.drawable.wild_night_level_ticket_5, R.color.wild_night_text), new Tier(R.string.wild_night_level_package_gold, R.drawable.wild_night_level_ticket_10, R.color.wild_night_tier_gold), new Tier(R.string.wild_night_level_package_influential, R.drawable.wild_night_level_ticket_20, R.color.wild_night_tier_influential), new Tier(R.string.wild_night_level_package_legendary, R.drawable.wild_night_level_ticket_90, R.color.wild_night_tier_legendary)});
     private final TextView basePriceText;
     private final View buyButton;
     private final TextView buyText;
@@ -226,16 +227,23 @@ public final class WildNightLevelPackageViews {
         if (tier != null) {
             this.icon.setImageResource(tier.getTicket());
         }
+        this.countText.setTextColor(ContextCompat.getColor(context, tier != null ? tier.getColor() : R.color.wild_night_text));
     }
 
-    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\n"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightLevelPackageViews$Tier;", "", "name", "", "ticket", "<init>", "(II)V", "getName", "()I", "getTicket", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\t\b\u0002\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003¢\u0006\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\t¨\u0006\f"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/WildNightLevelPackageViews$Tier;", "", "name", "", "ticket", "color", "<init>", "(III)V", "getName", "()I", "getTicket", "getColor", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private static final class Tier {
+        private final int color;
         private final int name;
         private final int ticket;
 
-        public Tier(int i, int i2) {
+        public Tier(int i, int i2, int i3) {
             this.name = i;
             this.ticket = i2;
+            this.color = i3;
+        }
+
+        public final int getColor() {
+            return this.color;
         }
 
         public final int getName() {

@@ -5,7 +5,7 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import io.appmetrica.analytics.coreutils.internal.WrapUtils;
 import java.util.List;
 public final class C0331io implements ProtobufConverter {
-    public final C0201dm f1045a;
+    public final C0201dm f1048a;
 
     public C0331io() {
         this(new C0201dm());
@@ -14,11 +14,11 @@ public final class C0331io implements ProtobufConverter {
     @Override
     public final C0546r6 fromModel(C0357jo c0357jo) {
         C0546r6 c0546r6 = new C0546r6();
-        c0546r6.f1182a = (String) WrapUtils.getOrDefault(c0357jo.f1060a, "");
+        c0546r6.f1185a = (String) WrapUtils.getOrDefault(c0357jo.f1063a, "");
         c0546r6.b = StringUtils.correctIllFormedString((String) WrapUtils.getOrDefault(c0357jo.b, ""));
         List<C0252fm> list = c0357jo.c;
         if (list != null) {
-            c0546r6.c = this.f1045a.fromModel(list);
+            c0546r6.c = this.f1048a.fromModel(list);
         }
         C0357jo c0357jo2 = c0357jo.d;
         if (c0357jo2 != null) {
@@ -45,7 +45,7 @@ public final class C0331io implements ProtobufConverter {
     }
 
     public C0331io(C0201dm c0201dm) {
-        this.f1045a = c0201dm;
+        this.f1048a = c0201dm;
     }
 
     public final C0357jo a(C0546r6 c0546r6) {

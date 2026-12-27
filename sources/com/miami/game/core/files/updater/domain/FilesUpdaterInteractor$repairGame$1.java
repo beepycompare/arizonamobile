@@ -4,9 +4,8 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.miami.game.core.files.updater.domain.FilesUpdaterInteractor", f = "FilesUpdaterInteractor.kt", i = {}, l = {TrainSpeedGaugeView.MAX_SPEED_KMH}, m = "repairGame", n = {}, nl = {141}, s = {}, v = 2)
+@DebugMetadata(c = "com.miami.game.core.files.updater.domain.FilesUpdaterInteractor", f = "FilesUpdaterInteractor.kt", i = {}, l = {140}, m = "repairGame", n = {}, nl = {141}, s = {}, v = 2)
 final class FilesUpdaterInteractor$repairGame$1 extends ContinuationImpl {
     int label;
     Object result;

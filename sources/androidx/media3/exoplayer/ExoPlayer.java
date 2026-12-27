@@ -517,7 +517,7 @@ public interface ExoPlayer extends Player {
             this.seekParameters = SeekParameters.DEFAULT;
             this.seekBackIncrementMs = 5000L;
             this.seekForwardIncrementMs = 15000L;
-            this.maxSeekToPreviousPositionMs = C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS;
+            this.maxSeekToPreviousPositionMs = 3000L;
             this.scrubbingModeParameters = ScrubbingModeParameters.DEFAULT;
             this.livePlaybackSpeedControl = new DefaultLivePlaybackSpeedControl.Builder().build();
             this.clock = Clock.DEFAULT;

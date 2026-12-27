@@ -38,12 +38,12 @@ public final class WildNightBattlePassUi extends BindingBattlePassUi {
     }
 
     @Override
-    public WinterBattlepassPinkGiftDialogBinding mo12018getGiftDialogBinding() {
+    public WinterBattlepassPinkGiftDialogBinding mo12037getGiftDialogBinding() {
         return (WinterBattlepassPinkGiftDialogBinding) getGiftDialogBinding();
     }
 
     @Override
-    public WinterBattlepassPinkPremiumLayoutBinding mo12019getPremiumPageBinding() {
+    public WinterBattlepassPinkPremiumLayoutBinding mo12038getPremiumPageBinding() {
         return (WinterBattlepassPinkPremiumLayoutBinding) getPremiumPageBinding();
     }
 

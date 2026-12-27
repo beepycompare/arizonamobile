@@ -56,11 +56,11 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
         return true;
     }
 
-    void m9687xd03fedd4(View view) {
+    void m9696xd03fedd4(View view) {
         showHideDropdown();
     }
 
-    void m9688xac016995(View view, boolean z) {
+    void m9697xac016995(View view, boolean z) {
         this.editTextHasFocus = z;
         refreshIconState();
         if (z) {
@@ -70,7 +70,7 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
         this.dropdownPopupDirty = false;
     }
 
-    void m9689x87c2e556(boolean z) {
+    void m9698x87c2e556(boolean z) {
         AutoCompleteTextView autoCompleteTextView = this.autoCompleteTextView;
         if (autoCompleteTextView == null || EditTextUtils.isEditable(autoCompleteTextView)) {
             return;
@@ -83,19 +83,19 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
         this.onIconClickListener = new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                DropdownMenuEndIconDelegate.this.m9687xd03fedd4(view);
+                DropdownMenuEndIconDelegate.this.m9696xd03fedd4(view);
             }
         };
         this.onEditTextFocusChangeListener = new View.OnFocusChangeListener() {
             @Override
             public final void onFocusChange(View view, boolean z) {
-                DropdownMenuEndIconDelegate.this.m9688xac016995(view, z);
+                DropdownMenuEndIconDelegate.this.m9697xac016995(view, z);
             }
         };
         this.touchExplorationStateChangeListener = new AccessibilityManager.TouchExplorationStateChangeListener() {
             @Override
             public final void onTouchExplorationStateChanged(boolean z) {
-                DropdownMenuEndIconDelegate.this.m9689x87c2e556(z);
+                DropdownMenuEndIconDelegate.this.m9698x87c2e556(z);
             }
         };
         this.dropdownPopupActivatedAt = Long.MAX_VALUE;
@@ -168,12 +168,12 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
         this.autoCompleteTextView.post(new Runnable() {
             @Override
             public final void run() {
-                DropdownMenuEndIconDelegate.this.m9685xae660ff2();
+                DropdownMenuEndIconDelegate.this.m9694xae660ff2();
             }
         });
     }
 
-    void m9685xae660ff2() {
+    void m9694xae660ff2() {
         boolean isPopupShowing = this.autoCompleteTextView.isPopupShowing();
         setEndIconChecked(isPopupShowing);
         this.dropdownPopupDirty = isPopupShowing;
@@ -232,19 +232,19 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
         this.autoCompleteTextView.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
-                return DropdownMenuEndIconDelegate.this.m9690x5f2e2537(view, motionEvent);
+                return DropdownMenuEndIconDelegate.this.m9699x5f2e2537(view, motionEvent);
             }
         });
         this.autoCompleteTextView.setOnDismissListener(new AutoCompleteTextView.OnDismissListener() {
             @Override
             public final void onDismiss() {
-                DropdownMenuEndIconDelegate.this.m9691x3aefa0f8();
+                DropdownMenuEndIconDelegate.this.m9700x3aefa0f8();
             }
         });
         this.autoCompleteTextView.setThreshold(0);
     }
 
-    boolean m9690x5f2e2537(View view, MotionEvent motionEvent) {
+    boolean m9699x5f2e2537(View view, MotionEvent motionEvent) {
         if (motionEvent.getAction() == 1) {
             if (isDropdownPopupActive()) {
                 this.dropdownPopupDirty = false;
@@ -255,7 +255,7 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
         return false;
     }
 
-    void m9691x3aefa0f8() {
+    void m9700x3aefa0f8() {
         updateDropdownPopupDirty();
         setEndIconChecked(false);
     }
@@ -305,13 +305,13 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
         ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                DropdownMenuEndIconDelegate.this.m9686x6b943a83(valueAnimator);
+                DropdownMenuEndIconDelegate.this.m9695x6b943a83(valueAnimator);
             }
         });
         return ofFloat;
     }
 
-    void m9686x6b943a83(ValueAnimator valueAnimator) {
+    void m9695x6b943a83(ValueAnimator valueAnimator) {
         this.endIconView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 }

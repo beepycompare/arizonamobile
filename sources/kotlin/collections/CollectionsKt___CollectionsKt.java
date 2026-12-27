@@ -1890,7 +1890,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return doubleValue;
     }
 
-    public static final float m10421maxOrThrow(Iterable<Float> iterable) {
+    public static final float m10433maxOrThrow(Iterable<Float> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Float> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -1903,7 +1903,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return floatValue;
     }
 
-    public static final <T extends Comparable<? super T>> T m10422maxOrThrow(Iterable<? extends T> iterable) {
+    public static final <T extends Comparable<? super T>> T m10434maxOrThrow(Iterable<? extends T> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<? extends T> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -1987,7 +1987,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return doubleValue;
     }
 
-    private static final <T> float m10415maxOf(Iterable<? extends T> iterable, Function1<? super T, Float> selector) {
+    private static final <T> float m10427maxOf(Iterable<? extends T> iterable, Function1<? super T, Float> selector) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         Iterator<? extends T> it = iterable.iterator();
@@ -2001,7 +2001,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return floatValue;
     }
 
-    private static final <T, R extends Comparable<? super R>> R m10416maxOf(Iterable<? extends T> iterable, Function1<? super T, ? extends R> selector) {
+    private static final <T, R extends Comparable<? super R>> R m10428maxOf(Iterable<? extends T> iterable, Function1<? super T, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         Iterator<? extends T> it = iterable.iterator();
@@ -2018,7 +2018,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return invoke;
     }
 
-    private static final <T> Double m10417maxOfOrNull(Iterable<? extends T> iterable, Function1<? super T, Double> selector) {
+    private static final <T> Double m10429maxOfOrNull(Iterable<? extends T> iterable, Function1<? super T, Double> selector) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         Iterator<? extends T> it = iterable.iterator();
@@ -2032,7 +2032,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return null;
     }
 
-    private static final <T> Float m10418maxOfOrNull(Iterable<? extends T> iterable, Function1<? super T, Float> selector) {
+    private static final <T> Float m10430maxOfOrNull(Iterable<? extends T> iterable, Function1<? super T, Float> selector) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         Iterator<? extends T> it = iterable.iterator();
@@ -2099,7 +2099,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return null;
     }
 
-    public static final Double m10419maxOrNull(Iterable<Double> iterable) {
+    public static final Double m10431maxOrNull(Iterable<Double> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Double> it = iterable.iterator();
         if (it.hasNext()) {
@@ -2112,7 +2112,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return null;
     }
 
-    public static final Float m10420maxOrNull(Iterable<Float> iterable) {
+    public static final Float m10432maxOrNull(Iterable<Float> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Float> it = iterable.iterator();
         if (it.hasNext()) {
@@ -2188,7 +2188,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return doubleValue;
     }
 
-    public static final float m10429minOrThrow(Iterable<Float> iterable) {
+    public static final float m10441minOrThrow(Iterable<Float> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Float> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -2201,7 +2201,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return floatValue;
     }
 
-    public static final <T extends Comparable<? super T>> T m10430minOrThrow(Iterable<? extends T> iterable) {
+    public static final <T extends Comparable<? super T>> T m10442minOrThrow(Iterable<? extends T> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<? extends T> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -2285,7 +2285,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return doubleValue;
     }
 
-    private static final <T> float m10423minOf(Iterable<? extends T> iterable, Function1<? super T, Float> selector) {
+    private static final <T> float m10435minOf(Iterable<? extends T> iterable, Function1<? super T, Float> selector) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         Iterator<? extends T> it = iterable.iterator();
@@ -2299,7 +2299,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return floatValue;
     }
 
-    private static final <T, R extends Comparable<? super R>> R m10424minOf(Iterable<? extends T> iterable, Function1<? super T, ? extends R> selector) {
+    private static final <T, R extends Comparable<? super R>> R m10436minOf(Iterable<? extends T> iterable, Function1<? super T, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         Iterator<? extends T> it = iterable.iterator();
@@ -2316,7 +2316,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return invoke;
     }
 
-    private static final <T> Double m10425minOfOrNull(Iterable<? extends T> iterable, Function1<? super T, Double> selector) {
+    private static final <T> Double m10437minOfOrNull(Iterable<? extends T> iterable, Function1<? super T, Double> selector) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         Iterator<? extends T> it = iterable.iterator();
@@ -2330,7 +2330,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return null;
     }
 
-    private static final <T> Float m10426minOfOrNull(Iterable<? extends T> iterable, Function1<? super T, Float> selector) {
+    private static final <T> Float m10438minOfOrNull(Iterable<? extends T> iterable, Function1<? super T, Float> selector) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         Iterator<? extends T> it = iterable.iterator();
@@ -2397,7 +2397,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return null;
     }
 
-    public static final Double m10427minOrNull(Iterable<Double> iterable) {
+    public static final Double m10439minOrNull(Iterable<Double> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Double> it = iterable.iterator();
         if (it.hasNext()) {
@@ -2410,7 +2410,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         return null;
     }
 
-    public static final Float m10428minOrNull(Iterable<Float> iterable) {
+    public static final Float m10440minOrNull(Iterable<Float> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Float> it = iterable.iterator();
         if (it.hasNext()) {
@@ -2765,7 +2765,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         Iterator<? extends T> it = iterable.iterator();
         int i = 0;
         while (it.hasNext()) {
-            i = UInt.m10076constructorimpl(i + selector.invoke((T) it.next()).m10128unboximpl());
+            i = UInt.m10088constructorimpl(i + selector.invoke((T) it.next()).m10140unboximpl());
         }
         return i;
     }
@@ -2776,7 +2776,7 @@ class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
         Iterator<? extends T> it = iterable.iterator();
         long j = 0;
         while (it.hasNext()) {
-            j = ULong.m10155constructorimpl(j + selector.invoke((T) it.next()).m10207unboximpl());
+            j = ULong.m10167constructorimpl(j + selector.invoke((T) it.next()).m10219unboximpl());
         }
         return j;
     }

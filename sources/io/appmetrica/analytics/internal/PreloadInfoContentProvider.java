@@ -18,7 +18,7 @@ import io.appmetrica.analytics.impl.R5;
 import io.appmetrica.analytics.logger.appmetrica.internal.ImportantLogger;
 import java.util.concurrent.CountDownLatch;
 public class PreloadInfoContentProvider extends ContentProvider {
-    private boolean f1330a = false;
+    private boolean f1333a = false;
     private final UriMatcher b = new UriMatcher(-1);
 
     private void a(R5 r5, ContentValues contentValues) {
@@ -26,7 +26,7 @@ public class PreloadInfoContentProvider extends ContentProvider {
         Context applicationContext = context == null ? null : context.getApplicationContext();
         if (applicationContext != null) {
             try {
-                Object invoke = r5.f745a.invoke(contentValues);
+                Object invoke = r5.f748a.invoke(contentValues);
                 if (invoke != null) {
                     r5.c.b(applicationContext);
                     if (((Boolean) r5.b.invoke(invoke)).booleanValue()) {
@@ -48,7 +48,7 @@ public class PreloadInfoContentProvider extends ContentProvider {
     }
 
     public synchronized void disable() {
-        this.f1330a = true;
+        this.f1333a = true;
     }
 
     @Override
@@ -59,7 +59,7 @@ public class PreloadInfoContentProvider extends ContentProvider {
     @Override
     public Uri insert(Uri uri, ContentValues contentValues) {
         synchronized (this) {
-            if (this.f1330a) {
+            if (this.f1333a) {
                 return null;
             }
             if (contentValues != null) {
@@ -72,7 +72,7 @@ public class PreloadInfoContentProvider extends ContentProvider {
                     a(new R5(new G3(), new H3(), Ba.d, "clids"), contentValues);
                 }
             }
-            CountDownLatch countDownLatch = Q5.f730a;
+            CountDownLatch countDownLatch = Q5.f733a;
             if (countDownLatch != null) {
                 countDownLatch.countDown();
             }
@@ -93,7 +93,7 @@ public class PreloadInfoContentProvider extends ContentProvider {
         String str2 = str + ".appmetrica.preloadinfo.retail";
         this.b.addURI(str2, "preloadinfo", 1);
         this.b.addURI(str2, "clids", 2);
-        Q5.f730a = new CountDownLatch(1);
+        Q5.f733a = new CountDownLatch(1);
         Q5.b = this;
         return true;
     }

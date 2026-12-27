@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class e extends MessageNano {
     public static volatile e[] b;
-    public byte[][] f1429a;
+    public byte[][] f1432a;
 
     public e() {
         a();
@@ -27,7 +27,7 @@ public final class e extends MessageNano {
     }
 
     public final e a() {
-        this.f1429a = WireFormatNano.EMPTY_BYTES_ARRAY;
+        this.f1432a = WireFormatNano.EMPTY_BYTES_ARRAY;
         this.cachedSize = -1;
         return this;
     }
@@ -35,7 +35,7 @@ public final class e extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        byte[][] bArr = this.f1429a;
+        byte[][] bArr = this.f1432a;
         if (bArr == null || bArr.length <= 0) {
             return computeSerializedSize;
         }
@@ -43,7 +43,7 @@ public final class e extends MessageNano {
         int i2 = 0;
         int i3 = 0;
         while (true) {
-            byte[][] bArr2 = this.f1429a;
+            byte[][] bArr2 = this.f1432a;
             if (i >= bArr2.length) {
                 return computeSerializedSize + i2 + i3;
             }
@@ -58,11 +58,11 @@ public final class e extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        byte[][] bArr = this.f1429a;
+        byte[][] bArr = this.f1432a;
         if (bArr != null && bArr.length > 0) {
             int i = 0;
             while (true) {
-                byte[][] bArr2 = this.f1429a;
+                byte[][] bArr2 = this.f1432a;
                 if (i >= bArr2.length) {
                     break;
                 }
@@ -88,7 +88,7 @@ public final class e extends MessageNano {
                 }
             } else {
                 int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 10);
-                byte[][] bArr = this.f1429a;
+                byte[][] bArr = this.f1432a;
                 int length = bArr == null ? 0 : bArr.length;
                 int i = repeatedFieldArrayLength + length;
                 byte[][] bArr2 = new byte[i];
@@ -101,7 +101,7 @@ public final class e extends MessageNano {
                     length++;
                 }
                 bArr2[length] = codedInputByteBufferNano.readBytes();
-                this.f1429a = bArr2;
+                this.f1432a = bArr2;
             }
         }
         return this;

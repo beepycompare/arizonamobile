@@ -21,8 +21,8 @@ public final class Uk implements InterfaceC0346jd {
         });
         C0122al B = Na.I.B();
         synchronized (B) {
-            C0547r7 c0547r7 = B.f895a;
-            c0496p7 = new C0496p7(context, new C0522q7(c0547r7.f1183a, c0547r7.b, false).a(context, tk), jn, PublicLogger.getAnonymousInstance());
+            C0547r7 c0547r7 = B.f898a;
+            c0496p7 = new C0496p7(context, new C0522q7(c0547r7.f1186a, c0547r7.b, false).a(context, tk), jn, PublicLogger.getAnonymousInstance());
         }
         byte[] bArr = new C0233f3(new Vl(c0496p7), "binary_data").get("auto_inapp_collecting_info_data");
         if (bArr != null) {

@@ -7,11 +7,11 @@ import io.appmetrica.analytics.coreapi.internal.executors.InterruptionSafeThread
 import kotlin.io.CloseableKt;
 import kotlin.text.StringsKt;
 public final class C0138bb implements Hg {
-    public final Context f910a;
+    public final Context f913a;
     public final String b = "huawei";
 
     public C0138bb(Context context) {
-        this.f910a = context;
+        this.f913a = context;
     }
 
     @Override
@@ -22,7 +22,7 @@ public final class C0138bb implements Hg {
     public static final void a(Dg dg, C0138bb c0138bb) {
         Lg jg;
         Cursor query;
-        Context context = c0138bb.f910a;
+        Context context = c0138bb.f913a;
         try {
             query = context.getContentResolver().query(Uri.parse("content://com.huawei.appmarket.commondata/item/5"), null, null, new String[]{context.getPackageName()}, null);
         } catch (Throwable th) {
@@ -53,7 +53,7 @@ public final class C0138bb implements Hg {
                 C0138bb.a(Dg.this, this);
             }
         };
-        mk.f672a.getClass();
-        new InterruptionSafeThread(runnable, "IAA-SHMSR-" + Zd.f875a.incrementAndGet()).start();
+        mk.f675a.getClass();
+        new InterruptionSafeThread(runnable, "IAA-SHMSR-" + Zd.f878a.incrementAndGet()).start();
     }
 }

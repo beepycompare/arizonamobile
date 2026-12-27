@@ -8,18 +8,18 @@ import java.util.List;
 import java.util.concurrent.Executor;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class j implements BillingInfoSender {
-    public final ServiceComponentModuleReporter f268a;
+    public final ServiceComponentModuleReporter f271a;
     public final Executor b;
     public final o c;
 
     public j(ServiceComponentModuleReporter serviceComponentModuleReporter, Executor executor, o oVar) {
-        this.f268a = serviceComponentModuleReporter;
+        this.f271a = serviceComponentModuleReporter;
         this.b = executor;
         this.c = oVar;
     }
 
     public static final void a(j jVar, ProductInfo productInfo) {
-        ServiceComponentModuleReporter serviceComponentModuleReporter = jVar.f268a;
+        ServiceComponentModuleReporter serviceComponentModuleReporter = jVar.f271a;
         ServiceModuleCounterReport.Builder withType = ServiceModuleCounterReport.Companion.newBuilder().withType(40976);
         jVar.c.getClass();
         serviceComponentModuleReporter.handleReport(withType.withValueBytes(o.a(productInfo)).build());

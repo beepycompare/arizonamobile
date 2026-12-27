@@ -14,7 +14,7 @@ import io.appmetrica.analytics.locationapi.internal.LocationReceiverProvider;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiverProviderFactory;
 import io.appmetrica.analytics.modulesapi.internal.service.ModuleLocationSourcesServiceController;
 public final class C0449nc implements InterfaceC0423mc, Mm, LocationProvider {
-    public final Context f1117a;
+    public final Context f1120a;
     public final InterfaceC0552rc b;
     public final LocationClient c;
     public final Yl d;
@@ -23,7 +23,7 @@ public final class C0449nc implements InterfaceC0423mc, Mm, LocationProvider {
     public final LocationReceiverProviderFactory g;
 
     public C0449nc(Context context, InterfaceC0552rc interfaceC0552rc, LocationClient locationClient) {
-        this.f1117a = context;
+        this.f1120a = context;
         this.b = interfaceC0552rc;
         this.c = locationClient;
         C0682wc c0682wc = new C0682wc();
@@ -71,7 +71,7 @@ public final class C0449nc implements InterfaceC0423mc, Mm, LocationProvider {
 
     @Override
     public final void init() {
-        this.c.init(this.f1117a, this.d, Na.I.d.c(), this.e.d());
+        this.c.init(this.f1120a, this.d, Na.I.d.c(), this.e.d());
         ModuleLocationSourcesServiceController e = this.e.e();
         if (e != null) {
             e.init();
@@ -109,7 +109,7 @@ public final class C0449nc implements InterfaceC0423mc, Mm, LocationProvider {
     public final void a(Hm hm) {
         C0595t3 c0595t3 = hm.x;
         if (c0595t3 != null) {
-            long j = c0595t3.f1212a;
+            long j = c0595t3.f1215a;
             this.c.updateCacheArguments(new CacheArguments(j, 2 * j));
         }
     }

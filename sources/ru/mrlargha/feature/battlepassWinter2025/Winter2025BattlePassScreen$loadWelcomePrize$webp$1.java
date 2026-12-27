@@ -12,7 +12,7 @@ import kotlinx.coroutines.CoroutineScope;
 import ru.mrlargha.commonui.utils.ArchiveEntryBytes;
 import ru.mrlargha.commonui.utils.UtilsKt;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0012\n\u0002\u0018\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$loadWelcomePrize$webp$1", f = "Winter2025BattlePass.kt", i = {}, l = {1761}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$loadWelcomePrize$webp$1", f = "Winter2025BattlePass.kt", i = {}, l = {1780}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
 final class Winter2025BattlePassScreen$loadWelcomePrize$webp$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super byte[]>, Object> {
     final String $name;
     int label;

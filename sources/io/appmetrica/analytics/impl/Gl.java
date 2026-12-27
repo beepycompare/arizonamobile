@@ -6,7 +6,7 @@ import io.appmetrica.analytics.ecommerce.ECommerceScreen;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class Gl extends ECommerceEvent {
-    public final C0323ig f569a;
+    public final C0323ig f572a;
     public final Dj b;
     public final InterfaceC0626u8 c;
 
@@ -29,11 +29,11 @@ public final class Gl extends ECommerceEvent {
     }
 
     public final String toString() {
-        return "ShownProductCardInfoEvent{product=" + this.f569a + ", screen=" + this.b + ", converter=" + this.c + AbstractJsonLexerKt.END_OBJ;
+        return "ShownProductCardInfoEvent{product=" + this.f572a + ", screen=" + this.b + ", converter=" + this.c + AbstractJsonLexerKt.END_OBJ;
     }
 
     public Gl(C0323ig c0323ig, Dj dj, InterfaceC0626u8 interfaceC0626u8) {
-        this.f569a = c0323ig;
+        this.f572a = c0323ig;
         this.b = dj;
         this.c = interfaceC0626u8;
     }

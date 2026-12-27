@@ -13,7 +13,7 @@ public final class BankBooleanJsonAdapter implements JsonDeserializer<Boolean> {
         /*
             r0 = this;
             r0 = 0
-            if (r1 == 0) goto L67
+            if (r1 == 0) goto L66
             boolean r2 = r1.isJsonNull()
             r3 = 0
             if (r2 != 0) goto Lb
@@ -21,30 +21,30 @@ public final class BankBooleanJsonAdapter implements JsonDeserializer<Boolean> {
         Lb:
             r1 = r3
         Lc:
-            if (r1 == 0) goto L67
+            if (r1 == 0) goto L66
             boolean r2 = r1.isJsonPrimitive()
             if (r2 == 0) goto L15
             r3 = r1
         L15:
-            if (r3 == 0) goto L67
+            if (r3 == 0) goto L66
             com.google.gson.JsonPrimitive r1 = r3.getAsJsonPrimitive()
-            if (r1 == 0) goto L67
+            if (r1 == 0) goto L66
             boolean r2 = r1.isBoolean()
             if (r2 == 0) goto L28
             boolean r0 = r1.getAsBoolean()
-            goto L62
+            goto L61
         L28:
             boolean r2 = r1.isNumber()
             r3 = 1
             if (r2 == 0) goto L37
             int r1 = r1.getAsInt()
-            if (r1 == 0) goto L62
+            if (r1 == 0) goto L61
         L35:
             r0 = r3
-            goto L62
+            goto L61
         L37:
             boolean r2 = r1.isString()
-            if (r2 == 0) goto L62
+            if (r2 == 0) goto L61
             java.lang.String r1 = r1.getAsString()
             java.lang.String r2 = "getAsString(...)"
             kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r2)
@@ -56,12 +56,12 @@ public final class BankBooleanJsonAdapter implements JsonDeserializer<Boolean> {
             if (r2 != 0) goto L35
             java.lang.String r2 = "true"
             boolean r1 = kotlin.text.StringsKt.equals(r1, r2, r3)
-            if (r1 == 0) goto L62
+            if (r1 == 0) goto L61
             goto L35
-        L62:
+        L61:
             java.lang.Boolean r0 = java.lang.Boolean.valueOf(r0)
             return r0
-        L67:
+        L66:
             java.lang.Boolean r0 = java.lang.Boolean.valueOf(r0)
             return r0
         */

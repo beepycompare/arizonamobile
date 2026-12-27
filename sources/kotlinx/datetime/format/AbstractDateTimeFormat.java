@@ -65,7 +65,7 @@ public abstract class AbstractDateTimeFormat<T, U extends Copyable<U>> implement
         }
         try {
             try {
-                return (T) valueFromIntermediate(Parser.m11628matchimpl$default(Parser.m11623constructorimpl(getActualFormat().parser()), charSequence, getEmptyIntermediate(), 0, 4, null));
+                return (T) valueFromIntermediate(Parser.m11640matchimpl$default(Parser.m11635constructorimpl(getActualFormat().parser()), charSequence, getEmptyIntermediate(), 0, 4, null));
             } catch (IllegalArgumentException e2) {
                 String message = e2.getMessage();
                 if (message == null) {
@@ -84,9 +84,9 @@ public abstract class AbstractDateTimeFormat<T, U extends Copyable<U>> implement
     @Override
     public T parseOrNull(CharSequence input) {
         Intrinsics.checkNotNullParameter(input, "input");
-        Copyable m11630matchOrNullimpl$default = Parser.m11630matchOrNullimpl$default(Parser.m11623constructorimpl(getActualFormat().parser()), input, getEmptyIntermediate(), 0, 4, null);
-        if (m11630matchOrNullimpl$default != null) {
-            return (T) valueFromIntermediateOrNull(m11630matchOrNullimpl$default);
+        Copyable m11642matchOrNullimpl$default = Parser.m11642matchOrNullimpl$default(Parser.m11635constructorimpl(getActualFormat().parser()), input, getEmptyIntermediate(), 0, 4, null);
+        if (m11642matchOrNullimpl$default != null) {
+            return (T) valueFromIntermediateOrNull(m11642matchOrNullimpl$default);
         }
         return null;
     }

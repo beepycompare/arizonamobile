@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.Arrays;
 public final class I8 extends MessageNano {
     public static volatile I8[] d;
-    public byte[] f595a;
+    public byte[] f598a;
     public byte[] b;
     public J8 c;
 
@@ -31,7 +31,7 @@ public final class I8 extends MessageNano {
 
     public final I8 a() {
         byte[] bArr = WireFormatNano.EMPTY_BYTES;
-        this.f595a = bArr;
+        this.f598a = bArr;
         this.b = bArr;
         this.c = null;
         this.cachedSize = -1;
@@ -41,10 +41,10 @@ public final class I8 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        byte[] bArr = this.f595a;
+        byte[] bArr = this.f598a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f595a);
+            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f598a);
         }
         if (!Arrays.equals(this.b, bArr2)) {
             computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(2, this.b);
@@ -55,10 +55,10 @@ public final class I8 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        byte[] bArr = this.f595a;
+        byte[] bArr = this.f598a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f595a);
+            codedOutputByteBufferNano.writeBytes(1, this.f598a);
         }
         if (!Arrays.equals(this.b, bArr2)) {
             codedOutputByteBufferNano.writeBytes(2, this.b);
@@ -77,7 +77,7 @@ public final class I8 extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f595a = codedInputByteBufferNano.readBytes();
+                this.f598a = codedInputByteBufferNano.readBytes();
             } else if (readTag == 18) {
                 this.b = codedInputByteBufferNano.readBytes();
             } else if (readTag != 26) {

@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.data.ProtobufConverter;
 public final class C0230f0 implements ProtobufConverter {
-    public final Y f975a;
+    public final Y f978a;
     public final C0702x6 b;
 
     public C0230f0() {
@@ -12,7 +12,7 @@ public final class C0230f0 implements ProtobufConverter {
     @Override
     public final C0314i6 fromModel(C0204e0 c0204e0) {
         C0314i6 c0314i6 = new C0314i6();
-        c0314i6.f1033a = this.f975a.fromModel(c0204e0.f957a);
+        c0314i6.f1036a = this.f978a.fromModel(c0204e0.f960a);
         String str = c0204e0.b;
         if (str != null) {
             c0314i6.b = str;
@@ -28,7 +28,7 @@ public final class C0230f0 implements ProtobufConverter {
     }
 
     public C0230f0(Y y, C0702x6 c0702x6) {
-        this.f975a = y;
+        this.f978a = y;
         this.b = c0702x6;
     }
 

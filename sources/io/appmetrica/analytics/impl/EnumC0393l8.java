@@ -8,7 +8,7 @@ public final class EnumC0393l8 {
     public static final EnumC0393l8 e;
     public static final EnumC0393l8 f;
     public static final EnumC0393l8[] g;
-    public final String f1080a;
+    public final String f1083a;
 
     static {
         EnumC0393l8 enumC0393l8 = new EnumC0393l8(0, "UNDEFINED", "UNDEFINED");
@@ -26,7 +26,7 @@ public final class EnumC0393l8 {
     }
 
     public EnumC0393l8(int i, String str, String str2) {
-        this.f1080a = str2;
+        this.f1083a = str2;
     }
 
     public static EnumC0393l8 valueOf(String str) {

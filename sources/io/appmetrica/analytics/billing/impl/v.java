@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.Arrays;
 public final class v extends MessageNano {
     public static volatile v[] e;
-    public long f279a;
+    public long f282a;
     public w b;
     public int c;
     public byte[] d;
@@ -31,7 +31,7 @@ public final class v extends MessageNano {
     }
 
     public final v a() {
-        this.f279a = 0L;
+        this.f282a = 0L;
         this.b = null;
         this.c = 0;
         this.d = WireFormatNano.EMPTY_BYTES;
@@ -42,7 +42,7 @@ public final class v extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        long j = this.f279a;
+        long j = this.f282a;
         if (j != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeInt64Size(1, j);
         }
@@ -59,7 +59,7 @@ public final class v extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        long j = this.f279a;
+        long j = this.f282a;
         if (j != 0) {
             codedOutputByteBufferNano.writeInt64(1, j);
         }
@@ -84,7 +84,7 @@ public final class v extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f279a = codedInputByteBufferNano.readInt64();
+                this.f282a = codedInputByteBufferNano.readInt64();
             } else if (readTag == 18) {
                 if (this.b == null) {
                     this.b = new w();

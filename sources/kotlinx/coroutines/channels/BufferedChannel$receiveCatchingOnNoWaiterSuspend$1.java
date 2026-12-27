@@ -24,10 +24,10 @@ final class BufferedChannel$receiveCatchingOnNoWaiterSuspend$1 extends Continuat
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        Object m11515receiveCatchingOnNoWaiterSuspendGKJJFZk;
+        Object m11527receiveCatchingOnNoWaiterSuspendGKJJFZk;
         this.result = obj;
         this.label |= Integer.MIN_VALUE;
-        m11515receiveCatchingOnNoWaiterSuspendGKJJFZk = this.this$0.m11515receiveCatchingOnNoWaiterSuspendGKJJFZk(null, 0, 0L, this);
-        return m11515receiveCatchingOnNoWaiterSuspendGKJJFZk == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? m11515receiveCatchingOnNoWaiterSuspendGKJJFZk : ChannelResult.m11523boximpl(m11515receiveCatchingOnNoWaiterSuspendGKJJFZk);
+        m11527receiveCatchingOnNoWaiterSuspendGKJJFZk = this.this$0.m11527receiveCatchingOnNoWaiterSuspendGKJJFZk(null, 0, 0L, this);
+        return m11527receiveCatchingOnNoWaiterSuspendGKJJFZk == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? m11527receiveCatchingOnNoWaiterSuspendGKJJFZk : ChannelResult.m11535boximpl(m11527receiveCatchingOnNoWaiterSuspendGKJJFZk);
     }
 }

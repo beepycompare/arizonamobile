@@ -7,7 +7,7 @@ import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 public final class c implements JsonParser {
-    public final String f1427a = "permissions";
+    public final String f1430a = "permissions";
     public final String b = "name";
     public final String c = "list";
     public final String d = "enabled";
@@ -16,7 +16,7 @@ public final class c implements JsonParser {
     public final FeatureConfig parse(JSONObject jSONObject) {
         JSONArray optJSONArray;
         HashSet hashSet = new HashSet();
-        JSONObject optJSONObject = jSONObject.optJSONObject(this.f1427a);
+        JSONObject optJSONObject = jSONObject.optJSONObject(this.f1430a);
         if (optJSONObject != null && (optJSONArray = optJSONObject.optJSONArray(this.c)) != null) {
             int length = optJSONArray.length();
             for (int i = 0; i < length; i++) {

@@ -34,7 +34,7 @@ public final class C0685wf extends Yd implements ep {
 
     public final C0685wf a(C0359k0 c0359k0) {
         synchronized (this) {
-            d(j.b, c0359k0.f1063a);
+            d(j.b, c0359k0.f1066a);
             d(k.b, c0359k0.b);
         }
         return this;
@@ -46,25 +46,25 @@ public final class C0685wf extends Yd implements ep {
 
     @Override
     public final Set<String> c() {
-        return this.f1283a.b();
+        return this.f1286a.b();
     }
 
     public final C0359k0 d() {
         C0359k0 c0359k0;
         synchronized (this) {
-            c0359k0 = new C0359k0(this.f1283a.getString(j.b, "{}"), this.f1283a.getLong(k.b, 0L));
+            c0359k0 = new C0359k0(this.f1286a.getString(j.b, "{}"), this.f1286a.getLong(k.b, 0L));
         }
         return c0359k0;
     }
 
     public final String e() {
-        return this.f1283a.getString(m.b, "");
+        return this.f1286a.getString(m.b, "");
     }
 
     public final Map<String, Long> f() {
         HashMap hashMap = new HashMap();
         try {
-            String string = this.f1283a.getString(q.b, null);
+            String string = this.f1286a.getString(q.b, null);
             if (!TextUtils.isEmpty(string)) {
                 JSONObject jSONObject = new JSONObject(string);
                 Iterator<String> keys = jSONObject.keys();
@@ -80,14 +80,14 @@ public final class C0685wf extends Yd implements ep {
 
     @Override
     public final void flushAsync() {
-        this.f1283a.flushAsync();
+        this.f1286a.flushAsync();
     }
 
     public final List<String> g() {
         String str = n.b;
         List emptyList = Collections.emptyList();
         String[] strArr = emptyList == null ? null : (String[]) emptyList.toArray(new String[emptyList.size()]);
-        String string = this.f1283a.getString(str, null);
+        String string = this.f1286a.getString(str, null);
         if (!TextUtils.isEmpty(string)) {
             try {
                 JSONArray jSONArray = new JSONArray(string);
@@ -105,21 +105,21 @@ public final class C0685wf extends Yd implements ep {
     }
 
     public final int h() {
-        return this.f1283a.getInt(l.b, -1);
+        return this.f1286a.getInt(l.b, -1);
     }
 
     public final long i() {
-        return this.f1283a.getLong(h.b, 0L);
+        return this.f1286a.getLong(h.b, 0L);
     }
 
     public final String j() {
-        return this.f1283a.getString(i.b, null);
+        return this.f1286a.getString(i.b, null);
     }
 
     public final Map<Integer, String> k() {
         HashMap hashMap = new HashMap();
         try {
-            String string = this.f1283a.getString(p.b, null);
+            String string = this.f1286a.getString(p.b, null);
             if (string != null) {
                 JSONObject jSONObject = new JSONObject(string);
                 Iterator<String> keys = jSONObject.keys();
@@ -135,11 +135,11 @@ public final class C0685wf extends Yd implements ep {
 
     @Override
     public final String b() {
-        return this.f1283a.getString(o.b, null);
+        return this.f1286a.getString(o.b, null);
     }
 
     public final String h(String str) {
-        return this.f1283a.getString(new C0737yf(r, str).b, "");
+        return this.f1286a.getString(new C0737yf(r, str).b, "");
     }
 
     public final C0685wf i(String str) {
@@ -183,7 +183,7 @@ public final class C0685wf extends Yd implements ep {
     }
 
     public final boolean a(boolean z) {
-        return this.f1283a.getBoolean(s.b, z);
+        return this.f1286a.getBoolean(s.b, z);
     }
 
     @Override

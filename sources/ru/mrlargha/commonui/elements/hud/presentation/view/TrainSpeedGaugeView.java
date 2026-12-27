@@ -92,7 +92,7 @@ public class TrainSpeedGaugeView extends View {
     }
 
     public void setSpeedKmh(int i) {
-        this.speedKmh = RangesKt.coerceIn(i, 0, (int) MAX_SPEED_KMH);
+        this.speedKmh = RangesKt.coerceIn(i, 0, 140);
         invalidate();
     }
 
@@ -105,7 +105,7 @@ public class TrainSpeedGaugeView extends View {
         float height = getHeight() * 0.82f;
         float min = Math.min(getWidth() * 0.45f, getHeight() * 0.72f);
         canvas.drawArc(new RectF(width - min, height - min, width + min, height + min), 200.0f, 140.0f, false, this.trackPaint);
-        int progressionLastElement = ProgressionUtilKt.getProgressionLastElement(0, (int) MAX_SPEED_KMH, 10);
+        int progressionLastElement = ProgressionUtilKt.getProgressionLastElement(0, 140, 10);
         if (progressionLastElement >= 0) {
             int i = 0;
             while (true) {

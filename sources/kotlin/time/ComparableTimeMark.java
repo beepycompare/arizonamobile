@@ -14,12 +14,12 @@ public interface ComparableTimeMark extends TimeMark, Comparable<ComparableTimeM
     int hashCode();
 
     @Override
-    ComparableTimeMark mo11341minusLRDsOJo(long j);
+    ComparableTimeMark mo11353minusLRDsOJo(long j);
 
-    long mo11342minusUwyO8pc(ComparableTimeMark comparableTimeMark);
+    long mo11354minusUwyO8pc(ComparableTimeMark comparableTimeMark);
 
     @Override
-    ComparableTimeMark mo11343plusLRDsOJo(long j);
+    ComparableTimeMark mo11355plusLRDsOJo(long j);
 
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
     public static final class DefaultImpls {
@@ -31,13 +31,13 @@ public interface ComparableTimeMark extends TimeMark, Comparable<ComparableTimeM
             return TimeMark.DefaultImpls.hasPassedNow(comparableTimeMark);
         }
 
-        public static ComparableTimeMark m11345minusLRDsOJo(ComparableTimeMark comparableTimeMark, long j) {
-            return comparableTimeMark.mo11343plusLRDsOJo(Duration.m11396unaryMinusUwyO8pc(j));
+        public static ComparableTimeMark m11357minusLRDsOJo(ComparableTimeMark comparableTimeMark, long j) {
+            return comparableTimeMark.mo11355plusLRDsOJo(Duration.m11408unaryMinusUwyO8pc(j));
         }
 
         public static int compareTo(ComparableTimeMark comparableTimeMark, ComparableTimeMark other) {
             Intrinsics.checkNotNullParameter(other, "other");
-            return Duration.m11351compareToLRDsOJo(comparableTimeMark.mo11342minusUwyO8pc(other), Duration.Companion.m11447getZEROUwyO8pc());
+            return Duration.m11363compareToLRDsOJo(comparableTimeMark.mo11354minusUwyO8pc(other), Duration.Companion.m11459getZEROUwyO8pc());
         }
     }
 }

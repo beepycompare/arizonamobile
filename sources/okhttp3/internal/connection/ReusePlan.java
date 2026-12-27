@@ -15,17 +15,17 @@ public final class ReusePlan implements RoutePlanner.Plan {
     }
 
     @Override
-    public RoutePlanner.ConnectResult mo11846connectTcp() {
+    public RoutePlanner.ConnectResult mo11858connectTcp() {
         return (RoutePlanner.ConnectResult) connectTcp();
     }
 
     @Override
-    public RoutePlanner.ConnectResult mo11847connectTlsEtc() {
+    public RoutePlanner.ConnectResult mo11859connectTlsEtc() {
         return (RoutePlanner.ConnectResult) connectTlsEtc();
     }
 
     @Override
-    public RoutePlanner.Plan mo11844retry() {
+    public RoutePlanner.Plan mo11856retry() {
         return (RoutePlanner.Plan) retry();
     }
 
@@ -47,12 +47,12 @@ public final class ReusePlan implements RoutePlanner.Plan {
     }
 
     @Override
-    public RealConnection mo11843handleSuccess() {
+    public RealConnection mo11855handleSuccess() {
         return this.connection;
     }
 
     @Override
-    public Void mo11842cancel() {
+    public Void mo11854cancel() {
         throw new IllegalStateException("unexpected cancel".toString());
     }
 

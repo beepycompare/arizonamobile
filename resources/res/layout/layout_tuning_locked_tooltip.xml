@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@color/tuning_gradient_tooltip_bg" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <View android:background="@color/tuning_gradient_lock_red" android:layout_width="match_parent" android:layout_height="@dimen/_1sdp"/>
+    <LinearLayout android:orientation="vertical" android:paddingTop="@dimen/_5sdp" android:paddingBottom="@dimen/_5sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/_6sdp" android:paddingEnd="@dimen/_6sdp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:layout_width="@dimen/_4sdp" android:layout_height="@dimen/_5sdp" android:src="@drawable/ic_lock" android:scaleType="fitCenter" android:tint="@color/tuning_gradient_lock_red" android:importantForAccessibility="no"/>
+            <TextView android:textSize="@dimen/_6sdp" android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tuning_gradient_locked_title" android:maxLines="1" android:textAllCaps="true" android:layout_marginStart="@dimen/_3sdp" style="@style/TuningGradientText.Black"/>
+        </LinearLayout>
+        <TextView android:textSize="@dimen/_5sdp" android:textColor="@color/tuning_gradient_white_60" android:id="@+id/tvText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:text="@string/tuning_gradient_locked_text" android:maxLines="2" style="@style/TuningGradientText"/>
+    </LinearLayout>
+</LinearLayout>

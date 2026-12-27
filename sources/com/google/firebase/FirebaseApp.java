@@ -228,24 +228,24 @@ public class FirebaseApp {
         this.dataCollectionConfigStorage = new Lazy<>(new Provider() {
             @Override
             public final Object get() {
-                return FirebaseApp.this.m9735lambda$new$0$comgooglefirebaseFirebaseApp(context);
+                return FirebaseApp.this.m9744lambda$new$0$comgooglefirebaseFirebaseApp(context);
             }
         });
         this.defaultHeartBeatController = build.getProvider(DefaultHeartBeatController.class);
         addBackgroundStateChangeListener(new BackgroundStateChangeListener() {
             @Override
             public final void onBackgroundStateChanged(boolean z) {
-                FirebaseApp.this.m9736lambda$new$1$comgooglefirebaseFirebaseApp(z);
+                FirebaseApp.this.m9745lambda$new$1$comgooglefirebaseFirebaseApp(z);
             }
         });
         FirebaseTrace.popTrace();
     }
 
-    DataCollectionConfigStorage m9735lambda$new$0$comgooglefirebaseFirebaseApp(Context context) {
+    DataCollectionConfigStorage m9744lambda$new$0$comgooglefirebaseFirebaseApp(Context context) {
         return new DataCollectionConfigStorage(context, getPersistenceKey(), (Publisher) this.componentRuntime.get(Publisher.class));
     }
 
-    void m9736lambda$new$1$comgooglefirebaseFirebaseApp(boolean z) {
+    void m9745lambda$new$1$comgooglefirebaseFirebaseApp(boolean z) {
         if (z) {
             return;
         }

@@ -8,8 +8,8 @@ public final class Xg extends Wg {
 
     @Override
     public final void a(List<AbstractC0299hh> list) {
-        list.add(this.f747a.i);
-        list.add(this.f747a.j);
+        list.add(this.f750a.i);
+        list.add(this.f750a.j);
         super.a(list);
     }
 }

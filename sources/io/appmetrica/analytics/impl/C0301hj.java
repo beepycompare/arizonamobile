@@ -15,7 +15,7 @@ public final class C0301hj extends MessageNano {
     public static final int o = 1;
     public static final int p = 2;
     public static volatile C0301hj[] q;
-    public int f1023a;
+    public int f1026a;
     public byte[] b;
     public byte[] c;
     public byte[] d;
@@ -43,7 +43,7 @@ public final class C0301hj extends MessageNano {
     }
 
     public final C0301hj a() {
-        this.f1023a = 1;
+        this.f1026a = 1;
         byte[] bArr = WireFormatNano.EMPTY_BYTES;
         this.b = bArr;
         this.c = bArr;
@@ -62,7 +62,7 @@ public final class C0301hj extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i = this.f1023a;
+        int i = this.f1026a;
         if (i != 1) {
             computeSerializedSize += CodedOutputByteBufferNano.computeUInt32Size(1, i);
         }
@@ -105,7 +105,7 @@ public final class C0301hj extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i = this.f1023a;
+        int i = this.f1026a;
         if (i != 1) {
             codedOutputByteBufferNano.writeUInt32(1, i);
         }
@@ -161,7 +161,7 @@ public final class C0301hj extends MessageNano {
                 case 0:
                     break;
                 case 8:
-                    this.f1023a = codedInputByteBufferNano.readUInt32();
+                    this.f1026a = codedInputByteBufferNano.readUInt32();
                     break;
                 case 26:
                     this.b = codedInputByteBufferNano.readBytes();

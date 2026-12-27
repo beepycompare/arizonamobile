@@ -15,7 +15,7 @@ import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 @Metadata(d1 = {"\u0000\u0004\n\u0002\b\u0002\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001H\n"}, d2 = {"<anonymous>", ExifInterface.GPS_DIRECTION_TRUE}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.UpdateService$withViceCityArchiveLock$2", f = "UpdateService.kt", i = {}, l = {1045}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
+@DebugMetadata(c = "com.arizona.launcher.UpdateService$withViceCityArchiveLock$2", f = "UpdateService.kt", i = {}, l = {1090}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
 final class UpdateService$withViceCityArchiveLock$2<T> extends SuspendLambda implements Function1<Continuation<? super T>, Object> {
     final Function0<T> $block;
     int label;

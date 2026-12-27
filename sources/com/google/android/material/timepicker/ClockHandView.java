@@ -92,7 +92,7 @@ class ClockHandView extends View {
         this.rotationAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                ClockHandView.this.m9698xce3565b6(valueAnimator);
+                ClockHandView.this.m9707xce3565b6(valueAnimator);
             }
         });
         this.rotationAnimator.addListener(new AnimatorListenerAdapter() {
@@ -103,7 +103,7 @@ class ClockHandView extends View {
         });
     }
 
-    void m9698xce3565b6(ValueAnimator valueAnimator) {
+    void m9707xce3565b6(ValueAnimator valueAnimator) {
         setHandRotationInternal(((Float) valueAnimator.getAnimatedValue()).floatValue(), true);
     }
 

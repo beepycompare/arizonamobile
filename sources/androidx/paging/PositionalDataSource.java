@@ -4,6 +4,7 @@ import androidx.arch.core.util.Function;
 import androidx.exifinterface.media.ExifInterface;
 import androidx.paging.DataSource;
 import androidx.paging.PositionalDataSource;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Deprecated;
@@ -20,7 +21,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CancellableContinuation;
 import kotlinx.coroutines.CancellableContinuationImpl;
-@Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0007\b'\u0018\u0000 ,*\b\b\u0000\u0010\u0001*\u00020\u00022\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u0002H\u00010\u0003:\u0005()*+,B\u0007¢\u0006\u0004\b\u0005\u0010\u0006J$\u0010\u0007\u001a\b\u0012\u0004\u0012\u00028\u00000\b2\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00040\nH\u0080@¢\u0006\u0004\b\u000b\u0010\fJ\u001e\u0010\r\u001a\b\u0012\u0004\u0012\u00028\u00000\b2\u0006\u0010\t\u001a\u00020\u000eH\u0081@¢\u0006\u0004\b\u000f\u0010\u0010J\u001c\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00000\b2\u0006\u0010\t\u001a\u00020\u0012H\u0082@¢\u0006\u0002\u0010\u0013J\u001e\u0010\r\u001a\u00020\u00142\u0006\u0010\t\u001a\u00020\u000e2\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00028\u00000\u0016H'J\u001e\u0010\u0011\u001a\u00020\u00142\u0006\u0010\t\u001a\u00020\u00122\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00028\u00000\u0017H'J\u0017\u0010\u001d\u001a\u00020\u00042\u0006\u0010\u001e\u001a\u00028\u0000H\u0000¢\u0006\u0004\b\u001f\u0010 J6\u0010!\u001a\b\u0012\u0004\u0012\u0002H\"0\u0000\"\b\b\u0001\u0010\"*\u00020\u00022\u001e\u0010#\u001a\u001a\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000%\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\"0%0$J6\u0010!\u001a\b\u0012\u0004\u0012\u0002H\"0\u0000\"\b\b\u0001\u0010\"*\u00020\u00022\u001e\u0010#\u001a\u001a\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000%\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\"0%0&J*\u0010'\u001a\b\u0012\u0004\u0012\u0002H\"0\u0000\"\b\b\u0001\u0010\"*\u00020\u00022\u0012\u0010#\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u0002H\"0$J*\u0010'\u001a\b\u0012\u0004\u0012\u0002H\"0\u0000\"\b\b\u0001\u0010\"*\u00020\u00022\u0012\u0010#\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u0002H\"0&R\u001a\u0010\u0018\u001a\u00020\u0019X\u0090D¢\u0006\u000e\n\u0000\u0012\u0004\b\u001a\u0010\u0006\u001a\u0004\b\u001b\u0010\u001c¨\u0006-"}, d2 = {"Landroidx/paging/PositionalDataSource;", ExifInterface.GPS_DIRECTION_TRUE, "", "Landroidx/paging/DataSource;", "", "<init>", "()V", "load", "Landroidx/paging/DataSource$BaseResult;", "params", "Landroidx/paging/DataSource$Params;", "load$paging_common", "(Landroidx/paging/DataSource$Params;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "loadInitial", "Landroidx/paging/PositionalDataSource$LoadInitialParams;", "loadInitial$paging_common", "(Landroidx/paging/PositionalDataSource$LoadInitialParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "loadRange", "Landroidx/paging/PositionalDataSource$LoadRangeParams;", "(Landroidx/paging/PositionalDataSource$LoadRangeParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "", "callback", "Landroidx/paging/PositionalDataSource$LoadInitialCallback;", "Landroidx/paging/PositionalDataSource$LoadRangeCallback;", "isContiguous", "", "isContiguous$paging_common$annotations", "isContiguous$paging_common", "()Z", "getKeyInternal", "item", "getKeyInternal$paging_common", "(Ljava/lang/Object;)Ljava/lang/Integer;", "mapByPage", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "function", "Landroidx/arch/core/util/Function;", "", "Lkotlin/Function1;", "map", "LoadInitialParams", "LoadRangeParams", "LoadInitialCallback", "LoadRangeCallback", "Companion", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
+@Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0007\b'\u0018\u0000 ,*\b\b\u0000\u0010\u0001*\u00020\u00022\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u0002H\u00010\u0003:\u0005()*+,B\u0007¢\u0006\u0004\b\u0005\u0010\u0006J$\u0010\u0007\u001a\b\u0012\u0004\u0012\u00028\u00000\b2\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00040\nH\u0080@¢\u0006\u0004\b\u000b\u0010\fJ\u001e\u0010\r\u001a\b\u0012\u0004\u0012\u00028\u00000\b2\u0006\u0010\t\u001a\u00020\u000eH\u0081@¢\u0006\u0004\b\u000f\u0010\u0010J\u001c\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00000\b2\u0006\u0010\t\u001a\u00020\u0012H\u0082@¢\u0006\u0002\u0010\u0013J\u001e\u0010\r\u001a\u00020\u00142\u0006\u0010\t\u001a\u00020\u000e2\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00028\u00000\u0016H'J\u001e\u0010\u0011\u001a\u00020\u00142\u0006\u0010\t\u001a\u00020\u00122\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00028\u00000\u0017H'J\u0017\u0010\u001d\u001a\u00020\u00042\u0006\u0010\u001e\u001a\u00028\u0000H\u0000¢\u0006\u0004\b\u001f\u0010 J6\u0010!\u001a\b\u0012\u0004\u0012\u0002H\"0\u0000\"\b\b\u0001\u0010\"*\u00020\u00022\u001e\u0010#\u001a\u001a\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000%\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\"0%0$J6\u0010!\u001a\b\u0012\u0004\u0012\u0002H\"0\u0000\"\b\b\u0001\u0010\"*\u00020\u00022\u001e\u0010#\u001a\u001a\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000%\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\"0%0&J*\u0010'\u001a\b\u0012\u0004\u0012\u0002H\"0\u0000\"\b\b\u0001\u0010\"*\u00020\u00022\u0012\u0010#\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u0002H\"0$J*\u0010'\u001a\b\u0012\u0004\u0012\u0002H\"0\u0000\"\b\b\u0001\u0010\"*\u00020\u00022\u0012\u0010#\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u0002H\"0&R\u001a\u0010\u0018\u001a\u00020\u0019X\u0090D¢\u0006\u000e\n\u0000\u0012\u0004\b\u001a\u0010\u0006\u001a\u0004\b\u001b\u0010\u001c¨\u0006-"}, d2 = {"Landroidx/paging/PositionalDataSource;", ExifInterface.GPS_DIRECTION_TRUE, "", "Landroidx/paging/DataSource;", "", "<init>", "()V", "load", "Landroidx/paging/DataSource$BaseResult;", "params", "Landroidx/paging/DataSource$Params;", "load$paging_common", "(Landroidx/paging/DataSource$Params;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "loadInitial", "Landroidx/paging/PositionalDataSource$LoadInitialParams;", "loadInitial$paging_common", "(Landroidx/paging/PositionalDataSource$LoadInitialParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "loadRange", "Landroidx/paging/PositionalDataSource$LoadRangeParams;", "(Landroidx/paging/PositionalDataSource$LoadRangeParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "", "callback", "Landroidx/paging/PositionalDataSource$LoadInitialCallback;", "Landroidx/paging/PositionalDataSource$LoadRangeCallback;", "isContiguous", "", "isContiguous$paging_common$annotations", "isContiguous$paging_common", "()Z", "getKeyInternal", FishingGameProtocol.CATCH_TYPE_ITEM, "getKeyInternal$paging_common", "(Ljava/lang/Object;)Ljava/lang/Integer;", "mapByPage", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "function", "Landroidx/arch/core/util/Function;", "", "Lkotlin/Function1;", "map", "LoadInitialParams", "LoadRangeParams", "LoadInitialCallback", "LoadRangeCallback", "Companion", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
 @Deprecated(message = "PositionalDataSource is deprecated and has been replaced by PagingSource", replaceWith = @ReplaceWith(expression = "PagingSource<Int, T>", imports = {"androidx.paging.PagingSource"}))
 public abstract class PositionalDataSource<T> extends DataSource<Integer, T> {
     public static final Companion Companion = new Companion(null);
@@ -242,7 +243,7 @@ public abstract class PositionalDataSource<T> extends DataSource<Integer, T> {
                 Intrinsics.checkNotNullParameter(data, "data");
                 if (this.this$0.isInvalid()) {
                     Result.Companion companion = Result.Companion;
-                    cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(DataSource.BaseResult.Companion.empty$paging_common()));
+                    cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(DataSource.BaseResult.Companion.empty$paging_common()));
                     return;
                 }
                 int size = data.size() + i;
@@ -254,7 +255,7 @@ public abstract class PositionalDataSource<T> extends DataSource<Integer, T> {
                 Intrinsics.checkNotNullParameter(data, "data");
                 if (this.this$0.isInvalid()) {
                     Result.Companion companion = Result.Companion;
-                    cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(DataSource.BaseResult.Companion.empty$paging_common()));
+                    cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(DataSource.BaseResult.Companion.empty$paging_common()));
                     return;
                 }
                 resume(loadInitialParams, new DataSource.BaseResult<>(data, i == 0 ? null : Integer.valueOf(i), Integer.valueOf(data.size() + i), i, Integer.MIN_VALUE));
@@ -265,7 +266,7 @@ public abstract class PositionalDataSource<T> extends DataSource<Integer, T> {
                     baseResult.validateForInitialTiling$paging_common(loadInitialParams2.pageSize);
                 }
                 Result.Companion companion = Result.Companion;
-                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(baseResult));
+                cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(baseResult));
             }
         });
         Object result = cancellableContinuationImpl.getResult();
@@ -288,12 +289,12 @@ public abstract class PositionalDataSource<T> extends DataSource<Integer, T> {
                 CancellableContinuation<DataSource.BaseResult<T>> cancellableContinuation = cancellableContinuationImpl2;
                 if (isInvalid) {
                     Result.Companion companion = Result.Companion;
-                    cancellableContinuation.resumeWith(Result.m9975constructorimpl(DataSource.BaseResult.Companion.empty$paging_common()));
+                    cancellableContinuation.resumeWith(Result.m9987constructorimpl(DataSource.BaseResult.Companion.empty$paging_common()));
                     return;
                 }
                 CancellableContinuation<DataSource.BaseResult<T>> cancellableContinuation2 = cancellableContinuation;
                 Result.Companion companion2 = Result.Companion;
-                cancellableContinuation2.resumeWith(Result.m9975constructorimpl(new DataSource.BaseResult(data, valueOf, Integer.valueOf(PositionalDataSource.LoadRangeParams.this.startPosition + data.size()), 0, 0, 24, null)));
+                cancellableContinuation2.resumeWith(Result.m9987constructorimpl(new DataSource.BaseResult(data, valueOf, Integer.valueOf(PositionalDataSource.LoadRangeParams.this.startPosition + data.size()), 0, 0, 24, null)));
             }
         });
         Object result = cancellableContinuationImpl.getResult();

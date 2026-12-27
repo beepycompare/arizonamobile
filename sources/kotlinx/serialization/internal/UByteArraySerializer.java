@@ -17,54 +17,54 @@ public final class UByteArraySerializer extends PrimitiveArraySerializer<UByte, 
 
     @Override
     public int collectionSize(Object obj) {
-        return m11662collectionSizeGBYM_sE(((UByteArray) obj).m10066unboximpl());
+        return m11674collectionSizeGBYM_sE(((UByteArray) obj).m10078unboximpl());
     }
 
     @Override
     public UByteArray empty() {
-        return UByteArray.m10050boximpl(m11663emptyTcUX1vc());
+        return UByteArray.m10062boximpl(m11675emptyTcUX1vc());
     }
 
     @Override
     public Object toBuilder(Object obj) {
-        return m11664toBuilderGBYM_sE(((UByteArray) obj).m10066unboximpl());
+        return m11676toBuilderGBYM_sE(((UByteArray) obj).m10078unboximpl());
     }
 
     @Override
     public void writeContent(CompositeEncoder compositeEncoder, UByteArray uByteArray, int i) {
-        m11665writeContentCoi6ktg(compositeEncoder, uByteArray.m10066unboximpl(), i);
+        m11677writeContentCoi6ktg(compositeEncoder, uByteArray.m10078unboximpl(), i);
     }
 
     private UByteArraySerializer() {
         super(BuiltinSerializersKt.serializer(UByte.Companion));
     }
 
-    protected int m11662collectionSizeGBYM_sE(byte[] collectionSize) {
+    protected int m11674collectionSizeGBYM_sE(byte[] collectionSize) {
         Intrinsics.checkNotNullParameter(collectionSize, "$this$collectionSize");
-        return UByteArray.m10058getSizeimpl(collectionSize);
+        return UByteArray.m10070getSizeimpl(collectionSize);
     }
 
-    protected UByteArrayBuilder m11664toBuilderGBYM_sE(byte[] toBuilder) {
+    protected UByteArrayBuilder m11676toBuilderGBYM_sE(byte[] toBuilder) {
         Intrinsics.checkNotNullParameter(toBuilder, "$this$toBuilder");
         return new UByteArrayBuilder(toBuilder, null);
     }
 
-    protected byte[] m11663emptyTcUX1vc() {
-        return UByteArray.m10051constructorimpl(0);
+    protected byte[] m11675emptyTcUX1vc() {
+        return UByteArray.m10063constructorimpl(0);
     }
 
     @Override
     public void readElement(CompositeDecoder decoder, int i, UByteArrayBuilder builder, boolean z) {
         Intrinsics.checkNotNullParameter(decoder, "decoder");
         Intrinsics.checkNotNullParameter(builder, "builder");
-        builder.m11660append7apg3OU$kotlinx_serialization_core(UByte.m9993constructorimpl(decoder.decodeInlineElement(getDescriptor(), i).decodeByte()));
+        builder.m11672append7apg3OU$kotlinx_serialization_core(UByte.m10005constructorimpl(decoder.decodeInlineElement(getDescriptor(), i).decodeByte()));
     }
 
-    protected void m11665writeContentCoi6ktg(CompositeEncoder encoder, byte[] content, int i) {
+    protected void m11677writeContentCoi6ktg(CompositeEncoder encoder, byte[] content, int i) {
         Intrinsics.checkNotNullParameter(encoder, "encoder");
         Intrinsics.checkNotNullParameter(content, "content");
         for (int i2 = 0; i2 < i; i2++) {
-            encoder.encodeInlineElement(getDescriptor(), i2).encodeByte(UByteArray.m10057getw2LRezQ(content, i2));
+            encoder.encodeInlineElement(getDescriptor(), i2).encodeByte(UByteArray.m10069getw2LRezQ(content, i2));
         }
     }
 }

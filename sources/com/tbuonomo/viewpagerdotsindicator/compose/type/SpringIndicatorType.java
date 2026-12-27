@@ -69,7 +69,7 @@ public final class SpringIndicatorType extends IndicatorType {
     }
 
     @Override
-    public void mo9951IndicatorTypeComposablejt2gSs(final Function0<Float> globalOffsetProvider, final Modifier modifier, final int i, final float f, final Function1<? super Integer, Unit> function1, Composer composer, final int i2) {
+    public void mo9963IndicatorTypeComposablejt2gSs(final Function0<Float> globalOffsetProvider, final Modifier modifier, final int i, final float f, final Function1<? super Integer, Unit> function1, Composer composer, final int i2) {
         int i3;
         final MutableState mutableState;
         final MutableState mutableState2;
@@ -335,16 +335,16 @@ public final class SpringIndicatorType extends IndicatorType {
 
                         @Override
                         public Dp invoke() {
-                            return Dp.m8158boximpl(m9957invokeD9Ej5fM());
+                            return Dp.m8158boximpl(m9969invokeD9Ej5fM());
                         }
 
-                        public final float m9957invokeD9Ej5fM() {
+                        public final float m9969invokeD9Ej5fM() {
                             DotGraphic dotGraphic3;
                             DotGraphic dotGraphic4;
                             dotGraphic3 = SpringIndicatorType.this.dotsGraphic;
-                            float m9950getSizeD9Ej5fM = dotGraphic3.m9950getSizeD9Ej5fM();
+                            float m9962getSizeD9Ej5fM = dotGraphic3.m9962getSizeD9Ej5fM();
                             dotGraphic4 = SpringIndicatorType.this.selectorDotGraphic;
-                            return Dp.m8160constructorimpl(Dp.m8160constructorimpl(m9950getSizeD9Ej5fM - dotGraphic4.m9950getSizeD9Ej5fM()) / 2.0f);
+                            return Dp.m8160constructorimpl(Dp.m8160constructorimpl(m9962getSizeD9Ej5fM - dotGraphic4.m9962getSizeD9Ej5fM()) / 2.0f);
                         }
                     });
                     composer2.updateRememberedValue(rememberedValue4);
@@ -368,14 +368,14 @@ public final class SpringIndicatorType extends IndicatorType {
 
                         @Override
                         public Dp invoke() {
-                            return Dp.m8158boximpl(m9958invokeD9Ej5fM());
+                            return Dp.m8158boximpl(m9970invokeD9Ej5fM());
                         }
 
-                        public final float m9958invokeD9Ej5fM() {
+                        public final float m9970invokeD9Ej5fM() {
                             float IndicatorTypeComposable__jt2gSs$lambda$1;
                             float IndicatorTypeComposable__jt2gSs$lambda$4;
                             float IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8;
-                            float m9956computeSelectorDotPositionDptILSbM;
+                            float m9968computeSelectorDotPositionDptILSbM;
                             SpringIndicatorType springIndicatorType2 = SpringIndicatorType.this;
                             IndicatorTypeComposable__jt2gSs$lambda$1 = SpringIndicatorType.IndicatorTypeComposable__jt2gSs$lambda$1(mutableState6);
                             IndicatorTypeComposable__jt2gSs$lambda$4 = SpringIndicatorType.IndicatorTypeComposable__jt2gSs$lambda$4(mutableState5);
@@ -383,8 +383,8 @@ public final class SpringIndicatorType extends IndicatorType {
                             float floatValue = globalOffsetProvider.invoke().floatValue();
                             float f2 = density;
                             IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8 = SpringIndicatorType.IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8(state);
-                            m9956computeSelectorDotPositionDptILSbM = springIndicatorType2.m9956computeSelectorDotPositionDptILSbM(IndicatorTypeComposable__jt2gSs$lambda$1, IndicatorTypeComposable__jt2gSs$lambda$4, i8, floatValue, f2, IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8);
-                            return m9956computeSelectorDotPositionDptILSbM;
+                            m9968computeSelectorDotPositionDptILSbM = springIndicatorType2.m9968computeSelectorDotPositionDptILSbM(IndicatorTypeComposable__jt2gSs$lambda$1, IndicatorTypeComposable__jt2gSs$lambda$4, i8, floatValue, f2, IndicatorTypeComposable__jt2gSs$lambda$11$lambda$8);
+                            return m9968computeSelectorDotPositionDptILSbM;
                         }
                     });
                     composer2.updateRememberedValue(rememberedValue5);
@@ -419,7 +419,7 @@ public final class SpringIndicatorType extends IndicatorType {
                 }
 
                 public final void invoke(Composer composer3, int i8) {
-                    SpringIndicatorType.this.mo9951IndicatorTypeComposablejt2gSs(globalOffsetProvider, modifier, i, f, function1, composer3, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
+                    SpringIndicatorType.this.mo9963IndicatorTypeComposablejt2gSs(globalOffsetProvider, modifier, i, f, function1, composer3, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
                 }
             });
         }
@@ -441,7 +441,7 @@ public final class SpringIndicatorType extends IndicatorType {
         mutableState.setValue(Float.valueOf(f));
     }
 
-    public final float m9956computeSelectorDotPositionDptILSbM(float f, float f2, int i, float f3, float f4, float f5) {
+    public final float m9968computeSelectorDotPositionDptILSbM(float f, float f2, int i, float f3, float f4, float f5) {
         return Dp.m8160constructorimpl(Dp.m8160constructorimpl((f + (((f2 - f) / (i - 1)) * f3)) / f4) + f5);
     }
 

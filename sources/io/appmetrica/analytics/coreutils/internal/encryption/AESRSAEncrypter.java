@@ -10,7 +10,7 @@ import java.security.SecureRandom;
 import java.security.spec.X509EncodedKeySpec;
 import javax.crypto.Cipher;
 public class AESRSAEncrypter implements Encrypter {
-    private final String f363a;
+    private final String f366a;
     private final String b;
 
     public AESRSAEncrypter() {
@@ -36,7 +36,7 @@ public class AESRSAEncrypter implements Encrypter {
         }
         try {
             byteArrayOutputStream.write(cipher.doFinal(byteArray));
-            encrypt = new AESEncrypter(this.f363a, bArr2, bArr3).encrypt(bArr);
+            encrypt = new AESEncrypter(this.f366a, bArr2, bArr3).encrypt(bArr);
         } catch (Throwable unused2) {
             CloseableUtils.closeSafely(byteArrayOutputStream);
             return null;
@@ -66,7 +66,7 @@ public class AESRSAEncrypter implements Encrypter {
     }
 
     AESRSAEncrypter(int i) {
-        this.f363a = AESEncrypter.DEFAULT_ALGORITHM;
+        this.f366a = AESEncrypter.DEFAULT_ALGORITHM;
         this.b = "RSA/ECB/PKCS1Padding";
     }
 }

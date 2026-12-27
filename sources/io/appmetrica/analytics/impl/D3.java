@@ -11,13 +11,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 public final class D3 {
-    public final Context f509a;
+    public final Context f512a;
     public final C0685wf b;
     public final String c;
     public final SafePackageManager d;
 
     public D3(Context context, C0685wf c0685wf, String str, SafePackageManager safePackageManager) {
-        this.f509a = context;
+        this.f512a = context;
         this.b = c0685wf;
         this.c = str;
         this.d = safePackageManager;
@@ -35,14 +35,14 @@ public final class D3 {
                 boolean isApiAchieved = AndroidUtils.isApiAchieved(28);
                 SafePackageManager safePackageManager = this.d;
                 if (isApiAchieved) {
-                    SigningInfo signingInfo = safePackageManager.getPackageInfo(this.f509a, this.c, 134217728).signingInfo;
+                    SigningInfo signingInfo = safePackageManager.getPackageInfo(this.f512a, this.c, 134217728).signingInfo;
                     if (signingInfo.hasMultipleSigners()) {
                         signatureArr = signingInfo.getApkContentsSigners();
                     } else {
                         signatureArr = signingInfo.getSigningCertificateHistory();
                     }
                 } else {
-                    signatureArr = safePackageManager.getPackageInfo(this.f509a, this.c, 64).signatures;
+                    signatureArr = safePackageManager.getPackageInfo(this.f512a, this.c, 64).signatures;
                 }
                 if (signatureArr != null) {
                     for (Signature signature : signatureArr) {
@@ -62,7 +62,7 @@ public final class D3 {
             boolean isEmpty2 = arrayList2.isEmpty();
             arrayList = arrayList2;
             if (!isEmpty2) {
-                this.b.a(arrayList2).f1283a.flushAsync();
+                this.b.a(arrayList2).f1286a.flushAsync();
                 arrayList = arrayList2;
             }
         }

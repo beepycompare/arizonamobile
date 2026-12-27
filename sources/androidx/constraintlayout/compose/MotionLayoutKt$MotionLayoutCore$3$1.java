@@ -97,8 +97,8 @@ final class MotionLayoutKt$MotionLayoutCore$3$1 extends SuspendLambda implements
             java.lang.Object r5 = r2.next()
             androidx.constraintlayout.compose.ConstraintSet r5 = (androidx.constraintlayout.compose.ConstraintSet) r5
             kotlinx.coroutines.channels.Channel<androidx.constraintlayout.compose.ConstraintSet> r6 = r0.$channel
-            java.lang.Object r6 = r6.mo11517tryReceivePtdJZtk()
-            java.lang.Object r6 = kotlinx.coroutines.channels.ChannelResult.m11528getOrNullimpl(r6)
+            java.lang.Object r6 = r6.mo11529tryReceivePtdJZtk()
+            java.lang.Object r6 = kotlinx.coroutines.channels.ChannelResult.m11540getOrNullimpl(r6)
             androidx.constraintlayout.compose.ConstraintSet r6 = (androidx.constraintlayout.compose.ConstraintSet) r6
             if (r6 != 0) goto L60
             goto L61

@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public class ECommerceScreen {
-    private String f397a;
+    private String f400a;
     private List b;
     private String c;
     private Map d;
@@ -14,7 +14,7 @@ public class ECommerceScreen {
     }
 
     public String getName() {
-        return this.f397a;
+        return this.f400a;
     }
 
     public Map<String, String> getPayload() {
@@ -31,7 +31,7 @@ public class ECommerceScreen {
     }
 
     public ECommerceScreen setName(String str) {
-        this.f397a = str;
+        this.f400a = str;
         return this;
     }
 
@@ -46,6 +46,6 @@ public class ECommerceScreen {
     }
 
     public String toString() {
-        return "ECommerceScreen{name='" + this.f397a + "', categoriesPath=" + this.b + ", searchQuery='" + this.c + "', payload=" + this.d + AbstractJsonLexerKt.END_OBJ;
+        return "ECommerceScreen{name='" + this.f400a + "', categoriesPath=" + this.b + ", searchQuery='" + this.c + "', payload=" + this.d + AbstractJsonLexerKt.END_OBJ;
     }
 }

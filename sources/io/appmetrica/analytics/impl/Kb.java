@@ -8,6 +8,6 @@ public class Kb extends Ra {
 
     @Override
     public void a(List<AbstractC0299hh> list) {
-        list.add(this.f747a.b);
+        list.add(this.f750a.b);
     }
 }

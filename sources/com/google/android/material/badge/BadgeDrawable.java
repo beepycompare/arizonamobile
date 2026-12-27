@@ -649,7 +649,7 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
             verticalOffsetWithoutText = this.state.getVerticalOffsetWithText();
             Context context = this.contextRef.get();
             if (context != null) {
-                verticalOffsetWithoutText = AnimationUtils.lerp(verticalOffsetWithoutText, verticalOffsetWithoutText - this.state.getLargeFontVerticalOffsetAdjustment(), AnimationUtils.lerp(0.0f, 1.0f, FONT_SCALE_THRESHOLD, 1.0f, MaterialResources.getFontScale(context) - 1.0f));
+                verticalOffsetWithoutText = AnimationUtils.lerp(verticalOffsetWithoutText, verticalOffsetWithoutText - this.state.getLargeFontVerticalOffsetAdjustment(), AnimationUtils.lerp(0.0f, 1.0f, 0.3f, 1.0f, MaterialResources.getFontScale(context) - 1.0f));
             }
         }
         if (this.state.offsetAlignmentMode == 0) {

@@ -123,7 +123,7 @@ public final class DialogBuyCrypto extends AbstractDialog {
         if (height <= 0) {
             return;
         }
-        if (height - this.dialogRect.bottom <= height * KEYBOARD_MIN_HEIGHT_RATIO) {
+        if (height - this.dialogRect.bottom <= height * 0.15d) {
             if (this.keyboardAwareTop != null) {
                 this.keyboardAwareTop = null;
                 setPosition(SAMPUIElement.PositionType.CENTER, 0, 0);
@@ -755,7 +755,7 @@ public final class DialogBuyCrypto extends AbstractDialog {
     }
 
     private final long applyCommission(long j, int i) {
-        Long m9975constructorimpl;
+        Long m9987constructorimpl;
         if (j <= 0 || i <= 0) {
             return RangesKt.coerceAtLeast(j, 0L);
         }
@@ -763,15 +763,15 @@ public final class DialogBuyCrypto extends AbstractDialog {
         try {
             Result.Companion companion = Result.Companion;
             DialogBuyCrypto dialogBuyCrypto = this;
-            m9975constructorimpl = Result.m9975constructorimpl(Long.valueOf(Math.multiplyExact(j, j2) / 100));
+            m9987constructorimpl = Result.m9987constructorimpl(Long.valueOf(Math.multiplyExact(j, j2) / 100));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = Long.MAX_VALUE;
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = Long.MAX_VALUE;
         }
-        return ((Number) m9975constructorimpl).longValue();
+        return ((Number) m9987constructorimpl).longValue();
     }
 
     private final Long firstMoneyValue(List<Regex> list, String str) {

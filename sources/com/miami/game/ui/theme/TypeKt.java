@@ -57,7 +57,7 @@ public final class TypeKt {
         Typography = new Typography(null, null, textStyle5, null, null, new TextStyle(Color.Companion.m5385getWhite0d7_KjU(), TextUnitKt.getSp(16), (FontWeight) null, (FontStyle) null, (FontSynthesis) null, FontFamily7, (String) null, TextUnitKt.getSp(-0.2d), (BaselineShift) null, (TextGeometricTransform) null, (LocaleList) null, 0L, (TextDecoration) null, (Shadow) null, (DrawStyle) null, 0, 0, TextUnitKt.getSp(16), (TextIndent) null, (PlatformTextStyle) null, (LineHeightStyle) null, 0, 0, (TextMotion) null, 16645980, (DefaultConstructorMarker) null), null, null, null, textStyle, textStyle2, textStyle3, null, textStyle6, textStyle4, 4571, null);
     }
 
-    public static final long m9924dpToSp8Feqmps(float f, Composer composer, int i) {
+    public static final long m9936dpToSp8Feqmps(float f, Composer composer, int i) {
         ComposerKt.sourceInformationMarkerStart(composer, 927535330, "C(dpToSp)N(dp:c#ui.unit.Dp)73@2421L7:Type.kt#3dgxrl");
         if (ComposerKt.isTraceInProgress()) {
             ComposerKt.traceEventStart(927535330, i, -1, "com.miami.game.ui.theme.dpToSp (Type.kt:73)");

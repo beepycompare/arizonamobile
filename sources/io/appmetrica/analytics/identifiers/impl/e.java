@@ -6,12 +6,12 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.os.IBinder;
 public final class e implements ServiceConnection {
-    public final Intent f406a;
+    public final Intent f409a;
     public IBinder b;
     public final Object c = new Object();
 
     public e(Intent intent, String str) {
-        this.f406a = intent;
+        this.f409a = intent;
         String.format("[AdvServiceConnection-%s]", str);
     }
 

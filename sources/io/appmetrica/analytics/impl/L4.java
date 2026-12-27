@@ -3,12 +3,12 @@ package io.appmetrica.analytics.impl;
 import android.content.Context;
 import android.os.ResultReceiver;
 public final class L4 implements InterfaceC0674w4 {
-    public final Context f644a;
+    public final Context f647a;
     public final N4 b;
     public final ResultReceiver c;
 
     public L4(Context context, N4 n4, G4 g4) {
-        this.f644a = context;
+        this.f647a = context;
         this.b = n4;
         this.c = g4.c;
         n4.a(this);
@@ -25,7 +25,7 @@ public final class L4 implements InterfaceC0674w4 {
     }
 
     public final Context c() {
-        return this.f644a;
+        return this.f647a;
     }
 
     public final ResultReceiver d() {

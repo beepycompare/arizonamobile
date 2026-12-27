@@ -4,7 +4,7 @@ import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
 import java.util.concurrent.atomic.AtomicLong;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class C0251fl {
-    public final C0442n5 f988a;
+    public final C0442n5 f991a;
     public final C0769zl b;
     public final C0328il c;
     public long d;
@@ -18,7 +18,7 @@ public final class C0251fl {
     public final SystemTimeProvider l;
 
     public C0251fl(C0442n5 c0442n5, C0769zl c0769zl, C0328il c0328il, SystemTimeProvider systemTimeProvider) {
-        this.f988a = c0442n5;
+        this.f991a = c0442n5;
         this.b = c0769zl;
         this.c = c0328il;
         this.l = systemTimeProvider;

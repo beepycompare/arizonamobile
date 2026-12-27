@@ -5,10 +5,10 @@ import android.os.Bundle;
 import io.appmetrica.analytics.coreutils.internal.services.SafePackageManager;
 public class NetworkClientServiceLocator {
     private static volatile NetworkClientServiceLocator b;
-    private final Bundle f1370a;
+    private final Bundle f1373a;
 
     NetworkClientServiceLocator(Bundle bundle) {
-        this.f1370a = bundle;
+        this.f1373a = bundle;
     }
 
     public static NetworkClientServiceLocator getInstance() {
@@ -20,7 +20,7 @@ public class NetworkClientServiceLocator {
     }
 
     public Bundle getApplicationMetaData() {
-        return this.f1370a;
+        return this.f1373a;
     }
 
     public static void init(Context context, SafePackageManager safePackageManager) {

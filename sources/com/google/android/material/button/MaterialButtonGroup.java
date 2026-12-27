@@ -71,7 +71,7 @@ public class MaterialButtonGroup extends LinearLayout {
         return true;
     }
 
-    int m9583xa7af0300(MaterialButton materialButton, MaterialButton materialButton2) {
+    int m9592xa7af0300(MaterialButton materialButton, MaterialButton materialButton2) {
         int compareTo = Boolean.valueOf(materialButton.isChecked()).compareTo(Boolean.valueOf(materialButton2.isChecked()));
         if (compareTo != 0) {
             return compareTo;
@@ -208,14 +208,14 @@ public class MaterialButtonGroup extends LinearLayout {
         this.overflowButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                MaterialButtonGroup.this.m9582x38fdbfa1(view);
+                MaterialButtonGroup.this.m9591x38fdbfa1(view);
             }
         });
         addView(this.overflowButton);
         this.buttonOverflowInitialized = true;
     }
 
-    void m9582x38fdbfa1(View view) {
+    void m9591x38fdbfa1(View view) {
         updateOverflowMenuItemsState();
         this.popupMenu.show();
     }
@@ -810,7 +810,7 @@ public class MaterialButtonGroup extends LinearLayout {
     }
 
     public void setOverflowButtonIcon(Drawable drawable) {
-        this.overflowButton.m9581x11712a47(drawable);
+        this.overflowButton.m9590x11712a47(drawable);
     }
 
     public void setOverflowButtonIconResource(int i) {

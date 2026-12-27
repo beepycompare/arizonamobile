@@ -43,18 +43,18 @@ public enum Db {
     EVENT_TYPE_WEBVIEW_SYNC(12320, "Counter init event");
 
     public static final HashMap K = new HashMap();
-    public final int f515a;
+    public final int f518a;
     public final String b;
 
     static {
         Db[] values;
         for (Db db : values()) {
-            K.put(Integer.valueOf(db.f515a), db);
+            K.put(Integer.valueOf(db.f518a), db);
         }
     }
 
     Db(int i, String str) {
-        this.f515a = i;
+        this.f518a = i;
         this.b = str;
     }
 

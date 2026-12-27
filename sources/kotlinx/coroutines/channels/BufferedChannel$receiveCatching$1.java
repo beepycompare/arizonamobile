@@ -34,7 +34,7 @@ final class BufferedChannel$receiveCatching$1<E> extends ContinuationImpl {
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;
-        Object m11514receiveCatchingJP2dKIU$suspendImpl = BufferedChannel.m11514receiveCatchingJP2dKIU$suspendImpl(this.this$0, this);
-        return m11514receiveCatchingJP2dKIU$suspendImpl == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? m11514receiveCatchingJP2dKIU$suspendImpl : ChannelResult.m11523boximpl(m11514receiveCatchingJP2dKIU$suspendImpl);
+        Object m11526receiveCatchingJP2dKIU$suspendImpl = BufferedChannel.m11526receiveCatchingJP2dKIU$suspendImpl(this.this$0, this);
+        return m11526receiveCatchingJP2dKIU$suspendImpl == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? m11526receiveCatchingJP2dKIU$suspendImpl : ChannelResult.m11535boximpl(m11526receiveCatchingJP2dKIU$suspendImpl);
     }
 }

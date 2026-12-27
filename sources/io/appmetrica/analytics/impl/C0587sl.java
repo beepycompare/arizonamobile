@@ -1,13 +1,13 @@
 package io.appmetrica.analytics.impl;
 public final class C0587sl {
-    public final Al f1206a;
+    public final Al f1209a;
     public final Integer b;
 
     public C0587sl(C0561rl c0561rl) {
         Al al;
         Integer num;
-        al = c0561rl.f1189a;
-        this.f1206a = al;
+        al = c0561rl.f1192a;
+        this.f1209a = al;
         num = c0561rl.b;
         this.b = num;
     }
@@ -17,7 +17,7 @@ public final class C0587sl {
     }
 
     public final Al b() {
-        return this.f1206a;
+        return this.f1209a;
     }
 
     public final Integer a() {

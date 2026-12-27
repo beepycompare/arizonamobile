@@ -23,6 +23,7 @@ import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import androidx.media3.extractor.text.webvtt.WebvttCueParser;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import com.google.common.base.Preconditions;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.ArrayDeque;
@@ -227,7 +228,7 @@ public final class WebvttCueParser {
             String str2 = (String) Preconditions.checkNotNull(matcher.group(1));
             String str3 = (String) Preconditions.checkNotNull(matcher.group(2));
             try {
-                if ("line".equals(str2)) {
+                if (FishingGameProtocol.RESULT_LINE.equals(str2)) {
                     parseLineAttribute(str3, webvttCueInfoBuilder);
                 } else if ("align".equals(str2)) {
                     webvttCueInfoBuilder.textAlignment = parseTextAlignment(str3);

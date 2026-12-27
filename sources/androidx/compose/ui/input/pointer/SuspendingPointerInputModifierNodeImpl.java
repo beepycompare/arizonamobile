@@ -427,7 +427,7 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
             }
             this.pointerAwaiter = null;
             Result.Companion companion = Result.Companion;
-            cancellableContinuation.resumeWith(Result.m9975constructorimpl(pointerEvent));
+            cancellableContinuation.resumeWith(Result.m9987constructorimpl(pointerEvent));
         }
 
         public final void cancel(Throwable th) {
@@ -562,7 +562,7 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
                 r2.<init>(r12)
                 java.lang.Throwable r2 = (java.lang.Throwable) r2
                 java.lang.Object r2 = kotlin.ResultKt.createFailure(r2)
-                java.lang.Object r2 = kotlin.Result.m9975constructorimpl(r2)
+                java.lang.Object r2 = kotlin.Result.m9987constructorimpl(r2)
                 r15.resumeWith(r2)
             L5c:
                 androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl r15 = androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl.this
@@ -660,7 +660,7 @@ public final class SuspendingPointerInputModifierNodeImpl extends Modifier.Node 
             this.pointerHandlers.add(pointerEventHandlerCoroutine);
             Continuation<Unit> createCoroutine = ContinuationKt.createCoroutine(function2, pointerEventHandlerCoroutine, pointerEventHandlerCoroutine);
             Result.Companion companion = Result.Companion;
-            createCoroutine.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
+            createCoroutine.resumeWith(Result.m9987constructorimpl(Unit.INSTANCE));
             Unit unit = Unit.INSTANCE;
         }
         cancellableContinuationImpl2.invokeOnCancellation(new Function1<Throwable, Unit>() {

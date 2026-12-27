@@ -3,7 +3,7 @@ package io.appmetrica.analytics.impl;
 import android.text.TextUtils;
 import org.json.JSONObject;
 public final class Xo implements Wo {
-    public final V8 f849a;
+    public final V8 f852a;
 
     public Xo() {
         this(new V8());
@@ -19,10 +19,10 @@ public final class Xo implements Wo {
             } catch (Throwable unused) {
             }
         }
-        return this.f849a.a(c0291h9, eh);
+        return this.f852a.a(c0291h9, eh);
     }
 
     public Xo(V8 v8) {
-        this.f849a = v8;
+        this.f852a = v8;
     }
 }

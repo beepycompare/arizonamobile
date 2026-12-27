@@ -11,7 +11,7 @@ public final class AppSetIdScope {
     public static final AppSetIdScope UNKNOWN;
     private static final AppSetIdScope[] b;
     private static final EnumEntries c;
-    private final String f325a;
+    private final String f328a;
 
     static {
         AppSetIdScope appSetIdScope = new AppSetIdScope("UNKNOWN", 0, "");
@@ -26,7 +26,7 @@ public final class AppSetIdScope {
     }
 
     private AppSetIdScope(String str, int i, String str2) {
-        this.f325a = str2;
+        this.f328a = str2;
     }
 
     public static EnumEntries<AppSetIdScope> getEntries() {
@@ -42,6 +42,6 @@ public final class AppSetIdScope {
     }
 
     public final String getValue() {
-        return this.f325a;
+        return this.f328a;
     }
 }

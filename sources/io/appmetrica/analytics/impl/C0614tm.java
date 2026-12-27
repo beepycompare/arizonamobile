@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 import org.json.JSONObject;
 public final class C0614tm implements NetworkResponseHandler {
-    public final Am f1224a;
+    public final Am f1227a;
     public final C0311i3 b;
 
     public C0614tm() {
@@ -29,7 +29,7 @@ public final class C0614tm implements NetworkResponseHandler {
                 responseData = this.b.a(responseDataHolder.getResponseData());
             }
             if (responseData != null) {
-                Am am = this.f1224a;
+                Am am = this.f1227a;
                 am.getClass();
                 Fm fm = new Fm();
                 try {
@@ -46,12 +46,12 @@ public final class C0614tm implements NetworkResponseHandler {
                     fm.h = str2;
                     fm.i = str;
                     am.a(fm, hb);
-                    fm.f555a = TextUtils.isEmpty(fm.i) ? 1 : 2;
+                    fm.f558a = TextUtils.isEmpty(fm.i) ? 1 : 2;
                 } catch (Throwable unused) {
                     fm = new Fm();
-                    fm.f555a = 1;
+                    fm.f558a = 1;
                 }
-                if (2 == fm.f555a) {
+                if (2 == fm.f558a) {
                     return fm;
                 }
             }
@@ -60,7 +60,7 @@ public final class C0614tm implements NetworkResponseHandler {
     }
 
     public C0614tm(Am am, C0311i3 c0311i3) {
-        this.f1224a = am;
+        this.f1227a = am;
         this.b = c0311i3;
     }
 }

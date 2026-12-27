@@ -17,7 +17,7 @@ final class RunSuspend implements Continuation<Unit> {
         return EmptyCoroutineContext.INSTANCE;
     }
 
-    public final Result<Unit> m11217getResultxLWZpok() {
+    public final Result<Unit> m11229getResultxLWZpok() {
         return this.result;
     }
 
@@ -28,7 +28,7 @@ final class RunSuspend implements Continuation<Unit> {
     @Override
     public void resumeWith(Object obj) {
         synchronized (this) {
-            this.result = Result.m9974boximpl(obj);
+            this.result = Result.m9986boximpl(obj);
             Intrinsics.checkNotNull(this, "null cannot be cast to non-null type java.lang.Object");
             notifyAll();
             Unit unit = Unit.INSTANCE;
@@ -43,7 +43,7 @@ final class RunSuspend implements Continuation<Unit> {
                     Intrinsics.checkNotNull(this, "null cannot be cast to non-null type java.lang.Object");
                     wait();
                 } else {
-                    ResultKt.throwOnFailure(result.m9984unboximpl());
+                    ResultKt.throwOnFailure(result.m9996unboximpl());
                 }
             }
         }

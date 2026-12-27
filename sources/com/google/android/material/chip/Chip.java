@@ -160,7 +160,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.chip.Chip.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    void m9588lambda$new$0$comgoogleandroidmaterialchipChip(CompoundButton compoundButton, boolean z) {
+    void m9597lambda$new$0$comgoogleandroidmaterialchipChip(CompoundButton compoundButton, boolean z) {
         MaterialCheckable.OnCheckedChangeListener<Chip> onCheckedChangeListener = this.onCheckedChangeListenerInternal;
         if (onCheckedChangeListener != null) {
             onCheckedChangeListener.onCheckedChanged(this, z);

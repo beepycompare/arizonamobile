@@ -61,7 +61,7 @@ public final class ConnectionSpec {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "cipherSuites", imports = {}))
-    public final List<CipherSuite> m11728deprecated_cipherSuites() {
+    public final List<CipherSuite> m11740deprecated_cipherSuites() {
         return cipherSuites();
     }
 
@@ -78,12 +78,12 @@ public final class ConnectionSpec {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "tlsVersions", imports = {}))
-    public final List<TlsVersion> m11730deprecated_tlsVersions() {
+    public final List<TlsVersion> m11742deprecated_tlsVersions() {
         return tlsVersions();
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "supportsTlsExtensions", imports = {}))
-    public final boolean m11729deprecated_supportsTlsExtensions() {
+    public final boolean m11741deprecated_supportsTlsExtensions() {
         return this.supportsTlsExtensions;
     }
 

@@ -45,79 +45,79 @@ public final class LineReader {
             r9 = this;
             monitor-enter(r9)
             java.lang.String r0 = "inputStream"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r10, r0)     // Catch: java.lang.Throwable -> Lc6
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r10, r0)     // Catch: java.lang.Throwable -> Lc7
             java.lang.String r0 = "charset"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r11, r0)     // Catch: java.lang.Throwable -> Lc6
-            java.nio.charset.CharsetDecoder r0 = kotlin.io.LineReader.decoder     // Catch: java.lang.Throwable -> Lc6
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r11, r0)     // Catch: java.lang.Throwable -> Lc7
+            java.nio.charset.CharsetDecoder r0 = kotlin.io.LineReader.decoder     // Catch: java.lang.Throwable -> Lc7
             r1 = 0
             if (r0 == 0) goto L22
             if (r0 != 0) goto L18
             java.lang.String r0 = "decoder"
-            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r0)     // Catch: java.lang.Throwable -> Lc6
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r0)     // Catch: java.lang.Throwable -> Lc7
             r0 = r1
         L18:
-            java.nio.charset.Charset r0 = r0.charset()     // Catch: java.lang.Throwable -> Lc6
-            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r11)     // Catch: java.lang.Throwable -> Lc6
+            java.nio.charset.Charset r0 = r0.charset()     // Catch: java.lang.Throwable -> Lc7
+            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r11)     // Catch: java.lang.Throwable -> Lc7
             if (r0 != 0) goto L25
         L22:
-            r9.updateCharset(r11)     // Catch: java.lang.Throwable -> Lc6
+            r9.updateCharset(r11)     // Catch: java.lang.Throwable -> Lc7
         L25:
             r11 = 0
             r0 = r11
             r2 = r0
         L28:
-            int r3 = r10.read()     // Catch: java.lang.Throwable -> Lc6
+            int r3 = r10.read()     // Catch: java.lang.Throwable -> Lc7
             r4 = 32
             r5 = -1
             r6 = 10
             if (r3 != r5) goto L48
-            java.lang.StringBuilder r10 = kotlin.io.LineReader.sb     // Catch: java.lang.Throwable -> Lc6
-            java.lang.CharSequence r10 = (java.lang.CharSequence) r10     // Catch: java.lang.Throwable -> Lc6
-            int r10 = r10.length()     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r10 = kotlin.io.LineReader.sb     // Catch: java.lang.Throwable -> Lc7
+            java.lang.CharSequence r10 = (java.lang.CharSequence) r10     // Catch: java.lang.Throwable -> Lc7
+            int r10 = r10.length()     // Catch: java.lang.Throwable -> Lc7
             if (r10 != 0) goto L43
             if (r0 != 0) goto L43
             if (r2 != 0) goto L43
             monitor-exit(r9)
             return r1
         L43:
-            int r10 = r9.decodeEndOfInput(r0, r2)     // Catch: java.lang.Throwable -> Lc6
+            int r10 = r9.decodeEndOfInput(r0, r2)     // Catch: java.lang.Throwable -> Lc7
             goto L76
         L48:
-            byte[] r5 = kotlin.io.LineReader.bytes     // Catch: java.lang.Throwable -> Lc6
+            byte[] r5 = kotlin.io.LineReader.bytes     // Catch: java.lang.Throwable -> Lc7
             int r7 = r0 + 1
-            byte r8 = (byte) r3     // Catch: java.lang.Throwable -> Lc6
-            r5[r0] = r8     // Catch: java.lang.Throwable -> Lc6
+            byte r8 = (byte) r3     // Catch: java.lang.Throwable -> Lc7
+            r5[r0] = r8     // Catch: java.lang.Throwable -> Lc7
             if (r3 == r6) goto L5a
             if (r7 == r4) goto L5a
-            boolean r0 = kotlin.io.LineReader.directEOL     // Catch: java.lang.Throwable -> Lc6
+            boolean r0 = kotlin.io.LineReader.directEOL     // Catch: java.lang.Throwable -> Lc7
             if (r0 != 0) goto L58
             goto L5a
         L58:
             r0 = r7
             goto L28
         L5a:
-            java.nio.ByteBuffer r0 = kotlin.io.LineReader.byteBuf     // Catch: java.lang.Throwable -> Lc6
-            r0.limit(r7)     // Catch: java.lang.Throwable -> Lc6
-            java.nio.CharBuffer r3 = kotlin.io.LineReader.charBuf     // Catch: java.lang.Throwable -> Lc6
-            r3.position(r2)     // Catch: java.lang.Throwable -> Lc6
-            int r2 = r9.decode(r11)     // Catch: java.lang.Throwable -> Lc6
-            if (r2 <= 0) goto Lc0
-            char[] r3 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc6
+            java.nio.ByteBuffer r0 = kotlin.io.LineReader.byteBuf     // Catch: java.lang.Throwable -> Lc7
+            r0.limit(r7)     // Catch: java.lang.Throwable -> Lc7
+            java.nio.CharBuffer r3 = kotlin.io.LineReader.charBuf     // Catch: java.lang.Throwable -> Lc7
+            r3.position(r2)     // Catch: java.lang.Throwable -> Lc7
+            int r2 = r9.decode(r11)     // Catch: java.lang.Throwable -> Lc7
+            if (r2 <= 0) goto Lc1
+            char[] r3 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc7
             int r5 = r2 + (-1)
-            char r3 = r3[r5]     // Catch: java.lang.Throwable -> Lc6
-            if (r3 != r6) goto Lc0
-            r0.position(r11)     // Catch: java.lang.Throwable -> Lc6
+            char r3 = r3[r5]     // Catch: java.lang.Throwable -> Lc7
+            if (r3 != r6) goto Lc1
+            r0.position(r11)     // Catch: java.lang.Throwable -> Lc7
             r10 = r2
         L76:
             if (r10 <= 0) goto L90
-            char[] r0 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc6
+            char[] r0 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc7
             int r1 = r10 + (-1)
-            char r1 = r0[r1]     // Catch: java.lang.Throwable -> Lc6
+            char r1 = r0[r1]     // Catch: java.lang.Throwable -> Lc7
             if (r1 != r6) goto L90
             int r1 = r10 + (-1)
             if (r1 <= 0) goto L8f
             int r2 = r10 + (-2)
-            char r0 = r0[r2]     // Catch: java.lang.Throwable -> Lc6
+            char r0 = r0[r2]     // Catch: java.lang.Throwable -> Lc7
             r2 = 13
             if (r0 != r2) goto L8f
             int r10 = r10 + (-2)
@@ -125,35 +125,35 @@ public final class LineReader {
         L8f:
             r10 = r1
         L90:
-            java.lang.StringBuilder r0 = kotlin.io.LineReader.sb     // Catch: java.lang.Throwable -> Lc6
+            java.lang.StringBuilder r0 = kotlin.io.LineReader.sb     // Catch: java.lang.Throwable -> Lc7
             r1 = r0
-            java.lang.CharSequence r1 = (java.lang.CharSequence) r1     // Catch: java.lang.Throwable -> Lc6
-            int r1 = r1.length()     // Catch: java.lang.Throwable -> Lc6
+            java.lang.CharSequence r1 = (java.lang.CharSequence) r1     // Catch: java.lang.Throwable -> Lc7
+            int r1 = r1.length()     // Catch: java.lang.Throwable -> Lc7
             if (r1 != 0) goto La4
-            java.lang.String r0 = new java.lang.String     // Catch: java.lang.Throwable -> Lc6
-            char[] r1 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc6
-            r0.<init>(r1, r11, r10)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r0 = new java.lang.String     // Catch: java.lang.Throwable -> Lc7
+            char[] r1 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc7
+            r0.<init>(r1, r11, r10)     // Catch: java.lang.Throwable -> Lc7
             monitor-exit(r9)
             return r0
         La4:
-            char[] r1 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc6
-            r0.append(r1, r11, r10)     // Catch: java.lang.Throwable -> Lc6
-            java.lang.String r10 = r0.toString()     // Catch: java.lang.Throwable -> Lc6
+            char[] r1 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc7
+            r0.append(r1, r11, r10)     // Catch: java.lang.Throwable -> Lc7
+            java.lang.String r10 = r0.toString()     // Catch: java.lang.Throwable -> Lc7
             java.lang.String r1 = "toString(...)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r10, r1)     // Catch: java.lang.Throwable -> Lc6
-            int r1 = r0.length()     // Catch: java.lang.Throwable -> Lc6
-            if (r1 <= r4) goto Lbb
-            r9.trimStringBuilder()     // Catch: java.lang.Throwable -> Lc6
-        Lbb:
-            r0.setLength(r11)     // Catch: java.lang.Throwable -> Lc6
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r10, r1)     // Catch: java.lang.Throwable -> Lc7
+            int r1 = r0.length()     // Catch: java.lang.Throwable -> Lc7
+            if (r1 <= r4) goto Lbc
+            r9.trimStringBuilder()     // Catch: java.lang.Throwable -> Lc7
+        Lbc:
+            r0.setLength(r11)     // Catch: java.lang.Throwable -> Lc7
             monitor-exit(r9)
             return r10
-        Lc0:
-            int r0 = r9.compactBytes()     // Catch: java.lang.Throwable -> Lc6
+        Lc1:
+            int r0 = r9.compactBytes()     // Catch: java.lang.Throwable -> Lc7
             goto L28
-        Lc6:
+        Lc7:
             r10 = move-exception
-            monitor-exit(r9)     // Catch: java.lang.Throwable -> Lc6
+            monitor-exit(r9)     // Catch: java.lang.Throwable -> Lc7
             throw r10
         */
         throw new UnsupportedOperationException("Method not decompiled: kotlin.io.LineReader.readLine(java.io.InputStream, java.nio.charset.Charset):java.lang.String");

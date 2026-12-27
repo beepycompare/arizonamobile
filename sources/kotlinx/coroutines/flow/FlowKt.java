@@ -145,8 +145,8 @@ public final class FlowKt {
         return FlowKt__ContextKt.cancellable(flow);
     }
 
-    public static final <T> Flow<T> m11542catch(Flow<? extends T> flow, Function3<? super FlowCollector<? super T>, ? super Throwable, ? super Continuation<? super Unit>, ? extends Object> function3) {
-        return FlowKt__ErrorsKt.m11554catch(flow, function3);
+    public static final <T> Flow<T> m11554catch(Flow<? extends T> flow, Function3<? super FlowCollector<? super T>, ? super Throwable, ? super Continuation<? super Unit>, ? extends Object> function3) {
+        return FlowKt__ErrorsKt.m11566catch(flow, function3);
     }
 
     public static final <T> Object catchImpl(Flow<? extends T> flow, FlowCollector<? super T> flowCollector, Continuation<? super Throwable> continuation) {
@@ -277,8 +277,8 @@ public final class FlowKt {
         return FlowKt__DelayKt.debounce(flow, function1);
     }
 
-    public static final <T> Flow<T> m11543debounceHG0u8IE(Flow<? extends T> flow, long j) {
-        return FlowKt__DelayKt.m11547debounceHG0u8IE(flow, j);
+    public static final <T> Flow<T> m11555debounceHG0u8IE(Flow<? extends T> flow, long j) {
+        return FlowKt__DelayKt.m11559debounceHG0u8IE(flow, j);
     }
 
     public static final <T> Flow<T> debounceDuration(Flow<? extends T> flow, Function1<? super T, Duration> function1) {
@@ -601,8 +601,8 @@ public final class FlowKt {
         return FlowKt__DelayKt.sample(flow, j);
     }
 
-    public static final <T> Flow<T> m11544sampleHG0u8IE(Flow<? extends T> flow, long j) {
-        return FlowKt__DelayKt.m11548sampleHG0u8IE(flow, j);
+    public static final <T> Flow<T> m11556sampleHG0u8IE(Flow<? extends T> flow, long j) {
+        return FlowKt__DelayKt.m11560sampleHG0u8IE(flow, j);
     }
 
     public static final <T, R> Flow<R> scan(Flow<? extends T> flow, R r, Function3<? super R, ? super T, ? super Continuation<? super R>, ? extends Object> function3) {
@@ -687,8 +687,8 @@ public final class FlowKt {
         return FlowKt__LimitKt.takeWhile(flow, function2);
     }
 
-    public static final <T> Flow<T> m11545timeoutHG0u8IE(Flow<? extends T> flow, long j) {
-        return FlowKt__DelayKt.m11549timeoutHG0u8IE(flow, j);
+    public static final <T> Flow<T> m11557timeoutHG0u8IE(Flow<? extends T> flow, long j) {
+        return FlowKt__DelayKt.m11561timeoutHG0u8IE(flow, j);
     }
 
     public static final <T, C extends Collection<? super T>> Object toCollection(Flow<? extends T> flow, C c, Continuation<? super C> continuation) {

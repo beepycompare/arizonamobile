@@ -354,25 +354,25 @@ abstract class AbstractJsonTreeEncoder extends NamedValueEncoder implements Json
             @Override
             public void encodeInt(int i) {
                 String mNm;
-                mNm = UByte$$ExternalSyntheticBackportN.mNm(UInt.m10076constructorimpl(i), 10);
+                mNm = UByte$$ExternalSyntheticBackportN.mNm(UInt.m10088constructorimpl(i), 10);
                 putUnquotedString(mNm);
             }
 
             @Override
             public void encodeLong(long j) {
                 String m;
-                m = UByte$$ExternalSyntheticBackportN.m(ULong.m10155constructorimpl(j), 10);
+                m = UByte$$ExternalSyntheticBackportN.m(ULong.m10167constructorimpl(j), 10);
                 putUnquotedString(m);
             }
 
             @Override
             public void encodeByte(byte b) {
-                putUnquotedString(UByte.m10037toStringimpl(UByte.m9993constructorimpl(b)));
+                putUnquotedString(UByte.m10049toStringimpl(UByte.m10005constructorimpl(b)));
             }
 
             @Override
             public void encodeShort(short s) {
-                putUnquotedString(UShort.m10306toStringimpl(UShort.m10262constructorimpl(s)));
+                putUnquotedString(UShort.m10318toStringimpl(UShort.m10274constructorimpl(s)));
             }
         };
     }

@@ -24,7 +24,7 @@ public interface BattlePassUi {
 
     WinterBattlepassLayoutBinding getBinding();
 
-    WinterBattlepassPinkGiftDialogBinding mo12018getGiftDialogBinding();
+    WinterBattlepassPinkGiftDialogBinding mo12037getGiftDialogBinding();
 
     View getHost();
 
@@ -36,7 +36,7 @@ public interface BattlePassUi {
 
     BattlePassNavigationViews getNavigation();
 
-    WinterBattlepassPinkPremiumLayoutBinding mo12019getPremiumPageBinding();
+    WinterBattlepassPinkPremiumLayoutBinding mo12038getPremiumPageBinding();
 
     BattlePassRatingPage getRatingPage();
 

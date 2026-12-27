@@ -4,7 +4,7 @@ import io.appmetrica.analytics.coreapi.internal.cache.CacheUpdateScheduler;
 import io.appmetrica.analytics.coreapi.internal.cache.UpdateConditionsChecker;
 import io.appmetrica.analytics.coreutils.internal.cache.CachedDataProvider;
 public abstract class DataCache<T> implements UpdateConditionsChecker {
-    private CacheUpdateScheduler f358a;
+    private CacheUpdateScheduler f361a;
     protected final CachedDataProvider.CachedData<T> mCachedData;
 
     public DataCache(long j, long j2, String str) {
@@ -18,7 +18,7 @@ public abstract class DataCache<T> implements UpdateConditionsChecker {
 
     public T getData() {
         CacheUpdateScheduler cacheUpdateScheduler;
-        if (shouldUpdate() && (cacheUpdateScheduler = this.f358a) != null) {
+        if (shouldUpdate() && (cacheUpdateScheduler = this.f361a) != null) {
             cacheUpdateScheduler.scheduleUpdateIfNeededNow();
         }
         if (this.mCachedData.shouldClearData()) {
@@ -28,7 +28,7 @@ public abstract class DataCache<T> implements UpdateConditionsChecker {
     }
 
     public void setUpdateScheduler(CacheUpdateScheduler cacheUpdateScheduler) {
-        this.f358a = cacheUpdateScheduler;
+        this.f361a = cacheUpdateScheduler;
     }
 
     @Override
@@ -45,7 +45,7 @@ public abstract class DataCache<T> implements UpdateConditionsChecker {
     public void updateData(T t) {
         if (shouldUpdate(t)) {
             this.mCachedData.setData(t);
-            CacheUpdateScheduler cacheUpdateScheduler = this.f358a;
+            CacheUpdateScheduler cacheUpdateScheduler = this.f361a;
             if (cacheUpdateScheduler != null) {
                 cacheUpdateScheduler.onStateUpdated();
             }

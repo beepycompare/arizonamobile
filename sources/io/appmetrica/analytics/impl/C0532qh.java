@@ -5,10 +5,10 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 public final class C0532qh implements Qn {
-    public final D9 f1169a;
+    public final D9 f1172a;
 
     public C0532qh(D9 d9) {
-        this.f1169a = d9;
+        this.f1172a = d9;
     }
 
     @Override
@@ -16,16 +16,16 @@ public final class C0532qh implements Qn {
         if (Oo.a((Collection) list)) {
             return;
         }
-        D9 d9 = this.f1169a;
+        D9 d9 = this.f1172a;
         int size = list.size();
         B9[] b9Arr = new B9[size];
         for (int i = 0; i < size; i++) {
             Nl nl = list.get(i);
-            Map map = AbstractC0531qg.f1168a;
+            Map map = AbstractC0531qg.f1171a;
             B9 b9 = new B9();
-            Integer num = nl.f693a;
+            Integer num = nl.f696a;
             if (num != null) {
-                b9.f476a = num.intValue();
+                b9.f479a = num.intValue();
             }
             Integer num2 = nl.b;
             if (num2 != null) {

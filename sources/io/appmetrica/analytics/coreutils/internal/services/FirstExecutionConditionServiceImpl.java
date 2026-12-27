@@ -8,12 +8,12 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.TimeUnit;
 public class FirstExecutionConditionServiceImpl implements FirstExecutionConditionService {
-    private final ArrayList f369a = new ArrayList();
+    private final ArrayList f372a = new ArrayList();
     private UtilityServiceConfiguration b;
     final UtilityServiceProvider c;
 
     public static class FirstExecutionConditionChecker {
-        private boolean f370a = false;
+        private boolean f373a = false;
         private long b;
         private long c;
         private long d;
@@ -33,14 +33,14 @@ public class FirstExecutionConditionServiceImpl implements FirstExecutionConditi
         }
 
         final boolean b() {
-            if (this.f370a) {
+            if (this.f373a) {
                 return true;
             }
             return this.e.delaySinceFirstStartupWasPassed(this.c, this.b, this.d);
         }
 
         final void a() {
-            this.f370a = true;
+            this.f373a = true;
         }
 
         final void a(UtilityServiceConfiguration utilityServiceConfiguration) {
@@ -56,7 +56,7 @@ public class FirstExecutionConditionServiceImpl implements FirstExecutionConditi
     }
 
     public static class FirstExecutionHandler implements FirstExecutionDelayedTask {
-        private final FirstExecutionConditionChecker f371a;
+        private final FirstExecutionConditionChecker f374a;
         private final WaitForActivationDelayBarrier.ActivationBarrierHelper b;
         private final ICommonExecutor c;
 
@@ -65,35 +65,35 @@ public class FirstExecutionConditionServiceImpl implements FirstExecutionConditi
         }
 
         public boolean canExecute() {
-            boolean b = this.f371a.b();
+            boolean b = this.f374a.b();
             if (b) {
-                this.f371a.a();
+                this.f374a.a();
             }
             return b;
         }
 
         @Override
         public void setInitialDelaySeconds(long j) {
-            this.f371a.a(j);
+            this.f374a.a(j);
         }
 
         @Override
         public boolean tryExecute(long j) {
-            if (this.f371a.b()) {
+            if (this.f374a.b()) {
                 this.b.subscribeIfNeeded(TimeUnit.SECONDS.toMillis(j), this.c);
-                this.f371a.a();
+                this.f374a.a();
                 return true;
             }
             return false;
         }
 
         public void updateConfig(UtilityServiceConfiguration utilityServiceConfiguration) {
-            this.f371a.a(utilityServiceConfiguration);
+            this.f374a.a(utilityServiceConfiguration);
         }
 
         private FirstExecutionHandler(ICommonExecutor iCommonExecutor, WaitForActivationDelayBarrier.ActivationBarrierHelper activationBarrierHelper, FirstExecutionConditionChecker firstExecutionConditionChecker) {
             this.b = activationBarrierHelper;
-            this.f371a = firstExecutionConditionChecker;
+            this.f374a = firstExecutionConditionChecker;
             this.c = iCommonExecutor;
         }
     }
@@ -105,7 +105,7 @@ public class FirstExecutionConditionServiceImpl implements FirstExecutionConditi
     final synchronized FirstExecutionHandler a(ICommonExecutor iCommonExecutor, WaitForActivationDelayBarrier.ActivationBarrierHelper activationBarrierHelper, FirstExecutionConditionChecker firstExecutionConditionChecker) {
         FirstExecutionHandler firstExecutionHandler;
         firstExecutionHandler = new FirstExecutionHandler(iCommonExecutor, activationBarrierHelper, firstExecutionConditionChecker, 0);
-        this.f369a.add(firstExecutionHandler);
+        this.f372a.add(firstExecutionHandler);
         return firstExecutionHandler;
     }
 
@@ -118,7 +118,7 @@ public class FirstExecutionConditionServiceImpl implements FirstExecutionConditi
         ArrayList arrayList;
         synchronized (this) {
             this.b = utilityServiceConfiguration;
-            arrayList = new ArrayList(this.f369a);
+            arrayList = new ArrayList(this.f372a);
         }
         Iterator it = arrayList.iterator();
         while (it.hasNext()) {

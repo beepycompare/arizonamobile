@@ -48,6 +48,7 @@ import com.arizona.launcher.updater.archive.transaction.ArchiveOwnershipDiffPlan
 import com.arizona.launcher.updater.archive.transaction.ArchiveOwnershipException;
 import com.arizona.launcher.updater.archive.transaction.ArchiveTrashCleanupResult;
 import com.arizona.launcher.util.FlavorUtilKt;
+import com.arizonagames.feature.minigames.fishcutting.FishCuttingProtocol;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
@@ -442,9 +443,9 @@ public final class ArchivePackageUpdater {
         return SupervisorKt.supervisorScope(new ArchivePackageUpdater$execute$2(this, archiveUpdatePlan, str, archiveUpdaterListener, map, null), continuation);
     }
 
-    public final java.lang.Object executeTransaction(kotlinx.coroutines.CoroutineScope r107, com.arizona.launcher.updater.archive.planner.ArchiveUpdatePlan r108, java.lang.String r109, com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterListener r110, java.util.Map<java.lang.String, java.lang.Long> r111, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterResult> r112) {
+    public final java.lang.Object executeTransaction(kotlinx.coroutines.CoroutineScope r105, com.arizona.launcher.updater.archive.planner.ArchiveUpdatePlan r106, java.lang.String r107, com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterListener r108, java.util.Map<java.lang.String, java.lang.Long> r109, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterResult> r110) {
         /*
-            Method dump skipped, instructions count: 32760
+            Method dump skipped, instructions count: 32704
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchivePackageUpdater.executeTransaction(kotlinx.coroutines.CoroutineScope, com.arizona.launcher.updater.archive.planner.ArchiveUpdatePlan, java.lang.String, com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterListener, java.util.Map, kotlin.coroutines.Continuation):java.lang.Object");
@@ -1028,7 +1029,7 @@ public final class ArchivePackageUpdater {
             }
         }
 
-        @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck$Failed;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck;", "failure", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult$Failure;", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult$Failure;)V", "getFailure", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult$Failure;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
+        @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck$Failed;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageUpdater$CommittedPackageCheck;", FishCuttingProtocol.RESULT_FAILURE, "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult$Failure;", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult$Failure;)V", "getFailure", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterResult$Failure;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
         public static final class Failed implements CommittedPackageCheck {
             public static final int $stable = DownloadFailureDetails.$stable;
             private final ArchiveUpdaterResult.Failure failure;

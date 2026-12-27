@@ -8,23 +8,23 @@ import kotlin.jvm.internal.Intrinsics;
 import org.json.JSONArray;
 import org.json.JSONObject;
 public final class Td {
-    public final List f780a;
+    public final List f783a;
     public final long b;
 
     public Td(List list, long j) {
-        this.f780a = list;
+        this.f783a = list;
         this.b = j;
     }
 
     public final String a() {
         try {
             JSONObject jSONObject = new JSONObject();
-            List<Bd> list = this.f780a;
+            List<Bd> list = this.f783a;
             ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
             for (Bd bd : list) {
                 bd.getClass();
                 JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("moduleName", bd.f480a);
+                jSONObject2.put("moduleName", bd.f483a);
                 jSONObject2.put("loaded", bd.b);
                 arrayList.add(jSONObject2);
             }
@@ -42,16 +42,16 @@ public final class Td {
         }
         if (obj instanceof Td) {
             Td td = (Td) obj;
-            return Intrinsics.areEqual(this.f780a, td.f780a) && this.b == td.b;
+            return Intrinsics.areEqual(this.f783a, td.f783a) && this.b == td.b;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Long.hashCode(this.b) + (this.f780a.hashCode() * 31);
+        return Long.hashCode(this.b) + (this.f783a.hashCode() * 31);
     }
 
     public final String toString() {
-        return "ModulesStatus(modulesStatus=" + this.f780a + ", lastSendTime=" + this.b + ')';
+        return "ModulesStatus(modulesStatus=" + this.f783a + ", lastSendTime=" + this.b + ')';
     }
 }

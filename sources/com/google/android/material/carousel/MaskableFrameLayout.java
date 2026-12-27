@@ -186,12 +186,12 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         this.shapeableDelegate.maybeClip(canvas, new CanvasCompat.CanvasOperation() {
             @Override
             public final void run(Canvas canvas2) {
-                MaskableFrameLayout.this.m9587x418c47c0(canvas2);
+                MaskableFrameLayout.this.m9596x418c47c0(canvas2);
             }
         });
     }
 
-    void m9587x418c47c0(Canvas canvas) {
+    void m9596x418c47c0(Canvas canvas) {
         super.dispatchDraw(canvas);
     }
 

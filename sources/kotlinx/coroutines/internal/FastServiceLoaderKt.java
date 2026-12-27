@@ -8,15 +8,15 @@ public final class FastServiceLoaderKt {
     private static final boolean ANDROID_DETECTED;
 
     static {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(Class.forName("android.os.Build"));
+            m9987constructorimpl = Result.m9987constructorimpl(Class.forName("android.os.Build"));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        ANDROID_DETECTED = Result.m9982isSuccessimpl(m9975constructorimpl);
+        ANDROID_DETECTED = Result.m9994isSuccessimpl(m9987constructorimpl);
     }
 
     public static final boolean getANDROID_DETECTED() {

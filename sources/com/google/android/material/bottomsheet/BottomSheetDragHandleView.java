@@ -209,12 +209,12 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         ViewCompat.replaceAccessibilityAction(this, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK, str, new AccessibilityViewCommand() {
             @Override
             public final boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
-                return BottomSheetDragHandleView.this.m9575xa7b4c95f(view, commandArguments);
+                return BottomSheetDragHandleView.this.m9584xa7b4c95f(view, commandArguments);
             }
         });
     }
 
-    boolean m9575xa7b4c95f(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
+    boolean m9584xa7b4c95f(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
         return expandOrCollapseBottomSheetIfPossible();
     }
 

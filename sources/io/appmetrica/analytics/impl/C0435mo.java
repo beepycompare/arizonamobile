@@ -1,11 +1,11 @@
 package io.appmetrica.analytics.impl;
 public class C0435mo implements InterfaceC0146bj {
-    public final int f1105a;
+    public final int f1108a;
     public final int b;
     public int c = 0;
 
     public C0435mo(int i, int i2) {
-        this.f1105a = i;
+        this.f1108a = i;
         this.b = i2;
     }
 
@@ -16,7 +16,7 @@ public class C0435mo implements InterfaceC0146bj {
     public final boolean b() {
         int i = this.c;
         this.c = i + 1;
-        return i < this.f1105a;
+        return i < this.f1108a;
     }
 
     public final void c() {

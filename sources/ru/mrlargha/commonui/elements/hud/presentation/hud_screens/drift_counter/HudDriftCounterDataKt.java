@@ -210,7 +210,7 @@ public final class HudDriftCounterDataKt {
     }
 
     private static final JsonObject parseJsonObjectOrNull(String str) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         JsonObject asJsonObject;
         if (StringsKt.isBlank(str)) {
             return null;
@@ -231,12 +231,12 @@ public final class HudDriftCounterDataKt {
                 asJsonObject = read != null ? read.getAsJsonObject() : null;
                 CloseableKt.closeFinally(jsonReader, null);
             }
-            m9975constructorimpl = Result.m9975constructorimpl(asJsonObject);
+            m9987constructorimpl = Result.m9987constructorimpl(asJsonObject);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+        return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
     }
 
     private static final Long strictNonNegativeLong(JsonObject jsonObject, String str) {

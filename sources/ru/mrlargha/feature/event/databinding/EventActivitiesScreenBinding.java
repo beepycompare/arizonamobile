@@ -3,30 +3,22 @@ package ru.mrlargha.feature.event.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
-import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.event.R;
 public final class EventActivitiesScreenBinding implements ViewBinding {
-    public final TextView bonfireBoxes;
-    public final CustomCardView bonfireInfo;
-    public final CustomCardView bonfireProgress;
-    private final LinearLayout rootView;
+    private final FrameLayout rootView;
     public final RecyclerView rvActivities;
 
-    private EventActivitiesScreenBinding(LinearLayout linearLayout, TextView textView, CustomCardView customCardView, CustomCardView customCardView2, RecyclerView recyclerView) {
-        this.rootView = linearLayout;
-        this.bonfireBoxes = textView;
-        this.bonfireInfo = customCardView;
-        this.bonfireProgress = customCardView2;
+    private EventActivitiesScreenBinding(FrameLayout frameLayout, RecyclerView recyclerView) {
+        this.rootView = frameLayout;
         this.rvActivities = recyclerView;
     }
 
     @Override
-    public LinearLayout getRoot() {
+    public FrameLayout getRoot() {
         return this.rootView;
     }
 
@@ -43,22 +35,10 @@ public final class EventActivitiesScreenBinding implements ViewBinding {
     }
 
     public static EventActivitiesScreenBinding bind(View view) {
-        int i = R.id.bonfire_boxes;
-        TextView textView = (TextView) ViewBindings.findChildViewById(view, i);
-        if (textView != null) {
-            i = R.id.bonfire_info;
-            CustomCardView customCardView = (CustomCardView) ViewBindings.findChildViewById(view, i);
-            if (customCardView != null) {
-                i = R.id.bonfire_progress;
-                CustomCardView customCardView2 = (CustomCardView) ViewBindings.findChildViewById(view, i);
-                if (customCardView2 != null) {
-                    i = R.id.rv_activities;
-                    RecyclerView recyclerView = (RecyclerView) ViewBindings.findChildViewById(view, i);
-                    if (recyclerView != null) {
-                        return new EventActivitiesScreenBinding((LinearLayout) view, textView, customCardView, customCardView2, recyclerView);
-                    }
-                }
-            }
+        int i = R.id.rv_activities;
+        RecyclerView recyclerView = (RecyclerView) ViewBindings.findChildViewById(view, i);
+        if (recyclerView != null) {
+            return new EventActivitiesScreenBinding((FrameLayout) view, recyclerView);
         }
         throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(i)));
     }

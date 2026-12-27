@@ -12,10 +12,10 @@ import android.util.TypedValue;
 import android.util.Xml;
 import androidx.core.R;
 import androidx.core.math.MathUtils;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import java.io.IOException;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes2.dex */
 public final class ColorStateListInflaterCompat {
     private static final ThreadLocal<TypedValue> sTempTypedValue = new ThreadLocal<>();
 
@@ -69,7 +69,7 @@ public final class ColorStateListInflaterCompat {
             if (next == i || ((depth = xmlPullParser.getDepth()) < depth2 && next == 3)) {
                 break;
             }
-            if (next == 2 && depth <= depth2 && xmlPullParser.getName().equals("item")) {
+            if (next == 2 && depth <= depth2 && xmlPullParser.getName().equals(FishingGameProtocol.CATCH_TYPE_ITEM)) {
                 TypedArray obtainAttributes = obtainAttributes(resources2, theme, attributeSet, R.styleable.ColorStateListItem);
                 int resourceId = obtainAttributes.getResourceId(R.styleable.ColorStateListItem_android_color, -1);
                 if (resourceId != -1 && !isColorInt(resources2, resourceId)) {

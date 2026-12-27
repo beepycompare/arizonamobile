@@ -7,7 +7,7 @@ import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.Map;
 public abstract class AbstractC0531qg {
-    public static final Map f1168a;
+    public static final Map f1171a;
     public static final SparseArray b;
     public static final Map c;
     public static final Map d;
@@ -18,7 +18,7 @@ public abstract class AbstractC0531qg {
         hashMap.put(al, 0);
         Al al2 = Al.BACKGROUND;
         hashMap.put(al2, 1);
-        f1168a = Collections.unmodifiableMap(hashMap);
+        f1171a = Collections.unmodifiableMap(hashMap);
         SparseArray sparseArray = new SparseArray();
         sparseArray.put(0, al);
         sparseArray.put(1, al2);
@@ -95,7 +95,7 @@ public abstract class AbstractC0531qg {
         a5.b = c0590so;
         C0472o9 c0472o94 = new C0472o9(a5);
         C0446n9 a6 = C0472o9.a();
-        a6.f1116a = p8;
+        a6.f1119a = p8;
         C0472o9 c0472o95 = new C0472o9(a6);
         C0446n9 a7 = C0472o9.a();
         a7.b = new Xo(new V8());
@@ -105,7 +105,7 @@ public abstract class AbstractC0531qg {
         a8.b = new C0479og();
         hashMap3.put(db3, new C0472o9(a8));
         C0446n9 a9 = C0472o9.a();
-        a9.f1116a = p8;
+        a9.f1119a = p8;
         a9.b = q8;
         a9.e = new C0497p8();
         a9.f = new C0523q8();
@@ -119,7 +119,7 @@ public abstract class AbstractC0531qg {
         hashMap3.put(db7, c0472o93);
         hashMap3.put(db8, c0472o93);
         C0446n9 a10 = C0472o9.a();
-        a10.f1116a = new P8();
+        a10.f1119a = new P8();
         a10.b = c0569s3;
         hashMap3.put(db14, new C0472o9(a10));
         Db db25 = Db.EVENT_TYPE_CUSTOM_EVENT;
@@ -144,7 +144,7 @@ public abstract class AbstractC0531qg {
     public static C9 a(Long l, Long l2, Boolean bool) {
         C9 c9 = new C9();
         if (l != null) {
-            c9.f496a = l.longValue();
+            c9.f499a = l.longValue();
             c9.b = ((GregorianCalendar) Calendar.getInstance()).getTimeZone().getOffset(l.longValue() * 1000) / 1000;
         }
         if (l2 != null) {

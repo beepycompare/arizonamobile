@@ -558,7 +558,7 @@ public final class SegmentedButtonKt {
     }
 
     static final Unit interactionZIndex$lambda$19$lambda$18(State state, boolean z, Placeable placeable, Placeable.PlacementScope placementScope) {
-        placementScope.place(placeable, 0, 0, ((Number) state.getValue()).floatValue() + (z ? CheckedZIndexFactor : 0.0f));
+        placementScope.place(placeable, 0, 0, ((Number) state.getValue()).floatValue() + (z ? 5.0f : 0.0f));
         return Unit.INSTANCE;
     }
 }

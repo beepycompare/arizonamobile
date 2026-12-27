@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
+import com.arizonagames.feature.arizona.newyearmail.ui.MailCardAdapter;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Metadata;
@@ -89,7 +90,7 @@ public final class StatsAdapter extends RecyclerView.Adapter<StatsViewHolder> {
                 }
                 break;
             case 110364485:
-                if (icon.equals("timer")) {
+                if (icon.equals(MailCardAdapter.PAYLOAD_TIMER)) {
                     binding.statIc.setImageResource(R.drawable.situation_stat_clock_ic);
                     return;
                 }

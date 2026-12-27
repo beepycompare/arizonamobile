@@ -1,8 +1,8 @@
 package com.arizonagames.feature.minigames.firematch;
 
 import androidx.exifinterface.media.ExifInterface;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Set;
 import kotlin.Metadata;
 import kotlin.Unit;
+import kotlin.collections.ArraysKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
@@ -17,47 +18,77 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.random.Random;
 import kotlin.ranges.RangesKt;
-@Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010\u0015\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\"\n\u0002\b\u0010\b\u0000\u0018\u0000 \"2\u00020\u0001:\u0005\u001e\u001f !\"B%\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u0007\u0010\bJ\u0006\u0010\t\u001a\u00020\nJ\u000e\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\nJ\u000e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\r\u001a\u00020\nJ\u001c\u0010\u0010\u001a\u00020\u00112\u0006\u0010\r\u001a\u00020\n2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00050\u0013J\b\u0010\u0014\u001a\u00020\nH\u0002J \u0010\u0015\u001a\u00020\u000f2\u0006\u0010\r\u001a\u00020\n2\u0006\u0010\u0016\u001a\u00020\u00052\u0006\u0010\u0017\u001a\u00020\u0005H\u0002J\b\u0010\u0018\u001a\u00020\nH\u0002J\u0018\u0010\u0019\u001a\u00020\u00052\u0006\u0010\u001a\u001a\u00020\u00052\u0006\u0010\u001b\u001a\u00020\u0005H\u0002J\u000e\u0010\u001c\u001a\u00020\u00052\u0006\u0010\u001d\u001a\u00020\u0005R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006#"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic;", "", "random", "Lkotlin/random/Random;", "baseLineScore", "", "extraItemScore", "<init>", "(Lkotlin/random/Random;II)V", "createPlayableBoard", "", "findMatches", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$MatchResult;", "board", "hasLegalMove", "", "collapseAndRefill", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$FallResult;", "removed", "", "generateBoardWithoutImmediateMatches", "createsMatchAfterSwap", "first", "second", "fallbackBoard", FirebaseAnalytics.Param.INDEX, "row", "column", "scoreForRun", "length", "MatchResult", "MatchRun", ExifInterface.TAG_ORIENTATION, "FallResult", "Companion", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\"\n\u0002\b\u001a\b\u0000\u0018\u0000 62\u00020\u0001:\u0006123456B;\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0005\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\t\u0010\nJ\u0006\u0010\u0011\u001a\u00020\u0012J\u0006\u0010\u0013\u001a\u00020\u0014J\u000e\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0014J\u000e\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u0017\u001a\u00020\u0014J\u001c\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u0017\u001a\u00020\u00142\f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00050\u001dJ\u0010\u0010\u001e\u001a\u00020\u00142\u0006\u0010\u0002\u001a\u00020\rH\u0002J(\u0010\u001f\u001a\u00020\u00052\u0006\u0010\u0017\u001a\u00020\u00142\u0006\u0010 \u001a\u00020\u00052\u0006\u0010!\u001a\u00020\u00052\u0006\u0010\u0002\u001a\u00020\rH\u0002J0\u0010\"\u001a\u00020\u00052\u0006\u0010\u0017\u001a\u00020\u00142\u0006\u0010 \u001a\u00020\u00052\u0006\u0010#\u001a\u00020\u00052\u0006\u0010$\u001a\u00020\u00052\u0006\u0010%\u001a\u00020\u0005H\u0002J\b\u0010&\u001a\u00020\u0014H\u0002J \u0010'\u001a\u00020\u00192\u0006\u0010\u0017\u001a\u00020\u00142\u0006\u0010(\u001a\u00020\u00052\u0006\u0010)\u001a\u00020\u0005H\u0002J\r\u0010*\u001a\u00020\u0014H\u0000¢\u0006\u0002\b+J\u0018\u0010,\u001a\u00020\u00052\u0006\u0010-\u001a\u00020\u00052\u0006\u0010.\u001a\u00020\u0005H\u0002J\u000e\u0010/\u001a\u00020\u00052\u0006\u00100\u001a\u00020\u0005R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\b\u001a\u0004\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000bR\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u000e\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u00067"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic;", "", "random", "Lkotlin/random/Random;", "baseLineScore", "", "extraItemScore", "typeCount", "seed", "<init>", "(Lkotlin/random/Random;IIILjava/lang/Integer;)V", "Ljava/lang/Integer;", "seededRandom", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$SeededRandom;", "maxCascadeSteps", "getMaxCascadeSteps", "()I", "resetSeed", "", "createPlayableBoard", "", "findMatches", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$MatchResult;", "board", "hasLegalMove", "", "collapseAndRefill", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$FallResult;", "removed", "", "createSeededBoard", "pickKind", "cell", "matchWeight", "countSame", "kind", "rowStep", "columnStep", "generateBoardWithoutImmediateMatches", "createsMatchAfterSwap", "first", "second", "fallbackBoard", "fallbackBoard$fire_match", FirebaseAnalytics.Param.INDEX, "row", "column", "scoreForRun", "length", "MatchResult", "MatchRun", ExifInterface.TAG_ORIENTATION, "FallResult", "SeededRandom", "Companion", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class FireMatchBoardLogic {
+    private static final int BASE_WEIGHT = 10;
     public static final int COLUMNS = 8;
     public static final Companion Companion = new Companion(null);
+    public static final int DEFAULT_TYPE_COUNT = 4;
+    private static final int EMPTY = -1;
     public static final int MAX_CASCADE_STEPS = 64;
     public static final int MAX_GENERATION_ATTEMPTS = 4000;
+    private static final int MAX_SEEDED_ATTEMPTS = 200;
     public static final int MIN_MATCH = 3;
+    public static final int MIN_TYPE_COUNT = 3;
+    private static final int PAIR_WEIGHT = 9;
+    private static final int REFILL_MATCH_WEIGHT = 6;
     public static final int ROWS = 8;
     public static final int SIZE = 64;
-    public static final int TYPE_COUNT = 4;
     private final int baseLineScore;
     private final int extraItemScore;
+    private final int maxCascadeSteps;
     private final Random random;
+    private final Integer seed;
+    private SeededRandom seededRandom;
+    private final int typeCount;
 
     public FireMatchBoardLogic() {
-        this(null, 0, 0, 7, null);
+        this(null, 0, 0, 0, null, 31, null);
     }
 
     private final int index(int i, int i2) {
         return (i * 8) + i2;
     }
 
-    public FireMatchBoardLogic(Random random, int i, int i2) {
+    public FireMatchBoardLogic(Random random, int i, int i2, int i3, Integer num) {
         Intrinsics.checkNotNullParameter(random, "random");
         this.random = random;
         this.baseLineScore = i;
         this.extraItemScore = i2;
+        this.typeCount = i3;
+        this.seed = num;
+        this.seededRandom = num != null ? new SeededRandom(num.intValue()) : null;
+        this.maxCascadeSteps = num != null ? Integer.MAX_VALUE : 64;
+        if (i3 < 3) {
+            throw new IllegalArgumentException("typeCount must be at least 3".toString());
+        }
     }
 
-    public FireMatchBoardLogic(Random.Default r1, int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
-        this((i3 & 1) != 0 ? Random.Default : r1, (i3 & 2) != 0 ? 10 : i, (i3 & 4) != 0 ? 2 : i2);
+    public FireMatchBoardLogic(Random.Default r1, int i, int i2, int i3, Integer num, int i4, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i4 & 1) != 0 ? Random.Default : r1, (i4 & 2) != 0 ? 10 : i, (i4 & 4) != 0 ? 2 : i2, (i4 & 8) != 0 ? 4 : i3, (i4 & 16) != 0 ? null : num);
+    }
+
+    public final int getMaxCascadeSteps() {
+        return this.maxCascadeSteps;
+    }
+
+    public final void resetSeed() {
+        Integer num = this.seed;
+        this.seededRandom = num != null ? new SeededRandom(num.intValue()) : null;
     }
 
     public final int[] createPlayableBoard() {
+        SeededRandom seededRandom = this.seededRandom;
+        if (seededRandom != null) {
+            return createSeededBoard(seededRandom);
+        }
         for (int i = 0; i < 4000; i++) {
             int[] generateBoardWithoutImmediateMatches = generateBoardWithoutImmediateMatches();
             if (findMatches(generateBoardWithoutImmediateMatches).isEmpty() && hasLegalMove(generateBoardWithoutImmediateMatches)) {
                 return generateBoardWithoutImmediateMatches;
             }
         }
-        return fallbackBoard();
+        return fallbackBoard$fire_match();
     }
 
     public final MatchResult findMatches(int[] board) {
@@ -136,30 +167,114 @@ public final class FireMatchBoardLogic {
     }
 
     public final FallResult collapseAndRefill(int[] board, Set<Integer> removed) {
+        int i;
         Intrinsics.checkNotNullParameter(board, "board");
         Intrinsics.checkNotNullParameter(removed, "removed");
+        SeededRandom seededRandom = this.seededRandom;
         int[] iArr = new int[64];
+        for (int i2 = 0; i2 < 64; i2++) {
+            iArr[i2] = -1;
+        }
         int[] iArr2 = new int[64];
-        for (int i = 0; i < 8; i++) {
-            int i2 = 7;
-            for (int i3 = 7; -1 < i3; i3--) {
-                int index = index(i3, i);
-                if (!removed.contains(Integer.valueOf(index))) {
-                    int index2 = index(i2, i);
-                    iArr[index2] = board[index];
-                    iArr2[index2] = i3;
-                    i2--;
-                }
+        int i3 = 0;
+        while (true) {
+            i = 7;
+            if (i3 >= 8) {
+                break;
             }
-            int i4 = i2 + 1;
-            while (i2 >= 0) {
-                int index3 = index(i2, i);
-                iArr[index3] = this.random.nextInt(4);
-                iArr2[index3] = -(i4 - i2);
-                i2--;
+            int i4 = 7;
+            while (-1 < i) {
+                int index = index(i, i3);
+                if (!removed.contains(Integer.valueOf(index))) {
+                    int index2 = index(i4, i3);
+                    iArr[index2] = board[index];
+                    iArr2[index2] = i;
+                    i4--;
+                }
+                i--;
+            }
+            int i5 = i4 + 1;
+            while (i4 >= 0) {
+                int index3 = index(i4, i3);
+                if (seededRandom == null) {
+                    iArr[index3] = this.random.nextInt(this.typeCount);
+                }
+                iArr2[index3] = -(i5 - i4);
+                i4--;
+            }
+            i3++;
+        }
+        if (seededRandom != null) {
+            while (-1 < i) {
+                for (int i6 = 0; i6 < 8; i6++) {
+                    int index4 = index(i, i6);
+                    if (iArr[index4] == -1) {
+                        iArr[index4] = pickKind(iArr, index4, 6, seededRandom);
+                    }
+                }
+                i--;
             }
         }
         return new FallResult(iArr, iArr2);
+    }
+
+    private final int[] createSeededBoard(SeededRandom seededRandom) {
+        for (int i = 0; i < 200; i++) {
+            int[] iArr = new int[64];
+            for (int i2 = 0; i2 < 64; i2++) {
+                iArr[i2] = -1;
+            }
+            for (int i3 = 0; i3 < 64; i3++) {
+                iArr[i3] = pickKind(iArr, i3, 0, seededRandom);
+            }
+            if (hasLegalMove(iArr)) {
+                return iArr;
+            }
+        }
+        return fallbackBoard$fire_match();
+    }
+
+    private final int pickKind(int[] iArr, int i, int i2, SeededRandom seededRandom) {
+        int i3 = this.typeCount;
+        int[] iArr2 = new int[i3];
+        int i4 = 0;
+        while (i4 < i3) {
+            FireMatchBoardLogic fireMatchBoardLogic = this;
+            int[] iArr3 = iArr;
+            int i5 = i;
+            int max = Math.max(fireMatchBoardLogic.countSame(iArr3, i5, i4, 0, -1) + 1 + fireMatchBoardLogic.countSame(iArr3, i5, i4, 0, 1), fireMatchBoardLogic.countSame(iArr3, i5, i4, -1, 0) + 1 + fireMatchBoardLogic.countSame(iArr3, i5, i4, 1, 0));
+            iArr2[i4] = max >= 3 ? i2 : max > 1 ? 9 : 10;
+            i4++;
+            this = fireMatchBoardLogic;
+            iArr = iArr3;
+            i = i5;
+        }
+        FireMatchBoardLogic fireMatchBoardLogic2 = this;
+        int sum = ArraysKt.sum(iArr2);
+        if (sum <= 0) {
+            return seededRandom.next(fireMatchBoardLogic2.typeCount);
+        }
+        int next = seededRandom.next(sum);
+        int i6 = fireMatchBoardLogic2.typeCount;
+        for (int i7 = 0; i7 < i6; i7++) {
+            next -= iArr2[i7];
+            if (next < 0) {
+                return i7;
+            }
+        }
+        return fireMatchBoardLogic2.typeCount - 1;
+    }
+
+    private final int countSame(int[] iArr, int i, int i2, int i3, int i4) {
+        int i5 = (i / 8) + i3;
+        int i6 = (i % 8) + i4;
+        int i7 = 0;
+        while (i5 >= 0 && i5 < 8 && i6 >= 0 && i6 < 8 && iArr[index(i5, i6)] == i2) {
+            i7++;
+            i5 += i3;
+            i6 += i4;
+        }
+        return i7;
     }
 
     private final int[] generateBoardWithoutImmediateMatches() {
@@ -168,7 +283,7 @@ public final class FireMatchBoardLogic {
         int[] iArr = new int[64];
         for (int i3 = 0; i3 < 8; i3++) {
             for (int i4 = 0; i4 < 8; i4++) {
-                boolean[] zArr = new boolean[4];
+                boolean[] zArr = new boolean[this.typeCount];
                 if (i4 >= 2 && (i2 = iArr[index(i3, i4 - 1)]) == iArr[index(i3, i4 - 2)]) {
                     zArr[i2] = true;
                 }
@@ -176,7 +291,7 @@ public final class FireMatchBoardLogic {
                     zArr[i] = true;
                 }
                 ArrayList arrayList = new ArrayList();
-                for (Integer num : RangesKt.until(0, 4)) {
+                for (Integer num : RangesKt.until(0, this.typeCount)) {
                     if (!zArr[num.intValue()]) {
                         arrayList.add(num);
                     }
@@ -204,10 +319,10 @@ public final class FireMatchBoardLogic {
         return z;
     }
 
-    private final int[] fallbackBoard() {
+    public final int[] fallbackBoard$fire_match() {
         int[] iArr = new int[64];
         for (int i = 0; i < 64; i++) {
-            iArr[i] = ((i / 8) + ((i % 8) * 2)) % 4;
+            iArr[i] = ((i / 8) + ((i % 8) * 2)) % this.typeCount;
         }
         iArr[index(0, 0)] = 0;
         iArr[index(0, 1)] = 0;
@@ -303,7 +418,7 @@ public final class FireMatchBoardLogic {
         }
     }
 
-    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0007HÆ\u0003J'\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0014\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0017\u001a\u00020\u0005HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0019HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u001a"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$MatchRun;", "", "cells", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "orientation", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$Orientation;", "<init>", "([IILcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$Orientation;)V", "getCells", "()[I", "getType", "()I", "getOrientation", "()Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$Orientation;", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "toString", "", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0007HÆ\u0003J'\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0014\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0017\u001a\u00020\u0005HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0019HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u001a"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$MatchRun;", "", "cells", "", "type", "", "orientation", "Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$Orientation;", "<init>", "([IILcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$Orientation;)V", "getCells", "()[I", "getType", "()I", "getOrientation", "()Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$Orientation;", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "toString", "", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class MatchRun {
         private final int[] cells;
         private final Orientation orientation;
@@ -480,7 +595,25 @@ public final class FireMatchBoardLogic {
         }
     }
 
-    @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0007\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$Companion;", "", "<init>", "()V", "ROWS", "", "COLUMNS", "TYPE_COUNT", "SIZE", "MIN_MATCH", "MAX_GENERATION_ATTEMPTS", "MAX_CASCADE_STEPS", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\u0007\u001a\u00020\u00032\u0006\u0010\b\u001a\u00020\u0003R\u000e\u0010\u0006\u001a\u00020\u0003X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$SeededRandom;", "", "seed", "", "<init>", "(I)V", RemoteConfigConstants.ResponseFieldKey.STATE, "next", "bound", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    private static final class SeededRandom {
+        private int state;
+
+        public SeededRandom(int i) {
+            this.state = i;
+        }
+
+        public final int next(int i) {
+            int i2 = this.state;
+            int i3 = i2 ^ (i2 << 13);
+            int i4 = i3 ^ (i3 >>> 17);
+            int i5 = i4 ^ (i4 << 5);
+            this.state = i5;
+            return (i5 >>> 1) % i;
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\r\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lcom/arizonagames/feature/minigames/firematch/FireMatchBoardLogic$Companion;", "", "<init>", "()V", "ROWS", "", "COLUMNS", "DEFAULT_TYPE_COUNT", "MIN_TYPE_COUNT", "SIZE", "MIN_MATCH", "MAX_GENERATION_ATTEMPTS", "MAX_CASCADE_STEPS", "EMPTY", "MAX_SEEDED_ATTEMPTS", "BASE_WEIGHT", "PAIR_WEIGHT", "REFILL_MATCH_WEIGHT", "fire-match"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

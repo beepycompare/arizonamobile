@@ -4,13 +4,13 @@ import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
 import kotlin.Metadata;
 @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0007\u001a\u00020\u0006\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\r\u001a\u00020\f¢\u0006\u0004\b\u000e\u0010\u000fJ\u000e\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0003\u001a\u00020\u0002J\u0016\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\b¨\u0006\u0010"}, d2 = {"Lio/appmetrica/analytics/coreutils/internal/services/frequency/EventFrequencyOverWindowLimitDetector;", "", "", "key", "", "detect", "", "window", "", "limitPerWindow", "", "updateParameters", "Lio/appmetrica/analytics/coreutils/internal/services/frequency/EventFrequencyStorage;", "storage", "<init>", "(JILio/appmetrica/analytics/coreutils/internal/services/frequency/EventFrequencyStorage;)V", "core-utils_release"}, k = 1, mv = {1, 9, 0})
 public final class EventFrequencyOverWindowLimitDetector {
-    private long f381a;
+    private long f384a;
     private int b;
     private final EventFrequencyStorage c;
     private final SystemTimeProvider d = new SystemTimeProvider();
 
     public EventFrequencyOverWindowLimitDetector(long j, int i, EventFrequencyStorage eventFrequencyStorage) {
-        this.f381a = j;
+        this.f384a = j;
         this.b = i;
         this.c = eventFrequencyStorage;
     }
@@ -27,7 +27,7 @@ public final class EventFrequencyOverWindowLimitDetector {
             longValue = windowStart.longValue();
         }
         long j = uptimeMillis - longValue;
-        if (j >= 0 && j <= this.f381a) {
+        if (j >= 0 && j <= this.f384a) {
             Integer windowOccurrencesCount = this.c.getWindowOccurrencesCount(str);
             int intValue = (windowOccurrencesCount != null ? windowOccurrencesCount.intValue() : 0) + 1;
             this.c.putWindowOccurrencesCount(str, intValue);
@@ -39,7 +39,7 @@ public final class EventFrequencyOverWindowLimitDetector {
     }
 
     public final synchronized void updateParameters(long j, int i) {
-        this.f381a = j;
+        this.f384a = j;
         this.b = i;
     }
 }

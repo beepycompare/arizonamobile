@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 public final class V8 implements Wo {
-    public final C0136b9 f810a;
+    public final C0136b9 f813a;
 
     public V8() {
         this(new C0136b9());
@@ -17,11 +17,11 @@ public final class V8 implements Wo {
         } else {
             bArr = new byte[0];
         }
-        C0136b9 c0136b9 = this.f810a;
-        return ((InterfaceC0110a9) c0136b9.f909a.a(c0291h9.o)).a(bArr);
+        C0136b9 c0136b9 = this.f813a;
+        return ((InterfaceC0110a9) c0136b9.f912a.a(c0291h9.o)).a(bArr);
     }
 
     public V8(C0136b9 c0136b9) {
-        this.f810a = c0136b9;
+        this.f813a = c0136b9;
     }
 }

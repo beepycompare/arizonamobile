@@ -1,24 +1,24 @@
 package io.appmetrica.analytics.plugins;
 public class StackTraceItem {
-    private final String f1411a;
+    private final String f1414a;
     private final String b;
     private final Integer c;
     private final Integer d;
     private final String e;
 
     public static class Builder {
-        private String f1412a;
+        private String f1415a;
         private String b;
         private Integer c;
         private Integer d;
         private String e;
 
         public StackTraceItem build() {
-            return new StackTraceItem(this.f1412a, this.b, this.c, this.d, this.e, 0);
+            return new StackTraceItem(this.f1415a, this.b, this.c, this.d, this.e, 0);
         }
 
         public Builder withClassName(String str) {
-            this.f1412a = str;
+            this.f1415a = str;
             return this;
         }
 
@@ -48,7 +48,7 @@ public class StackTraceItem {
     }
 
     public String getClassName() {
-        return this.f1411a;
+        return this.f1414a;
     }
 
     public Integer getColumn() {
@@ -68,7 +68,7 @@ public class StackTraceItem {
     }
 
     private StackTraceItem(String str, String str2, Integer num, Integer num2, String str3) {
-        this.f1411a = str;
+        this.f1414a = str;
         this.b = str2;
         this.c = num;
         this.d = num2;

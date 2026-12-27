@@ -4,7 +4,7 @@ import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 public final class A7 implements Converter {
-    public final Me f457a;
+    public final Me f460a;
 
     public A7() {
         this(null, 1, null);
@@ -13,9 +13,9 @@ public final class A7 implements Converter {
     @Override
     public final E7 fromModel(C0755z7 c0755z7) {
         E7 e7 = new E7();
-        Boolean bool = c0755z7.f1313a;
+        Boolean bool = c0755z7.f1316a;
         if (bool != null) {
-            e7.f527a = this.f457a.fromModel(Boolean.valueOf(bool.booleanValue())).intValue();
+            e7.f530a = this.f460a.fromModel(Boolean.valueOf(bool.booleanValue())).intValue();
         }
         Double d = c0755z7.c;
         if (d != null) {
@@ -57,7 +57,7 @@ public final class A7 implements Converter {
     }
 
     public A7(Me me2) {
-        this.f457a = me2;
+        this.f460a = me2;
     }
 
     public A7(Me me2, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -70,7 +70,7 @@ public final class A7 implements Converter {
             return new C0755z7(null, null, null, null, null, null, null, null, null, null);
         }
         E7 e72 = new E7();
-        Boolean a2 = this.f457a.a(e7.f527a);
+        Boolean a2 = this.f460a.a(e7.f530a);
         Double valueOf = Double.valueOf(e7.c);
         if (valueOf.doubleValue() == e72.c) {
             valueOf = null;

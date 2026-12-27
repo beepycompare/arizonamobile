@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class ModuleEvent {
-    private final int f217a;
+    private final int f220a;
     private final String b;
     private final String c;
     private final int d;
@@ -16,7 +16,7 @@ public final class ModuleEvent {
     private final List h;
 
     public static class Builder {
-        private final int f218a;
+        private final int f221a;
         private String b;
         private String c;
         private int d;
@@ -77,7 +77,7 @@ public final class ModuleEvent {
         private Builder(int i) {
             this.d = 1;
             this.e = Category.GENERAL;
-            this.f218a = i;
+            this.f221a = i;
         }
     }
 
@@ -119,7 +119,7 @@ public final class ModuleEvent {
     }
 
     public int getType() {
-        return this.f217a;
+        return this.f220a;
     }
 
     public String getValue() {
@@ -127,11 +127,11 @@ public final class ModuleEvent {
     }
 
     public String toString() {
-        return "ModuleEvent{type=" + this.f217a + ", name='" + this.b + "', value='" + this.c + "', serviceDataReporterType=" + this.d + ", category=" + this.e + ", environment=" + this.f + ", extras=" + this.g + ", attributes=" + this.h + AbstractJsonLexerKt.END_OBJ;
+        return "ModuleEvent{type=" + this.f220a + ", name='" + this.b + "', value='" + this.c + "', serviceDataReporterType=" + this.d + ", category=" + this.e + ", environment=" + this.f + ", extras=" + this.g + ", attributes=" + this.h + AbstractJsonLexerKt.END_OBJ;
     }
 
     private ModuleEvent(Builder builder) {
-        this.f217a = builder.f218a;
+        this.f220a = builder.f221a;
         this.b = builder.b;
         this.c = builder.c;
         this.d = builder.d;

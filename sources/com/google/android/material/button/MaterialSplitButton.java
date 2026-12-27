@@ -50,13 +50,13 @@ public class MaterialSplitButton extends MaterialButtonGroup {
             materialButton.addOnCheckedChangeListener(new MaterialButton.OnCheckedChangeListener() {
                 @Override
                 public final void onCheckedChanged(MaterialButton materialButton2, boolean z) {
-                    MaterialSplitButton.this.m9584xf376ee79(materialButton, materialButton2, z);
+                    MaterialSplitButton.this.m9593xf376ee79(materialButton, materialButton2, z);
                 }
             });
         }
     }
 
-    void m9584xf376ee79(MaterialButton materialButton, MaterialButton materialButton2, boolean z) {
+    void m9593xf376ee79(MaterialButton materialButton, MaterialButton materialButton2, boolean z) {
         int i;
         Resources resources = getResources();
         if (z) {

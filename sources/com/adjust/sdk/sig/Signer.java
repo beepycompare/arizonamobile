@@ -14,7 +14,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 public class Signer {
-    public boolean f204a = false;
+    public boolean f206a = false;
     public d b;
     public a c;
     public c d;
@@ -24,13 +24,13 @@ public class Signer {
     }
 
     public final synchronized void a() {
-        if (this.f204a) {
+        if (this.f206a) {
             return;
         }
         this.b = new d();
         this.d = new c(Build.VERSION.SDK_INT);
         this.c = new NativeLibHelper();
-        this.f204a = true;
+        this.f206a = true;
     }
 
     public synchronized void onResume() {
@@ -38,7 +38,7 @@ public class Signer {
         d dVar = this.b;
         a aVar = this.c;
         dVar.getClass();
-        if (!d.f206a) {
+        if (!d.f208a) {
             ((NativeLibHelper) aVar).a();
         }
     }

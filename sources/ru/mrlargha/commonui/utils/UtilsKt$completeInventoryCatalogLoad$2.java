@@ -43,7 +43,7 @@ final class UtilsKt$completeInventoryCatalogLoad$2 extends SuspendLambda impleme
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
@@ -57,14 +57,14 @@ final class UtilsKt$completeInventoryCatalogLoad$2 extends SuspendLambda impleme
             try {
                 Result.Companion companion = Result.Companion;
                 function1.invoke(Boxing.boxBoolean(z));
-                m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
+                m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-            if (m9978exceptionOrNullimpl != null) {
-                Log.e("InventoryCatalog", "Inventory catalog callback failed", m9978exceptionOrNullimpl);
+            Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+            if (m9990exceptionOrNullimpl != null) {
+                Log.e("InventoryCatalog", "Inventory catalog callback failed", m9990exceptionOrNullimpl);
             }
         }
         return Unit.INSTANCE;

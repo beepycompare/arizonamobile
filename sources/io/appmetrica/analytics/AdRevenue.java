@@ -18,7 +18,7 @@ public class AdRevenue {
     public final String precision;
 
     public static class Builder {
-        private final BigDecimal f209a;
+        private final BigDecimal f212a;
         private final Currency b;
         private AdType c;
         private String d;
@@ -34,7 +34,7 @@ public class AdRevenue {
         }
 
         public AdRevenue build() {
-            return new AdRevenue(this.f209a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, 0);
+            return new AdRevenue(this.f212a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, 0);
         }
 
         public Builder withAdNetwork(String str) {
@@ -78,7 +78,7 @@ public class AdRevenue {
         }
 
         private Builder(BigDecimal bigDecimal, Currency currency) {
-            this.f209a = bigDecimal;
+            this.f212a = bigDecimal;
             this.b = currency;
         }
     }

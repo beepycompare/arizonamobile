@@ -14,9 +14,9 @@ public final class C implements ProtobufConverter {
         k kVar = new k();
         String type = requestConfig.getType();
         Charset charset = Charsets.UTF_8;
-        kVar.f432a = type.getBytes(charset);
+        kVar.f435a = type.getBytes(charset);
         j jVar = new j();
-        jVar.f431a = B.f418a[requestConfig.getPreconditions().getNetworkType().ordinal()] != 1 ? 0 : 1;
+        jVar.f434a = B.f421a[requestConfig.getPreconditions().getNetworkType().ordinal()] != 1 ? 0 : 1;
         kVar.b = jVar;
         kVar.c = requestConfig.getUrl().getBytes(charset);
         Map<String, List<String>> headers = requestConfig.getHeaders();
@@ -24,7 +24,7 @@ public final class C implements ProtobufConverter {
         for (Map.Entry<String, List<String>> entry : headers.entrySet()) {
             List<String> value = entry.getValue();
             i iVar = new i();
-            iVar.f430a = entry.getKey().getBytes(Charsets.UTF_8);
+            iVar.f433a = entry.getKey().getBytes(Charsets.UTF_8);
             int size = value.size();
             byte[][] bArr = new byte[size];
             for (int i = 0; i < size; i++) {
@@ -56,13 +56,13 @@ public final class C implements ProtobufConverter {
             r16 = this;
             r0 = r17
             java.lang.String r1 = new java.lang.String
-            byte[] r2 = r0.f432a
+            byte[] r2 = r0.f435a
             java.nio.charset.Charset r3 = kotlin.text.Charsets.UTF_8
             r1.<init>(r2, r3)
             io.appmetrica.analytics.idsync.internal.model.Preconditions r2 = new io.appmetrica.analytics.idsync.internal.model.Preconditions
             io.appmetrica.analytics.idsync.impl.j r4 = r0.b
             if (r4 == 0) goto L1d
-            int r4 = r4.f431a
+            int r4 = r4.f434a
             r5 = 1
             if (r4 != r5) goto L19
             io.appmetrica.analytics.idsync.internal.model.NetworkType r4 = io.appmetrica.analytics.idsync.internal.model.NetworkType.CELL
@@ -93,7 +93,7 @@ public final class C implements ProtobufConverter {
             if (r8 >= r5) goto L79
             r9 = r3[r8]
             java.lang.String r10 = new java.lang.String
-            byte[] r11 = r9.f430a
+            byte[] r11 = r9.f433a
             java.nio.charset.Charset r12 = kotlin.text.Charsets.UTF_8
             r10.<init>(r11, r12)
             byte[][] r9 = r9.b

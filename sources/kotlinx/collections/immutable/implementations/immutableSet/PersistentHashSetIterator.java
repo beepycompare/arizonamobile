@@ -99,7 +99,7 @@ public class PersistentHashSetIterator<E> implements Iterator<E>, KMappedMarker 
     }
 
     protected final E currentElement() {
-        CommonFunctionsKt.m11496assert(hasNext());
+        CommonFunctionsKt.m11508assert(hasNext());
         return this.path.get(this.pathLastIndex).currentElement();
     }
 }

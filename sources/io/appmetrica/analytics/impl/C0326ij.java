@@ -4,12 +4,12 @@ import io.appmetrica.analytics.Revenue;
 import java.util.Arrays;
 import java.util.List;
 public final class C0326ij implements Vo {
-    public final Uo f1040a = new Uo();
+    public final Uo f1043a = new Uo();
 
     @Override
     public final To a(Revenue revenue) {
         To to;
-        Uo uo = this.f1040a;
+        Uo uo = this.f1043a;
         To[] toArr = new To[1];
         C0608tg c0608tg = new C0608tg();
         Integer num = revenue.quantity;

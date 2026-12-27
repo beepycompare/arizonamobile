@@ -5,26 +5,26 @@ import io.appmetrica.analytics.impl.Ho;
 import java.util.LinkedList;
 import java.util.List;
 public class UserProfile {
-    private final List f1423a;
+    private final List f1426a;
 
     public static class Builder {
-        private final LinkedList f1424a;
+        private final LinkedList f1427a;
 
         Builder(int i) {
             this();
         }
 
         public Builder apply(UserProfileUpdate<? extends Ho> userProfileUpdate) {
-            this.f1424a.add(userProfileUpdate);
+            this.f1427a.add(userProfileUpdate);
             return this;
         }
 
         public UserProfile build() {
-            return new UserProfile(this.f1424a, 0);
+            return new UserProfile(this.f1427a, 0);
         }
 
         private Builder() {
-            this.f1424a = new LinkedList();
+            this.f1427a = new LinkedList();
         }
     }
 
@@ -37,10 +37,10 @@ public class UserProfile {
     }
 
     public List<UserProfileUpdate<? extends Ho>> getUserProfileUpdates() {
-        return this.f1423a;
+        return this.f1426a;
     }
 
     private UserProfile(LinkedList linkedList) {
-        this.f1423a = CollectionUtils.unmodifiableListCopy(linkedList);
+        this.f1426a = CollectionUtils.unmodifiableListCopy(linkedList);
     }
 }

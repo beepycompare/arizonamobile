@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.modulesapi.internal.common.InternalModuleEvent;
 public abstract class Bb {
-    public static final int[] f478a;
+    public static final int[] f481a;
 
     static {
         int[] iArr = new int[InternalModuleEvent.Category.values().length];
@@ -14,6 +14,6 @@ public abstract class Bb {
             iArr[InternalModuleEvent.Category.GENERAL.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
-        f478a = iArr;
+        f481a = iArr;
     }
 }

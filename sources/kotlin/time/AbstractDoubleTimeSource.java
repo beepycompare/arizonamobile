@@ -61,32 +61,32 @@ public abstract class AbstractDoubleTimeSource implements TimeSource.WithCompara
         }
 
         @Override
-        public ComparableTimeMark mo11341minusLRDsOJo(long j) {
-            return ComparableTimeMark.DefaultImpls.m11345minusLRDsOJo(this, j);
+        public ComparableTimeMark mo11353minusLRDsOJo(long j) {
+            return ComparableTimeMark.DefaultImpls.m11357minusLRDsOJo(this, j);
         }
 
         @Override
-        public long mo11340elapsedNowUwyO8pc() {
-            return Duration.m11380minusLRDsOJo(DurationKt.toDuration(this.timeSource.read() - this.startedAt, this.timeSource.getUnit()), this.offset);
+        public long mo11352elapsedNowUwyO8pc() {
+            return Duration.m11392minusLRDsOJo(DurationKt.toDuration(this.timeSource.read() - this.startedAt, this.timeSource.getUnit()), this.offset);
         }
 
         @Override
-        public ComparableTimeMark mo11343plusLRDsOJo(long j) {
-            return new DoubleTimeMark(this.startedAt, this.timeSource, Duration.m11381plusLRDsOJo(this.offset, j), null);
+        public ComparableTimeMark mo11355plusLRDsOJo(long j) {
+            return new DoubleTimeMark(this.startedAt, this.timeSource, Duration.m11393plusLRDsOJo(this.offset, j), null);
         }
 
         @Override
-        public long mo11342minusUwyO8pc(ComparableTimeMark other) {
+        public long mo11354minusUwyO8pc(ComparableTimeMark other) {
             Intrinsics.checkNotNullParameter(other, "other");
             if (other instanceof DoubleTimeMark) {
                 DoubleTimeMark doubleTimeMark = (DoubleTimeMark) other;
                 if (Intrinsics.areEqual(this.timeSource, doubleTimeMark.timeSource)) {
-                    if (Duration.m11357equalsimpl0(this.offset, doubleTimeMark.offset) && Duration.m11377isInfiniteimpl(this.offset)) {
-                        return Duration.Companion.m11447getZEROUwyO8pc();
+                    if (Duration.m11369equalsimpl0(this.offset, doubleTimeMark.offset) && Duration.m11389isInfiniteimpl(this.offset)) {
+                        return Duration.Companion.m11459getZEROUwyO8pc();
                     }
-                    long m11380minusLRDsOJo = Duration.m11380minusLRDsOJo(this.offset, doubleTimeMark.offset);
+                    long m11392minusLRDsOJo = Duration.m11392minusLRDsOJo(this.offset, doubleTimeMark.offset);
                     long duration = DurationKt.toDuration(this.startedAt - doubleTimeMark.startedAt, this.timeSource.getUnit());
-                    return Duration.m11357equalsimpl0(duration, Duration.m11396unaryMinusUwyO8pc(m11380minusLRDsOJo)) ? Duration.Companion.m11447getZEROUwyO8pc() : Duration.m11381plusLRDsOJo(duration, m11380minusLRDsOJo);
+                    return Duration.m11369equalsimpl0(duration, Duration.m11408unaryMinusUwyO8pc(m11392minusLRDsOJo)) ? Duration.Companion.m11459getZEROUwyO8pc() : Duration.m11393plusLRDsOJo(duration, m11392minusLRDsOJo);
                 }
             }
             throw new IllegalArgumentException("Subtracting or comparing time marks from different time sources is not possible: " + this + " and " + other);
@@ -94,21 +94,21 @@ public abstract class AbstractDoubleTimeSource implements TimeSource.WithCompara
 
         @Override
         public boolean equals(Object obj) {
-            return (obj instanceof DoubleTimeMark) && Intrinsics.areEqual(this.timeSource, ((DoubleTimeMark) obj).timeSource) && Duration.m11357equalsimpl0(mo11342minusUwyO8pc((ComparableTimeMark) obj), Duration.Companion.m11447getZEROUwyO8pc());
+            return (obj instanceof DoubleTimeMark) && Intrinsics.areEqual(this.timeSource, ((DoubleTimeMark) obj).timeSource) && Duration.m11369equalsimpl0(mo11354minusUwyO8pc((ComparableTimeMark) obj), Duration.Companion.m11459getZEROUwyO8pc());
         }
 
         @Override
         public int hashCode() {
-            return Duration.m11373hashCodeimpl(Duration.m11381plusLRDsOJo(DurationKt.toDuration(this.startedAt, this.timeSource.getUnit()), this.offset));
+            return Duration.m11385hashCodeimpl(Duration.m11393plusLRDsOJo(DurationKt.toDuration(this.startedAt, this.timeSource.getUnit()), this.offset));
         }
 
         public String toString() {
-            return "DoubleTimeMark(" + this.startedAt + DurationUnitKt.shortName(this.timeSource.getUnit()) + " + " + ((Object) Duration.m11392toStringimpl(this.offset)) + ", " + this.timeSource + ')';
+            return "DoubleTimeMark(" + this.startedAt + DurationUnitKt.shortName(this.timeSource.getUnit()) + " + " + ((Object) Duration.m11404toStringimpl(this.offset)) + ", " + this.timeSource + ')';
         }
     }
 
     @Override
     public ComparableTimeMark markNow() {
-        return new DoubleTimeMark(read(), this, Duration.Companion.m11447getZEROUwyO8pc(), null);
+        return new DoubleTimeMark(read(), this, Duration.Companion.m11459getZEROUwyO8pc(), null);
     }
 }

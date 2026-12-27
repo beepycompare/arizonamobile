@@ -92,7 +92,7 @@ public final class UndispatchedKt {
             ThreadContextKt.restoreThreadContext(context, updateThreadContext);
             if (wrapWithContinuationImpl != IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
                 Result.Companion companion = Result.Companion;
-                probeCoroutineCreated.resumeWith(Result.m9975constructorimpl(wrapWithContinuationImpl));
+                probeCoroutineCreated.resumeWith(Result.m9987constructorimpl(wrapWithContinuationImpl));
             }
         } catch (Throwable th) {
             th = th;
@@ -100,7 +100,7 @@ public final class UndispatchedKt {
                 th = ((DispatchException) th).getCause();
             }
             Result.Companion companion2 = Result.Companion;
-            probeCoroutineCreated.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(th)));
+            probeCoroutineCreated.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(th)));
         }
     }
 }

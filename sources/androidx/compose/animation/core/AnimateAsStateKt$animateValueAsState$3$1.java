@@ -94,8 +94,8 @@ final class AnimateAsStateKt$animateValueAsState$3$1 extends SuspendLambda imple
             if (r12 == 0) goto L6f
             java.lang.Object r12 = r1.next()
             kotlinx.coroutines.channels.Channel<T> r4 = r11.$channel
-            java.lang.Object r4 = r4.mo11517tryReceivePtdJZtk()
-            java.lang.Object r4 = kotlinx.coroutines.channels.ChannelResult.m11528getOrNullimpl(r4)
+            java.lang.Object r4 = r4.mo11529tryReceivePtdJZtk()
+            java.lang.Object r4 = kotlinx.coroutines.channels.ChannelResult.m11540getOrNullimpl(r4)
             if (r4 != 0) goto L57
             r6 = r12
             goto L58

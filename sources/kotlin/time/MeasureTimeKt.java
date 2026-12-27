@@ -10,9 +10,9 @@ import kotlin.time.TimeSource;
 public final class MeasureTimeKt {
     public static final long measureTime(Function0<Unit> block) {
         Intrinsics.checkNotNullParameter(block, "block");
-        long m11469markNowz9LOYto = TimeSource.Monotonic.INSTANCE.m11469markNowz9LOYto();
+        long m11481markNowz9LOYto = TimeSource.Monotonic.INSTANCE.m11481markNowz9LOYto();
         block.invoke();
-        return TimeSource.Monotonic.ValueTimeMark.m11474elapsedNowUwyO8pc(m11469markNowz9LOYto);
+        return TimeSource.Monotonic.ValueTimeMark.m11486elapsedNowUwyO8pc(m11481markNowz9LOYto);
     }
 
     public static final long measureTime(TimeSource timeSource, Function0<Unit> block) {
@@ -20,31 +20,31 @@ public final class MeasureTimeKt {
         Intrinsics.checkNotNullParameter(block, "block");
         TimeMark markNow = timeSource.markNow();
         block.invoke();
-        return markNow.mo11340elapsedNowUwyO8pc();
+        return markNow.mo11352elapsedNowUwyO8pc();
     }
 
     public static final long measureTime(TimeSource.Monotonic monotonic, Function0<Unit> block) {
         Intrinsics.checkNotNullParameter(monotonic, "<this>");
         Intrinsics.checkNotNullParameter(block, "block");
-        long m11469markNowz9LOYto = monotonic.m11469markNowz9LOYto();
+        long m11481markNowz9LOYto = monotonic.m11481markNowz9LOYto();
         block.invoke();
-        return TimeSource.Monotonic.ValueTimeMark.m11474elapsedNowUwyO8pc(m11469markNowz9LOYto);
+        return TimeSource.Monotonic.ValueTimeMark.m11486elapsedNowUwyO8pc(m11481markNowz9LOYto);
     }
 
     public static final <T> TimedValue<T> measureTimedValue(Function0<? extends T> block) {
         Intrinsics.checkNotNullParameter(block, "block");
-        return new TimedValue<>(block.invoke(), TimeSource.Monotonic.ValueTimeMark.m11474elapsedNowUwyO8pc(TimeSource.Monotonic.INSTANCE.m11469markNowz9LOYto()), null);
+        return new TimedValue<>(block.invoke(), TimeSource.Monotonic.ValueTimeMark.m11486elapsedNowUwyO8pc(TimeSource.Monotonic.INSTANCE.m11481markNowz9LOYto()), null);
     }
 
     public static final <T> TimedValue<T> measureTimedValue(TimeSource timeSource, Function0<? extends T> block) {
         Intrinsics.checkNotNullParameter(timeSource, "<this>");
         Intrinsics.checkNotNullParameter(block, "block");
-        return new TimedValue<>(block.invoke(), timeSource.markNow().mo11340elapsedNowUwyO8pc(), null);
+        return new TimedValue<>(block.invoke(), timeSource.markNow().mo11352elapsedNowUwyO8pc(), null);
     }
 
     public static final <T> TimedValue<T> measureTimedValue(TimeSource.Monotonic monotonic, Function0<? extends T> block) {
         Intrinsics.checkNotNullParameter(monotonic, "<this>");
         Intrinsics.checkNotNullParameter(block, "block");
-        return new TimedValue<>(block.invoke(), TimeSource.Monotonic.ValueTimeMark.m11474elapsedNowUwyO8pc(monotonic.m11469markNowz9LOYto()), null);
+        return new TimedValue<>(block.invoke(), TimeSource.Monotonic.ValueTimeMark.m11486elapsedNowUwyO8pc(monotonic.m11481markNowz9LOYto()), null);
     }
 }

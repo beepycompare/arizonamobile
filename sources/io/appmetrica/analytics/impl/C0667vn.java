@@ -8,10 +8,10 @@ public final class C0667vn extends Wi {
 
     @Override
     public final Object a(int i) {
-        return this.f831a.getResources().getStringArray(i);
+        return this.f834a.getResources().getStringArray(i);
     }
 
     public final String[] b(int i) {
-        return this.f831a.getResources().getStringArray(i);
+        return this.f834a.getResources().getStringArray(i);
     }
 }

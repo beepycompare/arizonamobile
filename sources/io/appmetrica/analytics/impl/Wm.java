@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class Wm extends MessageNano {
     public static volatile Wm[] b;
-    public int f835a;
+    public int f838a;
 
     public Wm() {
         a();
@@ -27,7 +27,7 @@ public final class Wm extends MessageNano {
     }
 
     public final Wm a() {
-        this.f835a = 86400;
+        this.f838a = 86400;
         this.cachedSize = -1;
         return this;
     }
@@ -35,13 +35,13 @@ public final class Wm extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i = this.f835a;
+        int i = this.f838a;
         return i != 86400 ? CodedOutputByteBufferNano.computeUInt32Size(1, i) + computeSerializedSize : computeSerializedSize;
     }
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i = this.f835a;
+        int i = this.f838a;
         if (i != 86400) {
             codedOutputByteBufferNano.writeUInt32(1, i);
         }
@@ -59,7 +59,7 @@ public final class Wm extends MessageNano {
                     break;
                 }
             } else {
-                this.f835a = codedInputByteBufferNano.readUInt32();
+                this.f838a = codedInputByteBufferNano.readUInt32();
             }
         }
         return this;

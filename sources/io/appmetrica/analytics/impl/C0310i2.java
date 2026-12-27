@@ -19,7 +19,7 @@ public final class C0310i2 extends MessageNano {
     public static final int k = 0;
     public static final int l = 1;
     public static volatile C0310i2[] m;
-    public int f1030a;
+    public int f1033a;
     public int b;
 
     public C0310i2() {
@@ -38,7 +38,7 @@ public final class C0310i2 extends MessageNano {
     }
 
     public final C0310i2 a() {
-        this.f1030a = 0;
+        this.f1033a = 0;
         this.b = -1;
         this.cachedSize = -1;
         return this;
@@ -47,12 +47,12 @@ public final class C0310i2 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        return CodedOutputByteBufferNano.computeInt32Size(3, this.b) + CodedOutputByteBufferNano.computeInt32Size(2, this.f1030a) + computeSerializedSize;
+        return CodedOutputByteBufferNano.computeInt32Size(3, this.b) + CodedOutputByteBufferNano.computeInt32Size(2, this.f1033a) + computeSerializedSize;
     }
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeInt32(2, this.f1030a);
+        codedOutputByteBufferNano.writeInt32(2, this.f1033a);
         codedOutputByteBufferNano.writeInt32(3, this.b);
         super.writeTo(codedOutputByteBufferNano);
     }
@@ -72,7 +72,7 @@ public final class C0310i2 extends MessageNano {
                         case 4:
                         case 5:
                         case 6:
-                            this.f1030a = readInt32;
+                            this.f1033a = readInt32;
                             continue;
                     }
                 } else if (readTag != 24) {

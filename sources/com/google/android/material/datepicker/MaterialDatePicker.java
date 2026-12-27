@@ -434,12 +434,12 @@ public class MaterialDatePicker<S> extends DialogFragment {
         this.headerToggleButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                MaterialDatePicker.this.m9637x8a93f18a(view);
+                MaterialDatePicker.this.m9646x8a93f18a(view);
             }
         });
     }
 
-    void m9637x8a93f18a(View view) {
+    void m9646x8a93f18a(View view) {
         this.confirmButton.setEnabled(getDateSelector().isSelectionComplete());
         this.headerToggleButton.toggle();
         this.inputMode = this.inputMode == 1 ? 0 : 1;

@@ -1,5 +1,6 @@
 package ru.mrlargha.commonui.elements.donate.presentation;
 
+import androidx.constraintlayout.core.motion.utils.TypedValues;
 import java.util.List;
 import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
@@ -19,7 +20,7 @@ import kotlinx.coroutines.flow.StateFlow;
 import ru.mrlargha.commonui.elements.donate.presentation.UiState;
 import ru.mrlargha.commonui.elements.donate.presentation.models.DonateBoostModelUi;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$4", f = "DonateScreen.kt", i = {}, l = {431}, m = "invokeSuspend", n = {}, nl = {449}, s = {}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$4", f = "DonateScreen.kt", i = {}, l = {TypedValues.PositionType.TYPE_DRAWPATH}, m = "invokeSuspend", n = {}, nl = {520}, s = {}, v = 2)
 final class DonateScreen$setupCollectors$1$4 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final long $currentSessionGeneration;
     final DonateStates $sessionStates;
@@ -44,7 +45,7 @@ final class DonateScreen$setupCollectors$1$4 extends SuspendLambda implements Fu
     }
 
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-    @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$4$1", f = "DonateScreen.kt", i = {}, l = {432}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
+    @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$4$1", f = "DonateScreen.kt", i = {}, l = {TypedValues.PositionType.TYPE_PERCENT_WIDTH}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
     static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         final long $currentSessionGeneration;
         final DonateStates $sessionStates;

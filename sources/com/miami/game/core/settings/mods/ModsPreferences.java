@@ -90,7 +90,7 @@ public final class ModsPreferences {
                     if (i3 != 0) {
                         context.getContentResolver().releasePersistableUriPermission(Uri.parse(string), i3);
                     }
-                    Result.m9975constructorimpl(Unit.INSTANCE);
+                    Result.m9987constructorimpl(Unit.INSTANCE);
                 }
             }
             Unit unit = Unit.INSTANCE;

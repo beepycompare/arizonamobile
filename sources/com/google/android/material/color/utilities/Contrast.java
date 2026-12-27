@@ -1,7 +1,6 @@
 package com.google.android.material.color.utilities;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes4.dex */
 public final class Contrast {
     private static final double CONTRAST_RATIO_EPSILON = 0.04d;
     private static final double LUMINANCE_GAMUT_MAP_TOLERANCE = 0.4d;
@@ -36,7 +35,7 @@ public final class Contrast {
                 if (ratioOfYs < d2 && abs > CONTRAST_RATIO_EPSILON) {
                     return -1.0d;
                 }
-                double lstarFromY = ColorUtils.lstarFromY(d3) + LUMINANCE_GAMUT_MAP_TOLERANCE;
+                double lstarFromY = ColorUtils.lstarFromY(d3) + 0.4d;
                 if (lstarFromY >= FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE && lstarFromY <= 100.0d) {
                     return lstarFromY;
                 }
@@ -63,7 +62,7 @@ public final class Contrast {
                 if (ratioOfYs < d2 && abs > CONTRAST_RATIO_EPSILON) {
                     return -1.0d;
                 }
-                double lstarFromY = ColorUtils.lstarFromY(d3) - LUMINANCE_GAMUT_MAP_TOLERANCE;
+                double lstarFromY = ColorUtils.lstarFromY(d3) - 0.4d;
                 if (lstarFromY >= FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE && lstarFromY <= 100.0d) {
                     return lstarFromY;
                 }

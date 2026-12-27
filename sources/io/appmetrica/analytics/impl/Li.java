@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
 public final class Li {
-    public final C0739yh f653a;
+    public final C0739yh f656a;
     public final Hh b;
     public final Jh c;
     public final Kh d;
@@ -25,7 +25,7 @@ public final class Li {
     public final C0163ca u;
 
     public Li(C0442n5 c0442n5) {
-        this.f653a = new C0739yh(c0442n5);
+        this.f656a = new C0739yh(c0442n5);
         this.b = new Hh(c0442n5);
         this.c = new Jh(c0442n5);
         this.d = new Kh(c0442n5);

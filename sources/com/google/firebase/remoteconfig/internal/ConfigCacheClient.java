@@ -54,7 +54,7 @@ public class ConfigCacheClient {
         return put(configContainer, true);
     }
 
-    Void m9811xddaae01c(ConfigContainer configContainer) throws Exception {
+    Void m9820xddaae01c(ConfigContainer configContainer) throws Exception {
         return this.storageClient.write(configContainer);
     }
 
@@ -62,17 +62,17 @@ public class ConfigCacheClient {
         return Tasks.call(this.executor, new Callable() {
             @Override
             public final Object call() {
-                return ConfigCacheClient.this.m9811xddaae01c(configContainer);
+                return ConfigCacheClient.this.m9820xddaae01c(configContainer);
             }
         }).onSuccessTask(this.executor, new SuccessContinuation() {
             @Override
             public final Task then(Object obj) {
-                return ConfigCacheClient.this.m9812x9820809d(z, configContainer, (Void) obj);
+                return ConfigCacheClient.this.m9821x9820809d(z, configContainer, (Void) obj);
             }
         });
     }
 
-    Task m9812x9820809d(boolean z, ConfigContainer configContainer, Void r3) throws Exception {
+    Task m9821x9820809d(boolean z, ConfigContainer configContainer, Void r3) throws Exception {
         if (z) {
             updateInMemoryConfigContainer(configContainer);
         }

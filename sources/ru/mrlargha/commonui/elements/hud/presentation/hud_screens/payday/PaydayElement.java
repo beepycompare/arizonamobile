@@ -11,7 +11,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.media3.exoplayer.RendererCapabilities;
-import com.google.android.gms.measurement.api.AppMeasurementSdk;
+import com.arizonagames.feature.arizona.newyearmail.NewYearMailProtocol;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -31,13 +32,12 @@ import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.databinding.HudElementPaydayBinding;
 import ru.mrlargha.commonui.databinding.HudElementPaydayItemBinding;
-import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
 import ru.mrlargha.commonui.utils.ui.textWithIcons.IconAndSize;
 import ru.mrlargha.commonui.utils.ui.textWithIcons.TextWithIconsKt;
-@Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001bJ\u000e\u0010\u001c\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001bJ\b\u0010\u001d\u001a\u00020\u0019H\u0002J\u0006\u0010\u001e\u001a\u00020\u0019J\u0010\u0010\u001f\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0011H\u0002J\u0010\u0010 \u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0011H\u0002J\u0010\u0010!\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0011H\u0002J\u0010\u0010\"\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0011H\u0002J\u0016\u0010#\u001a\b\u0012\u0004\u0012\u00020$0\u00152\u0006\u0010\u001a\u001a\u00020\u0011H\u0002J\u0018\u0010%\u001a\u00020\u00192\u0006\u0010\u0002\u001a\u00020\u00162\u0006\u0010&\u001a\u00020$H\u0002J\u001a\u0010'\u001a\u0004\u0018\u00010(2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020\u001bH\u0002J\u001a\u0010'\u001a\u0004\u0018\u00010(2\u0006\u0010,\u001a\u00020-2\u0006\u0010+\u001a\u00020\u001bH\u0002J\u0010\u0010.\u001a\u00020\u001b2\u0006\u0010,\u001a\u00020-H\u0002J\u0010\u0010/\u001a\u0002002\u0006\u0010,\u001a\u00020\u000fH\u0002J\u0010\u00101\u001a\u0002002\u0006\u0010,\u001a\u00020\u000fH\u0002J\u0010\u00102\u001a\u00020\u001b2\u0006\u00103\u001a\u00020\u000fH\u0002J\u0010\u00104\u001a\u00020\u001b2\u0006\u00105\u001a\u00020\u000fH\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0019\u0010\u0014\u001a\r\u0012\t\u0012\u00070\u0016¢\u0006\u0002\b\u00170\u0015X\u0082\u0004¢\u0006\u0002\n\u0000¨\u00066"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/PaydayElement;", "", "binding", "Lru/mrlargha/commonui/databinding/HudElementPaydayBinding;", "notifier", "Lru/mrlargha/commonui/core/SAMPUIElement;", "<init>", "(Lru/mrlargha/commonui/databinding/HudElementPaydayBinding;Lru/mrlargha/commonui/core/SAMPUIElement;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/HudElementPaydayBinding;", "getNotifier", "()Lru/mrlargha/commonui/core/SAMPUIElement;", "clockJob", "Lkotlinx/coroutines/Job;", "secondsPassed", "", "currentData", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/PaydayData;", "isVisible", "", "cards", "", "Lru/mrlargha/commonui/databinding/HudElementPaydayItemBinding;", "Lkotlin/jvm/internal/EnhancedNullability;", "setVisibility", "", "data", "", "setInfo", "startClock", "stopClock", "render", "renderHeader", "renderOnline", "renderCards", "buildCards", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/PaydayCardUi;", "bindCard", "item", "formExtraCard", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/ExtraData;", "int", "", "postfix", "value", "", "formatFloat", "formatMainIncome", "Landroid/text/SpannableString;", "formatIncome", "formatTime", "actualTime", "formatTimer", "seconds", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001bJ\u000e\u0010\u001c\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001bJ\b\u0010\u001d\u001a\u00020\u0019H\u0002J\u0006\u0010\u001e\u001a\u00020\u0019J\u0010\u0010\u001f\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0011H\u0002J\u0010\u0010 \u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0011H\u0002J\u0010\u0010!\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0011H\u0002J\u0010\u0010\"\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0011H\u0002J\u0016\u0010#\u001a\b\u0012\u0004\u0012\u00020$0\u00152\u0006\u0010\u001a\u001a\u00020\u0011H\u0002J\u0018\u0010%\u001a\u00020\u00192\u0006\u0010\u0002\u001a\u00020\u00162\u0006\u0010&\u001a\u00020$H\u0002J\u001a\u0010'\u001a\u0004\u0018\u00010(2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020\u001bH\u0002J\u001a\u0010'\u001a\u0004\u0018\u00010(2\u0006\u0010,\u001a\u00020-2\u0006\u0010+\u001a\u00020\u001bH\u0002J\u0010\u0010.\u001a\u00020\u001b2\u0006\u0010,\u001a\u00020-H\u0002J\u0010\u0010/\u001a\u0002002\u0006\u0010,\u001a\u00020\u000fH\u0002J\u0010\u00101\u001a\u0002002\u0006\u0010,\u001a\u00020\u000fH\u0002J\u0010\u00102\u001a\u00020\u001b2\u0006\u00103\u001a\u00020\u000fH\u0002J\u0010\u00104\u001a\u00020\u001b2\u0006\u00105\u001a\u00020\u000fH\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0019\u0010\u0014\u001a\r\u0012\t\u0012\u00070\u0016¢\u0006\u0002\b\u00170\u0015X\u0082\u0004¢\u0006\u0002\n\u0000¨\u00066"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/PaydayElement;", "", "binding", "Lru/mrlargha/commonui/databinding/HudElementPaydayBinding;", "notifier", "Lru/mrlargha/commonui/core/SAMPUIElement;", "<init>", "(Lru/mrlargha/commonui/databinding/HudElementPaydayBinding;Lru/mrlargha/commonui/core/SAMPUIElement;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/HudElementPaydayBinding;", "getNotifier", "()Lru/mrlargha/commonui/core/SAMPUIElement;", "clockJob", "Lkotlinx/coroutines/Job;", "secondsPassed", "", "currentData", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/PaydayData;", "isVisible", "", "cards", "", "Lru/mrlargha/commonui/databinding/HudElementPaydayItemBinding;", "Lkotlin/jvm/internal/EnhancedNullability;", "setVisibility", "", "data", "", "setInfo", "startClock", "stopClock", "render", "renderHeader", "renderOnline", "renderCards", "buildCards", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/PaydayCardUi;", "bindCard", FishingGameProtocol.CATCH_TYPE_ITEM, "formExtraCard", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/payday/ExtraData;", "int", "", "postfix", "value", "", "formatFloat", "formatMainIncome", "Landroid/text/SpannableString;", "formatIncome", "formatTime", "actualTime", "formatTimer", "seconds", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class PaydayElement {
     private final HudElementPaydayBinding binding;
     private final List<HudElementPaydayItemBinding> cards;
@@ -199,18 +199,16 @@ public final class PaydayElement {
             Intrinsics.checkNotNullExpressionValue(string4, "getString(...)");
             paydayCardUi2 = new PaydayCardUi(string4, paydayData.getDeposit().getTaxWarningProperty(), null, null, R.drawable.hud_element_payday_ic_deposit_warn, "#FFA600", "#FFF2BD", false, null, 396, null);
             c = 0;
-            obj = AppMeasurementSdk.ConditionalUserProperty.ACTIVE;
-        } else if (Intrinsics.areEqual(paydayData.getDeposit().getState(), AppMeasurementSdk.ConditionalUserProperty.ACTIVE)) {
+            obj = "active";
+        } else if (Intrinsics.areEqual(paydayData.getDeposit().getState(), "active")) {
             String string5 = context.getString(R.string.payday_deposit_title);
             Intrinsics.checkNotNullExpressionValue(string5, "getString(...)");
-            SpannableString formatIncome = formatIncome(paydayData.getDeposit().getIncome());
-            int i = paydayData.getDeposit().getHasAgenda() ? R.drawable.hud_element_payday_ic_deposit_agenda : R.drawable.hud_element_payday_ic_deposit;
-            obj = AppMeasurementSdk.ConditionalUserProperty.ACTIVE;
+            obj = "active";
             c = 0;
-            paydayCardUi2 = new PaydayCardUi(string5, formatIncome, null, formExtraCard, i, "#46A015", "#CCF053", false, null, 388, null);
+            paydayCardUi2 = new PaydayCardUi(string5, formatIncome(paydayData.getDeposit().getIncome()), null, formExtraCard, paydayData.getDeposit().getHasAgenda() ? R.drawable.hud_element_payday_ic_deposit_agenda : R.drawable.hud_element_payday_ic_deposit, "#46A015", "#CCF053", false, null, 388, null);
         } else {
             c = 0;
-            obj = AppMeasurementSdk.ConditionalUserProperty.ACTIVE;
+            obj = "active";
             String string6 = context.getString(R.string.payday_deposit_title);
             Intrinsics.checkNotNullExpressionValue(string6, "getString(...)");
             String str5 = string6;
@@ -247,7 +245,7 @@ public final class PaydayElement {
             } else if (Intrinsics.areEqual(paydayData.getFraction().getState(), "noFraction")) {
                 String string9 = context.getString(R.string.payday_no_fraction_hint);
                 Intrinsics.checkNotNullExpressionValue(string9, "getString(...)");
-                paydayCardUi3 = new PaydayCardUi(str, str, null, null, R.drawable.hud_element_payday_ic_fraction, "#80719E", "#B9AED0", false, string9, TrainSpeedGaugeView.MAX_SPEED_KMH, null);
+                paydayCardUi3 = new PaydayCardUi(str, str, null, null, R.drawable.hud_element_payday_ic_fraction, "#80719E", "#B9AED0", false, string9, 140, null);
             } else {
                 String string10 = context.getString(R.string.payday_fraction_title);
                 Intrinsics.checkNotNullExpressionValue(string10, "getString(...)");
@@ -263,7 +261,7 @@ public final class PaydayElement {
             String string12 = context.getString(R.string.payday_law_title);
             Intrinsics.checkNotNullExpressionValue(string12, "getString(...)");
             String str7 = paydayData.getLaw().getCurrentValue() + "/" + paydayData.getLaw().getMaxValue();
-            int i2 = R.drawable.hud_element_payday_laws;
+            int i = R.drawable.hud_element_payday_laws;
             int currentValue = paydayData.getLaw().getCurrentValue();
             if (currentValue >= 0 && currentValue < 30) {
                 str2 = "#980000";
@@ -281,7 +279,7 @@ public final class PaydayElement {
             } else {
                 str3 = "#BCFF50";
             }
-            arrayList2.add(new PaydayCardUi(string12, str7, formExtraCard(paydayData.getLaw().getIncome(), str), null, i2, str8, str3, false, null, 392, null));
+            arrayList2.add(new PaydayCardUi(string12, str7, formExtraCard(paydayData.getLaw().getIncome(), str), null, i, str8, str3, false, null, 392, null));
         }
         if (paydayData.getOtherIncome().getIncome() > 0) {
             String string13 = context.getString(R.string.payday_other_income_title);
@@ -376,7 +374,7 @@ public final class PaydayElement {
             Intrinsics.checkNotNullExpressionValue(format, "format(...)");
             return format;
         } else if (j <= 0) {
-            return "00:00";
+            return NewYearMailProtocol.MIDNIGHT_AT;
         } else {
             StringCompanionObject stringCompanionObject2 = StringCompanionObject.INSTANCE;
             String format2 = String.format("%02d:%02d", Arrays.copyOf(new Object[]{Long.valueOf(j / 60), Long.valueOf(j % 60)}, 2));

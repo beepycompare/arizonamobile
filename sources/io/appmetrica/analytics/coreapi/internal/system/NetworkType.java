@@ -19,7 +19,7 @@ public final class NetworkType {
     public static final NetworkType WIFI;
     public static final NetworkType WIFI_AWARE;
     public static final NetworkType WIMAX;
-    private static final NetworkType[] f338a;
+    private static final NetworkType[] f341a;
     private static final EnumEntries b;
 
     static {
@@ -52,7 +52,7 @@ public final class NetworkType {
         NetworkType networkType14 = new NetworkType("UNDEFINED", 13);
         UNDEFINED = networkType14;
         NetworkType[] networkTypeArr = {networkType, networkType2, networkType3, networkType4, networkType5, networkType6, networkType7, networkType8, networkType9, networkType10, networkType11, networkType12, networkType13, networkType14};
-        f338a = networkTypeArr;
+        f341a = networkTypeArr;
         b = EnumEntriesKt.enumEntries(networkTypeArr);
     }
 
@@ -68,6 +68,6 @@ public final class NetworkType {
     }
 
     public static NetworkType[] values() {
-        return (NetworkType[]) f338a.clone();
+        return (NetworkType[]) f341a.clone();
     }
 }

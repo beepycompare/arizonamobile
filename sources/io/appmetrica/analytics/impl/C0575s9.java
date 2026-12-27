@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class C0575s9 extends MessageNano {
     public static volatile C0575s9[] c;
-    public String f1199a;
+    public String f1202a;
     public String b;
 
     public C0575s9() {
@@ -28,7 +28,7 @@ public final class C0575s9 extends MessageNano {
     }
 
     public final C0575s9 a() {
-        this.f1199a = "";
+        this.f1202a = "";
         this.b = "";
         this.cachedSize = -1;
         return this;
@@ -37,12 +37,12 @@ public final class C0575s9 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        return CodedOutputByteBufferNano.computeStringSize(2, this.b) + CodedOutputByteBufferNano.computeStringSize(1, this.f1199a) + computeSerializedSize;
+        return CodedOutputByteBufferNano.computeStringSize(2, this.b) + CodedOutputByteBufferNano.computeStringSize(1, this.f1202a) + computeSerializedSize;
     }
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeString(1, this.f1199a);
+        codedOutputByteBufferNano.writeString(1, this.f1202a);
         codedOutputByteBufferNano.writeString(2, this.b);
         super.writeTo(codedOutputByteBufferNano);
     }
@@ -54,7 +54,7 @@ public final class C0575s9 extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f1199a = codedInputByteBufferNano.readString();
+                this.f1202a = codedInputByteBufferNano.readString();
             } else if (readTag != 18) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

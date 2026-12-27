@@ -314,6 +314,7 @@ public final class WireConnectionView extends FrameLayout implements Minigame {
         textView2.setTextColor(-1);
         textView2.setGravity(8388659);
         textView2.setImportantForAccessibility(2);
+        textView2.setVisibility(config.getAssets().getDrawPolarityGlyphs() ? 0 : 8);
         textView3.setTextColor(-1);
         textView3.setMaxLines(1);
         textView3.setSingleLine(true);
@@ -1562,9 +1563,11 @@ public final class WireConnectionView extends FrameLayout implements Minigame {
         }
 
         private final void drawContactGlyph(Canvas canvas, WireContact wireContact) {
-            String str = wireContact.getPolarity() == Polarity.POSITIVE ? this.positiveGlyph : this.negativeGlyph;
-            this.glyphPaint.getTextBounds(str, 0, str.length(), this.glyphBounds);
-            canvas.drawText(str, wireContact.getPoint().x - ((this.glyphBounds.left + this.glyphBounds.right) / 2.0f), wireContact.getPoint().y - ((this.glyphBounds.top + this.glyphBounds.bottom) / 2.0f), this.glyphPaint);
+            if (this.this$0.config.getAssets().getDrawPolarityGlyphs()) {
+                String str = wireContact.getPolarity() == Polarity.POSITIVE ? this.positiveGlyph : this.negativeGlyph;
+                this.glyphPaint.getTextBounds(str, 0, str.length(), this.glyphBounds);
+                canvas.drawText(str, wireContact.getPoint().x - ((this.glyphBounds.left + this.glyphBounds.right) / 2.0f), wireContact.getPoint().y - ((this.glyphBounds.top + this.glyphBounds.bottom) / 2.0f), this.glyphPaint);
+            }
         }
     }
 

@@ -13,11 +13,11 @@ final class BufferedChannel$bindCancellationFunResult$1<E> extends FunctionRefer
 
     @Override
     public Unit invoke(Throwable th, Object obj, CoroutineContext coroutineContext) {
-        m11518invoke5_sEAP8(th, ((ChannelResult) obj).m11535unboximpl(), coroutineContext);
+        m11530invoke5_sEAP8(th, ((ChannelResult) obj).m11547unboximpl(), coroutineContext);
         return Unit.INSTANCE;
     }
 
-    public final void m11518invoke5_sEAP8(Throwable th, Object obj, CoroutineContext coroutineContext) {
-        ((BufferedChannel) this.receiver).m11513onCancellationChannelResultImplDoNotCall5_sEAP8(th, obj, coroutineContext);
+    public final void m11530invoke5_sEAP8(Throwable th, Object obj, CoroutineContext coroutineContext) {
+        ((BufferedChannel) this.receiver).m11525onCancellationChannelResultImplDoNotCall5_sEAP8(th, obj, coroutineContext);
     }
 }

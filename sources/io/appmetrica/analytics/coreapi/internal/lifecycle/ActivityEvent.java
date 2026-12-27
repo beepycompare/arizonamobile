@@ -12,7 +12,7 @@ public final class ActivityEvent {
     public static final ActivityEvent RESUMED;
     public static final ActivityEvent STARTED;
     public static final ActivityEvent STOPPED;
-    private static final ActivityEvent[] f329a;
+    private static final ActivityEvent[] f332a;
     private static final EnumEntries b;
 
     static {
@@ -29,7 +29,7 @@ public final class ActivityEvent {
         ActivityEvent activityEvent6 = new ActivityEvent("DESTROYED", 5);
         DESTROYED = activityEvent6;
         ActivityEvent[] activityEventArr = {activityEvent, activityEvent2, activityEvent3, activityEvent4, activityEvent5, activityEvent6};
-        f329a = activityEventArr;
+        f332a = activityEventArr;
         b = EnumEntriesKt.enumEntries(activityEventArr);
     }
 
@@ -45,6 +45,6 @@ public final class ActivityEvent {
     }
 
     public static ActivityEvent[] values() {
-        return (ActivityEvent[]) f329a.clone();
+        return (ActivityEvent[]) f332a.clone();
     }
 }

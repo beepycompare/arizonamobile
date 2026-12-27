@@ -19,12 +19,12 @@ public final class UShortSerializer implements KSerializer<UShort> {
 
     @Override
     public Object deserialize(Decoder decoder) {
-        return UShort.m10256boximpl(m11690deserializeBwKQO78(decoder));
+        return UShort.m10268boximpl(m11702deserializeBwKQO78(decoder));
     }
 
     @Override
     public void serialize(Encoder encoder, Object obj) {
-        m11691serializei8woANY(encoder, ((UShort) obj).m10312unboximpl());
+        m11703serializei8woANY(encoder, ((UShort) obj).m10324unboximpl());
     }
 
     @Override
@@ -32,13 +32,13 @@ public final class UShortSerializer implements KSerializer<UShort> {
         return descriptor;
     }
 
-    public void m11691serializei8woANY(Encoder encoder, short s) {
+    public void m11703serializei8woANY(Encoder encoder, short s) {
         Intrinsics.checkNotNullParameter(encoder, "encoder");
         encoder.encodeInline(getDescriptor()).encodeShort(s);
     }
 
-    public short m11690deserializeBwKQO78(Decoder decoder) {
+    public short m11702deserializeBwKQO78(Decoder decoder) {
         Intrinsics.checkNotNullParameter(decoder, "decoder");
-        return UShort.m10262constructorimpl(decoder.decodeInline(getDescriptor()).decodeShort());
+        return UShort.m10274constructorimpl(decoder.decodeInline(getDescriptor()).decodeShort());
     }
 }

@@ -3,7 +3,7 @@ package io.appmetrica.analytics.networktasks.internal;
 import java.util.List;
 import java.util.Map;
 public class ResponseDataHolder {
-    private int f1407a;
+    private int f1410a;
     private byte[] b;
     private Map c;
     private final ResponseValidityChecker d;
@@ -13,7 +13,7 @@ public class ResponseDataHolder {
     }
 
     public int getResponseCode() {
-        return this.f1407a;
+        return this.f1410a;
     }
 
     public byte[] getResponseData() {
@@ -25,11 +25,11 @@ public class ResponseDataHolder {
     }
 
     public boolean isValidResponse() {
-        return this.d.isResponseValid(this.f1407a);
+        return this.d.isResponseValid(this.f1410a);
     }
 
     public void setResponseCode(int i) {
-        this.f1407a = i;
+        this.f1410a = i;
     }
 
     public void setResponseData(byte[] bArr) {

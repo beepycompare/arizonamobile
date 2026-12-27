@@ -49,15 +49,15 @@ public final class LocalSavedStateRegistryOwnerKt {
             if (r2 == 0) goto L32
             androidx.compose.runtime.ProvidableCompositionLocal r1 = (androidx.compose.runtime.ProvidableCompositionLocal) r1     // Catch: java.lang.Throwable -> L48
         L43:
-            java.lang.Object r1 = kotlin.Result.m9975constructorimpl(r1)     // Catch: java.lang.Throwable -> L48
+            java.lang.Object r1 = kotlin.Result.m9987constructorimpl(r1)     // Catch: java.lang.Throwable -> L48
             goto L53
         L48:
             r1 = move-exception
             kotlin.Result$Companion r2 = kotlin.Result.Companion
             java.lang.Object r1 = kotlin.ResultKt.createFailure(r1)
-            java.lang.Object r1 = kotlin.Result.m9975constructorimpl(r1)
+            java.lang.Object r1 = kotlin.Result.m9987constructorimpl(r1)
         L53:
-            boolean r2 = kotlin.Result.m9981isFailureimpl(r1)
+            boolean r2 = kotlin.Result.m9993isFailureimpl(r1)
             if (r2 == 0) goto L5a
             goto L5b
         L5a:

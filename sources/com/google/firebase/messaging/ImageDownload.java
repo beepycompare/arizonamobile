@@ -42,13 +42,13 @@ public class ImageDownload implements Closeable {
         this.future = executorService.submit(new Runnable() {
             @Override
             public final void run() {
-                ImageDownload.this.m9802lambda$start$0$comgooglefirebasemessagingImageDownload(taskCompletionSource);
+                ImageDownload.this.m9811lambda$start$0$comgooglefirebasemessagingImageDownload(taskCompletionSource);
             }
         });
         this.task = taskCompletionSource.getTask();
     }
 
-    void m9802lambda$start$0$comgooglefirebasemessagingImageDownload(TaskCompletionSource taskCompletionSource) {
+    void m9811lambda$start$0$comgooglefirebasemessagingImageDownload(TaskCompletionSource taskCompletionSource) {
         try {
             taskCompletionSource.setResult(blockingDownload());
         } catch (Exception e) {

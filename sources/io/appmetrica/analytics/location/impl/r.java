@@ -33,8 +33,8 @@ public final class r extends u implements LocationReceiver {
 
     @Override
     public final void startLocationUpdates() {
-        if (this.b.hasNecessaryPermissions(this.f1348a)) {
-            SystemServiceUtils.accessSystemServiceByNameSafely(this.f1348a, FirebaseAnalytics.Param.LOCATION, "request location updates for " + this.d + " provider", "location manager", new FunctionWithThrowable() {
+        if (this.b.hasNecessaryPermissions(this.f1351a)) {
+            SystemServiceUtils.accessSystemServiceByNameSafely(this.f1351a, FirebaseAnalytics.Param.LOCATION, "request location updates for " + this.d + " provider", "location manager", new FunctionWithThrowable() {
                 @Override
                 public final Object apply(Object obj) {
                     return r.a(r.this, (LocationManager) obj);
@@ -45,7 +45,7 @@ public final class r extends u implements LocationReceiver {
 
     @Override
     public final void stopLocationUpdates() {
-        SystemServiceUtils.accessSystemServiceByNameSafely(this.f1348a, FirebaseAnalytics.Param.LOCATION, "stop location updates for passive provider", "location manager", new FunctionWithThrowable() {
+        SystemServiceUtils.accessSystemServiceByNameSafely(this.f1351a, FirebaseAnalytics.Param.LOCATION, "stop location updates for passive provider", "location manager", new FunctionWithThrowable() {
             @Override
             public final Object apply(Object obj) {
                 return r.b(r.this, (LocationManager) obj);

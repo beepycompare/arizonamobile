@@ -187,27 +187,27 @@ public class SemaphoreAndMutexImpl {
         SemaphoreSegment semaphoreSegment = (SemaphoreSegment) tail$volatile$FU.get(this);
         loop0: while (true) {
             findSegmentInternal = ConcurrentLinkedListKt.findSegmentInternal(semaphoreSegment, j, semaphoreAndMutexImpl$addAcquireToQueue$createNewSegment$1);
-            if (!SegmentOrClosed.m11579isClosedimpl(findSegmentInternal)) {
-                Segment m11577getSegmentimpl = SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
+            if (!SegmentOrClosed.m11591isClosedimpl(findSegmentInternal)) {
+                Segment m11589getSegmentimpl = SegmentOrClosed.m11589getSegmentimpl(findSegmentInternal);
                 while (true) {
                     Segment segment = (Segment) atomicReferenceFieldUpdater.get(this);
-                    if (segment.id >= m11577getSegmentimpl.id) {
+                    if (segment.id >= m11589getSegmentimpl.id) {
                         break loop0;
-                    } else if (!m11577getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
+                    } else if (!m11589getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
                         break;
-                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11577getSegmentimpl)) {
+                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11589getSegmentimpl)) {
                         if (segment.decPointers$kotlinx_coroutines_core()) {
                             segment.remove();
                         }
-                    } else if (m11577getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
-                        m11577getSegmentimpl.remove();
+                    } else if (m11589getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
+                        m11589getSegmentimpl.remove();
                     }
                 }
             } else {
                 break;
             }
         }
-        SemaphoreSegment semaphoreSegment2 = (SemaphoreSegment) SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
+        SemaphoreSegment semaphoreSegment2 = (SemaphoreSegment) SegmentOrClosed.m11589getSegmentimpl(findSegmentInternal);
         i2 = SemaphoreKt.SEGMENT_SIZE;
         int i3 = (int) (andIncrement % i2);
         if (!zzah$$ExternalSyntheticBackportWithForwarding0.m(semaphoreSegment2.getAcquirers(), i3, null, waiter)) {
@@ -256,26 +256,26 @@ public class SemaphoreAndMutexImpl {
         SemaphoreSegment semaphoreSegment = (SemaphoreSegment) head$volatile$FU.get(this);
         loop0: while (true) {
             findSegmentInternal = ConcurrentLinkedListKt.findSegmentInternal(semaphoreSegment, j, semaphoreAndMutexImpl$tryResumeNextFromQueue$createNewSegment$1);
-            if (SegmentOrClosed.m11579isClosedimpl(findSegmentInternal)) {
+            if (SegmentOrClosed.m11591isClosedimpl(findSegmentInternal)) {
                 break;
             }
-            Segment m11577getSegmentimpl = SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
+            Segment m11589getSegmentimpl = SegmentOrClosed.m11589getSegmentimpl(findSegmentInternal);
             while (true) {
                 Segment segment = (Segment) atomicReferenceFieldUpdater.get(this);
-                if (segment.id >= m11577getSegmentimpl.id) {
+                if (segment.id >= m11589getSegmentimpl.id) {
                     break loop0;
-                } else if (!m11577getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
+                } else if (!m11589getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
                     break;
-                } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11577getSegmentimpl)) {
+                } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11589getSegmentimpl)) {
                     if (segment.decPointers$kotlinx_coroutines_core()) {
                         segment.remove();
                     }
-                } else if (m11577getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
-                    m11577getSegmentimpl.remove();
+                } else if (m11589getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
+                    m11589getSegmentimpl.remove();
                 }
             }
         }
-        SemaphoreSegment semaphoreSegment2 = (SemaphoreSegment) SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
+        SemaphoreSegment semaphoreSegment2 = (SemaphoreSegment) SegmentOrClosed.m11589getSegmentimpl(findSegmentInternal);
         semaphoreSegment2.cleanPrev();
         if (semaphoreSegment2.id > j) {
             return false;

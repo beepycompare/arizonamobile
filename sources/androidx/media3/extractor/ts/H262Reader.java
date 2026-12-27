@@ -234,7 +234,7 @@ public final class H262Reader implements ElementaryStreamReader {
                     this.isFilling = false;
                     return true;
                 }
-            } else if (i == H262Reader.START_SEQUENCE_HEADER) {
+            } else if (i == 179) {
                 this.isFilling = true;
             }
             byte[] bArr = START_CODE;

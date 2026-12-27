@@ -6,10 +6,10 @@ public enum ChargeType {
     WIRELESS(2),
     AC(3);
 
-    private final int f337a;
+    private final int f340a;
 
     ChargeType(int i) {
-        this.f337a = i;
+        this.f340a = i;
     }
 
     public static ChargeType fromId(Integer num) {
@@ -25,6 +25,6 @@ public enum ChargeType {
     }
 
     public int getId() {
-        return this.f337a;
+        return this.f340a;
     }
 }

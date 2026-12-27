@@ -9,7 +9,7 @@ public final class Ga implements InterfaceC0708xc {
         if ((c0755z7 != null ? c0755z7.b : null) != null && c0755z7.c != null) {
             c0601t9 = new C0601t9();
             c0601t9.b = c0755z7.b.doubleValue();
-            c0601t9.f1216a = c0755z7.c.doubleValue();
+            c0601t9.f1219a = c0755z7.c.doubleValue();
             Integer num = c0755z7.d;
             if (num != null) {
                 c0601t9.g = num.intValue();

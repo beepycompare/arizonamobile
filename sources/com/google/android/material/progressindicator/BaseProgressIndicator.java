@@ -66,7 +66,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         this.hideAfterMaxProgressListener = new DynamicAnimation.OnAnimationEndListener() {
             @Override
             public final void onAnimationEnd(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
-                BaseProgressIndicator.this.m9646x4b14d911(dynamicAnimation, z, f, f2);
+                BaseProgressIndicator.this.m9655x4b14d911(dynamicAnimation, z, f, f2);
             }
         };
         this.delayedShow = new Runnable() {
@@ -557,7 +557,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         this.visibilityAfterHide = i;
     }
 
-    void m9646x4b14d911(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
+    void m9655x4b14d911(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
         if (getProgressDrawable() == null || getProgressDrawable().getLevel() != 10000) {
             return;
         }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:layout_gravity="center" android:id="@+id/garland_panel" android:layout_width="@dimen/_380sdp" android:layout_height="@dimen/_216sdp" android:layout_marginTop="@dimen/_26sdp">
+        <com.arizonagames.feature.minigames.blueprint.BlueprintGridPanelView android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <ImageView android:id="@+id/iv_garland_empty" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/blueprint_garland_empty" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+        <com.arizonagames.feature.minigames.blueprint.GarlandRevealImageView android:id="@+id/iv_garland_full" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/blueprint_garland_full" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <include android:id="@+id/cell_one" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" layout="@layout/blueprint_garland_cell"/>
+                <include android:id="@+id/cell_two" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" layout="@layout/blueprint_garland_cell"/>
+                <include android:id="@+id/cell_three" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" layout="@layout/blueprint_garland_cell"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <include android:id="@+id/cell_four" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" layout="@layout/blueprint_garland_cell"/>
+                <include android:id="@+id/cell_five" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" layout="@layout/blueprint_garland_cell"/>
+                <include android:id="@+id/cell_six" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" layout="@layout/blueprint_garland_cell"/>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

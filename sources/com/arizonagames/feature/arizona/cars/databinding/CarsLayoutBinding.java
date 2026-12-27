@@ -44,9 +44,17 @@ public final class CarsLayoutBinding implements ViewBinding {
     public final TextView slotsOccupied;
     public final TextView slotsOccupied1;
     public final TextView slotsOccupiedTitle;
+    public final CustomCardView sortBnt;
+    public final ImageView sortBntIcon;
+    public final CarsSortOptionBinding sortOptionDate;
+    public final CarsSortOptionBinding sortOptionName;
+    public final CarsSortOptionBinding sortOptionQuality;
+    public final CarsSortOptionBinding sortOptionReset;
+    public final View sortOverlay;
+    public final CustomCardView sortPopup;
     public final TextView textBonus;
 
-    private CarsLayoutBinding(ConstraintLayout constraintLayout, TextView textView, TextView textView2, CustomCardView customCardView, ConstraintLayout constraintLayout2, ImageView imageView, ConstraintLayout constraintLayout3, ImageView imageView2, RecyclerView recyclerView, ImageView imageView3, Guideline guideline, Guideline guideline2, Guideline guideline3, View view, CustomCardView customCardView2, CustomCardView customCardView3, ConstraintLayout constraintLayout4, ImageView imageView4, RecyclerView recyclerView2, RecyclerView recyclerView3, ImageView imageView5, RecyclerView recyclerView4, RecyclerView recyclerView5, RecyclerView recyclerView6, ImageView imageView6, Guideline guideline4, Guideline guideline5, Guideline guideline6, TextView textView3, TextView textView4, TextView textView5, TextView textView6) {
+    private CarsLayoutBinding(ConstraintLayout constraintLayout, TextView textView, TextView textView2, CustomCardView customCardView, ConstraintLayout constraintLayout2, ImageView imageView, ConstraintLayout constraintLayout3, ImageView imageView2, RecyclerView recyclerView, ImageView imageView3, Guideline guideline, Guideline guideline2, Guideline guideline3, View view, CustomCardView customCardView2, CustomCardView customCardView3, ConstraintLayout constraintLayout4, ImageView imageView4, RecyclerView recyclerView2, RecyclerView recyclerView3, ImageView imageView5, RecyclerView recyclerView4, RecyclerView recyclerView5, RecyclerView recyclerView6, ImageView imageView6, Guideline guideline4, Guideline guideline5, Guideline guideline6, TextView textView3, TextView textView4, TextView textView5, CustomCardView customCardView4, ImageView imageView7, CarsSortOptionBinding carsSortOptionBinding, CarsSortOptionBinding carsSortOptionBinding2, CarsSortOptionBinding carsSortOptionBinding3, CarsSortOptionBinding carsSortOptionBinding4, View view2, CustomCardView customCardView5, TextView textView6) {
         this.rootView = constraintLayout;
         this.bonusTitle = textView;
         this.carName = textView2;
@@ -78,6 +86,14 @@ public final class CarsLayoutBinding implements ViewBinding {
         this.slotsOccupied = textView3;
         this.slotsOccupied1 = textView4;
         this.slotsOccupiedTitle = textView5;
+        this.sortBnt = customCardView4;
+        this.sortBntIcon = imageView7;
+        this.sortOptionDate = carsSortOptionBinding;
+        this.sortOptionName = carsSortOptionBinding2;
+        this.sortOptionQuality = carsSortOptionBinding3;
+        this.sortOptionReset = carsSortOptionBinding4;
+        this.sortOverlay = view2;
+        this.sortPopup = customCardView5;
         this.textBonus = textView6;
     }
 
@@ -100,6 +116,7 @@ public final class CarsLayoutBinding implements ViewBinding {
 
     public static CarsLayoutBinding bind(View view) {
         View findChildViewById;
+        View findChildViewById2;
         int i = R.id.bonus_title;
         TextView textView = (TextView) ViewBindings.findChildViewById(view, i);
         if (textView != null) {
@@ -185,10 +202,42 @@ public final class CarsLayoutBinding implements ViewBinding {
                                                                                                                     i = R.id.slots_occupied_title;
                                                                                                                     TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
                                                                                                                     if (textView5 != null) {
-                                                                                                                        i = R.id.text_bonus;
-                                                                                                                        TextView textView6 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                                                        if (textView6 != null) {
-                                                                                                                            return new CarsLayoutBinding(constraintLayout, textView, textView2, customCardView, constraintLayout, imageView, constraintLayout2, imageView2, recyclerView, imageView3, guideline, guideline2, guideline3, findChildViewById, customCardView2, customCardView3, constraintLayout3, imageView4, recyclerView2, recyclerView3, imageView5, recyclerView4, recyclerView5, recyclerView6, imageView6, guideline4, guideline5, guideline6, textView3, textView4, textView5, textView6);
+                                                                                                                        i = R.id.sort_bnt;
+                                                                                                                        CustomCardView customCardView4 = (CustomCardView) ViewBindings.findChildViewById(view, i);
+                                                                                                                        if (customCardView4 != null) {
+                                                                                                                            i = R.id.sort_bnt_icon;
+                                                                                                                            ImageView imageView7 = (ImageView) ViewBindings.findChildViewById(view, i);
+                                                                                                                            if (imageView7 != null && (findChildViewById2 = ViewBindings.findChildViewById(view, (i = R.id.sort_option_date))) != null) {
+                                                                                                                                CarsSortOptionBinding bind = CarsSortOptionBinding.bind(findChildViewById2);
+                                                                                                                                i = R.id.sort_option_name;
+                                                                                                                                View findChildViewById3 = ViewBindings.findChildViewById(view, i);
+                                                                                                                                if (findChildViewById3 != null) {
+                                                                                                                                    CarsSortOptionBinding bind2 = CarsSortOptionBinding.bind(findChildViewById3);
+                                                                                                                                    i = R.id.sort_option_quality;
+                                                                                                                                    View findChildViewById4 = ViewBindings.findChildViewById(view, i);
+                                                                                                                                    if (findChildViewById4 != null) {
+                                                                                                                                        CarsSortOptionBinding bind3 = CarsSortOptionBinding.bind(findChildViewById4);
+                                                                                                                                        i = R.id.sort_option_reset;
+                                                                                                                                        View findChildViewById5 = ViewBindings.findChildViewById(view, i);
+                                                                                                                                        if (findChildViewById5 != null) {
+                                                                                                                                            CarsSortOptionBinding bind4 = CarsSortOptionBinding.bind(findChildViewById5);
+                                                                                                                                            i = R.id.sort_overlay;
+                                                                                                                                            View findChildViewById6 = ViewBindings.findChildViewById(view, i);
+                                                                                                                                            if (findChildViewById6 != null) {
+                                                                                                                                                i = R.id.sort_popup;
+                                                                                                                                                CustomCardView customCardView5 = (CustomCardView) ViewBindings.findChildViewById(view, i);
+                                                                                                                                                if (customCardView5 != null) {
+                                                                                                                                                    i = R.id.text_bonus;
+                                                                                                                                                    TextView textView6 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                                                                                    if (textView6 != null) {
+                                                                                                                                                        return new CarsLayoutBinding(constraintLayout, textView, textView2, customCardView, constraintLayout, imageView, constraintLayout2, imageView2, recyclerView, imageView3, guideline, guideline2, guideline3, findChildViewById, customCardView2, customCardView3, constraintLayout3, imageView4, recyclerView2, recyclerView3, imageView5, recyclerView4, recyclerView5, recyclerView6, imageView6, guideline4, guideline5, guideline6, textView3, textView4, textView5, customCardView4, imageView7, bind, bind2, bind3, bind4, findChildViewById6, customCardView5, textView6);
+                                                                                                                                                    }
+                                                                                                                                                }
+                                                                                                                                            }
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                }
+                                                                                                                            }
                                                                                                                         }
                                                                                                                     }
                                                                                                                 }

@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class Lf extends MessageNano {
     public static volatile Lf[] f;
-    public String f651a;
+    public String f654a;
     public String b;
     public boolean c;
     public boolean d;
@@ -31,7 +31,7 @@ public final class Lf extends MessageNano {
     }
 
     public final Lf a() {
-        this.f651a = "";
+        this.f654a = "";
         this.b = "";
         this.c = false;
         this.d = false;
@@ -43,8 +43,8 @@ public final class Lf extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f651a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f651a);
+        if (!this.f654a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f654a);
         }
         if (!this.b.equals("")) {
             computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(2, this.b);
@@ -62,8 +62,8 @@ public final class Lf extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f651a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f651a);
+        if (!this.f654a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f654a);
         }
         if (!this.b.equals("")) {
             codedOutputByteBufferNano.writeString(2, this.b);
@@ -87,7 +87,7 @@ public final class Lf extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f651a = codedInputByteBufferNano.readString();
+                this.f654a = codedInputByteBufferNano.readString();
             } else if (readTag == 18) {
                 this.b = codedInputByteBufferNano.readString();
             } else if (readTag == 24) {

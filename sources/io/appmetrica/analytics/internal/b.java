@@ -4,15 +4,15 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
 public final class b implements IAppMetricaService {
-    public final IBinder f1331a;
+    public final IBinder f1334a;
 
     public b(IBinder iBinder) {
-        this.f1331a = iBinder;
+        this.f1334a = iBinder;
     }
 
     @Override
     public final IBinder asBinder() {
-        return this.f1331a;
+        return this.f1334a;
     }
 
     @Override
@@ -26,7 +26,7 @@ public final class b implements IAppMetricaService {
             } else {
                 obtain.writeInt(0);
             }
-            this.f1331a.transact(2, obtain, null, 1);
+            this.f1334a.transact(2, obtain, null, 1);
         } finally {
             obtain.recycle();
         }
@@ -44,7 +44,7 @@ public final class b implements IAppMetricaService {
             } else {
                 obtain.writeInt(0);
             }
-            this.f1331a.transact(3, obtain, null, 1);
+            this.f1334a.transact(3, obtain, null, 1);
         } finally {
             obtain.recycle();
         }
@@ -61,7 +61,7 @@ public final class b implements IAppMetricaService {
             } else {
                 obtain.writeInt(0);
             }
-            this.f1331a.transact(1, obtain, null, 1);
+            this.f1334a.transact(1, obtain, null, 1);
         } finally {
             obtain.recycle();
         }

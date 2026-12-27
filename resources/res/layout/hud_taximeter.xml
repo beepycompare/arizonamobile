@@ -27,6 +27,15 @@
     <include android:id="@+id/escape" android:visibility="gone" layout="@layout/hud_counter_escape"/>
     <include android:id="@+id/tofu_cooling" android:visibility="gone" layout="@layout/hud_counter_tofu_cooling"/>
     <include android:id="@+id/race_position" android:visibility="gone" layout="@layout/hud_counter_race_position"/>
+    <include android:id="@+id/damage_assessment" android:visibility="gone" layout="@layout/hud_counter_damage_assessment"/>
+    <include android:id="@+id/charity_coverage" android:visibility="gone" layout="@layout/hud_counter_charity_coverage"/>
+    <include android:id="@+id/bimo_counter" android:visibility="gone" layout="@layout/hud_counter_bimo"/>
+    <include android:id="@+id/lumina_counter" android:visibility="gone" layout="@layout/hud_counter_lumina"/>
+    <include android:id="@+id/chase_counter" android:visibility="gone" layout="@layout/hud_counter_chase"/>
+    <include android:id="@+id/door_counter" android:visibility="gone" layout="@layout/hud_counter_door"/>
+    <include android:id="@+id/stations_counter" android:visibility="gone" layout="@layout/hud_counter_stations"/>
+    <include android:id="@+id/kramp_counter" android:visibility="gone" layout="@layout/hud_counter_kramp"/>
+    <include android:id="@+id/victor_counter" android:visibility="gone" layout="@layout/hud_counter_victor"/>
     <include android:id="@+id/firefighter" android:visibility="gone" layout="@layout/hud_counter_firefighter_participants"/>
     <include android:id="@+id/werewolf_role" android:visibility="gone" layout="@layout/hud_counter_werewolf_role"/>
     <include android:id="@+id/plague_zone" android:visibility="gone" layout="@layout/hud_counter_plague_zone"/>
@@ -34,4 +43,5 @@
     <include android:id="@+id/ghost_rift" android:visibility="gone" layout="@layout/hud_counter_ghost_rift"/>
     <include android:id="@+id/epidemic_zone" android:visibility="gone" layout="@layout/hud_counter_epidemic_zone"/>
     <include android:id="@+id/team_score" android:visibility="gone" layout="@layout/hud_counter_team_score"/>
+    <include android:id="@+id/santa_car" android:visibility="gone" layout="@layout/hud_counter_santa_car"/>
 </FrameLayout>

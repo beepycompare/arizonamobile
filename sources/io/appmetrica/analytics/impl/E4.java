@@ -11,6 +11,6 @@ public final class E4 extends C0518q3 {
 
     @Override
     public final String toString() {
-        return "CollectionTrimInfo{itemsDropped=" + this.b + ", bytesTruncated=" + this.f1162a + AbstractJsonLexerKt.END_OBJ;
+        return "CollectionTrimInfo{itemsDropped=" + this.b + ", bytesTruncated=" + this.f1165a + AbstractJsonLexerKt.END_OBJ;
     }
 }

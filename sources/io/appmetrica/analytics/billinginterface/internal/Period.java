@@ -3,7 +3,7 @@ package io.appmetrica.analytics.billinginterface.internal;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 public class Period {
-    private static final Pattern f290a = Pattern.compile("P(\\d+)(\\S+)");
+    private static final Pattern f293a = Pattern.compile("P(\\d+)(\\S+)");
     public final int number;
     public final TimeUnit timeUnit;
 
@@ -22,7 +22,7 @@ public class Period {
 
     public static Period parse(String str) {
         TimeUnit timeUnit;
-        Matcher matcher = f290a.matcher(str);
+        Matcher matcher = f293a.matcher(str);
         if (matcher.find()) {
             String group = matcher.group(1);
             String group2 = matcher.group(2);

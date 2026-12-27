@@ -29,7 +29,7 @@ import io.appmetrica.analytics.profile.UserProfile;
 import java.util.List;
 import java.util.Map;
 public final class C0645v1 {
-    public final B0 f1245a;
+    public final B0 f1248a;
     public final lp b;
     public final Ii c;
     public final V7 d;
@@ -39,7 +39,7 @@ public final class C0645v1 {
     public final Bl h;
 
     public C0645v1(B0 b0, N2 n2, Ml ml, lp lpVar, Hn hn, Ii ii, V7 v7, Bl bl) {
-        this.f1245a = b0;
+        this.f1248a = b0;
         this.b = lpVar;
         this.c = ii;
         this.d = v7;
@@ -67,7 +67,7 @@ public final class C0645v1 {
         } else {
             orCreatePublicLogger.info("Session auto tracking disabled", new Object[0]);
         }
-        hn.f587a.getClass();
+        hn.f590a.getClass();
         A0 a2 = A0.a(applicationContext);
         a2.d.a(appMetricaConfig, a2);
         IHandlerExecutor b = b();
@@ -77,33 +77,33 @@ public final class C0645v1 {
                 C0645v1.this.b(context, appMetricaConfig);
             }
         });
-        this.f1245a.getClass();
+        this.f1248a.getClass();
         B0.b();
     }
 
     public final Lc c() {
-        this.f1245a.getClass();
+        this.f1248a.getClass();
         return A0.e.f().i();
     }
 
     public final void d() {
-        c().f649a.a(this.h.a());
+        c().f652a.a(this.h.a());
     }
 
     public final void e() {
-        this.f.f679a.a(null);
+        this.f.f682a.a(null);
         this.g.getClass();
         IHandlerExecutor b = b();
         ((U9) b).b.post(new Y0(this));
     }
 
     public final void b(Context context, AppMetricaConfig appMetricaConfig) {
-        B0 b0 = this.f1245a;
+        B0 b0 = this.f1248a;
         Context applicationContext = context.getApplicationContext();
         b0.getClass();
         A0 a2 = A0.a(applicationContext);
         a2.f().b(this.d.d(appMetricaConfig));
-        Context context2 = a2.f451a;
+        Context context2 = a2.f454a;
         ((U9) C0570s4.l().c.a()).execute(new RunnableC0723y1(context2));
     }
 
@@ -115,7 +115,7 @@ public final class C0645v1 {
     }
 
     public final void c(Activity activity) {
-        this.f.f679a.a(null);
+        this.f.f682a.a(null);
         this.g.getClass();
         IHandlerExecutor b = b();
         ((U9) b).b.post(new RunnableC0334j1(this, activity));
@@ -127,8 +127,8 @@ public final class C0645v1 {
 
     public final void d(String str, String str2) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
-        if (n2.n.a(str).f786a) {
+        n2.f682a.a(null);
+        if (n2.n.a(str).f789a) {
             this.g.getClass();
             IHandlerExecutor b = b();
             ((U9) b).b.post(new RunnableC0231f1(this, str, str2));
@@ -141,7 +141,7 @@ public final class C0645v1 {
 
     public final void c(String str, String str2) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.r.a(str);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -150,7 +150,7 @@ public final class C0645v1 {
 
     public final void b(String str) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.r.a(str);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -166,7 +166,7 @@ public final class C0645v1 {
 
     public final void b(Activity activity) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.c.a(activity);
         this.g.getClass();
         Intent a2 = Hn.a(activity);
@@ -175,7 +175,7 @@ public final class C0645v1 {
     }
 
     public final void c(String str) {
-        if (this.e.a((Void) null).f786a && this.f.m.a(str).f786a) {
+        if (this.e.a((Void) null).f789a && this.f.m.a(str).f789a) {
             this.g.getClass();
             IHandlerExecutor b = b();
             ((U9) b).b.post(new RunnableC0257g1(this, str));
@@ -190,7 +190,7 @@ public final class C0645v1 {
     }
 
     public final void a(Activity activity) {
-        this.f.f679a.a(null);
+        this.f.f682a.a(null);
         this.g.getClass();
         IHandlerExecutor b = b();
         ((U9) b).b.post(new RunnableC0464o1(this, activity));
@@ -206,7 +206,7 @@ public final class C0645v1 {
     public final void c(Context context) {
         this.f.f.a(context);
         this.g.e.a(context);
-        this.f1245a.getClass();
+        this.f1248a.getClass();
         A0.a(context);
     }
 
@@ -233,7 +233,7 @@ public final class C0645v1 {
 
     public final void a(String str, Map<String, Object> map) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.r.a(str);
         this.g.getClass();
         List listFromMap = CollectionUtils.getListFromMap(map);
@@ -242,7 +242,7 @@ public final class C0645v1 {
     }
 
     public final void b(final Object... objArr) {
-        this.f.f679a.a(null);
+        this.f.f682a.a(null);
         this.g.getClass();
         IHandlerExecutor b = b();
         ((U9) b).b.post(new Runnable() {
@@ -255,7 +255,7 @@ public final class C0645v1 {
 
     public final void a(String str, Throwable th) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.s.a(str);
         this.g.getClass();
         if (th == null) {
@@ -268,7 +268,7 @@ public final class C0645v1 {
 
     public final void a(String str, String str2, Throwable th) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.t.a(str);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -277,7 +277,7 @@ public final class C0645v1 {
 
     public final void a(Throwable th) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.u.a(th);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -286,7 +286,7 @@ public final class C0645v1 {
 
     public final void a(String str) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.i.a(str);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -295,7 +295,7 @@ public final class C0645v1 {
 
     public final void a(Intent intent) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.d.a(intent);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -318,7 +318,7 @@ public final class C0645v1 {
 
     public final void a(UserProfile userProfile) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.v.a(userProfile);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -327,7 +327,7 @@ public final class C0645v1 {
 
     public final void a(Revenue revenue) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.w.a(revenue);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -336,7 +336,7 @@ public final class C0645v1 {
 
     public final void a(AdRevenue adRevenue) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.x.a(adRevenue);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -345,7 +345,7 @@ public final class C0645v1 {
 
     public final void a(ECommerceEvent eCommerceEvent) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.y.a(eCommerceEvent);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -354,7 +354,7 @@ public final class C0645v1 {
 
     public final void a(DeferredDeeplinkParametersListener deferredDeeplinkParametersListener) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.g.a(deferredDeeplinkParametersListener);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -363,7 +363,7 @@ public final class C0645v1 {
 
     public final void a(DeferredDeeplinkListener deferredDeeplinkListener) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.g.a(deferredDeeplinkListener);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -387,9 +387,9 @@ public final class C0645v1 {
         hn.e.a(context.getApplicationContext());
         Ii ii = this.c;
         Context applicationContext = context.getApplicationContext();
-        if (((Ai) ii.f601a.get(reporterConfig.apiKey)) == null) {
-            synchronized (ii.f601a) {
-                if (((Ai) ii.f601a.get(reporterConfig.apiKey)) == null) {
+        if (((Ai) ii.f604a.get(reporterConfig.apiKey)) == null) {
+            synchronized (ii.f604a) {
+                if (((Ai) ii.f604a.get(reporterConfig.apiKey)) == null) {
                     String str = reporterConfig.apiKey;
                     IHandlerExecutor a2 = C0570s4.l().c.a();
                     ii.b.getClass();
@@ -397,7 +397,7 @@ public final class C0645v1 {
                         ((U9) a2).b.post(new Gi(ii, applicationContext));
                     }
                     Ai ai = new Ai(applicationContext.getApplicationContext(), str, new B0());
-                    ii.f601a.put(str, ai);
+                    ii.f604a.put(str, ai);
                     ai.a(reporterConfig);
                 }
             }
@@ -406,7 +406,7 @@ public final class C0645v1 {
 
     public final void a(WebView webView) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.l.a(webView);
         lp lpVar = this.g.b;
         lpVar.getClass();
@@ -418,7 +418,7 @@ public final class C0645v1 {
                 synchronized (lpVar) {
                     PublicLogger publicLogger = lpVar.b;
                     if (publicLogger == null) {
-                        lpVar.f1089a.add(ipVar);
+                        lpVar.f1092a.add(ipVar);
                     } else {
                         ipVar.consume(publicLogger);
                     }
@@ -470,7 +470,7 @@ public final class C0645v1 {
 
     public final void a(AnrListener anrListener) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.p.a(anrListener);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -479,7 +479,7 @@ public final class C0645v1 {
 
     public final void a(ExternalAttribution externalAttribution) {
         N2 n2 = this.f;
-        n2.f679a.a(null);
+        n2.f682a.a(null);
         n2.q.a(externalAttribution);
         this.g.getClass();
         IHandlerExecutor b = b();
@@ -502,6 +502,6 @@ public final class C0645v1 {
     }
 
     public static InterfaceC0370kb a(C0645v1 c0645v1) {
-        return c0645v1.c().f649a;
+        return c0645v1.c().f652a;
     }
 }

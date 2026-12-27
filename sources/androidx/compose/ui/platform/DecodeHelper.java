@@ -192,7 +192,7 @@ public final class DecodeHelper {
     }
 
     private final long m7287decodeULongsVKNKU() {
-        return ULong.m10155constructorimpl(this.parcel.readLong());
+        return ULong.m10167constructorimpl(this.parcel.readLong());
     }
 
     private final float decodeFloat() {

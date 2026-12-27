@@ -787,7 +787,7 @@ public final class MaterialContainerTransform extends Transition {
         }
 
         private static float calculateElevationDxMultiplier(RectF rectF, float f) {
-            return ((rectF.centerX() / (f / 2.0f)) - 1.0f) * SHADOW_DX_MULTIPLIER_ADJUSTMENT;
+            return ((rectF.centerX() / (f / 2.0f)) - 1.0f) * 0.3f;
         }
 
         private static float calculateElevationDyMultiplier(RectF rectF, float f) {

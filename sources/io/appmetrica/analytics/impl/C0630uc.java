@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 public final class C0630uc implements InterfaceC0552rc, ToggleObserver {
-    public final ArrayList f1234a = new ArrayList();
+    public final ArrayList f1237a = new ArrayList();
     public final IHandlerExecutor b = Na.k().w().c();
     public C0461no c;
     public boolean d;
@@ -48,7 +48,7 @@ public final class C0630uc implements InterfaceC0552rc, ToggleObserver {
     }
 
     public static final void a(C0630uc c0630uc, LocationControllerObserver locationControllerObserver, boolean z) {
-        c0630uc.f1234a.add(locationControllerObserver);
+        c0630uc.f1237a.add(locationControllerObserver);
         if (z) {
             if (c0630uc.d) {
                 locationControllerObserver.startLocationTracking();
@@ -61,8 +61,8 @@ public final class C0630uc implements InterfaceC0552rc, ToggleObserver {
     public static final void a(C0630uc c0630uc, boolean z) {
         if (c0630uc.d != z) {
             c0630uc.d = z;
-            Function1 function1 = z ? C0578sc.f1200a : C0604tc.f1218a;
-            for (LocationControllerObserver locationControllerObserver : c0630uc.f1234a) {
+            Function1 function1 = z ? C0578sc.f1203a : C0604tc.f1221a;
+            for (LocationControllerObserver locationControllerObserver : c0630uc.f1237a) {
                 function1.invoke(locationControllerObserver);
             }
         }
@@ -83,6 +83,6 @@ public final class C0630uc implements InterfaceC0552rc, ToggleObserver {
             Intrinsics.throwUninitializedPropertyAccessException("togglesHolder");
             c0461no = null;
         }
-        c0461no.f1125a.a(z);
+        c0461no.f1128a.a(z);
     }
 }

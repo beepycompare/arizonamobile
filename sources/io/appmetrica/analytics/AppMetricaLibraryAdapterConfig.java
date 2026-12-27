@@ -5,14 +5,14 @@ public class AppMetricaLibraryAdapterConfig {
     public final Boolean advIdentifiersTracking;
 
     public static class Builder {
-        private Boolean f214a;
+        private Boolean f217a;
 
         public AppMetricaLibraryAdapterConfig build() {
             return new AppMetricaLibraryAdapterConfig(this, 0);
         }
 
         public Builder withAdvIdentifiersTracking(boolean z) {
-            this.f214a = Boolean.valueOf(z);
+            this.f217a = Boolean.valueOf(z);
             return this;
         }
     }
@@ -30,6 +30,6 @@ public class AppMetricaLibraryAdapterConfig {
     }
 
     private AppMetricaLibraryAdapterConfig(Builder builder) {
-        this.advIdentifiersTracking = builder.f214a;
+        this.advIdentifiersTracking = builder.f217a;
     }
 }

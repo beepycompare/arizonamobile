@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/cup_game_root" android:background="#151820" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/cup_game_stall" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+    <com.arizonagames.feature.minigames.cupgame.ui.CupTableView android:id="@+id/cup_game_table" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <TextView android:textSize="@dimen/_14sdp" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_15sdp" android:text="@string/cup_game_title" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_16sdp"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="top|center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_15sdp" app:backgroundMainColor="#b5000000" app:corners="@dimen/_4sdp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="@dimen/_21sdp" android:paddingStart="@dimen/_6sdp" android:paddingEnd="@dimen/_6sdp">
+            <TextView android:text="@string/cup_game_round" style="@style/CupGamePanelLabel"/>
+            <TextView android:textColor="#ffffff" android:id="@+id/cup_game_round_value" android:layout_marginStart="@dimen/_4sdp" style="@style/CupGamePanelValue"/>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/cup_game_light1" android:layout_marginStart="@dimen/_4sdp" style="@style/CupGameRoundLight"/>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/cup_game_light2" android:layout_marginStart="@dimen/_2sdp" style="@style/CupGameRoundLight"/>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/cup_game_light3" android:layout_marginStart="@dimen/_2sdp" style="@style/CupGameRoundLight"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/cup_game_timer_block" android:layout_width="wrap_content" android:layout_height="match_parent">
+                <View android:background="#40ffffff" android:layout_width="@dimen/_1sdp" android:layout_height="@dimen/_9sdp" android:layout_marginStart="@dimen/_4sdp"/>
+                <TextView android:id="@+id/cup_game_timer_label" android:layout_marginStart="@dimen/_4sdp" style="@style/CupGamePanelLabel"/>
+                <TextView android:textColor="#ffca2f" android:id="@+id/cup_game_timer_value" android:minWidth="@dimen/_26sdp" android:layout_marginStart="@dimen/_4sdp" style="@style/CupGamePanelValue"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="end|top" android:id="@+id/cup_game_close" android:focusable="true" android:clickable="true" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_marginTop="@dimen/_10sdp" android:layout_marginEnd="@dimen/_16sdp" app:backgroundMainColor="#ffffff" app:corners="@dimen/_7sdp">
+        <ImageView android:layout_gravity="center" android:layout_width="@dimen/_6sdp" android:layout_height="@dimen/_6sdp" android:src="@drawable/cup_game_ic_close" android:importantForAccessibility="no"/>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="bottom|center_horizontal" android:id="@+id/cup_game_finish_close" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="@dimen/_90sdp" android:layout_height="@dimen/_18sdp" android:layout_marginBottom="@dimen/_48sdp" app:backgroundMainColor="#ffffff" app:corners="@dimen/_4sdp">
+        <TextView android:textSize="@dimen/_6sdp" android:textColor="#d9000000" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cup_game_close" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="bottom|center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_14sdp" android:alpha="0.94" app:backgroundMainColor="#a6000000" app:borderMainColor="#29ffffff" app:borderWidth="@dimen/_0_28sdp" app:corners="@dimen/_4sdp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="@dimen/_9sdp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/cup_game_hint_icon" android:layout_width="@dimen/_9sdp" android:layout_height="@dimen/_9sdp" android:src="@drawable/cup_game_ic_info" android:importantForAccessibility="no"/>
+            <TextView android:textSize="@dimen/_7sdp" android:textColor="#ffffff" android:id="@+id/cup_game_hint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular" android:layout_marginStart="@dimen/_5sdp"/>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

@@ -16,12 +16,12 @@ public final class CrashlyticsNativeComponentDeferredProxy implements Crashlytic
         deferred.whenAvailable(new Deferred.DeferredHandler() {
             @Override
             public final void handle(Provider provider) {
-                CrashlyticsNativeComponentDeferredProxy.this.m9752x5c12a4b9(provider);
+                CrashlyticsNativeComponentDeferredProxy.this.m9761x5c12a4b9(provider);
             }
         });
     }
 
-    void m9752x5c12a4b9(Provider provider) {
+    void m9761x5c12a4b9(Provider provider) {
         Logger.getLogger().d("Crashlytics native component now available.");
         this.availableNativeComponent.set((CrashlyticsNativeComponent) provider.get());
     }

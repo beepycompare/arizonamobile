@@ -6,7 +6,7 @@ import io.appmetrica.analytics.networktasks.impl.a;
 import java.util.List;
 import javax.net.ssl.SSLSocketFactory;
 public class CacheControlHttpsConnectionPerformer {
-    private final a f1395a;
+    private final a f1398a;
     private final SSLSocketFactory b;
 
     public interface Client {
@@ -27,7 +27,7 @@ public class CacheControlHttpsConnectionPerformer {
         Response a2;
         int code;
         try {
-            a aVar = this.f1395a;
+            a aVar = this.f1398a;
             String oldETag = client.getOldETag();
             SSLSocketFactory sSLSocketFactory = this.b;
             aVar.getClass();
@@ -46,7 +46,7 @@ public class CacheControlHttpsConnectionPerformer {
     }
 
     CacheControlHttpsConnectionPerformer(a aVar, SSLSocketFactory sSLSocketFactory) {
-        this.f1395a = aVar;
+        this.f1398a = aVar;
         this.b = sSLSocketFactory;
     }
 }

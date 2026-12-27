@@ -3,25 +3,25 @@ package io.appmetrica.analytics.impl;
 import com.android.installreferrer.api.InstallReferrerClient;
 import com.android.installreferrer.api.InstallReferrerStateListener;
 public final class Oa implements InstallReferrerStateListener {
-    public final InstallReferrerClient f704a;
+    public final InstallReferrerClient f707a;
     public final Dg b;
     public final Pa c;
 
     public Oa(Pa pa, InstallReferrerClient installReferrerClient, Dg dg) {
         this.c = pa;
-        this.f704a = installReferrerClient;
+        this.f707a = installReferrerClient;
         this.b = dg;
     }
 
     public static void a(int i) {
         if (i == 3) {
-            C0535qk c0535qk = Oj.f710a;
+            C0535qk c0535qk = Oj.f713a;
             IllegalStateException illegalStateException = new IllegalStateException("Developer error");
             c0535qk.getClass();
             c0535qk.a(new Pj("Failed to get referrer via Google Play referrer library", illegalStateException));
         } else if (i != 4) {
         } else {
-            C0535qk c0535qk2 = Oj.f710a;
+            C0535qk c0535qk2 = Oj.f713a;
             IllegalStateException illegalStateException2 = new IllegalStateException("Permission error");
             c0535qk2.getClass();
             c0535qk2.a(new Pj("Failed to get referrer via Google Play referrer library", illegalStateException2));
@@ -34,7 +34,7 @@ public final class Oa implements InstallReferrerStateListener {
 
     @Override
     public final void onInstallReferrerSetupFinished(final int i) {
-        this.c.f719a.execute(new Runnable() {
+        this.c.f722a.execute(new Runnable() {
             @Override
             public final void run() {
                 Oa.a(Oa.this, i);
@@ -63,7 +63,7 @@ public final class Oa implements InstallReferrerStateListener {
             r0.<init>(r11, r2, r1, r2)     // Catch: java.lang.Throwable -> L5f
             goto L5a
         L21:
-            com.android.installreferrer.api.InstallReferrerClient r11 = r10.f704a     // Catch: java.lang.Throwable -> L5f
+            com.android.installreferrer.api.InstallReferrerClient r11 = r10.f707a     // Catch: java.lang.Throwable -> L5f
             com.android.installreferrer.api.ReferrerDetails r11 = r11.getInstallReferrer()     // Catch: java.lang.Throwable -> L5f
             if (r11 != 0) goto L2a
             goto L4a
@@ -93,20 +93,20 @@ public final class Oa implements InstallReferrerStateListener {
             io.appmetrica.analytics.impl.Kg r0 = new io.appmetrica.analytics.impl.Kg     // Catch: java.lang.Throwable -> L5f
             r0.<init>(r3)     // Catch: java.lang.Throwable -> L5f
         L5a:
-            java.lang.Object r11 = kotlin.Result.m9975constructorimpl(r0)     // Catch: java.lang.Throwable -> L5f
+            java.lang.Object r11 = kotlin.Result.m9987constructorimpl(r0)     // Catch: java.lang.Throwable -> L5f
             goto L6b
         L5f:
             r0 = move-exception
             r11 = r0
             kotlin.Result$Companion r0 = kotlin.Result.Companion
             java.lang.Object r11 = kotlin.ResultKt.createFailure(r11)
-            java.lang.Object r11 = kotlin.Result.m9975constructorimpl(r11)
+            java.lang.Object r11 = kotlin.Result.m9987constructorimpl(r11)
         L6b:
-            java.lang.Throwable r0 = kotlin.Result.m9978exceptionOrNullimpl(r11)
+            java.lang.Throwable r0 = kotlin.Result.m9990exceptionOrNullimpl(r11)
             if (r0 != 0) goto L72
             goto L86
         L72:
-            io.appmetrica.analytics.impl.qk r11 = io.appmetrica.analytics.impl.Oj.f710a
+            io.appmetrica.analytics.impl.qk r11 = io.appmetrica.analytics.impl.Oj.f713a
             r11.getClass()
             io.appmetrica.analytics.impl.Pj r1 = new io.appmetrica.analytics.impl.Pj
             java.lang.String r2 = "Failed to get referrer via Google Play referrer library"
@@ -116,7 +116,7 @@ public final class Oa implements InstallReferrerStateListener {
             r11.<init>(r2, r0)
         L86:
             io.appmetrica.analytics.impl.Lg r11 = (io.appmetrica.analytics.impl.Lg) r11
-            com.android.installreferrer.api.InstallReferrerClient r0 = r10.f704a
+            com.android.installreferrer.api.InstallReferrerClient r0 = r10.f707a
             r0.endConnection()     // Catch: java.lang.Throwable -> L8d
         L8d:
             io.appmetrica.analytics.impl.Dg r10 = r10.b

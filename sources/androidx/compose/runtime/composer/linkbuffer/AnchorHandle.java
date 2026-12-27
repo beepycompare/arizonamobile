@@ -16,7 +16,7 @@ public final class AnchorHandle {
     }
 
     public final long toHandle() {
-        return (this.contextAnchor.getAddress() << 32) | (UInt.m10076constructorimpl(this.groupAnchor.getAddress()) & 4294967295L);
+        return (this.contextAnchor.getAddress() << 32) | (UInt.m10088constructorimpl(this.groupAnchor.getAddress()) & 4294967295L);
     }
 
     public String toString() {

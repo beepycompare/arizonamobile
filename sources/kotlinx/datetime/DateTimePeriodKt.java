@@ -87,8 +87,8 @@ public final class DateTimePeriodKt {
         return buildDateTimePeriod(totalMonths(i, i2), i3, totalNanoseconds(i4, i5, i6, j));
     }
 
-    public static final DateTimePeriod m11590toDateTimePeriodLRDsOJo(long j) {
-        return buildDateTimePeriod$default(0L, 0, Duration.m11365getInWholeNanosecondsimpl(j), 3, null);
+    public static final DateTimePeriod m11602toDateTimePeriodLRDsOJo(long j) {
+        return buildDateTimePeriod$default(0L, 0, Duration.m11377getInWholeNanosecondsimpl(j), 3, null);
     }
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "Adding periods is not a well-defined operation. See https://github.com/Kotlin/kotlinx-datetime/issues/381")

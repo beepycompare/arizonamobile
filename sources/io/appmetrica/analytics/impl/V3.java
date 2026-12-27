@@ -2,15 +2,15 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreutils.internal.toggle.SimpleThreadSafeToggle;
 public final class V3 extends SimpleThreadSafeToggle {
-    public final C0763zf f807a;
+    public final C0763zf f810a;
 
     public V3(C0763zf c0763zf) {
         super(c0763zf.e(), "[ClientApiTrackingStatusToggle]");
-        this.f807a = c0763zf;
+        this.f810a = c0763zf;
     }
 
     public final void a(boolean z) {
         updateState(z);
-        this.f807a.f(z);
+        this.f810a.f(z);
     }
 }

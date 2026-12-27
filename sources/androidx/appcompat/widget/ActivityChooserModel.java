@@ -439,7 +439,7 @@ class ActivityChooserModel extends DataSetObservable {
                             if (!TAG_HISTORICAL_RECORD.equals(newPullParser.getName())) {
                                 throw new XmlPullParserException("Share records file not well-formed.");
                             }
-                            list.add(new HistoricalRecord(newPullParser.getAttributeValue(null, ATTRIBUTE_ACTIVITY), Long.parseLong(newPullParser.getAttributeValue(null, ATTRIBUTE_TIME)), Float.parseFloat(newPullParser.getAttributeValue(null, ATTRIBUTE_WEIGHT))));
+                            list.add(new HistoricalRecord(newPullParser.getAttributeValue(null, ATTRIBUTE_ACTIVITY), Long.parseLong(newPullParser.getAttributeValue(null, "time")), Float.parseFloat(newPullParser.getAttributeValue(null, ATTRIBUTE_WEIGHT))));
                         }
                     }
                 } catch (Throwable th) {

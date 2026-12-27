@@ -562,67 +562,67 @@ public final class BankMainPageController implements BankPageController {
             r2 = 2
             r3 = 0
             boolean r1 = kotlin.text.StringsKt.startsWith$default(r6, r0, r1, r2, r3)
-            if (r1 == 0) goto L28
-            goto L5c
-        L28:
+            if (r1 == 0) goto L26
+            goto L5a
+        L26:
             java.lang.String r1 = "0x"
             r4 = 1
             boolean r1 = kotlin.text.StringsKt.startsWith(r6, r1, r4)
-            if (r1 == 0) goto L43
+            if (r1 == 0) goto L41
             java.lang.String r1 = kotlin.text.StringsKt.drop(r6, r2)
             java.lang.StringBuilder r2 = new java.lang.StringBuilder
             r2.<init>(r0)
             java.lang.StringBuilder r0 = r2.append(r1)
             java.lang.String r0 = r0.toString()
-            goto L5d
-        L43:
+            goto L5b
+        L41:
             r1 = r6
             java.lang.CharSequence r1 = (java.lang.CharSequence) r1
             kotlin.text.Regex r2 = com.arizonagames.feature.arizona.bank.pages.BankMainPageController.HEX_COLOR_REGEX
             boolean r1 = r2.matches(r1)
-            if (r1 == 0) goto L5c
+            if (r1 == 0) goto L5a
             java.lang.StringBuilder r1 = new java.lang.StringBuilder
             r1.<init>(r0)
             java.lang.StringBuilder r0 = r1.append(r6)
             java.lang.String r0 = r0.toString()
-            goto L5d
-        L5c:
+            goto L5b
+        L5a:
             r0 = r6
-        L5d:
-            kotlin.Result$Companion r1 = kotlin.Result.Companion     // Catch: java.lang.Throwable -> L6e
-            com.arizonagames.feature.arizona.bank.pages.BankMainPageController r5 = (com.arizonagames.feature.arizona.bank.pages.BankMainPageController) r5     // Catch: java.lang.Throwable -> L6e
-            int r5 = android.graphics.Color.parseColor(r0)     // Catch: java.lang.Throwable -> L6e
-            java.lang.Integer r5 = java.lang.Integer.valueOf(r5)     // Catch: java.lang.Throwable -> L6e
-            java.lang.Object r5 = kotlin.Result.m9975constructorimpl(r5)     // Catch: java.lang.Throwable -> L6e
-            goto L79
-        L6e:
+        L5b:
+            kotlin.Result$Companion r1 = kotlin.Result.Companion     // Catch: java.lang.Throwable -> L6c
+            com.arizonagames.feature.arizona.bank.pages.BankMainPageController r5 = (com.arizonagames.feature.arizona.bank.pages.BankMainPageController) r5     // Catch: java.lang.Throwable -> L6c
+            int r5 = android.graphics.Color.parseColor(r0)     // Catch: java.lang.Throwable -> L6c
+            java.lang.Integer r5 = java.lang.Integer.valueOf(r5)     // Catch: java.lang.Throwable -> L6c
+            java.lang.Object r5 = kotlin.Result.m9987constructorimpl(r5)     // Catch: java.lang.Throwable -> L6c
+            goto L77
+        L6c:
             r5 = move-exception
             kotlin.Result$Companion r0 = kotlin.Result.Companion
             java.lang.Object r5 = kotlin.ResultKt.createFailure(r5)
-            java.lang.Object r5 = kotlin.Result.m9975constructorimpl(r5)
-        L79:
-            java.lang.Throwable r0 = kotlin.Result.m9978exceptionOrNullimpl(r5)
-            if (r0 != 0) goto L80
-            goto La2
-        L80:
+            java.lang.Object r5 = kotlin.Result.m9987constructorimpl(r5)
+        L77:
+            java.lang.Throwable r0 = kotlin.Result.m9990exceptionOrNullimpl(r5)
+            if (r0 != 0) goto L7e
+            goto La0
+        L7e:
             java.lang.Long r5 = kotlin.text.StringsKt.toLongOrNull(r6)
-            if (r5 == 0) goto La1
+            if (r5 == 0) goto L9f
             java.lang.Number r5 = (java.lang.Number) r5
             long r5 = r5.longValue()
             int r0 = (int) r5
             r1 = 0
             int r1 = (r1 > r5 ? 1 : (r1 == r5 ? 0 : -1))
-            if (r1 > 0) goto L9d
+            if (r1 > 0) goto L9b
             r1 = 16777216(0x1000000, double:8.289046E-317)
             int r5 = (r5 > r1 ? 1 : (r5 == r1 ? 0 : -1))
-            if (r5 >= 0) goto L9d
+            if (r5 >= 0) goto L9b
             r5 = -16777216(0xffffffffff000000, float:-1.7014118E38)
             r0 = r0 | r5
-        L9d:
+        L9b:
             java.lang.Integer r3 = java.lang.Integer.valueOf(r0)
-        La1:
+        L9f:
             r5 = r3
-        La2:
+        La0:
             java.lang.Integer r5 = (java.lang.Integer) r5
             return r5
         */

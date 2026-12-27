@@ -236,7 +236,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
         return 0.0f;
     }
 
-    void m9677lambda$new$0$comgoogleandroidmaterialsliderBaseSlider() {
+    void m9686lambda$new$0$comgoogleandroidmaterialsliderBaseSlider() {
         setActiveThumbIndex(-1);
         invalidate();
     }
@@ -300,7 +300,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
         this.resetActiveThumbIndex = new Runnable() {
             @Override
             public final void run() {
-                BaseSlider.this.m9677lambda$new$0$comgoogleandroidmaterialsliderBaseSlider();
+                BaseSlider.this.m9686lambda$new$0$comgoogleandroidmaterialsliderBaseSlider();
             }
         };
         Context context2 = getContext();
@@ -2324,13 +2324,13 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
         ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                BaseSlider.this.m9676x2eeddb89(valueAnimator);
+                BaseSlider.this.m9685x2eeddb89(valueAnimator);
             }
         });
         return ofFloat;
     }
 
-    void m9676x2eeddb89(ValueAnimator valueAnimator) {
+    void m9685x2eeddb89(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         for (TooltipDrawable tooltipDrawable : this.labels) {
             tooltipDrawable.setRevealFraction(floatValue);

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/info_row_dot" android:layout_width="@dimen/_4sdp" android:layout_height="@dimen/_4sdp" app:backgroundMainColor="#7be33a" app:corners="@dimen/_2sdp"/>
+    <TextView android:textSize="@dimen/_6sdp" android:textColor="#99ffffff" android:id="@+id/info_row_text" android:layout_width="0dp" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_weight="1" android:fontFamily="@font/heading_now_64_regular" android:layout_marginStart="@dimen/_4sdp"/>
+</LinearLayout>

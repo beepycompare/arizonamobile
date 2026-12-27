@@ -45,8 +45,9 @@ public final class EmploymentTasksScreenBinding implements ViewBinding {
     public final TextView tvTitle;
     public final TextView tvTitleRankName;
     public final TextView tvTitleTable;
+    public final View viewUpdateGlow;
 
-    private EmploymentTasksScreenBinding(ConstraintLayout rootView, AppCompatButton btnClose, AppCompatButton btnHistory, AppCompatButton btnMenu, AppCompatButton btnStats, AppCompatButton btnUpdate, Guideline guidelineHor, Guideline guidelineVer, Guideline guidelineVer1, Guideline guidelineVer2, Guideline guidelineVer3, Guideline guidelineVer4, Guideline guidelineVer5, LayoutEmploymentInfoBinding itemTaskInfo, ItemEmploymentTopTableBinding itemTopTable, ShapeableImageView ivNoFraction, LinearLayout linearTaskStatus, ConstraintLayout parentLayout, ProgressBar progressBarAllTasks, RecyclerView rvEmploymentHistory, RecyclerView rvEmploymentTasks, TextView tvFractionName, TextView tvInfo, MaterialTextView tvNoFraction, TextView tvTasksDone, TextView tvTasksRemain, TextView tvTitle, TextView tvTitleRankName, TextView tvTitleTable) {
+    private EmploymentTasksScreenBinding(ConstraintLayout rootView, AppCompatButton btnClose, AppCompatButton btnHistory, AppCompatButton btnMenu, AppCompatButton btnStats, AppCompatButton btnUpdate, Guideline guidelineHor, Guideline guidelineVer, Guideline guidelineVer1, Guideline guidelineVer2, Guideline guidelineVer3, Guideline guidelineVer4, Guideline guidelineVer5, LayoutEmploymentInfoBinding itemTaskInfo, ItemEmploymentTopTableBinding itemTopTable, ShapeableImageView ivNoFraction, LinearLayout linearTaskStatus, ConstraintLayout parentLayout, ProgressBar progressBarAllTasks, RecyclerView rvEmploymentHistory, RecyclerView rvEmploymentTasks, TextView tvFractionName, TextView tvInfo, MaterialTextView tvNoFraction, TextView tvTasksDone, TextView tvTasksRemain, TextView tvTitle, TextView tvTitleRankName, TextView tvTitleTable, View viewUpdateGlow) {
         this.rootView = rootView;
         this.btnClose = btnClose;
         this.btnHistory = btnHistory;
@@ -76,6 +77,7 @@ public final class EmploymentTasksScreenBinding implements ViewBinding {
         this.tvTitle = tvTitle;
         this.tvTitleRankName = tvTitleRankName;
         this.tvTitleTable = tvTitleTable;
+        this.viewUpdateGlow = viewUpdateGlow;
     }
 
     @Override
@@ -97,6 +99,7 @@ public final class EmploymentTasksScreenBinding implements ViewBinding {
 
     public static EmploymentTasksScreenBinding bind(View rootView) {
         View findChildViewById;
+        View findChildViewById2;
         int i = R.id.btnClose;
         AppCompatButton appCompatButton = (AppCompatButton) ViewBindings.findChildViewById(rootView, i);
         if (appCompatButton != null) {
@@ -135,9 +138,9 @@ public final class EmploymentTasksScreenBinding implements ViewBinding {
                                                     if (guideline7 != null && (findChildViewById = ViewBindings.findChildViewById(rootView, (i = R.id.itemTaskInfo))) != null) {
                                                         LayoutEmploymentInfoBinding bind = LayoutEmploymentInfoBinding.bind(findChildViewById);
                                                         i = R.id.itemTopTable;
-                                                        View findChildViewById2 = ViewBindings.findChildViewById(rootView, i);
-                                                        if (findChildViewById2 != null) {
-                                                            ItemEmploymentTopTableBinding bind2 = ItemEmploymentTopTableBinding.bind(findChildViewById2);
+                                                        View findChildViewById3 = ViewBindings.findChildViewById(rootView, i);
+                                                        if (findChildViewById3 != null) {
+                                                            ItemEmploymentTopTableBinding bind2 = ItemEmploymentTopTableBinding.bind(findChildViewById3);
                                                             i = R.id.ivNoFraction;
                                                             ShapeableImageView shapeableImageView = (ShapeableImageView) ViewBindings.findChildViewById(rootView, i);
                                                             if (shapeableImageView != null) {
@@ -177,8 +180,8 @@ public final class EmploymentTasksScreenBinding implements ViewBinding {
                                                                                                         if (textView6 != null) {
                                                                                                             i = R.id.tvTitleTable;
                                                                                                             TextView textView7 = (TextView) ViewBindings.findChildViewById(rootView, i);
-                                                                                                            if (textView7 != null) {
-                                                                                                                return new EmploymentTasksScreenBinding(constraintLayout, appCompatButton, appCompatButton2, appCompatButton3, appCompatButton4, appCompatButton5, guideline, guideline2, guideline3, guideline4, guideline5, guideline6, guideline7, bind, bind2, shapeableImageView, linearLayout, constraintLayout, progressBar, recyclerView, recyclerView2, textView, textView2, materialTextView, textView3, textView4, textView5, textView6, textView7);
+                                                                                                            if (textView7 != null && (findChildViewById2 = ViewBindings.findChildViewById(rootView, (i = R.id.viewUpdateGlow))) != null) {
+                                                                                                                return new EmploymentTasksScreenBinding(constraintLayout, appCompatButton, appCompatButton2, appCompatButton3, appCompatButton4, appCompatButton5, guideline, guideline2, guideline3, guideline4, guideline5, guideline6, guideline7, bind, bind2, shapeableImageView, linearLayout, constraintLayout, progressBar, recyclerView, recyclerView2, textView, textView2, materialTextView, textView3, textView4, textView5, textView6, textView7, findChildViewById2);
                                                                                                             }
                                                                                                         }
                                                                                                     }

@@ -3,6 +3,7 @@ package com.arizona.launcher.updater.http;
 import android.support.v4.media.session.PlaybackStateCompat;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.arizona.launcher.updater.http.UpdateMetadataHttpResult;
+import com.arizonagames.feature.minigames.cupgame.CupGameProtocol;
 import com.google.android.gms.common.internal.ImagesContract;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -129,7 +130,7 @@ public final class UpdateMetadataHttpClient implements UpdateMetadataRequest {
 
     private final boolean isTimeout(IOException iOException) {
         String message;
-        return (iOException instanceof SocketTimeoutException) || ((iOException instanceof InterruptedIOException) && (message = iOException.getMessage()) != null && StringsKt.contains((CharSequence) message, (CharSequence) "timeout", true));
+        return (iOException instanceof SocketTimeoutException) || ((iOException instanceof InterruptedIOException) && (message = iOException.getMessage()) != null && StringsKt.contains((CharSequence) message, (CharSequence) CupGameProtocol.REASON_TIMEOUT, true));
     }
 
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\nX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\nX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\nX\u0086T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lcom/arizona/launcher/updater/http/UpdateMetadataHttpClient$Companion;", "", "<init>", "()V", "DEFAULT_MAX_BODY_BYTES", "", "MAX_INITIAL_BUFFER_BYTES", "", "READ_BUFFER_BYTES", "HEADER_CACHE_CONTROL", "", "CACHE_CONTROL_NO_CACHE", "HEADER_ACCEPT_ENCODING", "ACCEPT_ENCODING_IDENTITY", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
@@ -167,7 +168,7 @@ public final class UpdateMetadataHttpClient implements UpdateMetadataRequest {
                 if (cancellableContinuationImpl2.isActive()) {
                     Result.Companion companion = Result.Companion;
                     result = this.toResult(error, false);
-                    cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(result));
+                    cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(result));
                 }
             }
 
@@ -185,7 +186,7 @@ public final class UpdateMetadataHttpClient implements UpdateMetadataRequest {
                 }
                 if (cancellableContinuationImpl2.isActive()) {
                     Result.Companion companion = Result.Companion;
-                    cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(result));
+                    cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(result));
                 }
             }
         });

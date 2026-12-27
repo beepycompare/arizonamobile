@@ -87,7 +87,7 @@ public class OverflowLinearLayout extends LinearLayout {
         throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.overflow.OverflowLinearLayout.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    void m9645xc4d03947(PopupMenu popupMenu, int i, View view) {
+    void m9654xc4d03947(PopupMenu popupMenu, int i, View view) {
         handleOverflowButtonClick(popupMenu, i);
     }
 
@@ -100,7 +100,7 @@ public class OverflowLinearLayout extends LinearLayout {
     }
 
     public void setOverflowButtonIcon(Drawable drawable) {
-        this.overflowButton.m9581x11712a47(drawable);
+        this.overflowButton.m9590x11712a47(drawable);
     }
 
     public void setOverflowButtonIconResource(int i) {

@@ -21,15 +21,15 @@ import kotlin.jvm.internal.Intrinsics;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
 public final class ComposableSingletons$ServerTopBarKt {
     public static final ComposableSingletons$ServerTopBarKt INSTANCE = new ComposableSingletons$ServerTopBarKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> f63lambda$1484463318 = ComposableLambdaKt.composableLambdaInstance(-1484463318, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f65lambda$1484463318 = ComposableLambdaKt.composableLambdaInstance(-1484463318, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ServerTopBarKt.lambda__1484463318$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9880getLambda$1484463318$select_server() {
-        return f63lambda$1484463318;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9889getLambda$1484463318$select_server() {
+        return f65lambda$1484463318;
     }
 
     static final Unit lambda__1484463318$lambda$0(BoxScope ScalingButton, Composer composer, int i) {

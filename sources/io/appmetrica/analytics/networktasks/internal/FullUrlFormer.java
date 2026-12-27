@@ -5,7 +5,7 @@ import io.appmetrica.analytics.networktasks.impl.c;
 import java.util.ArrayList;
 import java.util.List;
 public class FullUrlFormer<T> {
-    private List f1399a = new ArrayList();
+    private List f1402a = new ArrayList();
     private int b = -1;
     private String c;
     private final IParamsAppender d;
@@ -17,21 +17,21 @@ public class FullUrlFormer<T> {
     }
 
     public void buildAndSetFullHostUrl() {
-        Uri.Builder buildUpon = Uri.parse((String) this.f1399a.get(this.b)).buildUpon();
+        Uri.Builder buildUpon = Uri.parse((String) this.f1402a.get(this.b)).buildUpon();
         this.d.appendParams(buildUpon, this.e.getConfig());
         this.c = buildUpon.build().toString();
     }
 
     public List<String> getAllHosts() {
-        return this.f1399a;
+        return this.f1402a;
     }
 
     public String getUrl() {
-        return new c(this.c).f1388a;
+        return new c(this.c).f1391a;
     }
 
     public boolean hasMoreHosts() {
-        return this.b + 1 < this.f1399a.size();
+        return this.b + 1 < this.f1402a.size();
     }
 
     public void incrementAttemptNumber() {
@@ -42,6 +42,6 @@ public class FullUrlFormer<T> {
         if (list == null) {
             list = new ArrayList<>();
         }
-        this.f1399a = list;
+        this.f1402a = list;
     }
 }

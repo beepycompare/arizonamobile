@@ -12,6 +12,7 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 public final class DonateCategoryItemBinding implements ViewBinding {
     public final ImageView animationThumb;
+    public final DonateAuctionChipBinding auctionBadge;
     public final CardView categoryContainer;
     public final ImageView ivBorder;
     public final ImageView ivCategoryBg;
@@ -21,9 +22,10 @@ public final class DonateCategoryItemBinding implements ViewBinding {
     private final FrameLayout rootView;
     public final TextView tvCategoryTitle;
 
-    private DonateCategoryItemBinding(FrameLayout rootView, ImageView animationThumb, CardView categoryContainer, ImageView ivBorder, ImageView ivCategoryBg, ImageView ivItem, ImageView ivNewIc, ImageView ivSelectBackground, TextView tvCategoryTitle) {
+    private DonateCategoryItemBinding(FrameLayout rootView, ImageView animationThumb, DonateAuctionChipBinding auctionBadge, CardView categoryContainer, ImageView ivBorder, ImageView ivCategoryBg, ImageView ivItem, ImageView ivNewIc, ImageView ivSelectBackground, TextView tvCategoryTitle) {
         this.rootView = rootView;
         this.animationThumb = animationThumb;
+        this.auctionBadge = auctionBadge;
         this.categoryContainer = categoryContainer;
         this.ivBorder = ivBorder;
         this.ivCategoryBg = ivCategoryBg;
@@ -51,9 +53,11 @@ public final class DonateCategoryItemBinding implements ViewBinding {
     }
 
     public static DonateCategoryItemBinding bind(View rootView) {
+        View findChildViewById;
         int i = R.id.animation_thumb;
         ImageView imageView = (ImageView) ViewBindings.findChildViewById(rootView, i);
-        if (imageView != null) {
+        if (imageView != null && (findChildViewById = ViewBindings.findChildViewById(rootView, (i = R.id.auction_badge))) != null) {
+            DonateAuctionChipBinding bind = DonateAuctionChipBinding.bind(findChildViewById);
             i = R.id.category_container;
             CardView cardView = (CardView) ViewBindings.findChildViewById(rootView, i);
             if (cardView != null) {
@@ -75,7 +79,7 @@ public final class DonateCategoryItemBinding implements ViewBinding {
                                     i = R.id.tv_category_title;
                                     TextView textView = (TextView) ViewBindings.findChildViewById(rootView, i);
                                     if (textView != null) {
-                                        return new DonateCategoryItemBinding((FrameLayout) rootView, imageView, cardView, imageView2, imageView3, imageView4, imageView5, imageView6, textView);
+                                        return new DonateCategoryItemBinding((FrameLayout) rootView, imageView, bind, cardView, imageView2, imageView3, imageView4, imageView5, imageView6, textView);
                                     }
                                 }
                             }

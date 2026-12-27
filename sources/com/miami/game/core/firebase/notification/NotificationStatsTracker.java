@@ -123,14 +123,14 @@ public final class NotificationStatsTracker {
             return r1
         L6a:
             java.util.Set r6 = (java.util.Set) r6     // Catch: java.lang.Throwable -> L32
-            java.lang.Object r6 = kotlin.Result.m9975constructorimpl(r6)     // Catch: java.lang.Throwable -> L32
+            java.lang.Object r6 = kotlin.Result.m9987constructorimpl(r6)     // Catch: java.lang.Throwable -> L32
             goto L7b
         L71:
             kotlin.Result$Companion r0 = kotlin.Result.Companion
             java.lang.Object r6 = kotlin.ResultKt.createFailure(r6)
-            java.lang.Object r6 = kotlin.Result.m9975constructorimpl(r6)
+            java.lang.Object r6 = kotlin.Result.m9987constructorimpl(r6)
         L7b:
-            java.lang.Throwable r0 = kotlin.Result.m9978exceptionOrNullimpl(r6)
+            java.lang.Throwable r0 = kotlin.Result.m9990exceptionOrNullimpl(r6)
             if (r0 == 0) goto L8b
             timber.log.Timber$Forest r1 = timber.log.Timber.Forest
             r2 = 0
@@ -139,7 +139,7 @@ public final class NotificationStatsTracker {
             r1.w(r0, r3, r2)
         L8b:
             java.util.Set r0 = kotlin.collections.SetsKt.emptySet()
-            boolean r1 = kotlin.Result.m9981isFailureimpl(r6)
+            boolean r1 = kotlin.Result.m9993isFailureimpl(r6)
             if (r1 == 0) goto L96
             r6 = r0
         L96:

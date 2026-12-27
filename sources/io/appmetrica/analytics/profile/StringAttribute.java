@@ -11,26 +11,26 @@ import io.appmetrica.analytics.impl.L6;
 import io.appmetrica.analytics.impl.Vi;
 import io.appmetrica.analytics.impl.Vo;
 public class StringAttribute {
-    private final InterfaceC0487oo f1422a;
+    private final InterfaceC0487oo f1425a;
     private final L6 b;
 
     StringAttribute(String str, C0771zn c0771zn, Vo vo, InterfaceC0672w2 interfaceC0672w2) {
         this.b = new L6(str, vo, interfaceC0672w2);
-        this.f1422a = c0771zn;
+        this.f1425a = c0771zn;
     }
 
     public UserProfileUpdate<? extends Ho> withValue(String str) {
         L6 l6 = this.b;
-        return new UserProfileUpdate<>(new An(l6.c, str, this.f1422a, l6.f646a, new J4(l6.b)));
+        return new UserProfileUpdate<>(new An(l6.c, str, this.f1425a, l6.f649a, new J4(l6.b)));
     }
 
     public UserProfileUpdate<? extends Ho> withValueIfUndefined(String str) {
         L6 l6 = this.b;
-        return new UserProfileUpdate<>(new An(l6.c, str, this.f1422a, l6.f646a, new Cl(l6.b)));
+        return new UserProfileUpdate<>(new An(l6.c, str, this.f1425a, l6.f649a, new Cl(l6.b)));
     }
 
     public UserProfileUpdate<? extends Ho> withValueReset() {
         L6 l6 = this.b;
-        return new UserProfileUpdate<>(new Vi(0, l6.c, l6.f646a, l6.b));
+        return new UserProfileUpdate<>(new Vi(0, l6.c, l6.f649a, l6.b));
     }
 }

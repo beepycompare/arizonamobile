@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="#75010403" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="center" android:layout_width="@dimen/_234sdp" android:layout_height="wrap_content" app:backgroundMainColor="#172435" app:backgroundSecondColor="#7dc5c5" app:borderMainColor="#1affffff" app:borderWidth="@dimen/_0_28sdp" app:corners="@dimen/_4sdp" app:gradientAngle="0">
+        <LinearLayout android:orientation="vertical" android:padding="@dimen/_9sdp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/_9sdp" android:textColor="@android:color/white" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/media_victory_title" android:layout_weight="1" android:textAllCaps="true" android:fontFamily="@font/heading_now_65_medium"/>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/victoryClose" android:layout_width="@dimen/_19sdp" android:layout_height="@dimen/_19sdp" app:backgroundMainColor="#c70b1014" app:corners="@dimen/_3sdp">
+                    <ImageView android:layout_gravity="center" android:layout_width="@dimen/_6sdp" android:layout_height="@dimen/_6sdp" android:src="@drawable/cross" android:tint="@android:color/white"/>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            </LinearLayout>
+            <TextView android:textSize="@dimen/_7sdp" android:textColor="@android:color/white" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_7sdp" android:text="@string/media_victory_text" android:fontFamily="@font/heading_now_64_regular"/>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/victoryPlaces" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_7sdp" android:layout_marginStart="@dimen/_4sdp" android:layout_marginEnd="@dimen/_4sdp"/>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="match_parent" android:layout_height="@dimen/_19sdp" android:layout_marginTop="@dimen/_7sdp" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:backgroundMainColor="#800c0d0e" app:corners="@dimen/_3sdp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_6sdp" android:paddingEnd="@dimen/_7sdp">
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:id="@+id/victoryFoundPairs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/media_found_pairs" android:fontFamily="@font/heading_now_64_regular"/>
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:id="@+id/victoryFoundPairsCount" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_2sdp"/>
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="#80ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/media_reward_you" android:fontFamily="@font/heading_now_65_medium"/>
+                    <ImageView android:layout_width="@dimen/_10sdp" android:layout_height="@dimen/_10sdp" android:src="@drawable/ic_dollar_green" android:layout_marginStart="@dimen/_3sdp"/>
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:id="@+id/victoryRewardYou" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/heading_now_65_medium" android:layout_marginStart="@dimen/_3sdp"/>
+                </LinearLayout>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="match_parent" android:layout_height="@dimen/_29sdp" android:layout_marginTop="@dimen/_7sdp" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:backgroundMainColor="#800c0d0e" app:corners="@dimen/_1sdp">
+                <LinearLayout android:orientation="horizontal" android:paddingTop="@dimen/_4sdp" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_6sdp" android:paddingEnd="@dimen/_7sdp">
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/media_reward_faction" android:layout_weight="1" android:fontFamily="@font/heading_now_64_regular"/>
+                    <LinearLayout android:gravity="end" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="@dimen/_10sdp">
+                            <ImageView android:layout_width="@dimen/_10sdp" android:layout_height="@dimen/_10sdp" android:src="@drawable/ic_dollar_green"/>
+                            <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:id="@+id/victoryRewardEdition" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/heading_now_65_medium" android:layout_marginStart="@dimen/_3sdp"/>
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="@dimen/_10sdp" android:layout_marginTop="@dimen/_1sdp">
+                            <ImageView android:layout_width="@dimen/_10sdp" android:layout_height="@dimen/_10sdp" android:src="@drawable/media_ic_rating"/>
+                            <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:id="@+id/victoryRewardRating" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/heading_now_65_medium" android:layout_marginStart="@dimen/_3sdp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

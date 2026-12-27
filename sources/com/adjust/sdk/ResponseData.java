@@ -22,33 +22,33 @@ public class ResponseData {
     public boolean willRetry = false;
 
     public static class AnonymousClass1 {
-        public static final int[] f184a;
+        public static final int[] f186a;
 
         static {
             int[] iArr = new int[ActivityKind.values().length];
-            f184a = iArr;
+            f186a = iArr;
             try {
                 iArr[ActivityKind.SESSION.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f184a[ActivityKind.CLICK.ordinal()] = 2;
+                f186a[ActivityKind.CLICK.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f184a[ActivityKind.ATTRIBUTION.ordinal()] = 3;
+                f186a[ActivityKind.ATTRIBUTION.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f184a[ActivityKind.EVENT.ordinal()] = 4;
+                f186a[ActivityKind.EVENT.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f184a[ActivityKind.PURCHASE_VERIFICATION.ordinal()] = 5;
+                f186a[ActivityKind.PURCHASE_VERIFICATION.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f184a[ActivityKind.THIRD_PARTY_SHARING.ordinal()] = 6;
+                f186a[ActivityKind.THIRD_PARTY_SHARING.ordinal()] = 6;
             } catch (NoSuchFieldError unused6) {
             }
         }
@@ -57,7 +57,7 @@ public class ResponseData {
     public static ResponseData buildResponseData(ActivityPackage activityPackage, Map<String, String> map, Map<String, String> map2) {
         ResponseData sessionResponseData;
         ActivityKind activityKind = activityPackage.getActivityKind();
-        switch (AnonymousClass1.f184a[activityKind.ordinal()]) {
+        switch (AnonymousClass1.f186a[activityKind.ordinal()]) {
             case 1:
                 sessionResponseData = new SessionResponseData(activityPackage);
                 break;

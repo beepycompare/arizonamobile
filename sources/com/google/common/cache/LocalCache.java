@@ -1724,13 +1724,13 @@ class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap<K, V> 
             loadFuture.addListener(new Runnable() {
                 @Override
                 public final void run() {
-                    LocalCache.Segment.this.m9708lambda$loadAsync$0$comgooglecommoncacheLocalCache$Segment(key, hash, loadingValueReference, loadFuture);
+                    LocalCache.Segment.this.m9717lambda$loadAsync$0$comgooglecommoncacheLocalCache$Segment(key, hash, loadingValueReference, loadFuture);
                 }
             }, MoreExecutors.directExecutor());
             return loadFuture;
         }
 
-        void m9708lambda$loadAsync$0$comgooglecommoncacheLocalCache$Segment(Object obj, int i, LoadingValueReference loadingValueReference, ListenableFuture listenableFuture) {
+        void m9717lambda$loadAsync$0$comgooglecommoncacheLocalCache$Segment(Object obj, int i, LoadingValueReference loadingValueReference, ListenableFuture listenableFuture) {
             try {
                 getAndRecordStats(obj, i, loadingValueReference, listenableFuture);
             } catch (Throwable th) {
@@ -3009,7 +3009,7 @@ class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap<K, V> 
                 return Futures.transform(reload, new Function() {
                     @Override
                     public final Object apply(Object obj) {
-                        return LocalCache.LoadingValueReference.this.m9707x59597480(obj);
+                        return LocalCache.LoadingValueReference.this.m9716x59597480(obj);
                     }
                 }, MoreExecutors.directExecutor());
             } catch (Throwable th) {
@@ -3021,7 +3021,7 @@ class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap<K, V> 
             }
         }
 
-        Object m9707x59597480(Object obj) {
+        Object m9716x59597480(Object obj) {
             set(obj);
             return obj;
         }

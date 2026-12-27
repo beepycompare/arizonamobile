@@ -3,15 +3,15 @@ package io.appmetrica.analytics.ecommerce;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public class ECommercePrice {
-    private final ECommerceAmount f394a;
+    private final ECommerceAmount f397a;
     private List b;
 
     public ECommercePrice(ECommerceAmount eCommerceAmount) {
-        this.f394a = eCommerceAmount;
+        this.f397a = eCommerceAmount;
     }
 
     public ECommerceAmount getFiat() {
-        return this.f394a;
+        return this.f397a;
     }
 
     public List<ECommerceAmount> getInternalComponents() {
@@ -24,6 +24,6 @@ public class ECommercePrice {
     }
 
     public String toString() {
-        return "ECommercePrice{fiat=" + this.f394a + ", internalComponents=" + this.b + AbstractJsonLexerKt.END_OBJ;
+        return "ECommercePrice{fiat=" + this.f397a + ", internalComponents=" + this.b + AbstractJsonLexerKt.END_OBJ;
     }
 }

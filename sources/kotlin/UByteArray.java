@@ -14,31 +14,31 @@ import kotlin.jvm.internal.markers.KMappedMarker;
 public final class UByteArray implements Collection<UByte>, KMappedMarker {
     private final byte[] storage;
 
-    public static final UByteArray m10050boximpl(byte[] bArr) {
+    public static final UByteArray m10062boximpl(byte[] bArr) {
         return new UByteArray(bArr);
     }
 
-    public static byte[] m10052constructorimpl(byte[] storage) {
+    public static byte[] m10064constructorimpl(byte[] storage) {
         Intrinsics.checkNotNullParameter(storage, "storage");
         return storage;
     }
 
-    public static boolean m10055equalsimpl(byte[] bArr, Object obj) {
-        return (obj instanceof UByteArray) && Intrinsics.areEqual(bArr, ((UByteArray) obj).m10066unboximpl());
+    public static boolean m10067equalsimpl(byte[] bArr, Object obj) {
+        return (obj instanceof UByteArray) && Intrinsics.areEqual(bArr, ((UByteArray) obj).m10078unboximpl());
     }
 
-    public static final boolean m10056equalsimpl0(byte[] bArr, byte[] bArr2) {
+    public static final boolean m10068equalsimpl0(byte[] bArr, byte[] bArr2) {
         return Intrinsics.areEqual(bArr, bArr2);
     }
 
     public static void getStorage$annotations() {
     }
 
-    public static int m10059hashCodeimpl(byte[] bArr) {
+    public static int m10071hashCodeimpl(byte[] bArr) {
         return Arrays.hashCode(bArr);
     }
 
-    public static String m10063toStringimpl(byte[] bArr) {
+    public static String m10075toStringimpl(byte[] bArr) {
         return "UByteArray(storage=" + Arrays.toString(bArr) + ')';
     }
 
@@ -47,7 +47,7 @@ public final class UByteArray implements Collection<UByte>, KMappedMarker {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public boolean m10064add7apg3OU(byte b) {
+    public boolean m10076add7apg3OU(byte b) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -63,12 +63,12 @@ public final class UByteArray implements Collection<UByte>, KMappedMarker {
 
     @Override
     public boolean equals(Object obj) {
-        return m10055equalsimpl(this.storage, obj);
+        return m10067equalsimpl(this.storage, obj);
     }
 
     @Override
     public int hashCode() {
-        return m10059hashCodeimpl(this.storage);
+        return m10071hashCodeimpl(this.storage);
     }
 
     @Override
@@ -98,17 +98,17 @@ public final class UByteArray implements Collection<UByte>, KMappedMarker {
     }
 
     public String toString() {
-        return m10063toStringimpl(this.storage);
+        return m10075toStringimpl(this.storage);
     }
 
-    public final byte[] m10066unboximpl() {
+    public final byte[] m10078unboximpl() {
         return this.storage;
     }
 
     @Override
     public final boolean contains(Object obj) {
         if (obj instanceof UByte) {
-            return m10065contains7apg3OU(((UByte) obj).m10043unboximpl());
+            return m10077contains7apg3OU(((UByte) obj).m10055unboximpl());
         }
         return false;
     }
@@ -117,34 +117,34 @@ public final class UByteArray implements Collection<UByte>, KMappedMarker {
         this.storage = bArr;
     }
 
-    public static byte[] m10051constructorimpl(int i) {
-        return m10052constructorimpl(new byte[i]);
+    public static byte[] m10063constructorimpl(int i) {
+        return m10064constructorimpl(new byte[i]);
     }
 
-    public static final byte m10057getw2LRezQ(byte[] bArr, int i) {
-        return UByte.m9993constructorimpl(bArr[i]);
+    public static final byte m10069getw2LRezQ(byte[] bArr, int i) {
+        return UByte.m10005constructorimpl(bArr[i]);
     }
 
-    public static final void m10062setVurrAj0(byte[] bArr, int i, byte b) {
+    public static final void m10074setVurrAj0(byte[] bArr, int i, byte b) {
         bArr[i] = b;
     }
 
-    public static int m10058getSizeimpl(byte[] bArr) {
+    public static int m10070getSizeimpl(byte[] bArr) {
         return bArr.length;
     }
 
     @Override
     public int size() {
-        return m10058getSizeimpl(this.storage);
+        return m10070getSizeimpl(this.storage);
     }
 
-    public static java.util.Iterator<UByte> m10061iteratorimpl(byte[] bArr) {
+    public static java.util.Iterator<UByte> m10073iteratorimpl(byte[] bArr) {
         return new Iterator(bArr);
     }
 
     @Override
     public java.util.Iterator<UByte> iterator() {
-        return m10061iteratorimpl(this.storage);
+        return m10073iteratorimpl(this.storage);
     }
 
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010(\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0011\bF\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\n\u0010\t\u001a\u00020\nH\u0096\u0082\u0004J\u0011\u0010\u000b\u001a\u00020\u0002H\u0096\u0082\u0004¢\u0006\u0004\b\f\u0010\rR\u000f\u0010\u0003\u001a\u00020\u0004X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0007\u001a\u00020\bX\u0082\u008e\b¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lkotlin/UByteArray$Iterator;", "", "Lkotlin/UByte;", "array", "", "<init>", "([B)V", FirebaseAnalytics.Param.INDEX, "", "hasNext", "", "next", "next-w2LRezQ", "()B", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
@@ -164,7 +164,7 @@ public final class UByteArray implements Collection<UByte>, KMappedMarker {
 
         @Override
         public UByte next() {
-            return UByte.m9987boximpl(m10067nextw2LRezQ());
+            return UByte.m9999boximpl(m10079nextw2LRezQ());
         }
 
         @Override
@@ -172,36 +172,36 @@ public final class UByteArray implements Collection<UByte>, KMappedMarker {
             return this.index < this.array.length;
         }
 
-        public byte m10067nextw2LRezQ() {
+        public byte m10079nextw2LRezQ() {
             int i = this.index;
             byte[] bArr = this.array;
             if (i < bArr.length) {
                 this.index = i + 1;
-                return UByte.m9993constructorimpl(bArr[i]);
+                return UByte.m10005constructorimpl(bArr[i]);
             }
             throw new NoSuchElementException(String.valueOf(this.index));
         }
     }
 
-    public boolean m10065contains7apg3OU(byte b) {
-        return m10053contains7apg3OU(this.storage, b);
+    public boolean m10077contains7apg3OU(byte b) {
+        return m10065contains7apg3OU(this.storage, b);
     }
 
-    public static boolean m10053contains7apg3OU(byte[] bArr, byte b) {
+    public static boolean m10065contains7apg3OU(byte[] bArr, byte b) {
         return ArraysKt.contains(bArr, b);
     }
 
     @Override
     public boolean containsAll(Collection<?> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
-        return m10054containsAllimpl(this.storage, elements);
+        return m10066containsAllimpl(this.storage, elements);
     }
 
     /*
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public static boolean m10054containsAllimpl(byte[] r3, java.util.Collection<kotlin.UByte> r4) {
+    public static boolean m10066containsAllimpl(byte[] r3, java.util.Collection<kotlin.UByte> r4) {
         /*
             java.lang.String r0 = "elements"
             kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r0)
@@ -221,7 +221,7 @@ public final class UByteArray implements Collection<UByte>, KMappedMarker {
             boolean r2 = r0 instanceof kotlin.UByte
             if (r2 == 0) goto L31
             kotlin.UByte r0 = (kotlin.UByte) r0
-            byte r0 = r0.m10043unboximpl()
+            byte r0 = r0.m10055unboximpl()
             boolean r0 = kotlin.collections.ArraysKt.contains(r3, r0)
             if (r0 == 0) goto L31
             goto L16
@@ -231,15 +231,15 @@ public final class UByteArray implements Collection<UByte>, KMappedMarker {
         L33:
             return r1
         */
-        throw new UnsupportedOperationException("Method not decompiled: kotlin.UByteArray.m10054containsAllimpl(byte[], java.util.Collection):boolean");
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.UByteArray.m10066containsAllimpl(byte[], java.util.Collection):boolean");
     }
 
-    public static boolean m10060isEmptyimpl(byte[] bArr) {
+    public static boolean m10072isEmptyimpl(byte[] bArr) {
         return bArr.length == 0;
     }
 
     @Override
     public boolean isEmpty() {
-        return m10060isEmptyimpl(this.storage);
+        return m10072isEmptyimpl(this.storage);
     }
 }

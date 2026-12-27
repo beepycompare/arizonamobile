@@ -2,17 +2,17 @@ package io.appmetrica.analytics.impl;
 
 import java.util.HashMap;
 public final class C0269gd extends HashMap {
-    public int f1000a;
+    public int f1003a;
 
     public C0269gd() {
-        this.f1000a = 0;
+        this.f1003a = 0;
     }
 
     @Override
     public final String put(String str, String str2) {
         if (!containsKey(str)) {
             if (str2 != null) {
-                this.f1000a = str2.length() + str.length() + this.f1000a;
+                this.f1003a = str2.length() + str.length() + this.f1003a;
                 return (String) super.put(str, str2);
             }
             return null;
@@ -20,12 +20,12 @@ public final class C0269gd extends HashMap {
         if (str2 == null) {
             if (containsKey(str)) {
                 String str3 = (String) get(str);
-                this.f1000a -= str.length() + (str3 != null ? str3.length() : 0);
+                this.f1003a -= str.length() + (str3 != null ? str3.length() : 0);
             }
             return (String) super.remove(str);
         }
         String str4 = (String) get(str);
-        this.f1000a = (str2.length() - (str4 != null ? str4.length() : 0)) + this.f1000a;
+        this.f1003a = (str2.length() - (str4 != null ? str4.length() : 0)) + this.f1003a;
         return (String) super.put(str, str2);
     }
 
@@ -33,17 +33,17 @@ public final class C0269gd extends HashMap {
     public final Object remove(Object obj) {
         if (containsKey(obj)) {
             String str = (String) get(obj);
-            this.f1000a -= ((String) obj).length() + (str == null ? 0 : str.length());
+            this.f1003a -= ((String) obj).length() + (str == null ? 0 : str.length());
         }
         return (String) super.remove(obj);
     }
 
     public C0269gd(String str) {
         super(Ib.d(str));
-        this.f1000a = 0;
+        this.f1003a = 0;
         for (String str2 : keySet()) {
             String str3 = (String) get(str2);
-            this.f1000a = str2.length() + (str3 == null ? 0 : str3.length()) + this.f1000a;
+            this.f1003a = str2.length() + (str3 == null ? 0 : str3.length()) + this.f1003a;
         }
     }
 }

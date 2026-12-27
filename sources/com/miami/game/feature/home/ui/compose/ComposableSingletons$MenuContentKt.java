@@ -11,13 +11,13 @@ import kotlin.jvm.internal.Intrinsics;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
 public final class ComposableSingletons$MenuContentKt {
     public static final ComposableSingletons$MenuContentKt INSTANCE = new ComposableSingletons$MenuContentKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> f58lambda$432014182 = ComposableLambdaKt.composableLambdaInstance(-432014182, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f60lambda$432014182 = ComposableLambdaKt.composableLambdaInstance(-432014182, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$MenuContentKt.lambda__432014182$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<BoxScope, Composer, Integer, Unit> f59lambda$989998245 = ComposableLambdaKt.composableLambdaInstance(-989998245, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f61lambda$989998245 = ComposableLambdaKt.composableLambdaInstance(-989998245, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$MenuContentKt.lambda__989998245$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -30,12 +30,12 @@ public final class ComposableSingletons$MenuContentKt {
         }
     });
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9870getLambda$432014182$home() {
-        return f58lambda$432014182;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9879getLambda$432014182$home() {
+        return f60lambda$432014182;
     }
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9871getLambda$989998245$home() {
-        return f59lambda$989998245;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9880getLambda$989998245$home() {
+        return f61lambda$989998245;
     }
 
     public final Function3<BoxScope, Composer, Integer, Unit> getLambda$1483995263$home() {

@@ -13,12 +13,12 @@ public interface Parser<IN, OUT> {
             OUT out;
             try {
                 Result.Companion companion = Result.Companion;
-                out = (OUT) Result.m9975constructorimpl(parser.parse(in));
+                out = (OUT) Result.m9987constructorimpl(parser.parse(in));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                out = (OUT) Result.m9975constructorimpl(ResultKt.createFailure(th));
+                out = (OUT) Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9981isFailureimpl(out)) {
+            if (Result.m9993isFailureimpl(out)) {
                 return null;
             }
             return out;

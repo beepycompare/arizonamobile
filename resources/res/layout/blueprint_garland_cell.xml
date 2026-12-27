@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="@drawable/blueprint_dotted_border_yellow" android:visibility="invisible" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+    <ImageView android:layout_gravity="end|top" android:layout_width="@dimen/_14sdp" android:layout_height="@dimen/_14sdp" android:layout_marginTop="@dimen/_4sdp" android:src="@drawable/blueprint_ic_touch" android:importantForAccessibility="no" android:layout_marginEnd="@dimen/_4sdp"/>
+</FrameLayout>

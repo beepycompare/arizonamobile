@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestBuilder;
 import com.google.gson.JsonArray;
@@ -115,7 +116,7 @@ import ru.mrlargha.feature.battlepassWinter2025.utils.ArizonaMissionEpochTracker
 import ru.mrlargha.feature.battlepassWinter2025.utils.ArizonaMissionTableKeys;
 import ru.mrlargha.feature.battlepassWinter2025.utils.ArizonaMissionsState;
 import ru.mrlargha.ui.kit.ParseColoredTextKt;
-@Metadata(d1 = {"\u0000ê\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0018\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\r\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\u0018\u0000 ö\u00012\u00020\u0001:\u0006ö\u0001÷\u0001ø\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010(\u001a\u00020\t2\u0006\u0010)\u001a\u00020\u0005H\u0002J\u0010\u0010q\u001a\u00020r2\u0006\u0010s\u001a\u00020\u000bH\u0016J\b\u0010t\u001a\u00020rH\u0016J\b\u0010u\u001a\u00020rH\u0016J\u0010\u0010v\u001a\u00020r2\u0006\u0010w\u001a\u00020xH\u0016J\b\u0010y\u001a\u00020rH\u0002J\b\u0010z\u001a\u00020rH\u0002J\u0018\u0010{\u001a\u00020r2\u0006\u0010|\u001a\u00020\t2\u0006\u0010}\u001a\u00020\u0005H\u0016J\u001c\u0010~\u001a\u00020r2\u0012\u0010\u007f\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050@0@H\u0002J\u001e\u0010\u0080\u0001\u001a\u00020r2\u0013\u0010\u0081\u0001\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050@0@H\u0002J\t\u0010\u0082\u0001\u001a\u00020rH\u0002J\t\u0010\u0083\u0001\u001a\u00020rH\u0002J\t\u0010\u0084\u0001\u001a\u00020rH\u0002J\t\u0010\u0085\u0001\u001a\u00020\u0005H\u0002J\t\u0010\u0086\u0001\u001a\u00020rH\u0002J\t\u0010\u0087\u0001\u001a\u00020rH\u0002J\t\u0010\u0088\u0001\u001a\u00020rH\u0002J\t\u0010\u0089\u0001\u001a\u00020rH\u0002J\u0012\u0010\u008a\u0001\u001a\u00020r2\u0007\u0010\u008b\u0001\u001a\u00020^H\u0002J\u0012\u0010\u008c\u0001\u001a\u00020r2\u0007\u0010\u008b\u0001\u001a\u00020^H\u0002J\t\u0010\u008d\u0001\u001a\u00020rH\u0002J\t\u0010\u008e\u0001\u001a\u00020rH\u0002J\u001c\u0010\u008f\u0001\u001a\u00020r2\b\u0010\u0090\u0001\u001a\u00030\u0091\u00012\u0007\u0010\u0092\u0001\u001a\u00020\u000bH\u0002J\t\u0010\u0093\u0001\u001a\u00020rH\u0002J\t\u0010\u0094\u0001\u001a\u00020rH\u0002J\t\u0010\u0095\u0001\u001a\u00020rH\u0002J\t\u0010\u0096\u0001\u001a\u00020rH\u0002J\t\u0010\u0097\u0001\u001a\u00020rH\u0002J\u0017\u0010\u0098\u0001\u001a\u00020r2\f\b\u0002\u0010\u0099\u0001\u001a\u0005\u0018\u00010\u009a\u0001H\u0002J\t\u0010\u009b\u0001\u001a\u00020rH\u0002J\t\u0010\u009c\u0001\u001a\u00020rH\u0002J\t\u0010\u009d\u0001\u001a\u00020rH\u0002J\t\u0010\u009e\u0001\u001a\u00020rH\u0002J\t\u0010\u009f\u0001\u001a\u00020rH\u0002J&\u0010 \u0001\u001a\u00020r2\b\u0010¡\u0001\u001a\u00030¢\u00012\u000b\b\u0002\u0010£\u0001\u001a\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0003\u0010¤\u0001J\u0012\u0010¥\u0001\u001a\u00020r2\u0007\u0010¦\u0001\u001a\u00020\tH\u0002J&\u0010§\u0001\u001a\u00020r2\b\u0010¨\u0001\u001a\u00030¢\u00012\u000b\b\u0002\u0010£\u0001\u001a\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0003\u0010¤\u0001J\u001d\u0010©\u0001\u001a\u00020r2\u0007\u0010ª\u0001\u001a\u00020\u000b2\t\b\u0002\u0010«\u0001\u001a\u00020\u000bH\u0002J\t\u0010¬\u0001\u001a\u00020rH\u0002J\t\u0010\u00ad\u0001\u001a\u00020rH\u0002J\u0013\u0010®\u0001\u001a\u00020r2\b\u0010¨\u0001\u001a\u00030¢\u0001H\u0002J\u0017\u0010¯\u0001\u001a\u00020r2\u0007\u0010°\u0001\u001a\u000208H\u0003b\u0003\b±\u0001J\t\u0010²\u0001\u001a\u00020rH\u0002J\u0012\u0010³\u0001\u001a\u00020r2\u0007\u0010´\u0001\u001a\u00020\u000bH\u0002J\t\u0010µ\u0001\u001a\u00020rH\u0002J\u0013\u0010¶\u0001\u001a\u00020\u000b2\b\u0010¡\u0001\u001a\u00030¢\u0001H\u0002J\u001c\u0010·\u0001\u001a\u00020r2\u0007\u0010¨\u0001\u001a\u00020T2\b\u0010¡\u0001\u001a\u00030¢\u0001H\u0002J\u001b\u0010¸\u0001\u001a\u00020r2\u0007\u0010¨\u0001\u001a\u00020T2\u0007\u0010¹\u0001\u001a\u00020\u0005H\u0002J\u0018\u0010º\u0001\u001a\u00020r2\b\u0010»\u0001\u001a\u00030¼\u0001H\u0003b\u0003\b±\u0001J\u0018\u0010½\u0001\u001a\u00020r2\r\u0010¾\u0001\u001a\b\u0012\u0004\u0012\u00020T0@H\u0002J\u0017\u0010¿\u0001\u001a\u00020r2\f\u0010|\u001a\b\u0012\u0004\u0012\u00020j0@H\u0002J\u0017\u0010À\u0001\u001a\u00020r2\f\u0010|\u001a\b\u0012\u0004\u0012\u00020j0@H\u0002J\u0017\u0010Á\u0001\u001a\u00020r2\u0007\u0010Â\u0001\u001a\u00020\u0005H\u0003b\u0003\b±\u0001J\u0012\u0010Ã\u0001\u001a\u00020r2\u0007\u0010Ä\u0001\u001a\u00020\u0005H\u0002J\u0019\u0010Å\u0001\u001a\u00020r2\t\b\u0002\u0010Æ\u0001\u001a\u00020\u000bH\u0003b\u0003\b±\u0001J$\u0010Ç\u0001\u001a\u00020r2\u0019\u0010È\u0001\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020B\u0012\u0004\u0012\u00020B0A0@H\u0002J\t\u0010É\u0001\u001a\u00020rH\u0002J\t\u0010Ê\u0001\u001a\u00020rH\u0002J\u001b\u0010Ë\u0001\u001a\u00020r2\u0007\u0010Ì\u0001\u001a\u00020\u000b2\u0007\u0010¹\u0001\u001a\u00020\u0005H\u0002J$\u0010Í\u0001\u001a\u00020r2\u0007\u0010Î\u0001\u001a\u00020\u00142\u0007\u0010¹\u0001\u001a\u00020\u00052\u0007\u0010Ì\u0001\u001a\u00020\u000bH\u0002J\u0012\u0010Ï\u0001\u001a\u00020r2\u0007\u0010Ð\u0001\u001a\u00020\tH\u0002J\u0019\u0010Ñ\u0001\u001a\u00020r2\u000e\u0010Ò\u0001\u001a\t\u0012\u0005\u0012\u00030Ó\u00010@H\u0002J\u0019\u0010Ô\u0001\u001a\u00020\u000b2\u0006\u0010|\u001a\u00020\t2\u0006\u0010}\u001a\u00020\u0005H\u0002J\u0019\u0010Õ\u0001\u001a\u00020\u000b2\u0006\u0010|\u001a\u00020\t2\u0006\u0010}\u001a\u00020\u0005H\u0002J\u0013\u0010Ö\u0001\u001a\u00020r2\b\u0010×\u0001\u001a\u00030Ø\u0001H\u0002J\u001c\u0010Ù\u0001\u001a\u00020r2\u0007\u0010Î\u0001\u001a\u00020\u00142\b\u0010Ú\u0001\u001a\u00030Û\u0001H\u0002J\t\u0010Ü\u0001\u001a\u00020rH\u0002J\t\u0010Ý\u0001\u001a\u00020rH\u0002J\t\u0010Þ\u0001\u001a\u00020rH\u0002J#\u0010ß\u0001\u001a\u00020r2\b\u0010à\u0001\u001a\u00030á\u00012\u0007\u0010â\u0001\u001a\u00020\tH\u0082@¢\u0006\u0003\u0010ã\u0001J\u0013\u0010ä\u0001\u001a\u00020r2\b\u0010å\u0001\u001a\u00030æ\u0001H\u0002J\u001f\u0010ç\u0001\u001a\u00020r2\b\u0010è\u0001\u001a\u00030é\u00012\n\u0010ê\u0001\u001a\u0005\u0018\u00010ë\u0001H\u0002J;\u0010ì\u0001\u001a\u00020r2\b\u0010à\u0001\u001a\u00030á\u00012\u0007\u0010í\u0001\u001a\u00020\t2\t\u0010î\u0001\u001a\u0004\u0018\u00010\t2\u0007\u0010ï\u0001\u001a\u00020\u00052\t\b\u0002\u0010ð\u0001\u001a\u00020\u000bH\u0002J\u0017\u0010ñ\u0001\u001a\u0004\u0018\u00010\u0005*\u0004\u0018\u00010\tH\u0002¢\u0006\u0003\u0010ò\u0001J\u0012\u0010ó\u0001\u001a\u00020r2\u0007\u0010å\u0001\u001a\u000203H\u0002J\t\u0010ô\u0001\u001a\u00020rH\u0002J\t\u0010õ\u0001\u001a\u00020rH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\u001b\u001a\u00020\u00058BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u001e\u0010\u001f\u001a\u0004\b\u001c\u0010\u001dR\u000e\u0010 \u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0005X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020+X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020/X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u00100\u001a\u0004\u0018\u000101X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00102\u001a\u0004\u0018\u000103X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u000206X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u00107\u001a\u0004\u0018\u000108X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010;\u001a\u0004\u0018\u00010<X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020>X\u0082\u000e¢\u0006\u0002\n\u0000R \u0010?\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020B\u0012\u0004\u0012\u00020B0A0@X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010C\u001a\b\u0012\u0004\u0012\u00020D0@X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010E\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010F\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u001d\u0010G\u001a\u0004\u0018\u00010H8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bK\u0010\u001f\u001a\u0004\bI\u0010JR\u001c\u0010L\u001a\u0010\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u0005\u0018\u00010AX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010M\u001a\u0004\u0018\u000101X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010N\u001a\u00020\u0005X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010O\u001a\u00020PX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010Q\u001a\b\u0012\u0004\u0012\u00020B0@X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010R\u001a\b\u0012\u0004\u0012\u00020B0@X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010S\u001a\b\u0012\u0004\u0012\u00020T0@X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010U\u001a\b\u0012\u0004\u0012\u00020T0@X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010V\u001a\u00020W¢\u0006\b\n\u0000\u001a\u0004\bX\u0010YR\u000e\u0010Z\u001a\u00020[X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\\\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010]\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010_\u001a\u00020`X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010a\u001a\u00020bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010c\u001a\u0004\u0018\u00010dX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010e\u001a\u0004\u0018\u00010fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010g\u001a\u0004\u0018\u00010hX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010i\u001a\b\u0012\u0004\u0012\u00020j0@X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010k\u001a\b\u0012\u0004\u0012\u00020j0@X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010l\u001a\u00020mX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010n\u001a\u00020oX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010p\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006ù\u0001"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/Winter2025BattlePassScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "azCoinsLink", "", "supportsBattlePassCurrency", "", "visualSkin", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassVisualSkin;", "isWildNight", "visualContext", "Landroid/view/ContextThemeWrapper;", "battlePassUi", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassUi;", "layout", "Landroid/view/View;", "battlePassBinding", "Lru/mrlargha/feature/battlepassWinter2025/databinding/WinterBattlepassLayoutBinding;", "colorMaxProgress", "colorText", "whiteColor", "taskProgressColor", "taskProgressTextColor", "getTaskProgressTextColor", "()I", "taskProgressTextColor$delegate", "Lkotlin/Lazy;", "navigationActiveTextColor", "navigationInactiveTextColor", "navigationSelectedBackgroundColor", "premiumTaskLockBgStartColor", "premiumTaskLockBgEndColor", "premiumTaskLockGradientAngle", "levelSetBuyText", "levelSetUnavailableText", "colorHex", "colorRes", "commonTasksAdapter", "Lru/mrlargha/feature/battlepassWinter2025/CommonTasksAdapter;", "rewardsTasksAdapter", "Lru/mrlargha/feature/battlepassWinter2025/RewardsTasksAdapter;", "levelItemsAdapter", "Lru/mrlargha/feature/battlepassWinter2025/LevelItemsAdapter;", "hintPopup", "Landroid/widget/PopupWindow;", "currentModal", "Lru/mrlargha/feature/battlepassWinter2025/data/BpModalWindowModel;", "pendingLevelListScroll", "superPrizeAdapter", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassSuperPrizeAdapter;", "battlePassInfo", "Lru/mrlargha/feature/battlepassWinter2025/data/MainBattlePassInfo;", "wildNightScope", "Lkotlinx/coroutines/CoroutineScope;", "wildNightAwardsJob", "Lkotlinx/coroutines/Job;", "wildNightAwardsGeneration", "", "wildNightAwards", "", "Lkotlin/Pair;", "Lru/mrlargha/feature/battlepassWinter2025/data/AwardItemData;", "wildNightSuperRewards", "Lru/mrlargha/feature/battlepassWinter2025/data/ArizonaSuperReward;", "wildNightScrollPending", "wildNightVisible", "wildNightLeaderboard", "Lru/mrlargha/feature/battlepassWinter2025/ArizonaBattlePassLeaderboardController;", "getWildNightLeaderboard", "()Lru/mrlargha/feature/battlepassWinter2025/ArizonaBattlePassLeaderboardController;", "wildNightLeaderboard$delegate", "pendingPremiumRewardDescription", "premiumRewardDescriptionPopup", "startBattleCoinNumbCurse", "selectedBattleCoinMultiplier", "Lru/mrlargha/feature/battlepassWinter2025/data/BattleCoinsMultiplier;", "_bpUsualData", "_bpPremData", "_taskUsualData", "Lru/mrlargha/feature/battlepassWinter2025/data/CommonTaskInfo;", "_taskPremData", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/feature/battlepassWinter2025/WinterBattlePassApi;", "isRouletteOpen", "currentNavItem", "Lru/mrlargha/feature/battlepassWinter2025/Winter2025BattlePassScreen$NavItems;", "rouletteController", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassRouletteController;", "purchaseController", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassPurchaseController;", "rodinaGiftDialog", "Lru/mrlargha/feature/battlepassWinter2025/RodinaGiftDialog;", "rodinaPremiumPage", "Lru/mrlargha/feature/battlepassWinter2025/RodinaPremiumPage;", "wildNightPurchase", "Lru/mrlargha/feature/battlepassWinter2025/ArizonaBattlePassPurchaseController;", "_usualTasks", "Lru/mrlargha/feature/battlepassWinter2025/data/ActualTask;", "_premTasks", "arizonaMissionsState", "Lru/mrlargha/feature/battlepassWinter2025/utils/ArizonaMissionsState;", "arizonaMissionEpochTracker", "Lru/mrlargha/feature/battlepassWinter2025/utils/ArizonaMissionEpochTracker;", "project", "setVisibility", "", "visible", "onEnterHiddenCache", "onLeaveHiddenCache", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "stopWildNightWork", "resumeWildNightWork", "onBackendMessageHandled", "data", "subId", "updateBpAwards", "awardsStatusList", "updateWildNightAwards", "statuses", "setupWildNight", "renderWildNightLevels", "setupConvertBattleCoinsPage", "getChosenMultiplier", "updateUiBySelectedMultiplier", "setupMainPageInfo", "setupNavigation", "openAzCoinsPurchase", "openPageFromUser", "navItem", "clickButtonMenuNavigation", "hideAllPages", "resetNavigationAlpha", "applyNavigationState", "item", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassNavigationItemViews;", "selected", "refreshChromeVisibility", "showMainPage", "showTasksPage", "showRatingPage", "openWildNightSecretRewards", "openRatingPage", "scope", "Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassRatingScope;", "showRoulettePage", "showLevelSetsPage", "showBuyPremiumPage", "showConvertBattleCoinsPage", "setupCommonTasksInfo", "selectTaskCategory", "categoryType", "Lru/mrlargha/feature/battlepassWinter2025/data/CategoryType;", "preferredTaskId", "(Lru/mrlargha/feature/battlepassWinter2025/data/CategoryType;Ljava/lang/Integer;)V", "openBackendRequestedPage", "payload", "filterListForSelectedTask", "task", "applyTasksListVisibility", "isEmpty", "isLoading", "showTasksEmptySafeState", "showTasksLoadingState", "updateTaskCategoryTheme", "updateMainPageInfo", "info", "Landroidx/annotation/MainThread;", "updateLevelInfoOnPages", "setPremiumTaskLockVisible", "isVisible", "showPremiumTaskLockFallback", "updatePremiumTaskLock", "showSelectedTask", "showTaskInfo", "position", "updateCoins", "coinsData", "Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassUpdateCoinsData;", "updateCommonTaskItems", "commonTasks", "updateTasks", "updateArizonaTasksProgress", "ensureArizonaMissionsForPremium", ArizonaBattlePassContract.PAGE_PREMIUM, "loadArizonaMissionTable", "tier", "publishArizonaMissionsToUi", "preserveSelection", "updateLevelItems", "pairList", "scrollLevelListToCurrentLevel", "updateLogo", "onClaimItem", "isPremium", "requestRewardDescription", "anchor", "showPremiumRewardDescription", "description", "updateBattlePassPremium", "premiumList", "Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassPremiumData;", "handleWildNightMessage", "handleRodinaContractMessage", "openRodinaPage", "request", "Lru/mrlargha/feature/battlepassWinter2025/data/RodinaOpenPageData;", "showHint", "text", "", "dismissPremiumRewardDescription", "onQuality", "setWelcomeScreen", "loadWelcomePrize", "view", "Landroid/widget/ImageView;", "name", "(Landroid/widget/ImageView;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "showEventPreview", CommonUrlParts.MODEL, "Lru/mrlargha/feature/battlepassWinter2025/data/EventPreviewData;", "bindEventPreviewReward", "binding", "Lru/mrlargha/feature/battlepassWinter2025/databinding/WinterBattlepassRouletteOldPriseItemWelcomeBinding;", "reward", "Lru/mrlargha/feature/battlepassWinter2025/data/EventPreviewRewardData;", "loadEventPreviewImage", "folder", "resource", "fallback", "centerCrop", "toColorOrNull", "(Ljava/lang/String;)Ljava/lang/Integer;", "openModalWindow", "closeModalWindow", "setupListeners", "Companion", "Spawner", "NavItems", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000ê\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0018\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\r\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\u0018\u0000 ø\u00012\u00020\u0001:\u0006ø\u0001ù\u0001ú\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010)\u001a\u00020\t2\u0006\u0010*\u001a\u00020\u0005H\u0002J\u0010\u0010r\u001a\u00020s2\u0006\u0010t\u001a\u00020\u000bH\u0016J\b\u0010u\u001a\u00020sH\u0016J\b\u0010v\u001a\u00020sH\u0016J\u0010\u0010w\u001a\u00020s2\u0006\u0010x\u001a\u00020yH\u0016J\b\u0010z\u001a\u00020sH\u0002J\b\u0010{\u001a\u00020sH\u0002J\u0018\u0010|\u001a\u00020s2\u0006\u0010}\u001a\u00020\t2\u0006\u0010~\u001a\u00020\u0005H\u0016J\u001d\u0010\u007f\u001a\u00020s2\u0013\u0010\u0080\u0001\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050A0AH\u0002J\u001e\u0010\u0081\u0001\u001a\u00020s2\u0013\u0010\u0082\u0001\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050A0AH\u0002J\t\u0010\u0083\u0001\u001a\u00020sH\u0002J\t\u0010\u0084\u0001\u001a\u00020sH\u0002J\t\u0010\u0085\u0001\u001a\u00020sH\u0002J\t\u0010\u0086\u0001\u001a\u00020\u0005H\u0002J\t\u0010\u0087\u0001\u001a\u00020sH\u0002J\t\u0010\u0088\u0001\u001a\u00020sH\u0002J\t\u0010\u0089\u0001\u001a\u00020sH\u0002J\t\u0010\u008a\u0001\u001a\u00020sH\u0002J\u0012\u0010\u008b\u0001\u001a\u00020s2\u0007\u0010\u008c\u0001\u001a\u00020_H\u0002J\u0012\u0010\u008d\u0001\u001a\u00020s2\u0007\u0010\u008c\u0001\u001a\u00020_H\u0002J\t\u0010\u008e\u0001\u001a\u00020sH\u0002J\t\u0010\u008f\u0001\u001a\u00020sH\u0002J\u001c\u0010\u0090\u0001\u001a\u00020s2\b\u0010\u0091\u0001\u001a\u00030\u0092\u00012\u0007\u0010\u0093\u0001\u001a\u00020\u000bH\u0002J\t\u0010\u0094\u0001\u001a\u00020sH\u0002J\t\u0010\u0095\u0001\u001a\u00020sH\u0002J\t\u0010\u0096\u0001\u001a\u00020sH\u0002J\t\u0010\u0097\u0001\u001a\u00020sH\u0002J\t\u0010\u0098\u0001\u001a\u00020sH\u0002J\u0017\u0010\u0099\u0001\u001a\u00020s2\f\b\u0002\u0010\u009a\u0001\u001a\u0005\u0018\u00010\u009b\u0001H\u0002J\t\u0010\u009c\u0001\u001a\u00020sH\u0002J\t\u0010\u009d\u0001\u001a\u00020sH\u0002J\t\u0010\u009e\u0001\u001a\u00020sH\u0002J\t\u0010\u009f\u0001\u001a\u00020sH\u0002J\t\u0010 \u0001\u001a\u00020sH\u0002J&\u0010¡\u0001\u001a\u00020s2\b\u0010¢\u0001\u001a\u00030£\u00012\u000b\b\u0002\u0010¤\u0001\u001a\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0003\u0010¥\u0001J\u0012\u0010¦\u0001\u001a\u00020s2\u0007\u0010§\u0001\u001a\u00020\tH\u0002J&\u0010¨\u0001\u001a\u00020s2\b\u0010©\u0001\u001a\u00030£\u00012\u000b\b\u0002\u0010¤\u0001\u001a\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0003\u0010¥\u0001J\u001d\u0010ª\u0001\u001a\u00020s2\u0007\u0010«\u0001\u001a\u00020\u000b2\t\b\u0002\u0010¬\u0001\u001a\u00020\u000bH\u0002J\t\u0010\u00ad\u0001\u001a\u00020sH\u0002J\t\u0010®\u0001\u001a\u00020sH\u0002J\u0013\u0010¯\u0001\u001a\u00020s2\b\u0010©\u0001\u001a\u00030£\u0001H\u0002J\u0017\u0010°\u0001\u001a\u00020s2\u0007\u0010±\u0001\u001a\u000209H\u0003b\u0003\b²\u0001J\t\u0010³\u0001\u001a\u00020sH\u0002J\u0012\u0010´\u0001\u001a\u00020s2\u0007\u0010µ\u0001\u001a\u00020\u000bH\u0002J\t\u0010¶\u0001\u001a\u00020sH\u0002J\u0013\u0010·\u0001\u001a\u00020\u000b2\b\u0010¢\u0001\u001a\u00030£\u0001H\u0002J\u001c\u0010¸\u0001\u001a\u00020s2\u0007\u0010©\u0001\u001a\u00020U2\b\u0010¢\u0001\u001a\u00030£\u0001H\u0002J\u001b\u0010¹\u0001\u001a\u00020s2\u0007\u0010©\u0001\u001a\u00020U2\u0007\u0010º\u0001\u001a\u00020\u0005H\u0002J\u0018\u0010»\u0001\u001a\u00020s2\b\u0010¼\u0001\u001a\u00030½\u0001H\u0003b\u0003\b²\u0001J\u0018\u0010¾\u0001\u001a\u00020s2\r\u0010¿\u0001\u001a\b\u0012\u0004\u0012\u00020U0AH\u0002J\u0017\u0010À\u0001\u001a\u00020s2\f\u0010}\u001a\b\u0012\u0004\u0012\u00020k0AH\u0002J\u0017\u0010Á\u0001\u001a\u00020s2\f\u0010}\u001a\b\u0012\u0004\u0012\u00020k0AH\u0002J\u0017\u0010Â\u0001\u001a\u00020s2\u0007\u0010Ã\u0001\u001a\u00020\u0005H\u0003b\u0003\b²\u0001J\u0012\u0010Ä\u0001\u001a\u00020s2\u0007\u0010Å\u0001\u001a\u00020\u0005H\u0002J\u0019\u0010Æ\u0001\u001a\u00020s2\t\b\u0002\u0010Ç\u0001\u001a\u00020\u000bH\u0003b\u0003\b²\u0001J$\u0010È\u0001\u001a\u00020s2\u0019\u0010É\u0001\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020C\u0012\u0004\u0012\u00020C0B0AH\u0002J\t\u0010Ê\u0001\u001a\u00020sH\u0002J\t\u0010Ë\u0001\u001a\u00020sH\u0002J\u001b\u0010Ì\u0001\u001a\u00020s2\u0007\u0010Í\u0001\u001a\u00020\u000b2\u0007\u0010º\u0001\u001a\u00020\u0005H\u0002J$\u0010Î\u0001\u001a\u00020s2\u0007\u0010Ï\u0001\u001a\u00020\u00152\u0007\u0010º\u0001\u001a\u00020\u00052\u0007\u0010Í\u0001\u001a\u00020\u000bH\u0002J\u0012\u0010Ð\u0001\u001a\u00020s2\u0007\u0010Ñ\u0001\u001a\u00020\tH\u0002J\u0019\u0010Ò\u0001\u001a\u00020s2\u000e\u0010Ó\u0001\u001a\t\u0012\u0005\u0012\u00030Ô\u00010AH\u0002J\u0019\u0010Õ\u0001\u001a\u00020\u000b2\u0006\u0010}\u001a\u00020\t2\u0006\u0010~\u001a\u00020\u0005H\u0002J\u0019\u0010Ö\u0001\u001a\u00020\u000b2\u0006\u0010}\u001a\u00020\t2\u0006\u0010~\u001a\u00020\u0005H\u0002J\u0013\u0010×\u0001\u001a\u00020s2\b\u0010Ø\u0001\u001a\u00030Ù\u0001H\u0002J\u001c\u0010Ú\u0001\u001a\u00020s2\u0007\u0010Ï\u0001\u001a\u00020\u00152\b\u0010Û\u0001\u001a\u00030Ü\u0001H\u0002J\t\u0010Ý\u0001\u001a\u00020sH\u0002J\t\u0010Þ\u0001\u001a\u00020sH\u0002J\t\u0010ß\u0001\u001a\u00020sH\u0002J#\u0010à\u0001\u001a\u00020s2\b\u0010á\u0001\u001a\u00030â\u00012\u0007\u0010ã\u0001\u001a\u00020\tH\u0082@¢\u0006\u0003\u0010ä\u0001J\u0013\u0010å\u0001\u001a\u00020s2\b\u0010æ\u0001\u001a\u00030ç\u0001H\u0002J\t\u0010è\u0001\u001a\u00020\tH\u0002J\u001f\u0010é\u0001\u001a\u00020s2\b\u0010ê\u0001\u001a\u00030ë\u00012\n\u0010ì\u0001\u001a\u0005\u0018\u00010í\u0001H\u0002J;\u0010î\u0001\u001a\u00020s2\b\u0010á\u0001\u001a\u00030â\u00012\u0007\u0010ï\u0001\u001a\u00020\t2\t\u0010ð\u0001\u001a\u0004\u0018\u00010\t2\u0007\u0010ñ\u0001\u001a\u00020\u00052\t\b\u0002\u0010ò\u0001\u001a\u00020\u000bH\u0002J\u0017\u0010ó\u0001\u001a\u0004\u0018\u00010\u0005*\u0004\u0018\u00010\tH\u0002¢\u0006\u0003\u0010ô\u0001J\u0012\u0010õ\u0001\u001a\u00020s2\u0007\u0010æ\u0001\u001a\u000204H\u0002J\t\u0010ö\u0001\u001a\u00020sH\u0002J\t\u0010÷\u0001\u001a\u00020sH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\u001c\u001a\u00020\u00058BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u001f\u0010 \u001a\u0004\b\u001d\u0010\u001eR\u000e\u0010!\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0005X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020,X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020.X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u00101\u001a\u0004\u0018\u000102X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00103\u001a\u0004\u0018\u000104X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u000207X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u00108\u001a\u0004\u0018\u000109X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010:\u001a\u00020;X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010<\u001a\u0004\u0018\u00010=X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010>\u001a\u00020?X\u0082\u000e¢\u0006\u0002\n\u0000R \u0010@\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020C\u0012\u0004\u0012\u00020C0B0AX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010D\u001a\b\u0012\u0004\u0012\u00020E0AX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010F\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010G\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u001d\u0010H\u001a\u0004\u0018\u00010I8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bL\u0010 \u001a\u0004\bJ\u0010KR\u001c\u0010M\u001a\u0010\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u00020\u0005\u0018\u00010BX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010N\u001a\u0004\u0018\u000102X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010O\u001a\u00020\u0005X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010P\u001a\u00020QX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010R\u001a\b\u0012\u0004\u0012\u00020C0AX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010S\u001a\b\u0012\u0004\u0012\u00020C0AX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010T\u001a\b\u0012\u0004\u0012\u00020U0AX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010V\u001a\b\u0012\u0004\u0012\u00020U0AX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010W\u001a\u00020X¢\u0006\b\n\u0000\u001a\u0004\bY\u0010ZR\u000e\u0010[\u001a\u00020\\X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010]\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010^\u001a\u00020_X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010`\u001a\u00020aX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010b\u001a\u00020cX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010d\u001a\u0004\u0018\u00010eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010f\u001a\u0004\u0018\u00010gX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010h\u001a\u0004\u0018\u00010iX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010j\u001a\b\u0012\u0004\u0012\u00020k0AX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010l\u001a\b\u0012\u0004\u0012\u00020k0AX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010m\u001a\u00020nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010o\u001a\u00020pX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010q\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006û\u0001"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/Winter2025BattlePassScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "azCoinsLink", "", "supportsBattlePassCurrency", "", "visualSkin", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassVisualSkin;", "isWildNight", "wildNightCoins", "visualContext", "Landroid/view/ContextThemeWrapper;", "battlePassUi", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassUi;", "layout", "Landroid/view/View;", "battlePassBinding", "Lru/mrlargha/feature/battlepassWinter2025/databinding/WinterBattlepassLayoutBinding;", "colorMaxProgress", "colorText", "whiteColor", "taskProgressColor", "taskProgressTextColor", "getTaskProgressTextColor", "()I", "taskProgressTextColor$delegate", "Lkotlin/Lazy;", "navigationActiveTextColor", "navigationInactiveTextColor", "navigationSelectedBackgroundColor", "premiumTaskLockBgStartColor", "premiumTaskLockBgEndColor", "premiumTaskLockGradientAngle", "levelSetBuyText", "levelSetUnavailableText", "colorHex", "colorRes", "commonTasksAdapter", "Lru/mrlargha/feature/battlepassWinter2025/CommonTasksAdapter;", "rewardsTasksAdapter", "Lru/mrlargha/feature/battlepassWinter2025/RewardsTasksAdapter;", "levelItemsAdapter", "Lru/mrlargha/feature/battlepassWinter2025/LevelItemsAdapter;", "hintPopup", "Landroid/widget/PopupWindow;", "currentModal", "Lru/mrlargha/feature/battlepassWinter2025/data/BpModalWindowModel;", "pendingLevelListScroll", "superPrizeAdapter", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassSuperPrizeAdapter;", "battlePassInfo", "Lru/mrlargha/feature/battlepassWinter2025/data/MainBattlePassInfo;", "wildNightScope", "Lkotlinx/coroutines/CoroutineScope;", "wildNightAwardsJob", "Lkotlinx/coroutines/Job;", "wildNightAwardsGeneration", "", "wildNightAwards", "", "Lkotlin/Pair;", "Lru/mrlargha/feature/battlepassWinter2025/data/AwardItemData;", "wildNightSuperRewards", "Lru/mrlargha/feature/battlepassWinter2025/data/ArizonaSuperReward;", "wildNightScrollPending", "wildNightVisible", "wildNightLeaderboard", "Lru/mrlargha/feature/battlepassWinter2025/ArizonaBattlePassLeaderboardController;", "getWildNightLeaderboard", "()Lru/mrlargha/feature/battlepassWinter2025/ArizonaBattlePassLeaderboardController;", "wildNightLeaderboard$delegate", "pendingPremiumRewardDescription", "premiumRewardDescriptionPopup", "startBattleCoinNumbCurse", "selectedBattleCoinMultiplier", "Lru/mrlargha/feature/battlepassWinter2025/data/BattleCoinsMultiplier;", "_bpUsualData", "_bpPremData", "_taskUsualData", "Lru/mrlargha/feature/battlepassWinter2025/data/CommonTaskInfo;", "_taskPremData", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/feature/battlepassWinter2025/WinterBattlePassApi;", "isRouletteOpen", "currentNavItem", "Lru/mrlargha/feature/battlepassWinter2025/Winter2025BattlePassScreen$NavItems;", "rouletteController", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassRouletteController;", "purchaseController", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassPurchaseController;", "rodinaGiftDialog", "Lru/mrlargha/feature/battlepassWinter2025/RodinaGiftDialog;", "rodinaPremiumPage", "Lru/mrlargha/feature/battlepassWinter2025/RodinaPremiumPage;", "wildNightPurchase", "Lru/mrlargha/feature/battlepassWinter2025/ArizonaBattlePassPurchaseController;", "_usualTasks", "Lru/mrlargha/feature/battlepassWinter2025/data/ActualTask;", "_premTasks", "arizonaMissionsState", "Lru/mrlargha/feature/battlepassWinter2025/utils/ArizonaMissionsState;", "arizonaMissionEpochTracker", "Lru/mrlargha/feature/battlepassWinter2025/utils/ArizonaMissionEpochTracker;", "project", "setVisibility", "", "visible", "onEnterHiddenCache", "onLeaveHiddenCache", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "stopWildNightWork", "resumeWildNightWork", "onBackendMessageHandled", "data", "subId", "updateBpAwards", "awardsStatusList", "updateWildNightAwards", "statuses", "setupWildNight", "renderWildNightLevels", "setupConvertBattleCoinsPage", "getChosenMultiplier", "updateUiBySelectedMultiplier", "setupMainPageInfo", "setupNavigation", "openAzCoinsPurchase", "openPageFromUser", "navItem", "clickButtonMenuNavigation", "hideAllPages", "resetNavigationAlpha", "applyNavigationState", FishingGameProtocol.CATCH_TYPE_ITEM, "Lru/mrlargha/feature/battlepassWinter2025/BattlePassNavigationItemViews;", "selected", "refreshChromeVisibility", "showMainPage", "showTasksPage", "showRatingPage", "openWildNightSecretRewards", "openRatingPage", "scope", "Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassRatingScope;", "showRoulettePage", "showLevelSetsPage", "showBuyPremiumPage", "showConvertBattleCoinsPage", "setupCommonTasksInfo", "selectTaskCategory", "categoryType", "Lru/mrlargha/feature/battlepassWinter2025/data/CategoryType;", "preferredTaskId", "(Lru/mrlargha/feature/battlepassWinter2025/data/CategoryType;Ljava/lang/Integer;)V", "openBackendRequestedPage", "payload", "filterListForSelectedTask", "task", "applyTasksListVisibility", "isEmpty", "isLoading", "showTasksEmptySafeState", "showTasksLoadingState", "updateTaskCategoryTheme", "updateMainPageInfo", "info", "Landroidx/annotation/MainThread;", "updateLevelInfoOnPages", "setPremiumTaskLockVisible", "isVisible", "showPremiumTaskLockFallback", "updatePremiumTaskLock", "showSelectedTask", "showTaskInfo", "position", "updateCoins", "coinsData", "Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassUpdateCoinsData;", "updateCommonTaskItems", "commonTasks", "updateTasks", "updateArizonaTasksProgress", "ensureArizonaMissionsForPremium", ArizonaBattlePassContract.PAGE_PREMIUM, "loadArizonaMissionTable", "tier", "publishArizonaMissionsToUi", "preserveSelection", "updateLevelItems", "pairList", "scrollLevelListToCurrentLevel", "updateLogo", "onClaimItem", "isPremium", "requestRewardDescription", "anchor", "showPremiumRewardDescription", "description", "updateBattlePassPremium", "premiumList", "Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassPremiumData;", "handleWildNightMessage", "handleRodinaContractMessage", "openRodinaPage", "request", "Lru/mrlargha/feature/battlepassWinter2025/data/RodinaOpenPageData;", "showHint", "text", "", "dismissPremiumRewardDescription", "onQuality", "setWelcomeScreen", "loadWelcomePrize", "view", "Landroid/widget/ImageView;", "name", "(Landroid/widget/ImageView;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "showEventPreview", CommonUrlParts.MODEL, "Lru/mrlargha/feature/battlepassWinter2025/data/EventPreviewData;", "seasonDaysText", "bindEventPreviewReward", "binding", "Lru/mrlargha/feature/battlepassWinter2025/databinding/WinterBattlepassRouletteOldPriseItemWelcomeBinding;", "reward", "Lru/mrlargha/feature/battlepassWinter2025/data/EventPreviewRewardData;", "loadEventPreviewImage", "folder", "resource", "fallback", "centerCrop", "toColorOrNull", "(Ljava/lang/String;)Ljava/lang/Integer;", "openModalWindow", "closeModalWindow", "setupListeners", "Companion", "Spawner", "NavItems", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class Winter2025BattlePassScreen extends SAMPUIElement {
     @Deprecated
     public static final int ARIZONA_MISSION_LOAD_ATTEMPTS = 3;
@@ -138,6 +139,10 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
     public static final int EVENT_PREVIEW_RARITY_ALPHA = 128;
     @Deprecated
     public static final int MODAL_ACTION_OPEN_PREMIUM = 1;
+    @Deprecated
+    public static final long SECONDS_IN_DAY = 86400;
+    @Deprecated
+    public static final long SNOW_FRONTIER_END_SECONDS = 1803848400;
     private List<AwardItemData> _bpPremData;
     private List<AwardItemData> _bpUsualData;
     private List<ActualTask> _premTasks;
@@ -191,6 +196,7 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
     private List<Pair<AwardItemData, AwardItemData>> wildNightAwards;
     private long wildNightAwardsGeneration;
     private Job wildNightAwardsJob;
+    private final boolean wildNightCoins;
     private final Lazy wildNightLeaderboard$delegate;
     private final ArizonaBattlePassPurchaseController wildNightPurchase;
     private final CoroutineScope wildNightScope;
@@ -364,6 +370,7 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         this.visualSkin = resolve$default;
         boolean z = resolve$default == BattlePassVisualSkin.WILD_NIGHT;
         this.isWildNight = z;
+        this.wildNightCoins = z;
         ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(targetActivity, resolve$default.getThemeOverlay());
         this.visualContext = contextThemeWrapper;
         BattlePassUiFactory battlePassUiFactory = BattlePassUiFactory.INSTANCE;
@@ -448,16 +455,19 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         } else {
             valueOf = !UtilsKt.isArizonaType() ? Integer.valueOf(R.drawable.bp_rodina_premium_texture) : null;
         }
+        Integer valueOf2 = Integer.valueOf(R.drawable.wild_night_card_regular);
+        valueOf2.intValue();
+        valueOf2 = z ? valueOf2 : null;
         boolean isArizonaType = UtilsKt.isArizonaType();
         Function1 function1 = new Function1() {
             @Override
             public final Object invoke(Object obj) {
-                return Winter2025BattlePassScreen.levelItemsAdapter$lambda$4(Winter2025BattlePassScreen.this, targetActivity, (View) obj);
+                return Winter2025BattlePassScreen.levelItemsAdapter$lambda$5(Winter2025BattlePassScreen.this, targetActivity, (View) obj);
             }
         };
         ((Number) 90).intValue();
         boolean z3 = z;
-        this.levelItemsAdapter = new LevelItemsAdapter(levelItem, function0, function02, function2, winter2025BattlePassScreen$levelItemsAdapter$4, function03, z2, valueOf, isArizonaType, function1, z3, z ? 90 : null);
+        this.levelItemsAdapter = new LevelItemsAdapter(levelItem, function0, function02, function2, winter2025BattlePassScreen$levelItemsAdapter$4, function03, z2, valueOf, valueOf2, isArizonaType, function1, z3, z ? 90 : null);
         this.pendingLevelListScroll = true;
         this.superPrizeAdapter = new BattlePassSuperPrizeAdapter(new Function1() {
             @Override
@@ -513,8 +523,8 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
             }
         });
         this.purchaseController = battlePassPurchaseController;
-        WinterBattlepassPinkGiftDialogBinding mo12018getGiftDialogBinding = create.mo12018getGiftDialogBinding();
-        this.rodinaGiftDialog = mo12018getGiftDialogBinding != null ? new RodinaGiftDialog(mo12018getGiftDialogBinding, new Function3() {
+        WinterBattlepassPinkGiftDialogBinding mo12037getGiftDialogBinding = create.mo12037getGiftDialogBinding();
+        this.rodinaGiftDialog = mo12037getGiftDialogBinding != null ? new RodinaGiftDialog(mo12037getGiftDialogBinding, new Function3() {
             @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 Unit rodinaGiftDialog$lambda$0$0;
@@ -522,8 +532,8 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
                 return rodinaGiftDialog$lambda$0$0;
             }
         }) : null;
-        WinterBattlepassPinkPremiumLayoutBinding mo12019getPremiumPageBinding = create.mo12019getPremiumPageBinding();
-        this.rodinaPremiumPage = mo12019getPremiumPageBinding != null ? new RodinaPremiumPage(mo12019getPremiumPageBinding, new Function2() {
+        WinterBattlepassPinkPremiumLayoutBinding mo12038getPremiumPageBinding = create.mo12038getPremiumPageBinding();
+        this.rodinaPremiumPage = mo12038getPremiumPageBinding != null ? new RodinaPremiumPage(mo12038getPremiumPageBinding, new Function2() {
             @Override
             public final Object invoke(Object obj, Object obj2) {
                 Unit rodinaPremiumPage$lambda$0$0;
@@ -600,7 +610,7 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         }
     }
 
-    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\t\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u000bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/Winter2025BattlePassScreen$Companion;", "", "<init>", "()V", "ARIZONA_WELCOME_CTA_SUB_ID", "", "CLAIM_BUTTON_DISABLED_ALPHA", "", "ARIZONA_REFRESH_TASKS_SUB_ID", "MODAL_ACTION_OPEN_PREMIUM", "EVENT_PREVIEW_BACKGROUND_PATH", "", "EVENT_PREVIEW_LOGO_PATH", "EVENT_PREVIEW_PRIZE_PATH", "EVENT_PREVIEW_RARITY_ALPHA", "ARIZONA_MISSION_LOAD_ATTEMPTS", "ARIZONA_MISSION_RETRY_DELAY_MS", "", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\t\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u000bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0011X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0011X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/Winter2025BattlePassScreen$Companion;", "", "<init>", "()V", "ARIZONA_WELCOME_CTA_SUB_ID", "", "CLAIM_BUTTON_DISABLED_ALPHA", "", "ARIZONA_REFRESH_TASKS_SUB_ID", "MODAL_ACTION_OPEN_PREMIUM", "EVENT_PREVIEW_BACKGROUND_PATH", "", "EVENT_PREVIEW_LOGO_PATH", "EVENT_PREVIEW_PRIZE_PATH", "EVENT_PREVIEW_RARITY_ALPHA", "ARIZONA_MISSION_LOAD_ATTEMPTS", "ARIZONA_MISSION_RETRY_DELAY_MS", "", "SNOW_FRONTIER_END_SECONDS", "SECONDS_IN_DAY", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -648,7 +658,7 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    static final Unit levelItemsAdapter$lambda$4(Winter2025BattlePassScreen winter2025BattlePassScreen, Activity activity, View anchor) {
+    static final Unit levelItemsAdapter$lambda$5(Winter2025BattlePassScreen winter2025BattlePassScreen, Activity activity, View anchor) {
         Intrinsics.checkNotNullParameter(anchor, "anchor");
         String string = activity.getString(R.string.battlepass_repeat_hint);
         Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
@@ -1001,34 +1011,43 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
                 Winter2025BattlePassScreen.this.openPageFromUser(Winter2025BattlePassScreen.NavItems.BUY_PREMIUM);
             }
         });
+        if (this.wildNightCoins) {
+            wildNight.getPassCoinsContainer().setVisibility(0);
+            wildNight.getPassCoinsContainer().setOnClickListener(new View.OnClickListener() {
+                @Override
+                public final void onClick(View view) {
+                    SAMPUIElement.notifyClick$default(Winter2025BattlePassScreen.this, 0, 44, null, 4, null);
+                }
+            });
+        }
         wildNight.getRating().setOnRequest(new Function1() {
             @Override
             public final Object invoke(Object obj) {
-                return Winter2025BattlePassScreen.setupWildNight$lambda$2(Winter2025BattlePassScreen.this, ((Boolean) obj).booleanValue());
+                return Winter2025BattlePassScreen.setupWildNight$lambda$3(Winter2025BattlePassScreen.this, ((Boolean) obj).booleanValue());
             }
         });
         wildNight.getRating().setOnPrevious(new Function0() {
             @Override
             public final Object invoke() {
-                return Winter2025BattlePassScreen.setupWildNight$lambda$3(Winter2025BattlePassScreen.this);
+                return Winter2025BattlePassScreen.setupWildNight$lambda$4(Winter2025BattlePassScreen.this);
             }
         });
         wildNight.getRating().setOnNext(new Function0() {
             @Override
             public final Object invoke() {
-                return Winter2025BattlePassScreen.setupWildNight$lambda$4(Winter2025BattlePassScreen.this);
+                return Winter2025BattlePassScreen.setupWildNight$lambda$5(Winter2025BattlePassScreen.this);
             }
         });
         wildNight.getRating().setOnRetry(new Function0() {
             @Override
             public final Object invoke() {
-                return Winter2025BattlePassScreen.setupWildNight$lambda$5(Winter2025BattlePassScreen.this);
+                return Winter2025BattlePassScreen.setupWildNight$lambda$6(Winter2025BattlePassScreen.this);
             }
         });
         renderWildNightLevels();
     }
 
-    static final Unit setupWildNight$lambda$2(Winter2025BattlePassScreen winter2025BattlePassScreen, boolean z) {
+    static final Unit setupWildNight$lambda$3(Winter2025BattlePassScreen winter2025BattlePassScreen, boolean z) {
         ArizonaBattlePassLeaderboardController wildNightLeaderboard = winter2025BattlePassScreen.getWildNightLeaderboard();
         if (wildNightLeaderboard != null) {
             wildNightLeaderboard.selectScope(z);
@@ -1036,7 +1055,7 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    static final Unit setupWildNight$lambda$3(Winter2025BattlePassScreen winter2025BattlePassScreen) {
+    static final Unit setupWildNight$lambda$4(Winter2025BattlePassScreen winter2025BattlePassScreen) {
         ArizonaBattlePassLeaderboardController wildNightLeaderboard = winter2025BattlePassScreen.getWildNightLeaderboard();
         if (wildNightLeaderboard != null) {
             wildNightLeaderboard.previousPage();
@@ -1044,7 +1063,7 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    static final Unit setupWildNight$lambda$4(Winter2025BattlePassScreen winter2025BattlePassScreen) {
+    static final Unit setupWildNight$lambda$5(Winter2025BattlePassScreen winter2025BattlePassScreen) {
         ArizonaBattlePassLeaderboardController wildNightLeaderboard = winter2025BattlePassScreen.getWildNightLeaderboard();
         if (wildNightLeaderboard != null) {
             wildNightLeaderboard.nextPage();
@@ -1052,7 +1071,7 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    static final Unit setupWildNight$lambda$5(Winter2025BattlePassScreen winter2025BattlePassScreen) {
+    static final Unit setupWildNight$lambda$6(Winter2025BattlePassScreen winter2025BattlePassScreen) {
         ArizonaBattlePassLeaderboardController wildNightLeaderboard = winter2025BattlePassScreen.getWildNightLeaderboard();
         if (wildNightLeaderboard != null) {
             wildNightLeaderboard.retry();
@@ -2023,7 +2042,7 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
     */
     private final void updateMainPageInfo(ru.mrlargha.feature.battlepassWinter2025.data.MainBattlePassInfo r12) {
         /*
-            Method dump skipped, instructions count: 490
+            Method dump skipped, instructions count: 523
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen.updateMainPageInfo(ru.mrlargha.feature.battlepassWinter2025.data.MainBattlePassInfo):void");
@@ -2150,6 +2169,7 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
     }
 
     private final void updateCoins(BattlePassUpdateCoinsData battlePassUpdateCoinsData) {
+        TextView passCoinsText;
         if (this.supportsBattlePassCurrency) {
             this.battlePassBinding.textBuyBattlePoints.setText(String.valueOf(battlePassUpdateCoinsData.getPassCoins()));
             MainBattlePassInfo mainBattlePassInfo = this.battlePassInfo;
@@ -2161,6 +2181,17 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         MainBattlePassInfo mainBattlePassInfo2 = this.battlePassInfo;
         if (mainBattlePassInfo2 != null) {
             mainBattlePassInfo2.setAzCoins(battlePassUpdateCoinsData.getAzCoins());
+        }
+        if (this.wildNightCoins) {
+            MainBattlePassInfo mainBattlePassInfo3 = this.battlePassInfo;
+            if (mainBattlePassInfo3 != null) {
+                mainBattlePassInfo3.setPassCoins(battlePassUpdateCoinsData.getPassCoins());
+            }
+            WildNightBattlePassViews wildNight = this.battlePassUi.getWildNight();
+            if (wildNight == null || (passCoinsText = wildNight.getPassCoinsText()) == null) {
+                return;
+            }
+            passCoinsText.setText(this.battlePassUi.formatAzCoins(battlePassUpdateCoinsData.getPassCoins()));
         }
     }
 
@@ -2648,6 +2679,8 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
     }
 
     private final void showEventPreview(EventPreviewData eventPreviewData) {
+        int color;
+        String string;
         String obj;
         final WinterBattlepassWelcomeLayoutBinding winterBattlepassWelcomeLayoutBinding = this.battlePassBinding.winterBattlepassWelcome;
         winterBattlepassWelcomeLayoutBinding.getRoot().setVisibility(0);
@@ -2671,13 +2704,21 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
             }
         });
         Integer colorOrNull = toColorOrNull(eventPreviewData.getMainColor());
-        int intValue = colorOrNull != null ? colorOrNull.intValue() : ContextCompat.getColor(getTargetActivity(), R.color.winter_bp_action_yellow);
-        winterBattlepassWelcomeLayoutBinding.welcomeTitle.setTextColorList(this.whiteColor, intValue);
+        if (colorOrNull != null) {
+            color = colorOrNull.intValue();
+        } else {
+            color = ContextCompat.getColor(getTargetActivity(), this.isWildNight ? R.color.wild_night_accent : R.color.winter_bp_action_yellow);
+        }
+        winterBattlepassWelcomeLayoutBinding.welcomeTitle.setTextColorList(this.whiteColor, color);
         CustomTextView customTextView = winterBattlepassWelcomeLayoutBinding.welcomeTitle;
-        String string = getTargetActivity().getString(this.isWildNight ? R.string.wild_night_event_preview_description : R.string.battlepass_event_preview_description_arizona);
-        Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
+        if (this.isWildNight) {
+            string = getTargetActivity().getString(R.string.wild_night_event_preview_description, new Object[]{seasonDaysText()});
+        } else {
+            string = getTargetActivity().getString(R.string.battlepass_event_preview_description_arizona);
+        }
+        Intrinsics.checkNotNull(string);
         customTextView.setFormattedText(string);
-        winterBattlepassWelcomeLayoutBinding.welcomePremiumDescription.setTextColorList(this.whiteColor, intValue);
+        winterBattlepassWelcomeLayoutBinding.welcomePremiumDescription.setTextColorList(this.whiteColor, color);
         CustomTextView customTextView2 = winterBattlepassWelcomeLayoutBinding.welcomePremiumDescription;
         String string2 = getTargetActivity().getString(this.isWildNight ? R.string.wild_night_event_preview_rewards_caption : R.string.battlepass_event_preview_rewards_caption_arizona);
         Intrinsics.checkNotNullExpressionValue(string2, "getString(...)");
@@ -2694,6 +2735,9 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         Integer colorOrNull2 = toColorOrNull(eventPreviewData.getButtonColor());
         if (colorOrNull2 != null) {
             winterBattlepassWelcomeLayoutBinding.btnGetInfoWinterWelcome.setBackgroundTintList(ColorStateList.valueOf(colorOrNull2.intValue()));
+        } else if (this.isWildNight) {
+            winterBattlepassWelcomeLayoutBinding.btnGetInfoWinterWelcome.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(getTargetActivity(), R.color.wild_night_action)));
+            winterBattlepassWelcomeLayoutBinding.btnGetInfoWinterWelcome.setTextColor(ContextCompat.getColor(getTargetActivity(), R.color.wild_night_on_action));
         }
         ImageView battlepassWelcomeContainerBg = winterBattlepassWelcomeLayoutBinding.battlepassWelcomeContainerBg;
         Intrinsics.checkNotNullExpressionValue(battlepassWelcomeContainerBg, "battlepassWelcomeContainerBg");
@@ -2725,6 +2769,30 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
 
     public static final void showEventPreview$lambda$0$2(Winter2025BattlePassScreen winter2025BattlePassScreen, View view) {
         SAMPUIElement.notifyClick$default(winter2025BattlePassScreen, 0, 24, null, 4, null);
+    }
+
+    private final String seasonDaysText() {
+        long j;
+        long currentTimeMillis = System.currentTimeMillis() / 1000;
+        MainBattlePassInfo mainBattlePassInfo = this.battlePassInfo;
+        if (mainBattlePassInfo != null) {
+            Long valueOf = Long.valueOf(mainBattlePassInfo.getTimestampTaskTime());
+            if (valueOf.longValue() <= currentTimeMillis) {
+                valueOf = null;
+            }
+            if (valueOf != null) {
+                j = valueOf.longValue();
+                int coerceAtLeast = (int) RangesKt.coerceAtLeast(((j - currentTimeMillis) + 86399) / SECONDS_IN_DAY, 1L);
+                String quantityString = getTargetActivity().getResources().getQuantityString(R.plurals.wild_night_days, coerceAtLeast, Integer.valueOf(coerceAtLeast));
+                Intrinsics.checkNotNullExpressionValue(quantityString, "getQuantityString(...)");
+                return quantityString;
+            }
+        }
+        j = SNOW_FRONTIER_END_SECONDS;
+        int coerceAtLeast2 = (int) RangesKt.coerceAtLeast(((j - currentTimeMillis) + 86399) / SECONDS_IN_DAY, 1L);
+        String quantityString2 = getTargetActivity().getResources().getQuantityString(R.plurals.wild_night_days, coerceAtLeast2, Integer.valueOf(coerceAtLeast2));
+        Intrinsics.checkNotNullExpressionValue(quantityString2, "getQuantityString(...)");
+        return quantityString2;
     }
 
     private final void bindEventPreviewReward(WinterBattlepassRouletteOldPriseItemWelcomeBinding winterBattlepassRouletteOldPriseItemWelcomeBinding, final EventPreviewRewardData eventPreviewRewardData) {
@@ -2791,7 +2859,7 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         if (!StringsKt.contains$default((CharSequence) StringsKt.substringAfterLast$default(str3, '/', (String) null, 2, (Object) null), '.', false, 2, (Object) null)) {
             str3 = str3 + ".webp";
         }
-        RequestBuilder error = Glide.with(imageView).load(StringsKt.trimEnd(UtilsKt.isArizonaType() ? FirebaseConfigHelper.INSTANCE.getProjectResourceUrl(false) : FirebaseConfigHelper.getProjectResourceUrl$default(FirebaseConfigHelper.INSTANCE, false, 1, null), '/') + "/" + str + "/" + str3).placeholder(i).error(i);
+        RequestBuilder error = Glide.with(imageView).load(StringsKt.trimEnd(FirebaseConfigHelper.getProjectResourceUrl$default(FirebaseConfigHelper.INSTANCE, false, 1, null), '/') + "/" + str + "/" + str3).placeholder(i).error(i);
         Intrinsics.checkNotNullExpressionValue(error, "error(...)");
         RequestBuilder requestBuilder = error;
         RequestBuilder centerCrop = z ? requestBuilder.centerCrop() : requestBuilder.fitCenter();
@@ -2799,15 +2867,15 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
     }
 
     private final Integer toColorOrNull(String str) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(Integer.valueOf(Color.parseColor(str != null ? StringsKt.trim((CharSequence) str).toString() : null)));
+            m9987constructorimpl = Result.m9987constructorimpl(Integer.valueOf(Color.parseColor(str != null ? StringsKt.trim((CharSequence) str).toString() : null)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+        return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
     }
 
     private final void openModalWindow(BpModalWindowModel bpModalWindowModel) {

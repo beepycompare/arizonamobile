@@ -2,7 +2,7 @@ package io.appmetrica.analytics.ecommerce;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public class ECommerceReferrer {
-    private String f396a;
+    private String f399a;
     private String b;
     private ECommerceScreen c;
 
@@ -15,7 +15,7 @@ public class ECommerceReferrer {
     }
 
     public String getType() {
-        return this.f396a;
+        return this.f399a;
     }
 
     public ECommerceReferrer setIdentifier(String str) {
@@ -29,11 +29,11 @@ public class ECommerceReferrer {
     }
 
     public ECommerceReferrer setType(String str) {
-        this.f396a = str;
+        this.f399a = str;
         return this;
     }
 
     public String toString() {
-        return "ECommerceReferrer{type='" + this.f396a + "', identifier='" + this.b + "', screen=" + this.c + AbstractJsonLexerKt.END_OBJ;
+        return "ECommerceReferrer{type='" + this.f399a + "', identifier='" + this.b + "', screen=" + this.c + AbstractJsonLexerKt.END_OBJ;
     }
 }

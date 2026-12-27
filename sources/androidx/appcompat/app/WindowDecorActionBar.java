@@ -789,11 +789,11 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         if (shouldAnimateContextView()) {
             DecorToolbar decorToolbar = this.mDecorToolbar;
             if (z) {
-                viewPropertyAnimatorCompat = decorToolbar.setupAnimatorToVisibility(4, FADE_OUT_DURATION_MS);
+                viewPropertyAnimatorCompat = decorToolbar.setupAnimatorToVisibility(4, 100L);
                 viewPropertyAnimatorCompat2 = this.mContextView.setupAnimatorToVisibility(0, 200L);
             } else {
                 ViewPropertyAnimatorCompat viewPropertyAnimatorCompat3 = decorToolbar.setupAnimatorToVisibility(0, 200L);
-                viewPropertyAnimatorCompat = this.mContextView.setupAnimatorToVisibility(8, FADE_OUT_DURATION_MS);
+                viewPropertyAnimatorCompat = this.mContextView.setupAnimatorToVisibility(8, 100L);
                 viewPropertyAnimatorCompat2 = viewPropertyAnimatorCompat3;
             }
             ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet = new ViewPropertyAnimatorCompatSet();

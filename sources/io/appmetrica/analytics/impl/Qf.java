@@ -5,14 +5,14 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.json.JSONObject;
 public final class Qf implements InterfaceC0419m8 {
-    public final String f737a;
+    public final String f740a;
     public final JSONObject b;
     public final boolean c;
     public final boolean d;
     public final EnumC0393l8 e;
 
     public Qf(String str, JSONObject jSONObject, boolean z, boolean z2, EnumC0393l8 enumC0393l8) {
-        this.f737a = str;
+        this.f740a = str;
         this.b = jSONObject;
         this.c = z;
         this.d = z2;
@@ -28,7 +28,7 @@ public final class Qf implements InterfaceC0419m8 {
         if (this.c) {
             JSONObject jSONObject = new JSONObject();
             try {
-                jSONObject.put("trackingId", this.f737a);
+                jSONObject.put("trackingId", this.f740a);
                 if (this.b.length() > 0) {
                     jSONObject.put("additionalParams", this.b);
                 }
@@ -42,18 +42,18 @@ public final class Qf implements InterfaceC0419m8 {
     public final JSONObject c() {
         JSONObject jSONObject = new JSONObject();
         try {
-            jSONObject.put("trackingId", this.f737a);
+            jSONObject.put("trackingId", this.f740a);
             jSONObject.put("additionalParams", this.b);
             jSONObject.put("wasSet", this.c);
             jSONObject.put("autoTracking", this.d);
-            jSONObject.put("source", this.e.f1080a);
+            jSONObject.put("source", this.e.f1083a);
         } catch (Throwable unused) {
         }
         return jSONObject;
     }
 
     public final String toString() {
-        return "PreloadInfoState{trackingId='" + this.f737a + "', additionalParameters=" + this.b + ", wasSet=" + this.c + ", autoTrackingEnabled=" + this.d + ", source=" + this.e + AbstractJsonLexerKt.END_OBJ;
+        return "PreloadInfoState{trackingId='" + this.f740a + "', additionalParameters=" + this.b + ", wasSet=" + this.c + ", autoTrackingEnabled=" + this.d + ", source=" + this.e + AbstractJsonLexerKt.END_OBJ;
     }
 
     public static Qf a(JSONObject jSONObject) {
@@ -73,7 +73,7 @@ public final class Qf implements InterfaceC0419m8 {
                 break;
             }
             enumC0393l8 = values[i];
-            if (Intrinsics.areEqual(enumC0393l8.f1080a, optStringOrNull2)) {
+            if (Intrinsics.areEqual(enumC0393l8.f1083a, optStringOrNull2)) {
                 break;
             }
             i++;

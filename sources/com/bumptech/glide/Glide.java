@@ -63,7 +63,7 @@ public class Glide implements ComponentCallbacks2 {
     private final GlideSuppliers.GlideSupplier<SetMemoryCategoryOnLifecycleCallbacks> setMemoryCategoryCallbacks = GlideSuppliers.memorize(new GlideSuppliers.GlideSupplier() {
         @Override
         public final Object get() {
-            return Glide.this.m9540lambda$new$0$combumptechglideGlide();
+            return Glide.this.m9549lambda$new$0$combumptechglideGlide();
         }
     });
 
@@ -75,7 +75,7 @@ public class Glide implements ComponentCallbacks2 {
     public void onConfigurationChanged(Configuration configuration) {
     }
 
-    SetMemoryCategoryOnLifecycleCallbacks m9540lambda$new$0$combumptechglideGlide() {
+    SetMemoryCategoryOnLifecycleCallbacks m9549lambda$new$0$combumptechglideGlide() {
         return new SetMemoryCategoryOnLifecycleCallbacks();
     }
 

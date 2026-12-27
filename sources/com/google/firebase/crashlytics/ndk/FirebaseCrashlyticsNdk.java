@@ -47,7 +47,7 @@ class FirebaseCrashlyticsNdk implements CrashlyticsNativeComponent {
                 SignalHandlerInstaller signalHandlerInstaller = new SignalHandlerInstaller() {
                     @Override
                     public final void installHandler() {
-                        FirebaseCrashlyticsNdk.this.m9777x251e82b0(str, str2, j, staticSessionData);
+                        FirebaseCrashlyticsNdk.this.m9786x251e82b0(str, str2, j, staticSessionData);
                     }
                 };
                 this.signalHandlerInstaller = signalHandlerInstaller;
@@ -63,7 +63,7 @@ class FirebaseCrashlyticsNdk implements CrashlyticsNativeComponent {
         }
     }
 
-    void m9777x251e82b0(String str, String str2, long j, StaticSessionData staticSessionData) {
+    void m9786x251e82b0(String str, String str2, long j, StaticSessionData staticSessionData) {
         Logger.getLogger().d("Initializing native session: " + str);
         if (this.controller.initialize(str, str2, j, staticSessionData)) {
             return;

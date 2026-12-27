@@ -9,14 +9,14 @@ import io.appmetrica.analytics.coreutils.internal.permission.SinglePermissionStr
 import io.appmetrica.analytics.coreutils.internal.services.telephony.CellularNetworkTypeExtractor;
 import java.util.concurrent.TimeUnit;
 public final class C0424md implements Sn {
-    public final Context f1099a;
+    public final Context f1102a;
     public final PermissionResolutionStrategy b;
     public final CellularNetworkTypeExtractor c;
     public final CachedDataProvider.CachedData d;
 
     public C0424md(Context context) {
         PermissionResolutionStrategy alwaysAllowPermissionStrategy;
-        this.f1099a = context;
+        this.f1102a = context;
         if (AndroidUtils.isApiAchieved(29)) {
             alwaysAllowPermissionStrategy = new SinglePermissionStrategy(Na.k().j(), "android.permission.READ_PHONE_STATE");
         } else {
@@ -34,7 +34,7 @@ public final class C0424md implements Sn {
         String str;
         c0398ld = (C0398ld) this.d.getData();
         if (c0398ld == null || this.d.shouldUpdateData()) {
-            if (this.b.hasNecessaryPermissions(this.f1099a)) {
+            if (this.b.hasNecessaryPermissions(this.f1102a)) {
                 str = this.c.getNetworkType();
             } else {
                 str = "unknown";

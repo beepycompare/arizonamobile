@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/giftNoteRoot" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:layout_gravity="top|center_horizontal" android:id="@+id/giftNotePaper" android:layout_width="@dimen/_351sdp" android:layout_height="@dimen/_248sdp" android:layout_marginTop="@dimen/_12sdp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/gift_note_paper" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+        <LinearLayout android:orientation="vertical" android:id="@+id/giftNoteContent" android:paddingTop="@dimen/_3sdp" android:paddingBottom="@dimen/_21sdp" android:layout_width="@dimen/_280sdp" android:layout_height="@dimen/_203sdp" android:layout_marginTop="@dimen/_22sdp" android:layout_marginStart="@dimen/_38sdp">
+            <TextView android:textSize="@dimen/_12sdp" android:textColor="#47362b" android:gravity="start|center_vertical" android:id="@+id/giftNoteText" android:layout_width="match_parent" android:layout_height="0dp" android:includeFontPadding="false" android:layout_weight="1" android:lineSpacingMultiplier="0.97"/>
+            <TextView android:textSize="@dimen/_10sdp" android:textColor="#9e452e21" android:layout_gravity="end" android:id="@+id/giftNoteSignature" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginEnd="@dimen/_7sdp"/>
+        </LinearLayout>
+    </FrameLayout>
+    <ImageView android:layout_gravity="end|top" android:id="@+id/giftNoteClose" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_marginTop="@dimen/_10sdp" android:src="@drawable/gift_note_close" android:scaleType="fitCenter" android:contentDescription="@string/gift_note_close" android:layout_marginEnd="@dimen/_16sdp"/>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="bottom|center_horizontal" android:id="@+id/giftNoteHint" android:layout_width="wrap_content" android:layout_height="@dimen/_28sdp" android:layout_marginBottom="@dimen/_7sdp" android:alpha="0.94" app:backgroundMainColor="#a6000000" app:backgroundSecondColor="#a6000000" app:borderMainColor="#29ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_4sdp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingStart="@dimen/_9sdp" android:paddingEnd="@dimen/_9sdp">
+            <ImageView android:layout_width="@dimen/_9sdp" android:layout_height="@dimen/_9sdp" android:src="@drawable/gift_note_ic_info" android:importantForAccessibility="no"/>
+            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gift_note_hint" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular" android:layout_marginStart="@dimen/_5sdp"/>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

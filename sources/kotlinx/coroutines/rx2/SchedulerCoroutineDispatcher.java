@@ -32,12 +32,12 @@ public final class SchedulerCoroutineDispatcher extends CoroutineDispatcher impl
     }
 
     @Override
-    public void mo11571dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+    public void mo11583dispatch(CoroutineContext coroutineContext, Runnable runnable) {
         this.scheduler.scheduleDirect(runnable);
     }
 
     @Override
-    public void mo11572scheduleResumeAfterDelay(long j, final CancellableContinuation<? super Unit> cancellableContinuation) {
+    public void mo11584scheduleResumeAfterDelay(long j, final CancellableContinuation<? super Unit> cancellableContinuation) {
         RxAwaitKt.disposeOnCancellation(cancellableContinuation, this.scheduler.scheduleDirect(new Runnable() {
             @Override
             public final void run() {

@@ -29,6 +29,8 @@ public final class WildNightBattlepassHostBinding implements ViewBinding {
     public final WildNightMainPageBinding wildNightMainPage;
     public final WildNightModalBinding wildNightModal;
     public final LinearLayout wildNightNavigation;
+    public final LinearLayout wildNightPassCoinsContainer;
+    public final TextView wildNightPassCoinsText;
     public final WildNightPremiumPageBinding wildNightPremiumPage;
     public final LinearLayout wildNightRatingNavButton;
     public final ImageView wildNightRatingNavIcon;
@@ -40,7 +42,7 @@ public final class WildNightBattlepassHostBinding implements ViewBinding {
     public final TextView wildNightTasksNavText;
     public final WildNightTasksPageBinding wildNightTasksPage;
 
-    private WildNightBattlepassHostBinding(FrameLayout frameLayout, WinterBattlepassLayoutBinding winterBattlepassLayoutBinding, ImageView imageView, FrameLayout frameLayout2, LinearLayout linearLayout, ImageView imageView2, TextView textView, FrameLayout frameLayout3, ImageView imageView3, LinearLayout linearLayout2, TextView textView2, WildNightLevelsPageBinding wildNightLevelsPageBinding, LinearLayout linearLayout3, ImageView imageView4, TextView textView3, WildNightMainPageBinding wildNightMainPageBinding, WildNightModalBinding wildNightModalBinding, LinearLayout linearLayout4, WildNightPremiumPageBinding wildNightPremiumPageBinding, LinearLayout linearLayout5, ImageView imageView5, TextView textView4, WildNightRatingPageBinding wildNightRatingPageBinding, WildNightSecretRewardsPageBinding wildNightSecretRewardsPageBinding, LinearLayout linearLayout6, ImageView imageView6, TextView textView5, WildNightTasksPageBinding wildNightTasksPageBinding) {
+    private WildNightBattlepassHostBinding(FrameLayout frameLayout, WinterBattlepassLayoutBinding winterBattlepassLayoutBinding, ImageView imageView, FrameLayout frameLayout2, LinearLayout linearLayout, ImageView imageView2, TextView textView, FrameLayout frameLayout3, ImageView imageView3, LinearLayout linearLayout2, TextView textView2, WildNightLevelsPageBinding wildNightLevelsPageBinding, LinearLayout linearLayout3, ImageView imageView4, TextView textView3, WildNightMainPageBinding wildNightMainPageBinding, WildNightModalBinding wildNightModalBinding, LinearLayout linearLayout4, LinearLayout linearLayout5, TextView textView4, WildNightPremiumPageBinding wildNightPremiumPageBinding, LinearLayout linearLayout6, ImageView imageView5, TextView textView5, WildNightRatingPageBinding wildNightRatingPageBinding, WildNightSecretRewardsPageBinding wildNightSecretRewardsPageBinding, LinearLayout linearLayout7, ImageView imageView6, TextView textView6, WildNightTasksPageBinding wildNightTasksPageBinding) {
         this.rootView = frameLayout;
         this.legacy = winterBattlepassLayoutBinding;
         this.wildNightBackButton = imageView;
@@ -59,15 +61,17 @@ public final class WildNightBattlepassHostBinding implements ViewBinding {
         this.wildNightMainPage = wildNightMainPageBinding;
         this.wildNightModal = wildNightModalBinding;
         this.wildNightNavigation = linearLayout4;
+        this.wildNightPassCoinsContainer = linearLayout5;
+        this.wildNightPassCoinsText = textView4;
         this.wildNightPremiumPage = wildNightPremiumPageBinding;
-        this.wildNightRatingNavButton = linearLayout5;
+        this.wildNightRatingNavButton = linearLayout6;
         this.wildNightRatingNavIcon = imageView5;
-        this.wildNightRatingNavText = textView4;
+        this.wildNightRatingNavText = textView5;
         this.wildNightRatingPage = wildNightRatingPageBinding;
         this.wildNightSecretRewardsPage = wildNightSecretRewardsPageBinding;
-        this.wildNightTasksNavButton = linearLayout6;
+        this.wildNightTasksNavButton = linearLayout7;
         this.wildNightTasksNavIcon = imageView6;
-        this.wildNightTasksNavText = textView5;
+        this.wildNightTasksNavText = textView6;
         this.wildNightTasksPage = wildNightTasksPageBinding;
     }
 
@@ -140,32 +144,40 @@ public final class WildNightBattlepassHostBinding implements ViewBinding {
                                                             WildNightModalBinding bind4 = WildNightModalBinding.bind(findChildViewById7);
                                                             i = R.id.wild_night_navigation;
                                                             LinearLayout linearLayout4 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                                            if (linearLayout4 != null && (findChildViewById3 = ViewBindings.findChildViewById(view, (i = R.id.wild_night_premium_page))) != null) {
-                                                                WildNightPremiumPageBinding bind5 = WildNightPremiumPageBinding.bind(findChildViewById3);
-                                                                i = R.id.wild_night_rating_nav_button;
+                                                            if (linearLayout4 != null) {
+                                                                i = R.id.wild_night_pass_coins_container;
                                                                 LinearLayout linearLayout5 = (LinearLayout) ViewBindings.findChildViewById(view, i);
                                                                 if (linearLayout5 != null) {
-                                                                    i = R.id.wild_night_rating_nav_icon;
-                                                                    ImageView imageView5 = (ImageView) ViewBindings.findChildViewById(view, i);
-                                                                    if (imageView5 != null) {
-                                                                        i = R.id.wild_night_rating_nav_text;
-                                                                        TextView textView4 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                        if (textView4 != null && (findChildViewById4 = ViewBindings.findChildViewById(view, (i = R.id.wild_night_rating_page))) != null) {
-                                                                            WildNightRatingPageBinding bind6 = WildNightRatingPageBinding.bind(findChildViewById4);
-                                                                            i = R.id.wild_night_secret_rewards_page;
-                                                                            View findChildViewById8 = ViewBindings.findChildViewById(view, i);
-                                                                            if (findChildViewById8 != null) {
-                                                                                WildNightSecretRewardsPageBinding bind7 = WildNightSecretRewardsPageBinding.bind(findChildViewById8);
-                                                                                i = R.id.wild_night_tasks_nav_button;
-                                                                                LinearLayout linearLayout6 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                                                                if (linearLayout6 != null) {
-                                                                                    i = R.id.wild_night_tasks_nav_icon;
-                                                                                    ImageView imageView6 = (ImageView) ViewBindings.findChildViewById(view, i);
-                                                                                    if (imageView6 != null) {
-                                                                                        i = R.id.wild_night_tasks_nav_text;
-                                                                                        TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                        if (textView5 != null && (findChildViewById5 = ViewBindings.findChildViewById(view, (i = R.id.wild_night_tasks_page))) != null) {
-                                                                                            return new WildNightBattlepassHostBinding(frameLayout, bind, imageView, frameLayout, linearLayout, imageView2, textView, frameLayout2, imageView3, linearLayout2, textView2, bind2, linearLayout3, imageView4, textView3, bind3, bind4, linearLayout4, bind5, linearLayout5, imageView5, textView4, bind6, bind7, linearLayout6, imageView6, textView5, WildNightTasksPageBinding.bind(findChildViewById5));
+                                                                    i = R.id.wild_night_pass_coins_text;
+                                                                    TextView textView4 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                    if (textView4 != null && (findChildViewById3 = ViewBindings.findChildViewById(view, (i = R.id.wild_night_premium_page))) != null) {
+                                                                        WildNightPremiumPageBinding bind5 = WildNightPremiumPageBinding.bind(findChildViewById3);
+                                                                        i = R.id.wild_night_rating_nav_button;
+                                                                        LinearLayout linearLayout6 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                                                        if (linearLayout6 != null) {
+                                                                            i = R.id.wild_night_rating_nav_icon;
+                                                                            ImageView imageView5 = (ImageView) ViewBindings.findChildViewById(view, i);
+                                                                            if (imageView5 != null) {
+                                                                                i = R.id.wild_night_rating_nav_text;
+                                                                                TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                if (textView5 != null && (findChildViewById4 = ViewBindings.findChildViewById(view, (i = R.id.wild_night_rating_page))) != null) {
+                                                                                    WildNightRatingPageBinding bind6 = WildNightRatingPageBinding.bind(findChildViewById4);
+                                                                                    i = R.id.wild_night_secret_rewards_page;
+                                                                                    View findChildViewById8 = ViewBindings.findChildViewById(view, i);
+                                                                                    if (findChildViewById8 != null) {
+                                                                                        WildNightSecretRewardsPageBinding bind7 = WildNightSecretRewardsPageBinding.bind(findChildViewById8);
+                                                                                        i = R.id.wild_night_tasks_nav_button;
+                                                                                        LinearLayout linearLayout7 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                                                                        if (linearLayout7 != null) {
+                                                                                            i = R.id.wild_night_tasks_nav_icon;
+                                                                                            ImageView imageView6 = (ImageView) ViewBindings.findChildViewById(view, i);
+                                                                                            if (imageView6 != null) {
+                                                                                                i = R.id.wild_night_tasks_nav_text;
+                                                                                                TextView textView6 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                                if (textView6 != null && (findChildViewById5 = ViewBindings.findChildViewById(view, (i = R.id.wild_night_tasks_page))) != null) {
+                                                                                                    return new WildNightBattlepassHostBinding(frameLayout, bind, imageView, frameLayout, linearLayout, imageView2, textView, frameLayout2, imageView3, linearLayout2, textView2, bind2, linearLayout3, imageView4, textView3, bind3, bind4, linearLayout4, linearLayout5, textView4, bind5, linearLayout6, imageView5, textView5, bind6, bind7, linearLayout7, imageView6, textView6, WildNightTasksPageBinding.bind(findChildViewById5));
+                                                                                                }
+                                                                                            }
                                                                                         }
                                                                                     }
                                                                                 }

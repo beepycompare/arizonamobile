@@ -263,7 +263,7 @@ public final class H263Reader implements ElementaryStreamReader {
                             if (i3 != 4) {
                                 throw new IllegalStateException();
                             }
-                            if (i == H263Reader.START_CODE_VALUE_GROUP_OF_VOP || i == H263Reader.START_CODE_VALUE_VISUAL_OBJECT) {
+                            if (i == 179 || i == H263Reader.START_CODE_VALUE_VISUAL_OBJECT) {
                                 this.length -= i2;
                                 this.isFilling = false;
                                 return true;
@@ -337,7 +337,7 @@ public final class H263Reader implements ElementaryStreamReader {
         public void onStartCode(int i, long j) {
             this.startCodeValue = i;
             this.sampleIsKeyframe = false;
-            this.readingSample = i == H263Reader.START_CODE_VALUE_VOP || i == H263Reader.START_CODE_VALUE_GROUP_OF_VOP;
+            this.readingSample = i == H263Reader.START_CODE_VALUE_VOP || i == 179;
             this.lookingForVopCodingType = i == H263Reader.START_CODE_VALUE_VOP;
             this.vopBytesRead = 0;
             this.sampleTimeUs = j;
@@ -361,7 +361,7 @@ public final class H263Reader implements ElementaryStreamReader {
             if (this.startCodeValue == H263Reader.START_CODE_VALUE_VOP && z && this.readingSample) {
                 this.output.sampleMetadata(this.sampleTimeUs, this.sampleIsKeyframe ? 1 : 0, (int) (j - this.samplePosition), i, null);
             }
-            if (this.startCodeValue != H263Reader.START_CODE_VALUE_GROUP_OF_VOP) {
+            if (this.startCodeValue != 179) {
                 this.samplePosition = j;
             }
         }

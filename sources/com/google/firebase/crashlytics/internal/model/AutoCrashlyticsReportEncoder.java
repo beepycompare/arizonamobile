@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import coil3.util.UtilsKt;
 import com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestParser;
 import com.google.firebase.analytics.FirebaseAnalytics;
@@ -253,7 +252,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
     private static final class CrashlyticsReportSessionEventEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event> {
         static final CrashlyticsReportSessionEventEncoder INSTANCE = new CrashlyticsReportSessionEventEncoder();
         private static final FieldDescriptor TIMESTAMP_DESCRIPTOR = FieldDescriptor.of("timestamp");
-        private static final FieldDescriptor TYPE_DESCRIPTOR = FieldDescriptor.of(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
+        private static final FieldDescriptor TYPE_DESCRIPTOR = FieldDescriptor.of("type");
         private static final FieldDescriptor APP_DESCRIPTOR = FieldDescriptor.of("app");
         private static final FieldDescriptor DEVICE_DESCRIPTOR = FieldDescriptor.of("device");
         private static final FieldDescriptor LOG_DESCRIPTOR = FieldDescriptor.of("log");
@@ -359,7 +358,7 @@ public final class AutoCrashlyticsReportEncoder implements Configurator {
 
     private static final class CrashlyticsReportSessionEventApplicationExecutionExceptionEncoder implements ObjectEncoder<CrashlyticsReport.Session.Event.Application.Execution.Exception> {
         static final CrashlyticsReportSessionEventApplicationExecutionExceptionEncoder INSTANCE = new CrashlyticsReportSessionEventApplicationExecutionExceptionEncoder();
-        private static final FieldDescriptor TYPE_DESCRIPTOR = FieldDescriptor.of(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
+        private static final FieldDescriptor TYPE_DESCRIPTOR = FieldDescriptor.of("type");
         private static final FieldDescriptor REASON_DESCRIPTOR = FieldDescriptor.of("reason");
         private static final FieldDescriptor FRAMES_DESCRIPTOR = FieldDescriptor.of("frames");
         private static final FieldDescriptor CAUSEDBY_DESCRIPTOR = FieldDescriptor.of("causedBy");

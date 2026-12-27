@@ -9,7 +9,6 @@ import androidx.constraintlayout.core.parser.CLObject;
 import androidx.constraintlayout.core.parser.CLString;
 import androidx.constraintlayout.core.state.ConstraintSetParser;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
@@ -321,7 +320,7 @@ public abstract class ConstraintLayoutBaseScope {
         LayoutReferenceImpl layoutReferenceImpl = new LayoutReferenceImpl(Integer.valueOf(createHelperId()));
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "vGuideline");
+        asCLContainer$constraintlayout_compose_release.putString("type", "vGuideline");
         asCLContainer$constraintlayout_compose_release.putNumber(TtmlNode.START, f);
         updateHelpersHashCode(1);
         updateHelpersHashCode(Dp.m8166hashCodeimpl(f));
@@ -332,7 +331,7 @@ public abstract class ConstraintLayoutBaseScope {
         LayoutReferenceImpl layoutReferenceImpl = new LayoutReferenceImpl(Integer.valueOf(createHelperId()));
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "vGuideline");
+        asCLContainer$constraintlayout_compose_release.putString("type", "vGuideline");
         asCLContainer$constraintlayout_compose_release.putNumber(TtmlNode.LEFT, f);
         updateHelpersHashCode(2);
         updateHelpersHashCode(Dp.m8166hashCodeimpl(f));
@@ -346,7 +345,7 @@ public abstract class ConstraintLayoutBaseScope {
         cLArray.add(new CLNumber(f));
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "vGuideline");
+        asCLContainer$constraintlayout_compose_release.putString("type", "vGuideline");
         asCLContainer$constraintlayout_compose_release.put("percent", cLArray);
         updateHelpersHashCode(3);
         updateHelpersHashCode(Float.hashCode(f));
@@ -357,7 +356,7 @@ public abstract class ConstraintLayoutBaseScope {
         LayoutReferenceImpl layoutReferenceImpl = new LayoutReferenceImpl(Integer.valueOf(createHelperId()));
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "vGuideline");
+        asCLContainer$constraintlayout_compose_release.putString("type", "vGuideline");
         asCLContainer$constraintlayout_compose_release.putNumber("percent", f);
         updateHelpersHashCode(4);
         updateHelpersHashCode(Float.hashCode(f));
@@ -368,7 +367,7 @@ public abstract class ConstraintLayoutBaseScope {
         LayoutReferenceImpl layoutReferenceImpl = new LayoutReferenceImpl(Integer.valueOf(createHelperId()));
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "vGuideline");
+        asCLContainer$constraintlayout_compose_release.putString("type", "vGuideline");
         asCLContainer$constraintlayout_compose_release.putNumber(TtmlNode.END, f);
         updateHelpersHashCode(5);
         updateHelpersHashCode(Dp.m8166hashCodeimpl(f));
@@ -379,7 +378,7 @@ public abstract class ConstraintLayoutBaseScope {
         LayoutReferenceImpl layoutReferenceImpl = new LayoutReferenceImpl(Integer.valueOf(createHelperId()));
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "vGuideline");
+        asCLContainer$constraintlayout_compose_release.putString("type", "vGuideline");
         asCLContainer$constraintlayout_compose_release.putNumber(TtmlNode.RIGHT, f);
         updateHelpersHashCode(6);
         updateHelpersHashCode(Dp.m8166hashCodeimpl(f));
@@ -393,7 +392,7 @@ public abstract class ConstraintLayoutBaseScope {
         cLArray.add(new CLNumber(f));
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "vGuideline");
+        asCLContainer$constraintlayout_compose_release.putString("type", "vGuideline");
         asCLContainer$constraintlayout_compose_release.put("percent", cLArray);
         updateHelpersHashCode(3);
         updateHelpersHashCode(Float.hashCode(f));
@@ -408,7 +407,7 @@ public abstract class ConstraintLayoutBaseScope {
         LayoutReferenceImpl layoutReferenceImpl = new LayoutReferenceImpl(Integer.valueOf(createHelperId()));
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "hGuideline");
+        asCLContainer$constraintlayout_compose_release.putString("type", "hGuideline");
         asCLContainer$constraintlayout_compose_release.putNumber(TtmlNode.START, f);
         updateHelpersHashCode(7);
         updateHelpersHashCode(Dp.m8166hashCodeimpl(f));
@@ -419,7 +418,7 @@ public abstract class ConstraintLayoutBaseScope {
         LayoutReferenceImpl layoutReferenceImpl = new LayoutReferenceImpl(Integer.valueOf(createHelperId()));
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "hGuideline");
+        asCLContainer$constraintlayout_compose_release.putString("type", "hGuideline");
         asCLContainer$constraintlayout_compose_release.putNumber("percent", f);
         updateHelpersHashCode(8);
         updateHelpersHashCode(Float.hashCode(f));
@@ -430,7 +429,7 @@ public abstract class ConstraintLayoutBaseScope {
         LayoutReferenceImpl layoutReferenceImpl = new LayoutReferenceImpl(Integer.valueOf(createHelperId()));
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "hGuideline");
+        asCLContainer$constraintlayout_compose_release.putString("type", "hGuideline");
         asCLContainer$constraintlayout_compose_release.putNumber(TtmlNode.END, f);
         updateHelpersHashCode(9);
         updateHelpersHashCode(Dp.m8166hashCodeimpl(f));
@@ -449,7 +448,7 @@ public abstract class ConstraintLayoutBaseScope {
         }
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "barrier");
+        asCLContainer$constraintlayout_compose_release.putString("type", "barrier");
         asCLContainer$constraintlayout_compose_release.putString("direction", TtmlNode.START);
         asCLContainer$constraintlayout_compose_release.putNumber("margin", f);
         asCLContainer$constraintlayout_compose_release.put("contains", cLArray);
@@ -469,7 +468,7 @@ public abstract class ConstraintLayoutBaseScope {
         }
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "barrier");
+        asCLContainer$constraintlayout_compose_release.putString("type", "barrier");
         asCLContainer$constraintlayout_compose_release.putString("direction", TtmlNode.LEFT);
         asCLContainer$constraintlayout_compose_release.putNumber("margin", f);
         asCLContainer$constraintlayout_compose_release.put("contains", cLArray);
@@ -489,7 +488,7 @@ public abstract class ConstraintLayoutBaseScope {
         }
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "barrier");
+        asCLContainer$constraintlayout_compose_release.putString("type", "barrier");
         asCLContainer$constraintlayout_compose_release.putString("direction", "top");
         asCLContainer$constraintlayout_compose_release.putNumber("margin", f);
         asCLContainer$constraintlayout_compose_release.put("contains", cLArray);
@@ -509,7 +508,7 @@ public abstract class ConstraintLayoutBaseScope {
         }
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "barrier");
+        asCLContainer$constraintlayout_compose_release.putString("type", "barrier");
         asCLContainer$constraintlayout_compose_release.putString("direction", TtmlNode.END);
         asCLContainer$constraintlayout_compose_release.putNumber("margin", f);
         asCLContainer$constraintlayout_compose_release.put("contains", cLArray);
@@ -529,7 +528,7 @@ public abstract class ConstraintLayoutBaseScope {
         }
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "barrier");
+        asCLContainer$constraintlayout_compose_release.putString("type", "barrier");
         asCLContainer$constraintlayout_compose_release.putString("direction", TtmlNode.RIGHT);
         asCLContainer$constraintlayout_compose_release.putNumber("margin", f);
         asCLContainer$constraintlayout_compose_release.put("contains", cLArray);
@@ -549,7 +548,7 @@ public abstract class ConstraintLayoutBaseScope {
         }
         LayoutReferenceImpl layoutReferenceImpl2 = layoutReferenceImpl;
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(layoutReferenceImpl2);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "barrier");
+        asCLContainer$constraintlayout_compose_release.putString("type", "barrier");
         asCLContainer$constraintlayout_compose_release.putString("direction", "bottom");
         asCLContainer$constraintlayout_compose_release.putNumber("margin", f);
         asCLContainer$constraintlayout_compose_release.put("contains", cLArray);
@@ -584,7 +583,7 @@ public abstract class ConstraintLayoutBaseScope {
         cLArray2.add(new CLNumber(f6));
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(constrainedLayoutReference);
         asCLContainer$constraintlayout_compose_release.put("contains", cLArray);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, z ? "vFlow" : "hFlow");
+        asCLContainer$constraintlayout_compose_release.putString("type", z ? "vFlow" : "hFlow");
         asCLContainer$constraintlayout_compose_release.putNumber("vGap", f);
         asCLContainer$constraintlayout_compose_release.putNumber("hGap", f2);
         asCLContainer$constraintlayout_compose_release.putNumber("maxElement", i);
@@ -671,7 +670,7 @@ public abstract class ConstraintLayoutBaseScope {
         }, 30, (Object) null);
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(constrainedLayoutReference);
         asCLContainer$constraintlayout_compose_release.put("contains", cLArray);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "grid");
+        asCLContainer$constraintlayout_compose_release.putString("type", "grid");
         asCLContainer$constraintlayout_compose_release.putNumber("orientation", z ? 0.0f : 1.0f);
         asCLContainer$constraintlayout_compose_release.putNumber("rows", i);
         asCLContainer$constraintlayout_compose_release.putNumber("columns", i2);
@@ -723,7 +722,7 @@ public abstract class ConstraintLayoutBaseScope {
         Float bias$constraintlayout_compose_release = chainStyle.getBias$constraintlayout_compose_release();
         cLArray2.add(new CLNumber(bias$constraintlayout_compose_release != null ? bias$constraintlayout_compose_release.floatValue() : 0.5f));
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(horizontalChainReference);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "hChain");
+        asCLContainer$constraintlayout_compose_release.putString("type", "hChain");
         asCLContainer$constraintlayout_compose_release.put("contains", cLArray);
         asCLContainer$constraintlayout_compose_release.put("style", cLArray2);
         updateHelpersHashCode(16);
@@ -772,7 +771,7 @@ public abstract class ConstraintLayoutBaseScope {
         Float bias$constraintlayout_compose_release = chainStyle.getBias$constraintlayout_compose_release();
         cLArray2.add(new CLNumber(bias$constraintlayout_compose_release != null ? bias$constraintlayout_compose_release.floatValue() : 0.5f));
         CLObject asCLContainer$constraintlayout_compose_release = asCLContainer$constraintlayout_compose_release(verticalChainReference);
-        asCLContainer$constraintlayout_compose_release.putString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "vChain");
+        asCLContainer$constraintlayout_compose_release.putString("type", "vChain");
         asCLContainer$constraintlayout_compose_release.put("contains", cLArray);
         asCLContainer$constraintlayout_compose_release.put("style", cLArray2);
         updateHelpersHashCode(17);

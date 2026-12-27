@@ -168,7 +168,7 @@ public final class HashingSource extends ForwardingSource implements Source {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "hash", imports = {}))
-    public final ByteString m11872deprecated_hash() {
+    public final ByteString m11884deprecated_hash() {
         return hash();
     }
 

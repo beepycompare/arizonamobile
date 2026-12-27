@@ -9,7 +9,7 @@ import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.util.Map;
 import java.util.Set;
 public final class C0764zg {
-    public final boolean f1320a;
+    public final boolean f1323a;
     public final Qi b;
     public final C0659vf c;
     public final C0187d8 d;
@@ -21,7 +21,7 @@ public final class C0764zg {
     }
 
     public final void a() {
-        if (this.f1320a) {
+        if (this.f1323a) {
             return;
         }
         Qi qi = this.b;
@@ -30,11 +30,11 @@ public final class C0764zg {
         Bundle bundle = new Bundle();
         bundle.putParcelable("io.appmetrica.analytics.impl.referrer.common.ReferrerResultReceiver", mg);
         PublicLogger anonymousInstance = PublicLogger.getAnonymousInstance();
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4("", "", (int) InputDeviceCompat.SOURCE_TOUCHSCREEN, 0, anonymousInstance);
         c0183d4.m = bundle;
-        V4 v4 = qi.f738a;
+        V4 v4 = qi.f741a;
         qi.a(Qi.a(c0183d4, v4), v4, 1, (Map) null);
     }
 
@@ -45,15 +45,15 @@ public final class C0764zg {
     public C0764zg(Qi qi, C0659vf c0659vf, Handler handler, boolean z, C0187d8 c0187d8, Gg gg) {
         this.b = qi;
         this.c = c0659vf;
-        this.f1320a = z;
+        this.f1323a = z;
         this.d = c0187d8;
         this.e = gg;
         this.f = handler;
     }
 
     public final void a(Bg bg) {
-        String str = bg == null ? null : bg.f482a;
-        if (this.f1320a) {
+        String str = bg == null ? null : bg.f485a;
+        if (this.f1323a) {
             return;
         }
         synchronized (this) {
@@ -67,7 +67,7 @@ public final class C0764zg {
     public final synchronized void a(DeferredDeeplinkParametersListener deferredDeeplinkParametersListener) {
         C0187d8 c0187d8 = this.d;
         c0187d8.c = deferredDeeplinkParametersListener;
-        if (c0187d8.f945a) {
+        if (c0187d8.f948a) {
             c0187d8.a(1);
         } else {
             c0187d8.a();
@@ -78,7 +78,7 @@ public final class C0764zg {
     public final synchronized void a(DeferredDeeplinkListener deferredDeeplinkListener) {
         C0187d8 c0187d8 = this.d;
         c0187d8.b = deferredDeeplinkListener;
-        if (c0187d8.f945a) {
+        if (c0187d8.f948a) {
             c0187d8.a(1);
         } else {
             c0187d8.a();

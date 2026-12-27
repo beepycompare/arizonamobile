@@ -3,10 +3,10 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.coreutils.internal.parsing.JsonUtils;
 import org.json.JSONObject;
 public final class ap {
-    public final bp f898a;
+    public final bp f901a;
 
     public ap(C0685wf c0685wf, ep epVar, String str) {
-        this.f898a = new bp(c0685wf, epVar, new cp() {
+        this.f901a = new bp(c0685wf, epVar, new cp() {
             @Override
             public final JSONObject a(JSONObject jSONObject, JSONObject jSONObject2) {
                 return ap.a(jSONObject, jSONObject2);
@@ -32,63 +32,63 @@ public final class ap {
     }
 
     public final synchronized void b(long j) {
-        JSONObject a2 = this.f898a.a();
+        JSONObject a2 = this.f901a.a();
         if (a2.optLong("session_id", -1L) != j) {
-            this.f898a.a(a2.put("session_id", j));
+            this.f901a.a(a2.put("session_id", j));
         }
     }
 
     public final synchronized boolean c() {
-        return this.f898a.a().optBoolean("first_event_done", false);
+        return this.f901a.a().optBoolean("first_event_done", false);
     }
 
     public final synchronized boolean d() {
-        return this.f898a.a().optBoolean("init_event_done", false);
+        return this.f901a.a().optBoolean("init_event_done", false);
     }
 
     public final synchronized void c(int i) {
-        JSONObject a2 = this.f898a.a();
+        JSONObject a2 = this.f901a.a();
         if (a2.optInt("open_id", 1) != i) {
-            this.f898a.a(a2.put("open_id", i));
+            this.f901a.a(a2.put("open_id", i));
         }
     }
 
     public final synchronized int b() {
-        return this.f898a.a().optInt("open_id", 1);
+        return this.f901a.a().optInt("open_id", 1);
     }
 
     public final synchronized void b(int i) {
-        JSONObject a2 = this.f898a.a();
+        JSONObject a2 = this.f901a.a();
         if (a2.optInt("last_migration_api_level", 0) != i) {
-            this.f898a.a(a2.put("last_migration_api_level", i));
+            this.f901a.a(a2.put("last_migration_api_level", i));
         }
-        bp bpVar = this.f898a;
-        bp.a(bpVar.f918a);
+        bp bpVar = this.f901a;
+        bp.a(bpVar.f921a);
         bp.a(bpVar.b);
     }
 
     public final synchronized int a() {
-        return this.f898a.a().optInt("attribution_id", 1);
+        return this.f901a.a().optInt("attribution_id", 1);
     }
 
     public final synchronized void a(int i) {
-        JSONObject a2 = this.f898a.a();
+        JSONObject a2 = this.f901a.a();
         if (a2.optInt("attribution_id", 1) == i) {
             return;
         }
-        this.f898a.a(a2.put("attribution_id", i));
-        bp bpVar = this.f898a;
-        bp.a(bpVar.f918a);
+        this.f901a.a(a2.put("attribution_id", i));
+        bp bpVar = this.f901a;
+        bp.a(bpVar.f921a);
         bp.a(bpVar.b);
     }
 
     public final synchronized void a(long j) {
-        JSONObject a2 = this.f898a.a();
+        JSONObject a2 = this.f901a.a();
         if (a2.optLong("external_attribution_window_start", -1L) != j) {
-            this.f898a.a(a2.put("external_attribution_window_start", j));
+            this.f901a.a(a2.put("external_attribution_window_start", j));
         }
-        bp bpVar = this.f898a;
-        bp.a(bpVar.f918a);
+        bp bpVar = this.f901a;
+        bp.a(bpVar.f921a);
         bp.a(bpVar.b);
     }
 }

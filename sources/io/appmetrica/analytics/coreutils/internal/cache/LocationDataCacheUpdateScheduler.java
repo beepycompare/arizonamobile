@@ -6,14 +6,14 @@ import io.appmetrica.analytics.coreapi.internal.executors.ICommonExecutor;
 import io.appmetrica.analytics.locationapi.internal.ILastKnownUpdater;
 import java.util.concurrent.TimeUnit;
 public class LocationDataCacheUpdateScheduler implements CacheUpdateScheduler {
-    private final ICommonExecutor f359a;
+    private final ICommonExecutor f362a;
     private final ILastKnownUpdater b;
     private final UpdateConditionsChecker c;
     private final a d = new a(this);
     private final b e = new b(this);
 
     public LocationDataCacheUpdateScheduler(ICommonExecutor iCommonExecutor, ILastKnownUpdater iLastKnownUpdater, UpdateConditionsChecker updateConditionsChecker, String str) {
-        this.f359a = iCommonExecutor;
+        this.f362a = iCommonExecutor;
         this.b = iLastKnownUpdater;
         this.c = updateConditionsChecker;
         String.format("[LocationDataCacheUpdateScheduler-%s]", str);
@@ -21,13 +21,13 @@ public class LocationDataCacheUpdateScheduler implements CacheUpdateScheduler {
 
     @Override
     public void onStateUpdated() {
-        this.f359a.remove(this.d);
-        this.f359a.executeDelayed(this.d, 90L, TimeUnit.SECONDS);
+        this.f362a.remove(this.d);
+        this.f362a.executeDelayed(this.d, 90L, TimeUnit.SECONDS);
     }
 
     @Override
     public void scheduleUpdateIfNeededNow() {
-        this.f359a.execute(this.e);
+        this.f362a.execute(this.e);
     }
 
     public void startUpdates() {
@@ -35,7 +35,7 @@ public class LocationDataCacheUpdateScheduler implements CacheUpdateScheduler {
     }
 
     public void stopUpdates() {
-        this.f359a.remove(this.d);
-        this.f359a.remove(this.e);
+        this.f362a.remove(this.d);
+        this.f362a.remove(this.e);
     }
 }

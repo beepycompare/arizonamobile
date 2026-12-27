@@ -75,7 +75,7 @@ public final class KotlinExtensions {
             retrofit2.KotlinExtensions$suspendAndThrow$2$1 r3 = new retrofit2.KotlinExtensions$suspendAndThrow$2$1
             r3.<init>()
             java.lang.Runnable r3 = (java.lang.Runnable) r3
-            r5.mo11571dispatch(r2, r3)
+            r5.mo11583dispatch(r2, r3)
             java.lang.Object r4 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
             java.lang.Object r5 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
             if (r4 != r5) goto L5e
@@ -119,15 +119,15 @@ public final class KotlinExtensions {
                         Invocation invocation = (Invocation) tag;
                         KotlinNullPointerException kotlinNullPointerException = new KotlinNullPointerException("Response from " + invocation.service().getName() + '.' + invocation.method().getName() + " was null but response body type was declared as non-null");
                         Result.Companion companion = Result.Companion;
-                        cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(kotlinNullPointerException)));
+                        cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(kotlinNullPointerException)));
                         return;
                     }
                     Result.Companion companion2 = Result.Companion;
-                    cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(body));
+                    cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(body));
                     return;
                 }
                 Result.Companion companion3 = Result.Companion;
-                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(new HttpException(response))));
+                cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(new HttpException(response))));
             }
 
             @Override
@@ -135,7 +135,7 @@ public final class KotlinExtensions {
                 Intrinsics.checkNotNullParameter(call2, "call");
                 Intrinsics.checkNotNullParameter(t, "t");
                 Result.Companion companion = Result.Companion;
-                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(t)));
+                cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(t)));
             }
         });
         Object result = cancellableContinuationImpl.getResult();
@@ -169,11 +169,11 @@ public final class KotlinExtensions {
                 CancellableContinuation<T> cancellableContinuation = cancellableContinuationImpl2;
                 if (isSuccessful) {
                     Result.Companion companion = Result.Companion;
-                    cancellableContinuation.resumeWith(Result.m9975constructorimpl(response.body()));
+                    cancellableContinuation.resumeWith(Result.m9987constructorimpl(response.body()));
                     return;
                 }
                 Result.Companion companion2 = Result.Companion;
-                cancellableContinuation.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(new HttpException(response))));
+                cancellableContinuation.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(new HttpException(response))));
             }
 
             @Override
@@ -181,7 +181,7 @@ public final class KotlinExtensions {
                 Intrinsics.checkNotNullParameter(call2, "call");
                 Intrinsics.checkNotNullParameter(t, "t");
                 Result.Companion companion = Result.Companion;
-                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(t)));
+                cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(t)));
             }
         });
         Object result = cancellableContinuationImpl.getResult();
@@ -212,7 +212,7 @@ public final class KotlinExtensions {
                 Intrinsics.checkNotNullParameter(call2, "call");
                 Intrinsics.checkNotNullParameter(response, "response");
                 Result.Companion companion = Result.Companion;
-                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(response));
+                cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(response));
             }
 
             @Override
@@ -220,7 +220,7 @@ public final class KotlinExtensions {
                 Intrinsics.checkNotNullParameter(call2, "call");
                 Intrinsics.checkNotNullParameter(t, "t");
                 Result.Companion companion = Result.Companion;
-                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(t)));
+                cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(t)));
             }
         });
         Object result = cancellableContinuationImpl.getResult();

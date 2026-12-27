@@ -2,7 +2,7 @@ package io.appmetrica.analytics.logger.common.impl;
 
 import java.util.ArrayList;
 public final class b {
-    public final e f1356a;
+    public final e f1359a;
 
     public b() {
         this(new e());
@@ -18,7 +18,7 @@ public final class b {
                 int i2 = i + 3800;
                 int min = Math.min(length, i2);
                 if (length > i2) {
-                    int a2 = e.a(this.f1356a.f1359a.matcher(str2), i, min);
+                    int a2 = e.a(this.f1359a.f1362a.matcher(str2), i, min);
                     length = a2 == -1 ? min : a2 + 1;
                 }
                 arrayList.add(str2.substring(i, length));
@@ -29,6 +29,6 @@ public final class b {
     }
 
     public b(e eVar) {
-        this.f1356a = eVar;
+        this.f1359a = eVar;
     }
 }

@@ -9,8 +9,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 public final class C0203e {
     public static final long g = TimeUnit.SECONDS.toMillis(1);
-    public static final String h = "WatchDog-" + Zd.f875a.incrementAndGet();
-    public final CopyOnWriteArrayList f956a;
+    public static final String h = "WatchDog-" + Zd.f878a.incrementAndGet();
+    public final CopyOnWriteArrayList f959a;
     public final AtomicInteger b;
     public final Handler c;
     public C0178d d;
@@ -19,7 +19,7 @@ public final class C0203e {
 
     public C0203e(C0242fc c0242fc) {
         CopyOnWriteArrayList copyOnWriteArrayList = new CopyOnWriteArrayList();
-        this.f956a = copyOnWriteArrayList;
+        this.f959a = copyOnWriteArrayList;
         this.b = new AtomicInteger();
         this.c = new Handler(Looper.getMainLooper());
         this.e = new AtomicBoolean();
@@ -39,7 +39,7 @@ public final class C0203e {
     public final synchronized void b() {
         C0178d c0178d = this.d;
         if (c0178d != null) {
-            c0178d.f938a.set(false);
+            c0178d.f941a.set(false);
             this.d = null;
             PublicLogger.getAnonymousInstance().info("Stop ANR monitoring", new Object[0]);
         }

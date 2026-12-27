@@ -20,18 +20,18 @@ public final class ContextAwareKt$withContextAvailable$2$listener$1 implements O
 
     @Override
     public void onContextAvailable(Context context) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         Intrinsics.checkNotNullParameter(context, "context");
         Continuation continuation = this.$co;
         Function1<Context, R> function1 = this.$onContextAvailable;
         try {
             Result.Companion companion = Result.Companion;
             ContextAwareKt$withContextAvailable$2$listener$1 contextAwareKt$withContextAvailable$2$listener$1 = this;
-            m9975constructorimpl = Result.m9975constructorimpl(function1.invoke(context));
+            m9987constructorimpl = Result.m9987constructorimpl(function1.invoke(context));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        continuation.resumeWith(m9975constructorimpl);
+        continuation.resumeWith(m9987constructorimpl);
     }
 }

@@ -24,9 +24,9 @@ public final class ExternalAttributions {
 
     public static ExternalAttribution appsflyer(Map<String, Object> map) {
         if (map == null) {
-            return new Ge(EnumC0214ea.f965a);
+            return new Ge(EnumC0214ea.f968a);
         }
-        return new C0140bd(EnumC0214ea.f965a, map);
+        return new C0140bd(EnumC0214ea.f968a, map);
     }
 
     public static ExternalAttribution kochava(JSONObject jSONObject) {

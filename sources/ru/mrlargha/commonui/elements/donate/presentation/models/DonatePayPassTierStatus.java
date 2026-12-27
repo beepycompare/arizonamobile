@@ -1,5 +1,6 @@
 package ru.mrlargha.commonui.elements.donate.presentation.models;
 
+import com.arizonagames.feature.arizona.newyearmail.NewYearMailProtocol;
 import com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory;
 import java.util.Iterator;
 import kotlin.Metadata;
@@ -13,7 +14,7 @@ public final class DonatePayPassTierStatus {
     private static final DonatePayPassTierStatus[] $VALUES;
     public static final Companion Companion;
     private final String wireValue;
-    public static final DonatePayPassTierStatus LOCKED = new DonatePayPassTierStatus("LOCKED", 0, "locked");
+    public static final DonatePayPassTierStatus LOCKED = new DonatePayPassTierStatus("LOCKED", 0, NewYearMailProtocol.DELIVERY_LOCKED);
     public static final DonatePayPassTierStatus AVAILABLE = new DonatePayPassTierStatus("AVAILABLE", 1, "available");
     public static final DonatePayPassTierStatus RECEIVED = new DonatePayPassTierStatus("RECEIVED", 2, NotificationStatsPayloadFactory.API_EVENT_RECEIVED);
 

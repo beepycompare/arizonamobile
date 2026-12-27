@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import io.appmetrica.analytics.coreutils.internal.io.FileUtils;
 import org.json.JSONObject;
 public final class S1 {
-    public final C0680wa f759a;
+    public final C0680wa f762a;
     public boolean b;
 
     public S1() {
@@ -15,7 +15,7 @@ public final class S1 {
     public final synchronized long a(Context context) {
         String a2;
         try {
-            this.f759a.getClass();
+            this.f762a.getClass();
             a2 = AbstractC0396lb.a(FileUtils.getFileFromAppStorage(context, "metrica_service_settings.dat"));
         } catch (Throwable unused) {
         }
@@ -40,6 +40,6 @@ public final class S1 {
 
     public S1(C0680wa c0680wa) {
         this.b = false;
-        this.f759a = c0680wa;
+        this.f762a = c0680wa;
     }
 }

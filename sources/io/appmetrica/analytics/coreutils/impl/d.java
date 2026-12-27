@@ -7,18 +7,18 @@ import io.appmetrica.analytics.coreutils.internal.services.SafePackageManagerHel
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Lambda;
 public final class d extends Lambda implements Function0 {
-    public final Context f342a;
+    public final Context f345a;
     public final String b;
 
     public d(Context context, String str) {
         super(0);
-        this.f342a = context;
+        this.f345a = context;
         this.b = str;
     }
 
     @Override
     public final Object invoke() {
-        PackageManager packageManager = this.f342a.getPackageManager();
+        PackageManager packageManager = this.f345a.getPackageManager();
         boolean isApiAchieved = AndroidUtils.isApiAchieved(30);
         String str = this.b;
         if (isApiAchieved) {

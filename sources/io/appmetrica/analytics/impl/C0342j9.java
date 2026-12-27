@@ -13,7 +13,7 @@ public final class C0342j9 implements ProtobufConverter {
         }
         o9.c = c0317i9.d;
         o9.b = c0317i9.c;
-        o9.f703a = c0317i9.f1034a;
+        o9.f706a = c0317i9.f1037a;
         return o9;
     }
 
@@ -25,6 +25,6 @@ public final class C0342j9 implements ProtobufConverter {
     @Override
     public final Object toModel(Object obj) {
         O9 o9 = (O9) obj;
-        return new C0317i9(o9.f703a, o9.b, o9.c, CollectionUtils.hashSetFromIntArray(o9.d));
+        return new C0317i9(o9.f706a, o9.b, o9.c, CollectionUtils.hashSetFromIntArray(o9.d));
     }
 }

@@ -15,46 +15,46 @@ import kotlinx.coroutines.DebugKt;
 public final class InlineList<E> {
     private final Object holder;
 
-    public static final InlineList m11560boximpl(Object obj) {
+    public static final InlineList m11572boximpl(Object obj) {
         return new InlineList(obj);
     }
 
-    public static <E> Object m11561constructorimpl(Object obj) {
+    public static <E> Object m11573constructorimpl(Object obj) {
         return obj;
     }
 
-    public static boolean m11563equalsimpl(Object obj, Object obj2) {
-        return (obj2 instanceof InlineList) && Intrinsics.areEqual(obj, ((InlineList) obj2).m11569unboximpl());
+    public static boolean m11575equalsimpl(Object obj, Object obj2) {
+        return (obj2 instanceof InlineList) && Intrinsics.areEqual(obj, ((InlineList) obj2).m11581unboximpl());
     }
 
-    public static final boolean m11564equalsimpl0(Object obj, Object obj2) {
+    public static final boolean m11576equalsimpl0(Object obj, Object obj2) {
         return Intrinsics.areEqual(obj, obj2);
     }
 
-    public static int m11566hashCodeimpl(Object obj) {
+    public static int m11578hashCodeimpl(Object obj) {
         if (obj == null) {
             return 0;
         }
         return obj.hashCode();
     }
 
-    public static String m11568toStringimpl(Object obj) {
+    public static String m11580toStringimpl(Object obj) {
         return "InlineList(holder=" + obj + ')';
     }
 
     public boolean equals(Object obj) {
-        return m11563equalsimpl(this.holder, obj);
+        return m11575equalsimpl(this.holder, obj);
     }
 
     public int hashCode() {
-        return m11566hashCodeimpl(this.holder);
+        return m11578hashCodeimpl(this.holder);
     }
 
     public String toString() {
-        return m11568toStringimpl(this.holder);
+        return m11580toStringimpl(this.holder);
     }
 
-    public final Object m11569unboximpl() {
+    public final Object m11581unboximpl() {
         return this.holder;
     }
 
@@ -62,32 +62,32 @@ public final class InlineList<E> {
         this.holder = obj;
     }
 
-    public static Object m11562constructorimpl$default(Object obj, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public static Object m11574constructorimpl$default(Object obj, int i, DefaultConstructorMarker defaultConstructorMarker) {
         if ((i & 1) != 0) {
             obj = null;
         }
-        return m11561constructorimpl(obj);
+        return m11573constructorimpl(obj);
     }
 
-    public static final Object m11567plusFjFbRPM(Object obj, E e) {
+    public static final Object m11579plusFjFbRPM(Object obj, E e) {
         if (DebugKt.getASSERTIONS_ENABLED() && (e instanceof List)) {
             throw new AssertionError();
         }
         if (obj == null) {
-            return m11561constructorimpl(e);
+            return m11573constructorimpl(e);
         }
         if (obj instanceof ArrayList) {
             Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type java.util.ArrayList<E of kotlinx.coroutines.internal.InlineList>");
             ((ArrayList) obj).add(e);
-            return m11561constructorimpl(obj);
+            return m11573constructorimpl(obj);
         }
         ArrayList arrayList = new ArrayList(4);
         arrayList.add(obj);
         arrayList.add(e);
-        return m11561constructorimpl(arrayList);
+        return m11573constructorimpl(arrayList);
     }
 
-    public static final void m11565forEachReversedimpl(Object obj, Function1<? super E, Unit> function1) {
+    public static final void m11577forEachReversedimpl(Object obj, Function1<? super E, Unit> function1) {
         if (obj == null) {
             return;
         }

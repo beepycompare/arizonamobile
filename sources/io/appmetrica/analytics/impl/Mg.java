@@ -5,11 +5,11 @@ import android.os.Handler;
 import android.os.ResultReceiver;
 import com.adjust.sdk.Constants;
 public final class Mg extends ResultReceiver {
-    public final C0764zg f669a;
+    public final C0764zg f672a;
 
     public Mg(Handler handler, C0764zg c0764zg) {
         super(handler);
-        this.f669a = c0764zg;
+        this.f672a = c0764zg;
     }
 
     public static void a(ResultReceiver resultReceiver, Bg bg) {
@@ -31,7 +31,7 @@ public final class Mg extends ResultReceiver {
                 }
             } catch (Throwable unused) {
             }
-            this.f669a.a(bg);
+            this.f672a.a(bg);
         }
     }
 }

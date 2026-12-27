@@ -24,7 +24,7 @@ public final class C0537qm implements InterfaceC0562rm {
     public final Handler d;
     public PublicLogger e;
     public HashMap i;
-    public final List f1174a = Arrays.asList(StartupParamsCallback.APPMETRICA_UUID, StartupParamsCallback.APPMETRICA_DEVICE_ID, StartupParamsCallback.APPMETRICA_DEVICE_ID_HASH, "appmetrica_get_ad_url", "appmetrica_report_ad_url", "appmetrica_clids");
+    public final List f1177a = Arrays.asList(StartupParamsCallback.APPMETRICA_UUID, StartupParamsCallback.APPMETRICA_DEVICE_ID, StartupParamsCallback.APPMETRICA_DEVICE_ID_HASH, "appmetrica_get_ad_url", "appmetrica_report_ad_url", "appmetrica_clids");
     public final Object g = new Object();
     public final WeakHashMap h = new WeakHashMap();
     public boolean j = false;
@@ -87,7 +87,7 @@ public final class C0537qm implements InterfaceC0562rm {
             c0525qa = c0473oa.b;
         }
         c0447na.getClass();
-        Boolean bool = c0525qa.f1167a;
+        Boolean bool = c0525qa.f1170a;
         return new C0576sa();
     }
 
@@ -124,7 +124,7 @@ public final class C0537qm implements InterfaceC0562rm {
         synchronized (this.g) {
             if (!this.j || this.c.b()) {
                 this.j = true;
-                a(this.f1174a, this.f, this.i, false);
+                a(this.f1177a, this.f, this.i, false);
             }
         }
     }
@@ -145,10 +145,10 @@ public final class C0537qm implements InterfaceC0562rm {
         bundle.putParcelable("io.appmetrica.analytics.impl.IdentifiersData", new C0681wb(t6, list, map, z));
         Db db = Db.EVENT_TYPE_UNDEFINED;
         PublicLogger anonymousInstance = PublicLogger.getAnonymousInstance();
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         C0183d4 c0183d4 = new C0183d4("", "", 1536, 0, anonymousInstance);
         c0183d4.m = bundle;
-        V4 v4 = qi.f738a;
+        V4 v4 = qi.f741a;
         qi.a(Qi.a(c0183d4, v4), v4, 1, (Map) null);
     }
 

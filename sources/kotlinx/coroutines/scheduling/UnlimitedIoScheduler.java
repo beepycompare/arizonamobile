@@ -17,7 +17,7 @@ final class UnlimitedIoScheduler extends CoroutineDispatcher {
     }
 
     @Override
-    public void mo11571dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+    public void mo11583dispatch(CoroutineContext coroutineContext, Runnable runnable) {
         DefaultScheduler.INSTANCE.dispatchWithContext$kotlinx_coroutines_core(runnable, true, false);
     }
 

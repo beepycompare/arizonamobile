@@ -6,11 +6,11 @@ import io.appmetrica.analytics.AppMetrica;
 import io.appmetrica.analytics.internal.CounterConfiguration;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public class Y3 {
-    public final C0169cg f854a;
+    public final C0169cg f857a;
     public final CounterConfiguration b;
 
     public Y3(C0169cg c0169cg, CounterConfiguration counterConfiguration) {
-        this.f854a = c0169cg;
+        this.f857a = c0169cg;
         this.b = counterConfiguration;
     }
 
@@ -24,7 +24,7 @@ public class Y3 {
             } catch (Throwable unused) {
             }
             fromBundle = CounterConfiguration.fromBundle(bundle);
-            if (fromBundle == null && c0169cg != null && context.getPackageName().equals(c0169cg.f932a.getAsString("PROCESS_CFG_PACKAGE_NAME")) && c0169cg.f932a.getAsInteger("PROCESS_CFG_SDK_API_LEVEL").intValue() == AppMetrica.getLibraryApiLevel()) {
+            if (fromBundle == null && c0169cg != null && context.getPackageName().equals(c0169cg.f935a.getAsString("PROCESS_CFG_PACKAGE_NAME")) && c0169cg.f935a.getAsInteger("PROCESS_CFG_SDK_API_LEVEL").intValue() == AppMetrica.getLibraryApiLevel()) {
                 return new Y3(c0169cg, fromBundle);
             }
             return null;
@@ -41,10 +41,10 @@ public class Y3 {
     }
 
     public final String toString() {
-        return "ClientConfiguration{mProcessConfiguration=" + this.f854a + ", mCounterConfiguration=" + this.b + AbstractJsonLexerKt.END_OBJ;
+        return "ClientConfiguration{mProcessConfiguration=" + this.f857a + ", mCounterConfiguration=" + this.b + AbstractJsonLexerKt.END_OBJ;
     }
 
     public final C0169cg a() {
-        return this.f854a;
+        return this.f857a;
     }
 }

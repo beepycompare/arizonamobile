@@ -10,7 +10,7 @@ final class TouchpadCoordinateMapper {
     }
 
     static float y(float f, float f2) {
-        return clamp(((f / f2) - TOP_DEAD_ZONE) / 0.85f);
+        return clamp(((f / f2) - 0.15f) / 0.85f);
     }
 
     private static float clamp(float f) {

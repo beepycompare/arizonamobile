@@ -10,13 +10,13 @@ public final class C0769zl {
     public static final String i = "SESSION_CREATION_CURRENT_TIME";
     public static final String j = "SESSION_IS_ALIVE_REPORT_NEEDED";
     public static final String k = "SESSION_CRASHED";
-    public final String f1325a;
+    public final String f1328a;
     protected final C0685wf b;
     public Hb c;
 
     public C0769zl(C0685wf c0685wf, String str) {
         this.b = c0685wf;
-        this.f1325a = str;
+        this.f1328a = str;
         Hb hb = new Hb();
         try {
             String h2 = c0685wf.h(str);
@@ -105,7 +105,7 @@ public final class C0769zl {
     }
 
     public final void a() {
-        this.b.e(this.f1325a, this.c.toString());
+        this.b.e(this.f1328a, this.c.toString());
     }
 
     public final void b() {

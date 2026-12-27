@@ -63,9 +63,9 @@ public final class SafeCollector<T> extends ContinuationImpl implements FlowColl
 
     @Override
     protected Object invokeSuspend(Object obj) {
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(obj);
-        if (m9978exceptionOrNullimpl != null) {
-            this.lastEmissionContext = new DownstreamExceptionContext(m9978exceptionOrNullimpl, getContext());
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(obj);
+        if (m9990exceptionOrNullimpl != null) {
+            this.lastEmissionContext = new DownstreamExceptionContext(m9990exceptionOrNullimpl, getContext());
         }
         Continuation<? super Unit> continuation = this.completion_;
         if (continuation != null) {

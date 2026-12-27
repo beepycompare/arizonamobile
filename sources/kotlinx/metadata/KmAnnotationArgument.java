@@ -376,18 +376,18 @@ public abstract class KmAnnotationArgument {
             this(b);
         }
 
-        public static UByteValue m11634copy7apg3OU$default(UByteValue uByteValue, byte b, int i, Object obj) {
+        public static UByteValue m11646copy7apg3OU$default(UByteValue uByteValue, byte b, int i, Object obj) {
             if ((i & 1) != 0) {
                 b = uByteValue.value;
             }
-            return uByteValue.m11636copy7apg3OU(b);
+            return uByteValue.m11648copy7apg3OU(b);
         }
 
-        public final byte m11635component1w2LRezQ() {
+        public final byte m11647component1w2LRezQ() {
             return this.value;
         }
 
-        public final UByteValue m11636copy7apg3OU(byte b) {
+        public final UByteValue m11648copy7apg3OU(byte b) {
             return new UByteValue(b, null);
         }
 
@@ -399,7 +399,7 @@ public abstract class KmAnnotationArgument {
         }
 
         public int hashCode() {
-            return UByte.m10005hashCodeimpl(this.value);
+            return UByte.m10017hashCodeimpl(this.value);
         }
 
         private UByteValue(byte b) {
@@ -409,10 +409,10 @@ public abstract class KmAnnotationArgument {
 
         @Override
         public UByte getValue() {
-            return UByte.m9987boximpl(m11637getValuew2LRezQ());
+            return UByte.m9999boximpl(m11649getValuew2LRezQ());
         }
 
-        public byte m11637getValuew2LRezQ() {
+        public byte m11649getValuew2LRezQ() {
             return this.value;
         }
     }
@@ -425,18 +425,18 @@ public abstract class KmAnnotationArgument {
             this(s);
         }
 
-        public static UShortValue m11646copyxj2QHRw$default(UShortValue uShortValue, short s, int i, Object obj) {
+        public static UShortValue m11658copyxj2QHRw$default(UShortValue uShortValue, short s, int i, Object obj) {
             if ((i & 1) != 0) {
                 s = uShortValue.value;
             }
-            return uShortValue.m11648copyxj2QHRw(s);
+            return uShortValue.m11660copyxj2QHRw(s);
         }
 
-        public final short m11647component1Mh2AYeg() {
+        public final short m11659component1Mh2AYeg() {
             return this.value;
         }
 
-        public final UShortValue m11648copyxj2QHRw(short s) {
+        public final UShortValue m11660copyxj2QHRw(short s) {
             return new UShortValue(s, null);
         }
 
@@ -448,7 +448,7 @@ public abstract class KmAnnotationArgument {
         }
 
         public int hashCode() {
-            return UShort.m10274hashCodeimpl(this.value);
+            return UShort.m10286hashCodeimpl(this.value);
         }
 
         private UShortValue(short s) {
@@ -458,10 +458,10 @@ public abstract class KmAnnotationArgument {
 
         @Override
         public UShort getValue() {
-            return UShort.m10256boximpl(m11649getValueMh2AYeg());
+            return UShort.m10268boximpl(m11661getValueMh2AYeg());
         }
 
-        public short m11649getValueMh2AYeg() {
+        public short m11661getValueMh2AYeg() {
             return this.value;
         }
     }
@@ -474,18 +474,18 @@ public abstract class KmAnnotationArgument {
             this(i);
         }
 
-        public static UIntValue m11638copyWZ4Q5Ns$default(UIntValue uIntValue, int i, int i2, Object obj) {
+        public static UIntValue m11650copyWZ4Q5Ns$default(UIntValue uIntValue, int i, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 i = uIntValue.value;
             }
-            return uIntValue.m11640copyWZ4Q5Ns(i);
+            return uIntValue.m11652copyWZ4Q5Ns(i);
         }
 
-        public final int m11639component1pVg5ArA() {
+        public final int m11651component1pVg5ArA() {
             return this.value;
         }
 
-        public final UIntValue m11640copyWZ4Q5Ns(int i) {
+        public final UIntValue m11652copyWZ4Q5Ns(int i) {
             return new UIntValue(i, null);
         }
 
@@ -497,7 +497,7 @@ public abstract class KmAnnotationArgument {
         }
 
         public int hashCode() {
-            return UInt.m10088hashCodeimpl(this.value);
+            return UInt.m10100hashCodeimpl(this.value);
         }
 
         private UIntValue(int i) {
@@ -507,10 +507,10 @@ public abstract class KmAnnotationArgument {
 
         @Override
         public UInt getValue() {
-            return UInt.m10070boximpl(m11641getValuepVg5ArA());
+            return UInt.m10082boximpl(m11653getValuepVg5ArA());
         }
 
-        public int m11641getValuepVg5ArA() {
+        public int m11653getValuepVg5ArA() {
             return this.value;
         }
     }
@@ -523,18 +523,18 @@ public abstract class KmAnnotationArgument {
             this(j);
         }
 
-        public static ULongValue m11642copyVKZWuLQ$default(ULongValue uLongValue, long j, int i, Object obj) {
+        public static ULongValue m11654copyVKZWuLQ$default(ULongValue uLongValue, long j, int i, Object obj) {
             if ((i & 1) != 0) {
                 j = uLongValue.value;
             }
-            return uLongValue.m11644copyVKZWuLQ(j);
+            return uLongValue.m11656copyVKZWuLQ(j);
         }
 
-        public final long m11643component1sVKNKU() {
+        public final long m11655component1sVKNKU() {
             return this.value;
         }
 
-        public final ULongValue m11644copyVKZWuLQ(long j) {
+        public final ULongValue m11656copyVKZWuLQ(long j) {
             return new ULongValue(j, null);
         }
 
@@ -546,7 +546,7 @@ public abstract class KmAnnotationArgument {
         }
 
         public int hashCode() {
-            return ULong.m10167hashCodeimpl(this.value);
+            return ULong.m10179hashCodeimpl(this.value);
         }
 
         private ULongValue(long j) {
@@ -556,10 +556,10 @@ public abstract class KmAnnotationArgument {
 
         @Override
         public ULong getValue() {
-            return ULong.m10149boximpl(m11645getValuesVKNKU());
+            return ULong.m10161boximpl(m11657getValuesVKNKU());
         }
 
-        public long m11645getValuesVKNKU() {
+        public long m11657getValuesVKNKU() {
             return this.value;
         }
     }

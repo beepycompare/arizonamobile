@@ -2,10 +2,10 @@ package io.appmetrica.analytics.impl;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public class C0518q3 implements InterfaceC0543r3 {
-    public final int f1162a;
+    public final int f1165a;
 
     public C0518q3(int i) {
-        this.f1162a = i;
+        this.f1165a = i;
     }
 
     public static InterfaceC0543r3 a(InterfaceC0543r3... interfaceC0543r3Arr) {
@@ -24,10 +24,10 @@ public class C0518q3 implements InterfaceC0543r3 {
 
     @Override
     public final int getBytesTruncated() {
-        return this.f1162a;
+        return this.f1165a;
     }
 
     public String toString() {
-        return "BytesTruncatedInfo{bytesTruncated=" + this.f1162a + AbstractJsonLexerKt.END_OBJ;
+        return "BytesTruncatedInfo{bytesTruncated=" + this.f1165a + AbstractJsonLexerKt.END_OBJ;
     }
 }

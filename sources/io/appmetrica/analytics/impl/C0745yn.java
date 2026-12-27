@@ -6,7 +6,7 @@ import java.util.Iterator;
 import java.util.List;
 import kotlin.collections.CollectionsKt;
 public final class C0745yn implements Ho {
-    public final ArrayList f1306a;
+    public final ArrayList f1309a;
 
     public C0745yn(String str, List<String> list, int i, InterfaceC0487oo interfaceC0487oo, Vo vo, W2 w2) {
         List take = CollectionsKt.take(CollectionsKt.toList(CollectionsKt.toSet(list)), i);
@@ -20,12 +20,12 @@ public final class C0745yn implements Ho {
             arrayList.add(new An(str + '_' + i2, (String) obj, interfaceC0487oo, vo, w2));
             i2 = i3;
         }
-        this.f1306a = arrayList;
+        this.f1309a = arrayList;
     }
 
     @Override
     public final void a(Go go) {
-        Iterator it = this.f1306a.iterator();
+        Iterator it = this.f1309a.iterator();
         while (it.hasNext()) {
             ((An) it.next()).a(go);
         }
@@ -33,7 +33,7 @@ public final class C0745yn implements Ho {
 
     @Override
     public final void a(PublicLogger publicLogger) {
-        Iterator it = this.f1306a.iterator();
+        Iterator it = this.f1309a.iterator();
         while (it.hasNext()) {
             ((An) it.next()).e = publicLogger;
         }

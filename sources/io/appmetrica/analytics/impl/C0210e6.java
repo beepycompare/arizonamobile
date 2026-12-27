@@ -18,7 +18,7 @@ public final class C0210e6 implements Parcelable.Creator {
             while (true) {
                 if (i2 < length) {
                     g9 = values[i2];
-                    if (g9.f566a == i) {
+                    if (g9.f569a == i) {
                         break;
                     }
                     i2++;
@@ -36,7 +36,7 @@ public final class C0210e6 implements Parcelable.Creator {
         c0236f6.e = readBundle.getInt("CounterReport.CustomType");
         c0236f6.b = StringUtils.ifIsNullToDef(readBundle.getString("CounterReport.Value"), "");
         c0236f6.c = readBundle.getString("CounterReport.Environment");
-        c0236f6.f979a = readBundle.getString("CounterReport.Event");
+        c0236f6.f982a = readBundle.getString("CounterReport.Event");
         c0236f6.f = C0236f6.a(readBundle);
         c0236f6.g = readBundle.getInt("CounterReport.TRUNCATED");
         c0236f6.h = readBundle.getString("CounterReport.ProfileID");

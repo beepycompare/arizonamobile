@@ -83,7 +83,7 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
 
     public void setStyle(int i) {
         if (i == 0) {
-            setSizeParameters(CENTER_RADIUS_LARGE, STROKE_WIDTH_LARGE, 12.0f, 6.0f);
+            setSizeParameters(11.0f, STROKE_WIDTH_LARGE, 12.0f, 6.0f);
         } else {
             setSizeParameters(CENTER_RADIUS, 2.5f, 10.0f, 5.0f);
         }

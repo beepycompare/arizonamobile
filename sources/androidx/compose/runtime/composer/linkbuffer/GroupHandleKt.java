@@ -15,19 +15,19 @@ public final class GroupHandleKt {
     }
 
     public static final long makeGroupHandle(int i, int i2) {
-        return (UInt.m10076constructorimpl(i2) & 4294967295L) | (i << 32);
+        return (UInt.m10088constructorimpl(i2) & 4294967295L) | (i << 32);
     }
 
     public static final long makeGroupHandle(int i, int i2, int i3) {
         long j;
-        int m10076constructorimpl;
+        int m10088constructorimpl;
         if (i3 >= 0) {
             j = i2 << 32;
-            m10076constructorimpl = UInt.m10076constructorimpl(i3);
+            m10088constructorimpl = UInt.m10088constructorimpl(i3);
         } else {
             j = i << 32;
-            m10076constructorimpl = UInt.m10076constructorimpl(-1);
+            m10088constructorimpl = UInt.m10088constructorimpl(-1);
         }
-        return j | (4294967295L & m10076constructorimpl);
+        return j | (4294967295L & m10088constructorimpl);
     }
 }

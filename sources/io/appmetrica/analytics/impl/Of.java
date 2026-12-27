@@ -1,19 +1,19 @@
 package io.appmetrica.analytics.impl;
 public final class Of implements InterfaceC0611tj {
-    public final C0763zf f706a;
+    public final C0763zf f709a;
 
     public Of(C0763zf c0763zf) {
-        this.f706a = c0763zf;
+        this.f709a = c0763zf;
     }
 
     @Override
     public final boolean a() {
-        return this.f706a.i();
+        return this.f709a.i();
     }
 
     @Override
     public final void b() {
-        this.f706a.h();
+        this.f709a.h();
     }
 
     public Of() {

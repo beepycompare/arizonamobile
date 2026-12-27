@@ -43,10 +43,10 @@ final class ScalingButtonKt$ScalingButtonLong$1$1 implements PointerInputEventHa
 
         @Override
         public Object invoke(PressGestureScope pressGestureScope, Offset offset, Continuation<? super Unit> continuation) {
-            return m9839invoked4ec7I(pressGestureScope, offset.m5113unboximpl(), continuation);
+            return m9848invoked4ec7I(pressGestureScope, offset.m5113unboximpl(), continuation);
         }
 
-        public final Object m9839invoked4ec7I(PressGestureScope pressGestureScope, long j, Continuation<? super Unit> continuation) {
+        public final Object m9848invoked4ec7I(PressGestureScope pressGestureScope, long j, Continuation<? super Unit> continuation) {
             AnonymousClass2 anonymousClass2 = new AnonymousClass2(this.$selected$delegate, continuation);
             anonymousClass2.L$0 = pressGestureScope;
             return anonymousClass2.invokeSuspend(Unit.INSTANCE);

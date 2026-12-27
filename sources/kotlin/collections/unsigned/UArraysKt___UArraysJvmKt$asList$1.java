@@ -18,20 +18,20 @@ public final class UArraysKt___UArraysJvmKt$asList$1 extends AbstractList<UInt> 
     @Override
     public final boolean contains(Object obj) {
         if (obj instanceof UInt) {
-            return m10492containsWZ4Q5Ns(((UInt) obj).m10128unboximpl());
+            return m10504containsWZ4Q5Ns(((UInt) obj).m10140unboximpl());
         }
         return false;
     }
 
     @Override
     public Object get(int i) {
-        return UInt.m10070boximpl(m10493getpVg5ArA(i));
+        return UInt.m10082boximpl(m10505getpVg5ArA(i));
     }
 
     @Override
     public final int indexOf(Object obj) {
         if (obj instanceof UInt) {
-            return m10494indexOfWZ4Q5Ns(((UInt) obj).m10128unboximpl());
+            return m10506indexOfWZ4Q5Ns(((UInt) obj).m10140unboximpl());
         }
         return -1;
     }
@@ -39,34 +39,34 @@ public final class UArraysKt___UArraysJvmKt$asList$1 extends AbstractList<UInt> 
     @Override
     public final int lastIndexOf(Object obj) {
         if (obj instanceof UInt) {
-            return m10495lastIndexOfWZ4Q5Ns(((UInt) obj).m10128unboximpl());
+            return m10507lastIndexOfWZ4Q5Ns(((UInt) obj).m10140unboximpl());
         }
         return -1;
     }
 
     @Override
     public int getSize() {
-        return UIntArray.m10137getSizeimpl(this.$this_asList);
+        return UIntArray.m10149getSizeimpl(this.$this_asList);
     }
 
     @Override
     public boolean isEmpty() {
-        return UIntArray.m10139isEmptyimpl(this.$this_asList);
+        return UIntArray.m10151isEmptyimpl(this.$this_asList);
     }
 
-    public boolean m10492containsWZ4Q5Ns(int i) {
-        return UIntArray.m10132containsWZ4Q5Ns(this.$this_asList, i);
+    public boolean m10504containsWZ4Q5Ns(int i) {
+        return UIntArray.m10144containsWZ4Q5Ns(this.$this_asList, i);
     }
 
-    public int m10493getpVg5ArA(int i) {
-        return UIntArray.m10136getpVg5ArA(this.$this_asList, i);
+    public int m10505getpVg5ArA(int i) {
+        return UIntArray.m10148getpVg5ArA(this.$this_asList, i);
     }
 
-    public int m10494indexOfWZ4Q5Ns(int i) {
+    public int m10506indexOfWZ4Q5Ns(int i) {
         return ArraysKt.indexOf(this.$this_asList, i);
     }
 
-    public int m10495lastIndexOfWZ4Q5Ns(int i) {
+    public int m10507lastIndexOfWZ4Q5Ns(int i) {
         return ArraysKt.lastIndexOf(this.$this_asList, i);
     }
 }

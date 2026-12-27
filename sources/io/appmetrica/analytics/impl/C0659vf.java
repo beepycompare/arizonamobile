@@ -38,11 +38,11 @@ public final class C0659vf extends Yd {
     }
 
     public final boolean a(boolean z) {
-        return this.f1283a.getBoolean(t.b, z);
+        return this.f1286a.getBoolean(t.b, z);
     }
 
     public final long b(long j2) {
-        return this.f1283a.getLong(j.f1300a, j2);
+        return this.f1286a.getLong(j.f1303a, j2);
     }
 
     public final C0659vf c(IdentifiersResult identifiersResult) {
@@ -58,7 +58,7 @@ public final class C0659vf extends Yd {
     }
 
     public final List<String> g() {
-        String string = this.f1283a.getString(i.b, null);
+        String string = this.f1286a.getString(i.b, null);
         if (TextUtils.isEmpty(string)) {
             return null;
         }
@@ -78,7 +78,7 @@ public final class C0659vf extends Yd {
     }
 
     public final C0525qa k() {
-        String string = this.f1283a.getString(w.b, null);
+        String string = this.f1286a.getString(w.b, null);
         try {
             if (!TextUtils.isEmpty(string)) {
                 JSONObject jSONObject = new JSONObject(string);
@@ -98,7 +98,7 @@ public final class C0659vf extends Yd {
     }
 
     public final long n() {
-        return this.f1283a.getLong(p.b, 0L);
+        return this.f1286a.getLong(p.b, 0L);
     }
 
     public final IdentifiersResult o() {
@@ -106,7 +106,7 @@ public final class C0659vf extends Yd {
     }
 
     public final ScreenInfo p() {
-        return Ib.e(this.f1283a.getString(u.b, null));
+        return Ib.e(this.f1286a.getString(u.b, null));
     }
 
     public final IdentifiersResult q() {
@@ -118,11 +118,11 @@ public final class C0659vf extends Yd {
     }
 
     public final boolean s() {
-        return this.f1283a.getBoolean(n.b, false);
+        return this.f1286a.getBoolean(n.b, false);
     }
 
     public final boolean t() {
-        return this.f1283a.getBoolean(v.b, false);
+        return this.f1286a.getBoolean(v.b, false);
     }
 
     public final C0659vf u() {
@@ -138,7 +138,7 @@ public final class C0659vf extends Yd {
     }
 
     public final long a(long j2) {
-        return this.f1283a.getLong(o.b, j2);
+        return this.f1286a.getLong(o.b, j2);
     }
 
     public final C0659vf b(IdentifiersResult identifiersResult) {
@@ -154,7 +154,7 @@ public final class C0659vf extends Yd {
     }
 
     public final AppMetricaConfig.Builder f() {
-        String string = this.f1283a.getString(x.b, null);
+        String string = this.f1286a.getString(x.b, null);
         if (string == null) {
             return null;
         }
@@ -169,7 +169,7 @@ public final class C0659vf extends Yd {
         /*
             r4 = this;
             r0 = 0
-            io.appmetrica.analytics.impl.jb r4 = r4.f1283a     // Catch: java.lang.Throwable -> L2a
+            io.appmetrica.analytics.impl.jb r4 = r4.f1286a     // Catch: java.lang.Throwable -> L2a
             java.lang.String r4 = r4.getString(r5, r0)     // Catch: java.lang.Throwable -> L2a
             if (r4 == 0) goto L2a
             org.json.JSONObject r5 = new org.json.JSONObject     // Catch: java.lang.Throwable -> L2a
@@ -227,7 +227,7 @@ public final class C0659vf extends Yd {
     }
 
     public final String i(String str) {
-        return this.f1283a.getString(m.b, str);
+        return this.f1286a.getString(m.b, str);
     }
 
     public final C0659vf j(String str) {
@@ -255,7 +255,7 @@ public final class C0659vf extends Yd {
         String str = w.b;
         JSONObject jSONObject = new JSONObject();
         try {
-            jSONObject.putOpt("libSslEnabled", c0525qa.f1167a).put("STATUS", c0525qa.b.getValue()).putOpt("ERROR_EXPLANATION", c0525qa.c);
+            jSONObject.putOpt("libSslEnabled", c0525qa.f1170a).put("STATUS", c0525qa.b.getValue()).putOpt("ERROR_EXPLANATION", c0525qa.c);
         } catch (Throwable unused) {
         }
         return (C0659vf) d(str, jSONObject.toString());

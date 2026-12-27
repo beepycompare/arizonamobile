@@ -20,13 +20,13 @@ public final class UIntArrayBuilder extends PrimitiveArrayBuilder<UIntArray> {
     private UIntArrayBuilder(int[] bufferWithData) {
         Intrinsics.checkNotNullParameter(bufferWithData, "bufferWithData");
         this.buffer = bufferWithData;
-        this.position = UIntArray.m10137getSizeimpl(bufferWithData);
+        this.position = UIntArray.m10149getSizeimpl(bufferWithData);
         ensureCapacity$kotlinx_serialization_core(10);
     }
 
     @Override
     public UIntArray build$kotlinx_serialization_core() {
-        return UIntArray.m10129boximpl(m11669buildhP7Qyg$kotlinx_serialization_core());
+        return UIntArray.m10141boximpl(m11681buildhP7Qyg$kotlinx_serialization_core());
     }
 
     @Override
@@ -36,25 +36,25 @@ public final class UIntArrayBuilder extends PrimitiveArrayBuilder<UIntArray> {
 
     @Override
     public void ensureCapacity$kotlinx_serialization_core(int i) {
-        if (UIntArray.m10137getSizeimpl(this.buffer) < i) {
+        if (UIntArray.m10149getSizeimpl(this.buffer) < i) {
             int[] iArr = this.buffer;
-            int[] copyOf = Arrays.copyOf(iArr, RangesKt.coerceAtLeast(i, UIntArray.m10137getSizeimpl(iArr) * 2));
+            int[] copyOf = Arrays.copyOf(iArr, RangesKt.coerceAtLeast(i, UIntArray.m10149getSizeimpl(iArr) * 2));
             Intrinsics.checkNotNullExpressionValue(copyOf, "copyOf(...)");
-            this.buffer = UIntArray.m10131constructorimpl(copyOf);
+            this.buffer = UIntArray.m10143constructorimpl(copyOf);
         }
     }
 
-    public final void m11668appendWZ4Q5Ns$kotlinx_serialization_core(int i) {
+    public final void m11680appendWZ4Q5Ns$kotlinx_serialization_core(int i) {
         PrimitiveArrayBuilder.ensureCapacity$kotlinx_serialization_core$default(this, 0, 1, null);
         int[] iArr = this.buffer;
         int position$kotlinx_serialization_core = getPosition$kotlinx_serialization_core();
         this.position = position$kotlinx_serialization_core + 1;
-        UIntArray.m10141setVXSXFK8(iArr, position$kotlinx_serialization_core, i);
+        UIntArray.m10153setVXSXFK8(iArr, position$kotlinx_serialization_core, i);
     }
 
-    public int[] m11669buildhP7Qyg$kotlinx_serialization_core() {
+    public int[] m11681buildhP7Qyg$kotlinx_serialization_core() {
         int[] copyOf = Arrays.copyOf(this.buffer, getPosition$kotlinx_serialization_core());
         Intrinsics.checkNotNullExpressionValue(copyOf, "copyOf(...)");
-        return UIntArray.m10131constructorimpl(copyOf);
+        return UIntArray.m10143constructorimpl(copyOf);
     }
 }

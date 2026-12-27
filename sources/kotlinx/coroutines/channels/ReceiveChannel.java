@@ -29,14 +29,14 @@ public interface ReceiveChannel<E> {
 
     Object receive(Continuation<? super E> continuation);
 
-    Object mo11516receiveCatchingJP2dKIU(Continuation<? super ChannelResult<? extends E>> continuation);
+    Object mo11528receiveCatchingJP2dKIU(Continuation<? super ChannelResult<? extends E>> continuation);
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "Deprecated in favor of 'receiveCatching'. Please note that the provided replacement does not rethrow channel's close cause as 'receiveOrNull' did, for the detailed replacement please refer to the 'receiveOrNull' documentation", replaceWith = @ReplaceWith(expression = "receiveCatching().getOrNull()", imports = {}))
     default Object receiveOrNull(Continuation<? super E> continuation) {
         return receiveOrNull$suspendImpl(this, continuation);
     }
 
-    Object mo11517tryReceivePtdJZtk();
+    Object mo11529tryReceivePtdJZtk();
 
     @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
     public static final class DefaultImpls {
@@ -95,15 +95,15 @@ public interface ReceiveChannel<E> {
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "Deprecated in the favour of 'tryReceive'. Please note that the provided replacement does not rethrow channel's close cause as 'poll' did, for the precise replacement please refer to the 'poll' documentation", replaceWith = @ReplaceWith(expression = "tryReceive().getOrNull()", imports = {}))
     default E poll() {
-        Object mo11517tryReceivePtdJZtk = mo11517tryReceivePtdJZtk();
-        if (ChannelResult.m11533isSuccessimpl(mo11517tryReceivePtdJZtk)) {
-            return (E) ChannelResult.m11529getOrThrowimpl(mo11517tryReceivePtdJZtk);
+        Object mo11529tryReceivePtdJZtk = mo11529tryReceivePtdJZtk();
+        if (ChannelResult.m11545isSuccessimpl(mo11529tryReceivePtdJZtk)) {
+            return (E) ChannelResult.m11541getOrThrowimpl(mo11529tryReceivePtdJZtk);
         }
-        Throwable m11527exceptionOrNullimpl = ChannelResult.m11527exceptionOrNullimpl(mo11517tryReceivePtdJZtk);
-        if (m11527exceptionOrNullimpl == null) {
+        Throwable m11539exceptionOrNullimpl = ChannelResult.m11539exceptionOrNullimpl(mo11529tryReceivePtdJZtk);
+        if (m11539exceptionOrNullimpl == null) {
             return null;
         }
-        throw StackTraceRecoveryKt.recoverStackTrace(m11527exceptionOrNullimpl);
+        throw StackTraceRecoveryKt.recoverStackTrace(m11539exceptionOrNullimpl);
     }
 
     @kotlin.Deprecated(level = kotlin.DeprecationLevel.ERROR, message = "Deprecated in favor of 'receiveCatching'. Please note that the provided replacement does not rethrow channel's close cause as 'receiveOrNull' did, for the detailed replacement please refer to the 'receiveOrNull' documentation", replaceWith = @kotlin.ReplaceWith(expression = "receiveCatching().getOrNull()", imports = {}))
@@ -139,7 +139,7 @@ public interface ReceiveChannel<E> {
             kotlinx.coroutines.channels.ReceiveChannel r4 = (kotlinx.coroutines.channels.ReceiveChannel) r4
             kotlin.ResultKt.throwOnFailure(r5)
             kotlinx.coroutines.channels.ChannelResult r5 = (kotlinx.coroutines.channels.ChannelResult) r5
-            java.lang.Object r4 = r5.m11535unboximpl()
+            java.lang.Object r4 = r5.m11547unboximpl()
             goto L4e
         L34:
             java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
@@ -151,11 +151,11 @@ public interface ReceiveChannel<E> {
             java.lang.Object r5 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r4)
             r0.L$0 = r5
             r0.label = r3
-            java.lang.Object r4 = r4.mo11516receiveCatchingJP2dKIU(r0)
+            java.lang.Object r4 = r4.mo11528receiveCatchingJP2dKIU(r0)
             if (r4 != r1) goto L4e
             return r1
         L4e:
-            java.lang.Object r4 = kotlinx.coroutines.channels.ChannelResult.m11528getOrNullimpl(r4)
+            java.lang.Object r4 = kotlinx.coroutines.channels.ChannelResult.m11540getOrNullimpl(r4)
             return r4
         */
         throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.ReceiveChannel.receiveOrNull$suspendImpl(kotlinx.coroutines.channels.ReceiveChannel, kotlin.coroutines.Continuation):java.lang.Object");

@@ -48,7 +48,7 @@ final class HomeComponent$onClickShop$1 extends SuspendLambda implements Functio
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         MutableStateFlow mutableStateFlow;
         Object withContext;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
@@ -74,17 +74,17 @@ final class HomeComponent$onClickShop$1 extends SuspendLambda implements Functio
                 ResultKt.throwOnFailure(obj);
                 withContext = obj;
             }
-            m9975constructorimpl = Result.m9975constructorimpl(Boxing.boxBoolean(((Boolean) withContext).booleanValue()));
+            m9987constructorimpl = Result.m9987constructorimpl(Boxing.boxBoolean(((Boolean) withContext).booleanValue()));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            Timber.Forest.e(m9978exceptionOrNullimpl, "Failed to check shop availability", new Object[0]);
-            m9975constructorimpl = Boxing.boxBoolean(false);
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            Timber.Forest.e(m9990exceptionOrNullimpl, "Failed to check shop availability", new Object[0]);
+            m9987constructorimpl = Boxing.boxBoolean(false);
         }
-        boolean booleanValue = ((Boolean) m9975constructorimpl).booleanValue();
+        boolean booleanValue = ((Boolean) m9987constructorimpl).booleanValue();
         mutableStateFlow = this.this$0.stateStore;
         while (true) {
             Object value = mutableStateFlow.getValue();

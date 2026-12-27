@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class C9 extends MessageNano {
     public static volatile C9[] e;
-    public long f496a;
+    public long f499a;
     public int b;
     public long c;
     public boolean d;
@@ -30,7 +30,7 @@ public final class C9 extends MessageNano {
     }
 
     public final C9 a() {
-        this.f496a = 0L;
+        this.f499a = 0L;
         this.b = 0;
         this.c = 0L;
         this.d = false;
@@ -40,7 +40,7 @@ public final class C9 extends MessageNano {
 
     @Override
     public final int computeSerializedSize() {
-        int computeSInt32Size = CodedOutputByteBufferNano.computeSInt32Size(2, this.b) + CodedOutputByteBufferNano.computeUInt64Size(1, this.f496a) + super.computeSerializedSize();
+        int computeSInt32Size = CodedOutputByteBufferNano.computeSInt32Size(2, this.b) + CodedOutputByteBufferNano.computeUInt64Size(1, this.f499a) + super.computeSerializedSize();
         long j = this.c;
         if (j != 0) {
             computeSInt32Size += CodedOutputByteBufferNano.computeInt64Size(3, j);
@@ -51,7 +51,7 @@ public final class C9 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeUInt64(1, this.f496a);
+        codedOutputByteBufferNano.writeUInt64(1, this.f499a);
         codedOutputByteBufferNano.writeSInt32(2, this.b);
         long j = this.c;
         if (j != 0) {
@@ -71,7 +71,7 @@ public final class C9 extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f496a = codedInputByteBufferNano.readUInt64();
+                this.f499a = codedInputByteBufferNano.readUInt64();
             } else if (readTag == 16) {
                 this.b = codedInputByteBufferNano.readSInt32();
             } else if (readTag == 24) {

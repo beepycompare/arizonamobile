@@ -4,7 +4,7 @@ import io.appmetrica.analytics.coreapi.internal.data.ProtobufConverter;
 import java.util.ArrayList;
 import java.util.List;
 public final class C0125ao implements ProtobufConverter {
-    public final C0201dm f897a;
+    public final C0201dm f900a;
 
     public C0125ao() {
         this(new C0201dm());
@@ -17,9 +17,9 @@ public final class C0125ao implements ProtobufConverter {
         c0521q6.e = num == null ? -1 : num.intValue();
         c0521q6.d = zn.d;
         c0521q6.b = zn.b;
-        c0521q6.f1165a = zn.f879a;
+        c0521q6.f1168a = zn.f882a;
         c0521q6.c = zn.c;
-        C0201dm c0201dm = this.f897a;
+        C0201dm c0201dm = this.f900a;
         List<StackTraceElement> list = zn.f;
         ArrayList arrayList = new ArrayList();
         for (StackTraceElement stackTraceElement : list) {
@@ -36,7 +36,7 @@ public final class C0125ao implements ProtobufConverter {
     }
 
     public C0125ao(C0201dm c0201dm) {
-        this.f897a = c0201dm;
+        this.f900a = c0201dm;
     }
 
     public final Zn a(C0521q6 c0521q6) {

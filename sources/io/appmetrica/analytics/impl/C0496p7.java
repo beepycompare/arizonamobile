@@ -6,14 +6,14 @@ import android.database.sqlite.SQLiteOpenHelper;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.io.Closeable;
 public final class C0496p7 extends SQLiteOpenHelper implements Closeable {
-    public final String f1148a;
+    public final String f1151a;
     public final PublicLogger b;
     public final Jn c;
 
     public C0496p7(Context context, String str, Jn jn, PublicLogger publicLogger) {
         super(context, str, (SQLiteDatabase.CursorFactory) null, M5.b);
         this.c = jn;
-        this.f1148a = str;
+        this.f1151a = str;
         this.b = publicLogger;
     }
 
@@ -22,8 +22,8 @@ public final class C0496p7 extends SQLiteOpenHelper implements Closeable {
         try {
             return super.getReadableDatabase();
         } catch (Throwable th) {
-            this.b.error(th, "Could not get readable database %s due to an exception. AppMetrica SDK may behave unexpectedly.", this.f1148a);
-            C0535qk c0535qk = Oj.f710a;
+            this.b.error(th, "Could not get readable database %s due to an exception. AppMetrica SDK may behave unexpectedly.", this.f1151a);
+            C0535qk c0535qk = Oj.f713a;
             c0535qk.getClass();
             c0535qk.a(new Pj("db_read_error", th));
             return null;
@@ -35,8 +35,8 @@ public final class C0496p7 extends SQLiteOpenHelper implements Closeable {
         try {
             return super.getWritableDatabase();
         } catch (Throwable th) {
-            this.b.error(th, "Could not get writable database %s due to an exception. AppMetrica SDK may behave unexpectedly.", this.f1148a);
-            C0535qk c0535qk = Oj.f710a;
+            this.b.error(th, "Could not get writable database %s due to an exception. AppMetrica SDK may behave unexpectedly.", this.f1151a);
+            C0535qk c0535qk = Oj.f713a;
             c0535qk.getClass();
             c0535qk.a(new Pj("db_write_error", th));
             return null;
@@ -46,7 +46,7 @@ public final class C0496p7 extends SQLiteOpenHelper implements Closeable {
     @Override
     public final void onCreate(SQLiteDatabase sQLiteDatabase) {
         try {
-            this.c.f623a.runScript(sQLiteDatabase);
+            this.c.f626a.runScript(sQLiteDatabase);
         } catch (Throwable unused) {
         }
     }
@@ -60,7 +60,7 @@ public final class C0496p7 extends SQLiteOpenHelper implements Closeable {
             } catch (Throwable unused) {
             }
             try {
-                jn.f623a.runScript(sQLiteDatabase);
+                jn.f626a.runScript(sQLiteDatabase);
                 return;
             } catch (Throwable unused2) {
                 return;
@@ -83,7 +83,7 @@ public final class C0496p7 extends SQLiteOpenHelper implements Closeable {
                 jn.b.runScript(sQLiteDatabase);
             } catch (Throwable unused) {
             }
-            jn.f623a.runScript(sQLiteDatabase);
+            jn.f626a.runScript(sQLiteDatabase);
         } catch (Throwable unused2) {
         }
     }
@@ -105,7 +105,7 @@ public final class C0496p7 extends SQLiteOpenHelper implements Closeable {
             if (r5 > r6) goto L32
             io.appmetrica.analytics.impl.Sa r1 = r3.c     // Catch: java.lang.Throwable -> L34
             java.lang.Integer r2 = java.lang.Integer.valueOf(r5)     // Catch: java.lang.Throwable -> L34
-            java.util.HashMap r1 = r1.f767a     // Catch: java.lang.Throwable -> L34
+            java.util.HashMap r1 = r1.f770a     // Catch: java.lang.Throwable -> L34
             java.lang.Object r1 = r1.get(r2)     // Catch: java.lang.Throwable -> L34
             java.util.Collection r1 = (java.util.Collection) r1     // Catch: java.lang.Throwable -> L34
             if (r1 == 0) goto L2f
@@ -134,7 +134,7 @@ public final class C0496p7 extends SQLiteOpenHelper implements Closeable {
             io.appmetrica.analytics.coreapi.internal.db.DatabaseScript r5 = r3.b
             r5.runScript(r4)     // Catch: java.lang.Throwable -> L44
         L44:
-            io.appmetrica.analytics.coreapi.internal.db.DatabaseScript r3 = r3.f623a
+            io.appmetrica.analytics.coreapi.internal.db.DatabaseScript r3 = r3.f626a
             r3.runScript(r4)     // Catch: java.lang.Throwable -> L49
         L49:
             return

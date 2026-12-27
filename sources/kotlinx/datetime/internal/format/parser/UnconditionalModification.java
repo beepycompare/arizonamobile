@@ -14,9 +14,9 @@ public final class UnconditionalModification<Output> implements ParserOperation<
     }
 
     @Override
-    public Object mo11610consumeFANa98k(Output output, CharSequence input, int i) {
+    public Object mo11622consumeFANa98k(Output output, CharSequence input, int i) {
         Intrinsics.checkNotNullParameter(input, "input");
         this.operation.invoke(output);
-        return ParseResult.Companion.m11621OkQi1bsqg(i);
+        return ParseResult.Companion.m11633OkQi1bsqg(i);
     }
 }

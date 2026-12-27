@@ -38,7 +38,7 @@ class WithinAppServiceConnection implements ServiceConnection {
             final ScheduledFuture<?> schedule = scheduledExecutorService.schedule(new Runnable() {
                 @Override
                 public final void run() {
-                    WithinAppServiceConnection.BindRequest.this.m9804x9cf97a38();
+                    WithinAppServiceConnection.BindRequest.this.m9813x9cf97a38();
                 }
             }, 20L, TimeUnit.SECONDS);
             getTask().addOnCompleteListener(scheduledExecutorService, new OnCompleteListener() {
@@ -49,7 +49,7 @@ class WithinAppServiceConnection implements ServiceConnection {
             });
         }
 
-        void m9804x9cf97a38() {
+        void m9813x9cf97a38() {
             Log.w(Constants.TAG, "Service took too long to process intent: " + this.intent.getAction() + " finishing.");
             finish();
         }

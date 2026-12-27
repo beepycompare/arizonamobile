@@ -9,7 +9,7 @@ import io.appmetrica.analytics.locationapi.internal.LocationFilter;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiverProvider;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiverProviderFactory;
 public final class C0475oc implements InterfaceC0423mc {
-    public final We f1133a = new We();
+    public final We f1136a = new We();
     public final Wb b = new Wb();
     public final C0734yc c = new C0734yc();
 
@@ -41,7 +41,7 @@ public final class C0475oc implements InterfaceC0423mc {
 
     @Override
     public final PermissionExtractor getPermissionExtractor() {
-        return this.f1133a;
+        return this.f1136a;
     }
 
     @Override

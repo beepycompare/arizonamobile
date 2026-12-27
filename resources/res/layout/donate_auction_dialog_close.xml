@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ru.mrlargha.commonui.utils.ui.CustomCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="@dimen/_16sdp" android:layout_height="@dimen/_16sdp" app:backgroundMainColor="#262a2e" app:borderMainColor="#14ffffff" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_4sdp">
+    <ImageView android:layout_gravity="center" android:layout_width="@dimen/_6sdp" android:layout_height="@dimen/_6sdp" android:src="@drawable/donate_dialog_close_ic" android:contentDescription="@null"/>
+</ru.mrlargha.commonui.utils.ui.CustomCardView>

@@ -12,7 +12,7 @@ class USequencesKt___USequencesKt {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         int i = 0;
         for (UInt uInt : sequence) {
-            i = UInt.m10076constructorimpl(i + uInt.m10128unboximpl());
+            i = UInt.m10088constructorimpl(i + uInt.m10140unboximpl());
         }
         return i;
     }
@@ -21,7 +21,7 @@ class USequencesKt___USequencesKt {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         long j = 0;
         for (ULong uLong : sequence) {
-            j = ULong.m10155constructorimpl(j + uLong.m10207unboximpl());
+            j = ULong.m10167constructorimpl(j + uLong.m10219unboximpl());
         }
         return j;
     }
@@ -30,7 +30,7 @@ class USequencesKt___USequencesKt {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         int i = 0;
         for (UByte uByte : sequence) {
-            i = UInt.m10076constructorimpl(i + UInt.m10076constructorimpl(uByte.m10043unboximpl() & 255));
+            i = UInt.m10088constructorimpl(i + UInt.m10088constructorimpl(uByte.m10055unboximpl() & 255));
         }
         return i;
     }
@@ -39,7 +39,7 @@ class USequencesKt___USequencesKt {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         int i = 0;
         for (UShort uShort : sequence) {
-            i = UInt.m10076constructorimpl(i + UInt.m10076constructorimpl(uShort.m10312unboximpl() & UShort.MAX_VALUE));
+            i = UInt.m10088constructorimpl(i + UInt.m10088constructorimpl(uShort.m10324unboximpl() & UShort.MAX_VALUE));
         }
         return i;
     }

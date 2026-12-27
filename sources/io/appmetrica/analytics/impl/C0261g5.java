@@ -2,11 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreutils.internal.ApiKeyUtils;
 public class C0261g5 {
-    public final String f997a;
+    public final String f1000a;
     public final String b;
 
     public C0261g5(String str, String str2) {
-        this.f997a = str;
+        this.f1000a = str;
         this.b = str2;
     }
 
@@ -19,7 +19,7 @@ public class C0261g5 {
     }
 
     public final String c() {
-        return this.f997a;
+        return this.f1000a;
     }
 
     public boolean d() {
@@ -27,7 +27,7 @@ public class C0261g5 {
     }
 
     public String e() {
-        return this.f997a + "_" + ApiKeyUtils.createPartialApiKey(this.b);
+        return this.f1000a + "_" + ApiKeyUtils.createPartialApiKey(this.b);
     }
 
     public final boolean equals(Object obj) {
@@ -36,8 +36,8 @@ public class C0261g5 {
         }
         if (obj != null && getClass() == obj.getClass()) {
             C0261g5 c0261g5 = (C0261g5) obj;
-            String str = this.f997a;
-            if (str == null ? c0261g5.f997a != null : !str.equals(c0261g5.f997a)) {
+            String str = this.f1000a;
+            if (str == null ? c0261g5.f1000a != null : !str.equals(c0261g5.f1000a)) {
                 return false;
             }
             String str2 = this.b;
@@ -52,13 +52,13 @@ public class C0261g5 {
     }
 
     public final int hashCode() {
-        String str = this.f997a;
+        String str = this.f1000a;
         int hashCode = (str != null ? str.hashCode() : 0) * 31;
         String str2 = this.b;
         return hashCode + (str2 != null ? str2.hashCode() : 0);
     }
 
     public String toString() {
-        return this.f997a + "_" + this.b;
+        return this.f1000a + "_" + this.b;
     }
 }

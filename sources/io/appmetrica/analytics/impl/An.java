@@ -10,7 +10,7 @@ public final class An extends K4 {
     @Override
     public final void a(Io io2) {
         String str = (String) this.g.a((String) this.f);
-        io2.d.f638a = str == null ? new byte[0] : str.getBytes();
+        io2.d.f641a = str == null ? new byte[0] : str.getBytes();
     }
 
     public final InterfaceC0487oo h() {

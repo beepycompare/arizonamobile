@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.internal.CounterConfigurationReporterType;
 public abstract class AbstractC0726y4 {
-    public static final int[] f1291a;
+    public static final int[] f1294a;
 
     static {
         int[] iArr = new int[CounterConfigurationReporterType.values().length];
@@ -34,6 +34,6 @@ public abstract class AbstractC0726y4 {
             iArr[CounterConfigurationReporterType.CRASH.ordinal()] = 7;
         } catch (NoSuchFieldError unused7) {
         }
-        f1291a = iArr;
+        f1294a = iArr;
     }
 }

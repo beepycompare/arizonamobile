@@ -4,13 +4,13 @@ import io.appmetrica.analytics.coreapi.internal.control.DataSendingRestrictionCo
 import io.appmetrica.analytics.coreutils.internal.WrapUtils;
 import java.util.HashSet;
 public final class W6 implements DataSendingRestrictionController {
-    public final U6 f824a;
+    public final U6 f827a;
     public Boolean b;
     public final HashSet c = new HashSet();
     public final HashSet d = new HashSet();
 
     public W6(U6 u6) {
-        this.f824a = u6;
+        this.f827a = u6;
         this.b = ((V6) u6).a();
     }
 
@@ -18,8 +18,8 @@ public final class W6 implements DataSendingRestrictionController {
         if (Oo.a(bool) || this.b == null) {
             Boolean valueOf = Boolean.valueOf(Boolean.FALSE.equals(bool));
             this.b = valueOf;
-            U6 u6 = this.f824a;
-            ((V6) u6).f808a.c(valueOf.booleanValue());
+            U6 u6 = this.f827a;
+            ((V6) u6).f811a.c(valueOf.booleanValue());
         }
     }
 

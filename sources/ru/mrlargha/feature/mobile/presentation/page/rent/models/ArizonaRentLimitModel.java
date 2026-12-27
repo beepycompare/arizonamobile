@@ -8,15 +8,15 @@ public final class ArizonaRentLimitModel {
     private final int fullCostMax;
     private final int fullValueMax;
     private final int fullValueMin;
-    private final int f86fullostMin;
+    private final int f88fullostMin;
     private final int roomCostMax;
     private final int roomValueMax;
     private final int roomValueMin;
-    private final int f87roomostMin;
+    private final int f89roomostMin;
 
     public static ArizonaRentLimitModel copy$default(ArizonaRentLimitModel arizonaRentLimitModel, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, Object obj) {
         if ((i11 & 1) != 0) {
-            i = arizonaRentLimitModel.f87roomostMin;
+            i = arizonaRentLimitModel.f89roomostMin;
         }
         if ((i11 & 2) != 0) {
             i2 = arizonaRentLimitModel.roomCostMax;
@@ -28,7 +28,7 @@ public final class ArizonaRentLimitModel {
             i4 = arizonaRentLimitModel.roomValueMax;
         }
         if ((i11 & 16) != 0) {
-            i5 = arizonaRentLimitModel.f86fullostMin;
+            i5 = arizonaRentLimitModel.f88fullostMin;
         }
         if ((i11 & 32) != 0) {
             i6 = arizonaRentLimitModel.fullCostMax;
@@ -55,7 +55,7 @@ public final class ArizonaRentLimitModel {
     }
 
     public final int component1() {
-        return this.f87roomostMin;
+        return this.f89roomostMin;
     }
 
     public final int component10() {
@@ -75,7 +75,7 @@ public final class ArizonaRentLimitModel {
     }
 
     public final int component5() {
-        return this.f86fullostMin;
+        return this.f88fullostMin;
     }
 
     public final int component6() {
@@ -104,21 +104,21 @@ public final class ArizonaRentLimitModel {
         }
         if (obj instanceof ArizonaRentLimitModel) {
             ArizonaRentLimitModel arizonaRentLimitModel = (ArizonaRentLimitModel) obj;
-            return this.f87roomostMin == arizonaRentLimitModel.f87roomostMin && this.roomCostMax == arizonaRentLimitModel.roomCostMax && this.roomValueMin == arizonaRentLimitModel.roomValueMin && this.roomValueMax == arizonaRentLimitModel.roomValueMax && this.f86fullostMin == arizonaRentLimitModel.f86fullostMin && this.fullCostMax == arizonaRentLimitModel.fullCostMax && this.fullValueMin == arizonaRentLimitModel.fullValueMin && this.fullValueMax == arizonaRentLimitModel.fullValueMax && this.descMin == arizonaRentLimitModel.descMin && this.descMax == arizonaRentLimitModel.descMax;
+            return this.f89roomostMin == arizonaRentLimitModel.f89roomostMin && this.roomCostMax == arizonaRentLimitModel.roomCostMax && this.roomValueMin == arizonaRentLimitModel.roomValueMin && this.roomValueMax == arizonaRentLimitModel.roomValueMax && this.f88fullostMin == arizonaRentLimitModel.f88fullostMin && this.fullCostMax == arizonaRentLimitModel.fullCostMax && this.fullValueMin == arizonaRentLimitModel.fullValueMin && this.fullValueMax == arizonaRentLimitModel.fullValueMax && this.descMin == arizonaRentLimitModel.descMin && this.descMax == arizonaRentLimitModel.descMax;
         }
         return false;
     }
 
     public int hashCode() {
-        return (((((((((((((((((Integer.hashCode(this.f87roomostMin) * 31) + Integer.hashCode(this.roomCostMax)) * 31) + Integer.hashCode(this.roomValueMin)) * 31) + Integer.hashCode(this.roomValueMax)) * 31) + Integer.hashCode(this.f86fullostMin)) * 31) + Integer.hashCode(this.fullCostMax)) * 31) + Integer.hashCode(this.fullValueMin)) * 31) + Integer.hashCode(this.fullValueMax)) * 31) + Integer.hashCode(this.descMin)) * 31) + Integer.hashCode(this.descMax);
+        return (((((((((((((((((Integer.hashCode(this.f89roomostMin) * 31) + Integer.hashCode(this.roomCostMax)) * 31) + Integer.hashCode(this.roomValueMin)) * 31) + Integer.hashCode(this.roomValueMax)) * 31) + Integer.hashCode(this.f88fullostMin)) * 31) + Integer.hashCode(this.fullCostMax)) * 31) + Integer.hashCode(this.fullValueMin)) * 31) + Integer.hashCode(this.fullValueMax)) * 31) + Integer.hashCode(this.descMin)) * 31) + Integer.hashCode(this.descMax);
     }
 
     public String toString() {
-        int i = this.f87roomostMin;
+        int i = this.f89roomostMin;
         int i2 = this.roomCostMax;
         int i3 = this.roomValueMin;
         int i4 = this.roomValueMax;
-        int i5 = this.f86fullostMin;
+        int i5 = this.f88fullostMin;
         int i6 = this.fullCostMax;
         int i7 = this.fullValueMin;
         int i8 = this.fullValueMax;
@@ -127,11 +127,11 @@ public final class ArizonaRentLimitModel {
     }
 
     public ArizonaRentLimitModel(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10) {
-        this.f87roomostMin = i;
+        this.f89roomostMin = i;
         this.roomCostMax = i2;
         this.roomValueMin = i3;
         this.roomValueMax = i4;
-        this.f86fullostMin = i5;
+        this.f88fullostMin = i5;
         this.fullCostMax = i6;
         this.fullValueMin = i7;
         this.fullValueMax = i8;
@@ -139,8 +139,8 @@ public final class ArizonaRentLimitModel {
         this.descMax = i10;
     }
 
-    public final int m12060getRoomostMin() {
-        return this.f87roomostMin;
+    public final int m12079getRoomostMin() {
+        return this.f89roomostMin;
     }
 
     public final int getRoomCostMax() {
@@ -155,8 +155,8 @@ public final class ArizonaRentLimitModel {
         return this.roomValueMax;
     }
 
-    public final int m12059getFullostMin() {
-        return this.f86fullostMin;
+    public final int m12078getFullostMin() {
+        return this.f88fullostMin;
     }
 
     public final int getFullCostMax() {

@@ -47,7 +47,7 @@ public class AppMetricaConfig {
         private Integer A;
         private List B;
         private final HashMap C;
-        private final D5 f212a;
+        private final D5 f215a;
         private final String b;
         private String c;
         private Integer d;
@@ -189,7 +189,7 @@ public class AppMetricaConfig {
         }
 
         public Builder withMaxReportsInDatabaseCount(int i) {
-            this.n = Integer.valueOf(this.f212a.a(i));
+            this.n = Integer.valueOf(this.f215a.a(i));
             return this;
         }
 
@@ -228,7 +228,7 @@ public class AppMetricaConfig {
             this.x = new LinkedHashMap();
             this.C = new HashMap();
             D.a(str);
-            this.f212a = new D5(str);
+            this.f215a = new D5(str);
             this.b = str;
         }
     }

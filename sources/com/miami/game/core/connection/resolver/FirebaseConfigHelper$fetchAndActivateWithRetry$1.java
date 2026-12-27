@@ -5,12 +5,13 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.miami.game.core.connection.resolver.FirebaseConfigHelper", f = "FirebaseServerHandler.kt", i = {0, 0}, l = {291}, m = "fetchAndActivateWithRetry", n = {"attempt", "fetched"}, nl = {293}, s = {"I$2", "I$3"}, v = 2)
+@DebugMetadata(c = "com.miami.game.core.connection.resolver.FirebaseConfigHelper", f = "FirebaseServerHandler.kt", i = {0, 0, 0, 0}, l = {350}, m = "fetchAndActivateWithRetry", n = {"minimumIntervalSeconds", "attempts", "attempt", "fetched"}, nl = {352}, s = {"J$0", "I$0", "I$2", "I$3"}, v = 2)
 final class FirebaseConfigHelper$fetchAndActivateWithRetry$1 extends ContinuationImpl {
     int I$0;
     int I$1;
     int I$2;
     int I$3;
+    long J$0;
     int label;
     Object result;
     final FirebaseConfigHelper this$0;
@@ -25,7 +26,7 @@ final class FirebaseConfigHelper$fetchAndActivateWithRetry$1 extends Continuatio
         Object fetchAndActivateWithRetry;
         this.result = obj;
         this.label |= Integer.MIN_VALUE;
-        fetchAndActivateWithRetry = this.this$0.fetchAndActivateWithRetry(this);
+        fetchAndActivateWithRetry = this.this$0.fetchAndActivateWithRetry(0L, 0, this);
         return fetchAndActivateWithRetry;
     }
 }

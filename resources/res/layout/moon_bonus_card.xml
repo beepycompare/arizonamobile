@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_3sdp" android:paddingEnd="@dimen/_1sdp">
+    <ImageView android:id="@+id/moon_bonus_icon" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:scaleType="fitCenter" android:importantForAccessibility="no"/>
+    <LinearLayout android:orientation="vertical" android:clipChildren="false" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/_2sdp">
+        <com.arizonagames.feature.arizona.moonbonuses.MoonBonusTextView android:id="@+id/moon_bonus_title" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/moon_bonus_state" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/moon_bonus_state_icon" android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" android:importantForAccessibility="no" android:layout_marginEnd="@dimen/_2sdp"/>
+            <com.arizonagames.feature.arizona.moonbonuses.MoonBonusBadgeView android:id="@+id/moon_bonus_badge" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/_2sdp"/>
+            <com.arizonagames.feature.arizona.moonbonuses.MoonBonusTextView android:id="@+id/moon_bonus_state_text" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

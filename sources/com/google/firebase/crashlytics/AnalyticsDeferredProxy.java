@@ -39,12 +39,12 @@ public class AnalyticsDeferredProxy {
         return new BreadcrumbSource() {
             @Override
             public final void registerBreadcrumbHandler(BreadcrumbHandler breadcrumbHandler) {
-                AnalyticsDeferredProxy.this.m9750x77abb2bd(breadcrumbHandler);
+                AnalyticsDeferredProxy.this.m9759x77abb2bd(breadcrumbHandler);
             }
         };
     }
 
-    void m9750x77abb2bd(BreadcrumbHandler breadcrumbHandler) {
+    void m9759x77abb2bd(BreadcrumbHandler breadcrumbHandler) {
         synchronized (this) {
             if (this.breadcrumbSource instanceof DisabledBreadcrumbSource) {
                 this.breadcrumbHandlerList.add(breadcrumbHandler);
@@ -57,12 +57,12 @@ public class AnalyticsDeferredProxy {
         return new AnalyticsEventLogger() {
             @Override
             public final void logEvent(String str, Bundle bundle) {
-                AnalyticsDeferredProxy.this.m9749xdd1a3d95(str, bundle);
+                AnalyticsDeferredProxy.this.m9758xdd1a3d95(str, bundle);
             }
         };
     }
 
-    void m9749xdd1a3d95(String str, Bundle bundle) {
+    void m9758xdd1a3d95(String str, Bundle bundle) {
         this.analyticsEventLogger.logEvent(str, bundle);
     }
 
@@ -70,12 +70,12 @@ public class AnalyticsDeferredProxy {
         this.analyticsConnectorDeferred.whenAvailable(new Deferred.DeferredHandler() {
             @Override
             public final void handle(Provider provider) {
-                AnalyticsDeferredProxy.this.m9751xec284ea4(provider);
+                AnalyticsDeferredProxy.this.m9760xec284ea4(provider);
             }
         });
     }
 
-    void m9751xec284ea4(Provider provider) {
+    void m9760xec284ea4(Provider provider) {
         Logger.getLogger().d("AnalyticsConnector now available.");
         AnalyticsConnector analyticsConnector = (AnalyticsConnector) provider.get();
         CrashlyticsOriginAnalyticsEventLogger crashlyticsOriginAnalyticsEventLogger = new CrashlyticsOriginAnalyticsEventLogger(analyticsConnector);

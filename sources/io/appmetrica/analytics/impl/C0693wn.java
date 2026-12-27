@@ -9,7 +9,7 @@ public final class C0693wn extends Z2 {
     }
 
     public final int b() {
-        return this.f869a;
+        return this.f872a;
     }
 
     public C0693wn(int i, String str, PublicLogger publicLogger) {
@@ -28,11 +28,11 @@ public final class C0693wn extends Z2 {
         try {
             byte[] bytes = str.getBytes("UTF-8");
             int length = bytes.length;
-            int i = this.f869a;
+            int i = this.f872a;
             if (length > i) {
                 String str2 = new String(bytes, 0, i, "UTF-8");
                 try {
-                    this.c.warning("\"%s\" %s exceeded limit of %d bytes", this.b, str, Integer.valueOf(this.f869a));
+                    this.c.warning("\"%s\" %s exceeded limit of %d bytes", this.b, str, Integer.valueOf(this.f872a));
                 } catch (UnsupportedEncodingException unused) {
                 }
                 return str2;

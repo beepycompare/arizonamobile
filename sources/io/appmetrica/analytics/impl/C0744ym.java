@@ -16,7 +16,7 @@ import kotlin.NoWhenBranchMatchedException;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 public final class C0744ym {
-    public final HashSet f1305a;
+    public final HashSet f1308a;
     public final HashMap b;
     public final C0666vm c;
     public List d;
@@ -39,7 +39,7 @@ public final class C0744ym {
     public final synchronized boolean a(List list) {
         boolean z;
         boolean z2;
-        boolean a2 = a(CollectionsKt.intersect(list, Em.f536a));
+        boolean a2 = a(CollectionsKt.intersect(list, Em.f539a));
         Iterator it = list.iterator();
         while (true) {
             z = true;
@@ -47,7 +47,7 @@ public final class C0744ym {
                 z2 = false;
                 break;
             }
-            if (this.f1305a.contains((String) it.next())) {
+            if (this.f1308a.contains((String) it.next())) {
                 z2 = true;
                 break;
             }
@@ -84,7 +84,7 @@ public final class C0744ym {
 
     public C0744ym(C0659vf c0659vf, Q q, T3 t3, Vd vd, P6 p6, C0473oa c0473oa, C0447na c0447na, So so) {
         HashSet hashSet = new HashSet();
-        this.f1305a = hashSet;
+        this.f1308a = hashSet;
         this.b = new HashMap();
         this.c = new C0666vm();
         hashSet.add("appmetrica_google_adv_id");
@@ -137,7 +137,7 @@ public final class C0744ym {
         String str2 = identifiersResult == null ? null : identifiersResult.id;
         String str3 = identifiersResult2.id;
         if (str2 == null || !(str3 == null || str2.equals(str3))) {
-            Oj.f710a.reportError((str2 == null ? "null_uuid" : "wrong_uuid").concat("_on_client"), "The only true uuid: " + str2 + "; backup uuid: " + str3);
+            Oj.f713a.reportError((str2 == null ? "null_uuid" : "wrong_uuid").concat("_on_client"), "The only true uuid: " + str2 + "; backup uuid: " + str3);
         }
     }
 
@@ -164,7 +164,7 @@ public final class C0744ym {
             }
             if (identifiersResult == null) {
                 C0525qa c0525qa = this.m.b;
-                if (!Intrinsics.areEqual(str2, "appmetrica_lib_ssl_enabled") || (bool = c0525qa.f1167a) == null) {
+                if (!Intrinsics.areEqual(str2, "appmetrica_lib_ssl_enabled") || (bool = c0525qa.f1170a) == null) {
                     identifiersResult = null;
                 } else {
                     boolean booleanValue = bool.booleanValue();

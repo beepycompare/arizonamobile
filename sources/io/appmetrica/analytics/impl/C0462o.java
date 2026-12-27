@@ -9,14 +9,14 @@ import io.appmetrica.analytics.coreapi.internal.lifecycle.ActivityLifecycleListe
 import io.appmetrica.analytics.coreapi.internal.lifecycle.ActivityLifecycleRegistry;
 import java.util.Collection;
 public final class C0462o extends R7 implements ActivityLifecycleRegistry {
-    public Application f1126a;
+    public Application f1129a;
     public volatile EnumC0436n b = EnumC0436n.d;
     public final Sa c = new Sa(true);
 
     public final synchronized void a(Context context) {
-        if (this.f1126a == null) {
+        if (this.f1129a == null) {
             try {
-                this.f1126a = (Application) context.getApplicationContext();
+                this.f1129a = (Application) context.getApplicationContext();
             } catch (Throwable unused) {
             }
         }
@@ -26,20 +26,20 @@ public final class C0462o extends R7 implements ActivityLifecycleRegistry {
     public final synchronized void b() {
         EnumC0436n enumC0436n = this.b;
         EnumC0436n enumC0436n2 = EnumC0436n.b;
-        if (enumC0436n != enumC0436n2 && !this.c.f767a.isEmpty()) {
-            if (this.f1126a == null) {
+        if (enumC0436n != enumC0436n2 && !this.c.f770a.isEmpty()) {
+            if (this.f1129a == null) {
                 this.b = EnumC0436n.c;
                 return;
             }
             this.b = enumC0436n2;
-            this.f1126a.registerActivityLifecycleCallbacks(this);
+            this.f1129a.registerActivityLifecycleCallbacks(this);
         }
     }
 
     public final synchronized void c() {
-        if (this.b == EnumC0436n.b && this.c.f767a.isEmpty()) {
+        if (this.b == EnumC0436n.b && this.c.f770a.isEmpty()) {
             this.b = EnumC0436n.d;
-            Application application = this.f1126a;
+            Application application = this.f1129a;
             if (application != null) {
                 application.unregisterActivityLifecycleCallbacks(this);
             }
@@ -133,7 +133,7 @@ public final class C0462o extends R7 implements ActivityLifecycleRegistry {
             if (r1 >= r0) goto L39
             r2 = r8[r1]     // Catch: java.lang.Throwable -> L3e
             io.appmetrica.analytics.impl.Sa r3 = r6.c     // Catch: java.lang.Throwable -> L3e
-            java.util.HashMap r4 = r3.f767a     // Catch: java.lang.Throwable -> L3e
+            java.util.HashMap r4 = r3.f770a     // Catch: java.lang.Throwable -> L3e
             java.lang.Object r4 = r4.get(r2)     // Catch: java.lang.Throwable -> L3e
             java.util.Collection r4 = (java.util.Collection) r4     // Catch: java.lang.Throwable -> L3e
             if (r4 == 0) goto L36
@@ -143,7 +143,7 @@ public final class C0462o extends R7 implements ActivityLifecycleRegistry {
             if (r5 == 0) goto L31
             boolean r5 = r3.b     // Catch: java.lang.Throwable -> L3e
             if (r5 == 0) goto L31
-            java.util.HashMap r3 = r3.f767a     // Catch: java.lang.Throwable -> L3e
+            java.util.HashMap r3 = r3.f770a     // Catch: java.lang.Throwable -> L3e
             r3.remove(r2)     // Catch: java.lang.Throwable -> L3e
         L31:
             java.util.ArrayList r2 = new java.util.ArrayList     // Catch: java.lang.Throwable -> L3e
@@ -164,8 +164,8 @@ public final class C0462o extends R7 implements ActivityLifecycleRegistry {
     }
 
     public final synchronized void a(Application application) {
-        if (this.f1126a == null) {
-            this.f1126a = application;
+        if (this.f1129a == null) {
+            this.f1129a = application;
         }
         b();
     }
@@ -177,7 +177,7 @@ public final class C0462o extends R7 implements ActivityLifecycleRegistry {
     public final void a(Activity activity, ActivityEvent activityEvent) {
         Collection<ActivityLifecycleListener> collection;
         synchronized (this) {
-            collection = (Collection) this.c.f767a.get(activityEvent);
+            collection = (Collection) this.c.f770a.get(activityEvent);
         }
         if (collection != null) {
             for (ActivityLifecycleListener activityLifecycleListener : collection) {

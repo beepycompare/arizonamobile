@@ -125,13 +125,13 @@ class NumbersKt__BigIntegersKt extends NumbersKt__BigDecimalsKt {
         return valueOf;
     }
 
-    private static final BigInteger m9971toBigIntegerWZ4Q5Ns(int i) {
+    private static final BigInteger m9983toBigIntegerWZ4Q5Ns(int i) {
         BigInteger valueOf = BigInteger.valueOf(i & 4294967295L);
         Intrinsics.checkNotNullExpressionValue(valueOf, "valueOf(...)");
         return valueOf;
     }
 
-    public static final BigInteger m9970toBigIntegerVKZWuLQ(long j) {
+    public static final BigInteger m9982toBigIntegerVKZWuLQ(long j) {
         if (j >= 0) {
             BigInteger valueOf = BigInteger.valueOf(j);
             Intrinsics.checkNotNullExpressionValue(valueOf, "valueOf(...)");

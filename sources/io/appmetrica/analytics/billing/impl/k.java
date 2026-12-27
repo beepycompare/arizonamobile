@@ -5,17 +5,17 @@ import io.appmetrica.analytics.billinginterface.internal.storage.BillingInfoStor
 import io.appmetrica.analytics.coreapi.internal.data.ProtobufStateStorage;
 import java.util.List;
 public final class k implements BillingInfoStorage {
-    public final ProtobufStateStorage f269a;
+    public final ProtobufStateStorage f272a;
     public C0091a b;
 
     public k(ProtobufStateStorage<C0091a> protobufStateStorage) {
-        this.f269a = protobufStateStorage;
+        this.f272a = protobufStateStorage;
         this.b = protobufStateStorage.read();
     }
 
     @Override
     public final List<BillingInfo> getBillingInfo() {
-        return this.b.f263a;
+        return this.b.f266a;
     }
 
     @Override
@@ -29,6 +29,6 @@ public final class k implements BillingInfoStorage {
         }
         C0091a c0091a = new C0091a(list, z);
         this.b = c0091a;
-        this.f269a.save(c0091a);
+        this.f272a.save(c0091a);
     }
 }

@@ -13,7 +13,7 @@ public final class Io extends MessageNano {
     public static final int g = 2;
     public static final int h = 3;
     public static volatile Io[] i;
-    public byte[] f604a;
+    public byte[] f607a;
     public int b;
     public Jo c;
     public Ko d;
@@ -34,7 +34,7 @@ public final class Io extends MessageNano {
     }
 
     public final Io a() {
-        this.f604a = WireFormatNano.EMPTY_BYTES;
+        this.f607a = WireFormatNano.EMPTY_BYTES;
         this.b = 0;
         this.c = null;
         this.d = null;
@@ -44,7 +44,7 @@ public final class Io extends MessageNano {
 
     @Override
     public final int computeSerializedSize() {
-        int computeInt32Size = CodedOutputByteBufferNano.computeInt32Size(2, this.b) + CodedOutputByteBufferNano.computeBytesSize(1, this.f604a) + super.computeSerializedSize();
+        int computeInt32Size = CodedOutputByteBufferNano.computeInt32Size(2, this.b) + CodedOutputByteBufferNano.computeBytesSize(1, this.f607a) + super.computeSerializedSize();
         Jo jo = this.c;
         if (jo != null) {
             computeInt32Size += CodedOutputByteBufferNano.computeMessageSize(3, jo);
@@ -55,7 +55,7 @@ public final class Io extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeBytes(1, this.f604a);
+        codedOutputByteBufferNano.writeBytes(1, this.f607a);
         codedOutputByteBufferNano.writeInt32(2, this.b);
         Jo jo = this.c;
         if (jo != null) {
@@ -75,7 +75,7 @@ public final class Io extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f604a = codedInputByteBufferNano.readBytes();
+                this.f607a = codedInputByteBufferNano.readBytes();
             } else if (readTag == 16) {
                 int readInt32 = codedInputByteBufferNano.readInt32();
                 if (readInt32 == 0 || readInt32 == 1 || readInt32 == 2 || readInt32 == 3) {

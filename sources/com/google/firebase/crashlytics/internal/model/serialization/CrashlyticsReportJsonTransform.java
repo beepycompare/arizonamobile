@@ -3,7 +3,6 @@ package com.google.firebase.crashlytics.internal.model.serialization;
 import android.util.Base64;
 import android.util.JsonReader;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import coil3.util.UtilsKt;
 import com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestParser;
 import com.google.firebase.analytics.FirebaseAnalytics;
@@ -760,7 +759,7 @@ public class CrashlyticsReportJsonTransform {
                     }
                     break;
                 case 3575610:
-                    if (nextName.equals(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY)) {
+                    if (nextName.equals("type")) {
                         c = 4;
                         break;
                     }
@@ -1057,7 +1056,7 @@ public class CrashlyticsReportJsonTransform {
                     }
                     break;
                 case 3575610:
-                    if (nextName.equals(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY)) {
+                    if (nextName.equals("type")) {
                         c = 2;
                         break;
                     }

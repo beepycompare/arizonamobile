@@ -3,14 +3,14 @@ package io.appmetrica.analytics.coreutils.internal.services;
 import io.appmetrica.analytics.coreutils.internal.reflection.ReflectionUtils;
 import io.appmetrica.analytics.plugins.PluginErrorDetails;
 public class FrameworkDetector {
-    private static final String f372a = new FrameworkDetector().detectFramework();
+    private static final String f375a = new FrameworkDetector().detectFramework();
 
     public static String framework() {
-        return f372a;
+        return f375a;
     }
 
     public static boolean isNative() {
-        return "native".equals(f372a);
+        return "native".equals(f375a);
     }
 
     public String detectFramework() {

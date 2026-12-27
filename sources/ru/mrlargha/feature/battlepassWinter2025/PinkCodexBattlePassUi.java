@@ -88,12 +88,12 @@ public final class PinkCodexBattlePassUi extends BindingBattlePassUi {
     }
 
     @Override
-    public WinterBattlepassPinkPremiumLayoutBinding mo12019getPremiumPageBinding() {
+    public WinterBattlepassPinkPremiumLayoutBinding mo12038getPremiumPageBinding() {
         return this.premiumPageBinding;
     }
 
     @Override
-    public WinterBattlepassPinkGiftDialogBinding mo12018getGiftDialogBinding() {
+    public WinterBattlepassPinkGiftDialogBinding mo12037getGiftDialogBinding() {
         return this.giftDialogBinding;
     }
 

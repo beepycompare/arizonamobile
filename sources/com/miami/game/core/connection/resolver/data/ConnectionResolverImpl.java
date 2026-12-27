@@ -1,5 +1,6 @@
 package com.miami.game.core.connection.resolver.data;
 
+import com.miami.game.core.connection.resolver.FirebaseConfigHelper;
 import com.miami.game.core.connection.resolver.api.ConnectionResolver;
 import java.util.List;
 import javax.inject.Inject;
@@ -83,6 +84,7 @@ public final class ConnectionResolverImpl implements ConnectionResolver {
             i = i2;
         }
         Timber.Forest.d("Available server not found among: " + list, new Object[0]);
+        FirebaseConfigHelper.INSTANCE.onAllHostsUnreachable();
         throw new IllegalStateException("Available server not found among: " + list);
     }
 }

@@ -1,6 +1,6 @@
 package io.appmetrica.analytics.impl;
 public final class C0554re implements Vc {
-    public final Z8 f1185a = new Z8() {
+    public final Z8 f1188a = new Z8() {
         @Override
         public final boolean b() {
             return C0554re.b();
@@ -13,6 +13,6 @@ public final class C0554re implements Vc {
 
     @Override
     public final Z8 a() {
-        return this.f1185a;
+        return this.f1188a;
     }
 }

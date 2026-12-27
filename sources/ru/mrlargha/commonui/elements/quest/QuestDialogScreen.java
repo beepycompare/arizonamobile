@@ -215,7 +215,7 @@ public final class QuestDialogScreen extends SAMPUIElement {
         final SpannableString spannableString = new SpannableString(charSequence);
         final ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(0);
         ValueAnimator ofInt = ValueAnimator.ofInt(0, charSequence.length());
-        ofInt.setDuration(RangesKt.coerceAtMost(charSequence.length() * 20, (long) NPC_TEXT_MAX_DURATION_MS));
+        ofInt.setDuration(RangesKt.coerceAtMost(charSequence.length() * 20, 2500L));
         ofInt.setInterpolator(new LinearInterpolator());
         ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override

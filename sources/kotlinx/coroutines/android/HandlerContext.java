@@ -50,7 +50,7 @@ public final class HandlerContext extends HandlerDispatcher implements Delay {
     }
 
     @Override
-    public void mo11571dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+    public void mo11583dispatch(CoroutineContext coroutineContext, Runnable runnable) {
         if (this.handler.post(runnable)) {
             return;
         }
@@ -58,7 +58,7 @@ public final class HandlerContext extends HandlerDispatcher implements Delay {
     }
 
     @Override
-    public void mo11572scheduleResumeAfterDelay(long j, final CancellableContinuation<? super Unit> cancellableContinuation) {
+    public void mo11584scheduleResumeAfterDelay(long j, final CancellableContinuation<? super Unit> cancellableContinuation) {
         final Runnable runnable = new Runnable() {
             @Override
             public final void run() {
@@ -98,7 +98,7 @@ public final class HandlerContext extends HandlerDispatcher implements Delay {
 
     private final void cancelOnRejection(CoroutineContext coroutineContext, Runnable runnable) {
         JobKt.cancel(coroutineContext, new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed"));
-        Dispatchers.getIO().mo11571dispatch(coroutineContext, runnable);
+        Dispatchers.getIO().mo11583dispatch(coroutineContext, runnable);
     }
 
     @Override

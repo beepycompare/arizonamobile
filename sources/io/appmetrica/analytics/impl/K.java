@@ -6,10 +6,10 @@ import io.appmetrica.analytics.coreapi.internal.identifiers.AdTrackingInfo;
 import io.appmetrica.analytics.coreapi.internal.identifiers.AdTrackingInfoResult;
 import io.appmetrica.analytics.coreapi.internal.identifiers.IdentifierStatus;
 public final class K implements H {
-    public final H f625a;
+    public final H f628a;
 
     public K(H h) {
-        this.f625a = h;
+        this.f628a = h;
     }
 
     @Override

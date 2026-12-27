@@ -8,7 +8,6 @@ import android.widget.Toast;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -315,7 +314,7 @@ public final class RegistrationPedSettings implements InterfaceController {
             setVisible(false);
             InterfaceManager.Companion.getOrCreateInterface(RegistrationInterfaceType.REGISTRATION_INIT.getId(), this.targetActivity, this.backendID).setVisible(true);
             InterfaceManager.Companion.getOrCreateInterface(RegistrationInterfaceType.AUTHORIZATION_NEWS.getId(), this.targetActivity, this.backendID).setVisible(false);
-        } else if (Intrinsics.areEqual(data, FirebaseAnalytics.Param.SUCCESS)) {
+        } else if (Intrinsics.areEqual(data, "success")) {
             InterfaceController orCreateInterface = InterfaceManager.Companion.getOrCreateInterface(RegistrationInterfaceType.VIDEO_BACKGROUND.getId(), this.targetActivity, this.backendID);
             Intrinsics.checkNotNull(orCreateInterface, "null cannot be cast to non-null type ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationVideoBackground");
             RegistrationVideoBackground registrationVideoBackground = (RegistrationVideoBackground) orCreateInterface;

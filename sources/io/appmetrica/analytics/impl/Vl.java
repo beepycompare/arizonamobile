@@ -2,10 +2,10 @@ package io.appmetrica.analytics.impl;
 
 import android.database.sqlite.SQLiteDatabase;
 public final class Vl implements Q6 {
-    public final C0496p7 f816a;
+    public final C0496p7 f819a;
 
     public Vl(C0496p7 c0496p7) {
-        this.f816a = c0496p7;
+        this.f819a = c0496p7;
     }
 
     @Override
@@ -15,7 +15,7 @@ public final class Vl implements Q6 {
     @Override
     public final SQLiteDatabase a() {
         try {
-            return this.f816a.getWritableDatabase();
+            return this.f819a.getWritableDatabase();
         } catch (Throwable unused) {
             return null;
         }

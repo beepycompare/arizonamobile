@@ -61,7 +61,7 @@ public final class SettingsAdapter extends RecyclerView.Adapter<SettingsItemView
     */
     public void onBindViewHolder(com.arizonagames.feature.arizona.family.adapters.SettingsItemViewHolder r13, int r14) {
         /*
-            Method dump skipped, instructions count: 600
+            Method dump skipped, instructions count: 562
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.arizonagames.feature.arizona.family.adapters.SettingsAdapter.onBindViewHolder(com.arizonagames.feature.arizona.family.adapters.SettingsItemViewHolder, int):void");

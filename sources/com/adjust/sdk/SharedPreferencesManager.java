@@ -7,7 +7,6 @@ import android.text.TextUtils;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* loaded from: classes3.dex */
 public class SharedPreferencesManager {
     private static final int INDEX_CLICK_TIME = 1;
     private static final int INDEX_IS_SENDING = 2;
@@ -97,6 +96,11 @@ public class SharedPreferencesManager {
             try {
                 return sharedPreferences2.getString(str, null);
             } catch (ClassCastException unused) {
+                return null;
+            } catch (Throwable unused2) {
+                if (str.equals(PREFS_KEY_RAW_REFERRERS)) {
+                    remove(PREFS_KEY_RAW_REFERRERS);
+                }
                 return null;
             }
         }

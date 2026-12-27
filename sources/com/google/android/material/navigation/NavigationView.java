@@ -242,12 +242,12 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         this.shapeableDelegate.maybeClip(canvas, new CanvasCompat.CanvasOperation() {
             @Override
             public final void run(Canvas canvas2) {
-                NavigationView.this.m9644xb790515(canvas2);
+                NavigationView.this.m9653xb790515(canvas2);
             }
         });
     }
 
-    void m9644xb790515(Canvas canvas) {
+    void m9653xb790515(Canvas canvas) {
         super.dispatchDraw(canvas);
     }
 

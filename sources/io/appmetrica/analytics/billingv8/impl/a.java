@@ -8,17 +8,17 @@ import io.appmetrica.analytics.billinginterface.internal.library.UtilsProvider;
 import io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable;
 import kotlin.collections.CollectionsKt;
 public final class a extends SafeRunnable {
-    public final b f307a;
+    public final b f310a;
     public final BillingResult b;
 
     public a(b bVar, BillingResult billingResult) {
-        this.f307a = bVar;
+        this.f310a = bVar;
         this.b = billingResult;
     }
 
     @Override
     public final void runSafety() {
-        b bVar = this.f307a;
+        b bVar = this.f310a;
         BillingResult billingResult = this.b;
         bVar.getClass();
         if (billingResult.getResponseCode() != 0) {
@@ -27,7 +27,7 @@ public final class a extends SafeRunnable {
             bVar.e.onUpdateFinished();
         } else {
             for (String str : CollectionsKt.listOf((Object[]) new String[]{"inapp", "subs"})) {
-                BillingConfig billingConfig = bVar.f308a;
+                BillingConfig billingConfig = bVar.f311a;
                 BillingClient billingClient = bVar.b;
                 UtilsProvider utilsProvider = bVar.c;
                 d dVar = bVar.d;

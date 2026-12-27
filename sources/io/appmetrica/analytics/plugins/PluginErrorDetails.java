@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 public class PluginErrorDetails {
-    private final String f1409a;
+    private final String f1412a;
     private final String b;
     private final ArrayList c;
     private final String d;
@@ -15,7 +15,7 @@ public class PluginErrorDetails {
     private final Map f;
 
     public static class Builder {
-        private String f1410a;
+        private String f1413a;
         private String b;
         private List c;
         private String d;
@@ -23,11 +23,11 @@ public class PluginErrorDetails {
         private Map f;
 
         public PluginErrorDetails build() {
-            return new PluginErrorDetails(this.f1410a, this.b, (List) WrapUtils.getOrDefault(this.c, new ArrayList()), this.d, this.e, (Map) WrapUtils.getOrDefault(this.f, new HashMap()), 0);
+            return new PluginErrorDetails(this.f1413a, this.b, (List) WrapUtils.getOrDefault(this.c, new ArrayList()), this.d, this.e, (Map) WrapUtils.getOrDefault(this.f, new HashMap()), 0);
         }
 
         public Builder withExceptionClass(String str) {
-            this.f1410a = str;
+            this.f1413a = str;
             return this;
         }
 
@@ -71,7 +71,7 @@ public class PluginErrorDetails {
     }
 
     public String getExceptionClass() {
-        return this.f1409a;
+        return this.f1412a;
     }
 
     public String getMessage() {
@@ -95,7 +95,7 @@ public class PluginErrorDetails {
     }
 
     private PluginErrorDetails(String str, String str2, List list, String str3, String str4, Map map) {
-        this.f1409a = str;
+        this.f1412a = str;
         this.b = str2;
         this.c = new ArrayList(list);
         this.d = str3;

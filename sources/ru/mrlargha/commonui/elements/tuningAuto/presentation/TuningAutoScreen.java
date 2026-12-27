@@ -6,12 +6,15 @@ import android.os.Handler;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -23,14 +26,17 @@ import kotlin.collections.CollectionsKt;
 import kotlin.collections.SetsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
+import kotlin.ranges.RangesKt;
 import kotlin.text.Charsets;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.core.IBackendNotifier;
 import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
+import ru.mrlargha.commonui.databinding.LayoutTuningGradientBinding;
 import ru.mrlargha.commonui.databinding.LayoutWheelSettingsBinding;
 import ru.mrlargha.commonui.databinding.TuningAutoScreenBinding;
 import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController;
@@ -38,12 +44,14 @@ import ru.mrlargha.commonui.elements.tuningAuto.domain.CategoryComponents;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.CategoryInfo;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.ClientData;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.DashboardProperties;
+import ru.mrlargha.commonui.elements.tuningAuto.domain.GradientSettings;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.SelectedColors;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.TintedWindows;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.UpdateCategory;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.UpdateColor;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.UpdateComponent;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.UpdateDashboard;
+import ru.mrlargha.commonui.elements.tuningAuto.domain.UpdateGradient;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.UpdateTintedColor;
 import ru.mrlargha.commonui.elements.tuningAuto.domain.WheelSettings;
 import ru.mrlargha.commonui.elements.tuningAuto.presentation.adapter.AutoCharsAdapter;
@@ -53,14 +61,24 @@ import ru.mrlargha.commonui.elements.tuningAuto.presentation.adapter.SubCategori
 import ru.mrlargha.commonui.elements.tuningAuto.presentation.adapter.TintedColorAdapter;
 import ru.mrlargha.commonui.elements.tuningAuto.presentation.adapter.TuningSelectColorAdapter;
 import ru.mrlargha.commonui.elements.tuningAuto.presentation.adapter.UserCartAdapter;
+import ru.mrlargha.commonui.elements.tuningAuto.presentation.gradient.TuningGradientPanel;
 import ru.mrlargha.commonui.utils.ConstantsKt;
 import ru.mrlargha.commonui.utils.GsonStore;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
-@Metadata(d1 = {"\u0000¢\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000e\n\u0002\b\u000b\u0018\u00002\u00020\u00012\u00020\u0002:\u0001NB\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0016J\b\u00108\u001a\u00020\u0010H\u0002J\u0010\u00109\u001a\u00020\u00102\u0006\u0010:\u001a\u00020\u001bH\u0002J\u0016\u0010;\u001a\u00020\u00102\f\u0010<\u001a\b\u0012\u0004\u0012\u0002020)H\u0002J\u0016\u0010=\u001a\u00020\u00102\f\u0010<\u001a\b\u0012\u0004\u0012\u0002020)H\u0002J\u0010\u0010>\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0010\u0010?\u001a\u00020\u00102\u0006\u0010:\u001a\u000202H\u0002J\u0016\u0010@\u001a\u00020\u00102\f\u0010<\u001a\b\u0012\u0004\u0012\u00020\u001b0)H\u0002J\b\u0010A\u001a\u00020\u0010H\u0002J\u0018\u0010B\u001a\u00020\u00102\u0006\u0010C\u001a\u00020D2\u0006\u0010E\u001a\u00020\u0006H\u0016J\b\u0010F\u001a\u00020\u0010H\u0002J\u0010\u0010G\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\b\u0010H\u001a\u00020\u0010H\u0002J\u0016\u0010I\u001a\u00020\u00102\f\u0010<\u001a\b\u0012\u0004\u0012\u00020*0)H\u0002J\u0016\u0010J\u001a\b\u0012\u0004\u0012\u00020,0)2\u0006\u0010K\u001a\u00020\u0006H\u0002J\u0018\u0010L\u001a\u00020\u00102\u0006\u0010C\u001a\u00020D2\u0006\u0010E\u001a\u00020\u0006H\u0002J\b\u0010M\u001a\u00020\u0010H\u0002R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082.¢\u0006\u0002\n\u0000R\u0014\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020!X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020$X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010(\u001a\b\u0012\u0004\u0012\u00020*0)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010+\u001a\b\u0012\u0004\u0012\u00020,0\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010-\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010.\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010/\u001a\b\u0012\u0004\u0012\u0002000\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00101\u001a\b\u0012\u0004\u0012\u0002020)X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00106\u001a\u0004\u0018\u000102X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00107\u001a\b\u0012\u0004\u0012\u00020,0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006O"}, d2 = {"Lru/mrlargha/commonui/elements/tuningAuto/presentation/TuningAutoScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/commonui/databinding/TuningAutoScreenBinding;", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "setVisible", "", "visible", "", "categoriesMenuAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/CategoriesMenuAdapter;", "subCategoriesMenuAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/SubCategoriesMenuAdapter;", "itemComponentsAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/CategoryComponentsAdapter;", "categoryComponentsList", "", "Lru/mrlargha/commonui/elements/tuningAuto/domain/CategoryComponents;", "autoCharsAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/AutoCharsAdapter;", "tintSelectColorAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/TintedColorAdapter;", "selectFirstColorAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/TuningSelectColorAdapter;", "selectSecondColorAdapter", "userCartAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/UserCartAdapter;", "currentPageId", "firstSelectedColorIndex", "secondSelectedColorIndex", "wheelSettings", "", "Lru/mrlargha/commonui/elements/tuningAuto/domain/WheelSettings;", "listAllColors", "Lru/mrlargha/commonui/elements/tuningAuto/domain/SelectedColors;", "cartItems", "selectedCategoryComponent", "listTintedWindows", "Lru/mrlargha/commonui/elements/tuningAuto/domain/TintedWindows;", "categoriesList", "Lru/mrlargha/commonui/elements/tuningAuto/domain/CategoryInfo;", "selectedTintColor", "handler", "Landroid/os/Handler;", "selectedSubCategory", "unselectTintColorList", "initAdapters", "setTintedWindowInfo", "item", "initMenuCategories", "list", "initSubMenuCategories", "additionalInfoUiVisibility", "showProperUi", "refreshComponentsList", "initAutoColorAdapter", "onBackendMessageHandled", "data", "", "subId", "resetAllValues", "cartUiVisibility", "showCartListUi", "updateWheelSettings", "updateSelectColorIndex", "itemIndex", "sendData", "closeScreen", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000¶\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000e\n\u0002\b\f\u0018\u0000 Z2\u00020\u00012\u00020\u0002:\u0002Z[B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0016J\b\u0010<\u001a\u00020\u0010H\u0002J\u0018\u0010=\u001a\u00020\u00102\u0006\u0010>\u001a\u0002062\u0006\u0010?\u001a\u00020\u0006H\u0002J\u0012\u0010@\u001a\u00020\u00102\b\u0010A\u001a\u0004\u0018\u000106H\u0002J\b\u0010B\u001a\u00020\u0012H\u0002J\u0012\u0010C\u001a\u00020\u00102\b\u0010D\u001a\u0004\u0018\u00010EH\u0002J\u0010\u0010F\u001a\u00020\u00102\u0006\u0010>\u001a\u00020\u001bH\u0002J\u0016\u0010G\u001a\u00020\u00102\f\u0010H\u001a\b\u0012\u0004\u0012\u0002060-H\u0002J\u0016\u0010I\u001a\u00020\u00102\f\u0010H\u001a\b\u0012\u0004\u0012\u0002060-H\u0002J\u0010\u0010J\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0010\u0010K\u001a\u00020\u00102\u0006\u0010>\u001a\u000206H\u0002J\u0016\u0010L\u001a\u00020\u00102\f\u0010H\u001a\b\u0012\u0004\u0012\u00020\u001b0-H\u0002J\b\u0010M\u001a\u00020\u0010H\u0002J\u0018\u0010N\u001a\u00020\u00102\u0006\u0010O\u001a\u00020P2\u0006\u0010Q\u001a\u00020\u0006H\u0016J\b\u0010R\u001a\u00020\u0010H\u0002J\u0010\u0010S\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\b\u0010T\u001a\u00020\u0010H\u0002J\u0016\u0010U\u001a\u00020\u00102\f\u0010H\u001a\b\u0012\u0004\u0012\u00020.0-H\u0002J\u0016\u0010V\u001a\b\u0012\u0004\u0012\u0002000-2\u0006\u0010W\u001a\u00020\u0006H\u0002J\u0018\u0010X\u001a\u00020\u00102\u0006\u0010O\u001a\u00020P2\u0006\u0010Q\u001a\u00020\u0006H\u0002J\b\u0010Y\u001a\u00020\u0010H\u0002R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082.¢\u0006\u0002\n\u0000R\u0014\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020!X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020$X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020&X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010,\u001a\b\u0012\u0004\u0012\u00020.0-X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010/\u001a\b\u0012\u0004\u0012\u0002000\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00101\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00102\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00103\u001a\b\u0012\u0004\u0012\u0002040\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00105\u001a\b\u0012\u0004\u0012\u0002060-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00107\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00108\u001a\u000209X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010:\u001a\u0004\u0018\u000106X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010;\u001a\b\u0012\u0004\u0012\u0002000\u001aX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\\"}, d2 = {"Lru/mrlargha/commonui/elements/tuningAuto/presentation/TuningAutoScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/commonui/databinding/TuningAutoScreenBinding;", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "setVisible", "", "visible", "", "categoriesMenuAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/CategoriesMenuAdapter;", "subCategoriesMenuAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/SubCategoriesMenuAdapter;", "itemComponentsAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/CategoryComponentsAdapter;", "categoryComponentsList", "", "Lru/mrlargha/commonui/elements/tuningAuto/domain/CategoryComponents;", "autoCharsAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/AutoCharsAdapter;", "tintSelectColorAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/TintedColorAdapter;", "selectFirstColorAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/TuningSelectColorAdapter;", "selectSecondColorAdapter", "userCartAdapter", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/adapter/UserCartAdapter;", "gradientPanel", "Lru/mrlargha/commonui/elements/tuningAuto/presentation/gradient/TuningGradientPanel;", "hideLockedTooltip", "Ljava/lang/Runnable;", "currentPageId", "firstSelectedColorIndex", "secondSelectedColorIndex", "wheelSettings", "", "Lru/mrlargha/commonui/elements/tuningAuto/domain/WheelSettings;", "listAllColors", "Lru/mrlargha/commonui/elements/tuningAuto/domain/SelectedColors;", "cartItems", "selectedCategoryComponent", "listTintedWindows", "Lru/mrlargha/commonui/elements/tuningAuto/domain/TintedWindows;", "categoriesList", "Lru/mrlargha/commonui/elements/tuningAuto/domain/CategoryInfo;", "selectedTintColor", "handler", "Landroid/os/Handler;", "selectedSubCategory", "unselectTintColorList", "initAdapters", "onSubCategoryClicked", FishingGameProtocol.CATCH_TYPE_ITEM, "clickedPosition", "updateGradientUi", "category", "isGradientSelected", "showLockedTooltip", "anchor", "Landroid/view/View;", "setTintedWindowInfo", "initMenuCategories", "list", "initSubMenuCategories", "additionalInfoUiVisibility", "showProperUi", "refreshComponentsList", "initAutoColorAdapter", "onBackendMessageHandled", "data", "", "subId", "resetAllValues", "cartUiVisibility", "showCartListUi", "updateWheelSettings", "updateSelectColorIndex", "itemIndex", "sendData", "closeScreen", "Companion", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class TuningAutoScreen extends SAMPUIElement implements InterfaceController {
+    private static final Companion Companion = new Companion(null);
+    @Deprecated
+    public static final int GRADIENT_SETTINGS = 15;
+    @Deprecated
+    public static final long LOCKED_TOOLTIP_MS = 3000;
+    @Deprecated
+    public static final int SEND_GRADIENT = 13;
+    @Deprecated
+    public static final String TYPE_GRADIENT = "gradient";
     private final AutoCharsAdapter autoCharsAdapter;
     private final TuningAutoScreenBinding binding;
     private List<CategoryComponents> cartItems;
@@ -70,7 +88,9 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
     private int currentPageId;
     private int firstSelectedColorIndex;
     private final IBackendNotifier frontendNotifier;
+    private final TuningGradientPanel gradientPanel;
     private Handler handler;
+    private final Runnable hideLockedTooltip;
     private CategoryComponentsAdapter itemComponentsAdapter;
     private final List<SelectedColors> listAllColors;
     private List<TintedWindows> listTintedWindows;
@@ -109,6 +129,25 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
                 return TuningAutoScreen.userCartAdapter$lambda$0(TuningAutoScreen.this, (CategoryComponents) obj);
             }
         });
+        LayoutTuningGradientBinding gradientLayout = bind.gradientLayout;
+        Intrinsics.checkNotNullExpressionValue(gradientLayout, "gradientLayout");
+        this.gradientPanel = new TuningGradientPanel(gradientLayout, new Function1() {
+            @Override
+            public final Object invoke(Object obj) {
+                return TuningAutoScreen.gradientPanel$lambda$0(TuningAutoScreen.this, (UpdateGradient) obj);
+            }
+        }, new Function1() {
+            @Override
+            public final Object invoke(Object obj) {
+                return TuningAutoScreen.gradientPanel$lambda$1(TuningAutoScreen.this, (CategoryComponents) obj);
+            }
+        });
+        this.hideLockedTooltip = new Runnable() {
+            @Override
+            public final void run() {
+                TuningAutoScreen.hideLockedTooltip$lambda$0(TuningAutoScreen.this);
+            }
+        };
         this.currentPageId = -1;
         this.firstSelectedColorIndex = -1;
         this.secondSelectedColorIndex = -1;
@@ -235,6 +274,25 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
         Integer id = item.getId();
         tuningAutoScreen.sendData(StringKt.toStringJson(new UpdateComponent(id != null ? id.intValue() : 0)), 3);
         return Unit.INSTANCE;
+    }
+
+    static final Unit gradientPanel$lambda$0(TuningAutoScreen tuningAutoScreen, UpdateGradient it) {
+        Intrinsics.checkNotNullParameter(it, "it");
+        tuningAutoScreen.sendData(StringKt.toStringJson(it), 13);
+        return Unit.INSTANCE;
+    }
+
+    static final Unit gradientPanel$lambda$1(TuningAutoScreen tuningAutoScreen, CategoryComponents component) {
+        Intrinsics.checkNotNullParameter(component, "component");
+        Integer id = component.getId();
+        tuningAutoScreen.sendData(StringKt.toStringJson(new UpdateComponent(id != null ? id.intValue() : 0)), component.getInCart() ? 3 : 2);
+        return Unit.INSTANCE;
+    }
+
+    static final void hideLockedTooltip$lambda$0(TuningAutoScreen tuningAutoScreen) {
+        LinearLayout root = tuningAutoScreen.binding.lockedTooltip.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
+        root.setVisibility(8);
     }
 
     static final void _init_$lambda$2(TuningAutoScreen tuningAutoScreen, View view) {
@@ -419,56 +477,19 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
         }
         categoryComponentsAdapter.setSelectedItemPosition(-1);
         tuningAutoScreen.additionalInfoUiVisibility(false);
+        tuningAutoScreen.hideLockedTooltip.run();
+        tuningAutoScreen.updateGradientUi(tuningAutoScreen.selectedSubCategory);
         return Unit.INSTANCE;
     }
 
     static final Unit initAdapters$lambda$1(TuningAutoScreen tuningAutoScreen, CategoryInfo item, int i) {
         Intrinsics.checkNotNullParameter(item, "item");
-        SubCategoriesMenuAdapter subCategoriesMenuAdapter = tuningAutoScreen.subCategoriesMenuAdapter;
-        CategoryComponentsAdapter categoryComponentsAdapter = null;
-        if (subCategoriesMenuAdapter == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("subCategoriesMenuAdapter");
-            subCategoriesMenuAdapter = null;
-        }
-        int selectedItemPosition = subCategoriesMenuAdapter.getSelectedItemPosition();
-        SubCategoriesMenuAdapter subCategoriesMenuAdapter2 = tuningAutoScreen.subCategoriesMenuAdapter;
-        if (subCategoriesMenuAdapter2 == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("subCategoriesMenuAdapter");
-            subCategoriesMenuAdapter2 = null;
-        }
-        subCategoriesMenuAdapter2.setSelectedItemPosition(i);
-        SubCategoriesMenuAdapter subCategoriesMenuAdapter3 = tuningAutoScreen.subCategoriesMenuAdapter;
-        if (subCategoriesMenuAdapter3 == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("subCategoriesMenuAdapter");
-            subCategoriesMenuAdapter3 = null;
-        }
-        subCategoriesMenuAdapter3.notifyItemChanged(selectedItemPosition);
-        SubCategoriesMenuAdapter subCategoriesMenuAdapter4 = tuningAutoScreen.subCategoriesMenuAdapter;
-        if (subCategoriesMenuAdapter4 == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("subCategoriesMenuAdapter");
-            subCategoriesMenuAdapter4 = null;
-        }
-        subCategoriesMenuAdapter4.notifyItemChanged(i);
-        Integer id = item.getId();
-        tuningAutoScreen.sendData(StringKt.toStringJson(new UpdateCategory(id != null ? id.intValue() : 0)), 0);
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : tuningAutoScreen.categoryComponentsList) {
-            if (Intrinsics.areEqual(((CategoryComponents) obj).getCategoryId(), item.getId())) {
-                arrayList.add(obj);
-            }
-        }
-        tuningAutoScreen.refreshComponentsList(arrayList);
-        CategoryComponentsAdapter categoryComponentsAdapter2 = tuningAutoScreen.itemComponentsAdapter;
-        if (categoryComponentsAdapter2 == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("itemComponentsAdapter");
+        if (Intrinsics.areEqual((Object) item.getLock(), (Object) true)) {
+            RecyclerView.ViewHolder findViewHolderForAdapterPosition = tuningAutoScreen.binding.rvSubMenu.findViewHolderForAdapterPosition(i);
+            tuningAutoScreen.showLockedTooltip(findViewHolderForAdapterPosition != null ? findViewHolderForAdapterPosition.itemView : null);
         } else {
-            categoryComponentsAdapter = categoryComponentsAdapter2;
+            tuningAutoScreen.onSubCategoryClicked(item, i);
         }
-        categoryComponentsAdapter.setSelectedItemPosition(-1);
-        Integer id2 = item.getId();
-        tuningAutoScreen.currentPageId = id2 != null ? id2.intValue() : 0;
-        tuningAutoScreen.selectedSubCategory = item;
-        tuningAutoScreen.additionalInfoUiVisibility(false);
         return Unit.INSTANCE;
     }
 
@@ -575,6 +596,166 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
         return Unit.INSTANCE;
     }
 
+    private final void onSubCategoryClicked(CategoryInfo categoryInfo, int i) {
+        this.hideLockedTooltip.run();
+        SubCategoriesMenuAdapter subCategoriesMenuAdapter = this.subCategoriesMenuAdapter;
+        CategoryComponentsAdapter categoryComponentsAdapter = null;
+        if (subCategoriesMenuAdapter == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("subCategoriesMenuAdapter");
+            subCategoriesMenuAdapter = null;
+        }
+        int selectedItemPosition = subCategoriesMenuAdapter.getSelectedItemPosition();
+        SubCategoriesMenuAdapter subCategoriesMenuAdapter2 = this.subCategoriesMenuAdapter;
+        if (subCategoriesMenuAdapter2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("subCategoriesMenuAdapter");
+            subCategoriesMenuAdapter2 = null;
+        }
+        subCategoriesMenuAdapter2.setSelectedItemPosition(i);
+        SubCategoriesMenuAdapter subCategoriesMenuAdapter3 = this.subCategoriesMenuAdapter;
+        if (subCategoriesMenuAdapter3 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("subCategoriesMenuAdapter");
+            subCategoriesMenuAdapter3 = null;
+        }
+        subCategoriesMenuAdapter3.notifyItemChanged(selectedItemPosition);
+        SubCategoriesMenuAdapter subCategoriesMenuAdapter4 = this.subCategoriesMenuAdapter;
+        if (subCategoriesMenuAdapter4 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("subCategoriesMenuAdapter");
+            subCategoriesMenuAdapter4 = null;
+        }
+        subCategoriesMenuAdapter4.notifyItemChanged(i);
+        Integer id = categoryInfo.getId();
+        sendData(StringKt.toStringJson(new UpdateCategory(id != null ? id.intValue() : 0)), 0);
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : this.categoryComponentsList) {
+            if (Intrinsics.areEqual(((CategoryComponents) obj).getCategoryId(), categoryInfo.getId())) {
+                arrayList.add(obj);
+            }
+        }
+        refreshComponentsList(arrayList);
+        CategoryComponentsAdapter categoryComponentsAdapter2 = this.itemComponentsAdapter;
+        if (categoryComponentsAdapter2 == null) {
+            Intrinsics.throwUninitializedPropertyAccessException("itemComponentsAdapter");
+        } else {
+            categoryComponentsAdapter = categoryComponentsAdapter2;
+        }
+        categoryComponentsAdapter.setSelectedItemPosition(-1);
+        Integer id2 = categoryInfo.getId();
+        this.currentPageId = id2 != null ? id2.intValue() : 0;
+        this.selectedSubCategory = categoryInfo;
+        additionalInfoUiVisibility(false);
+        updateGradientUi(categoryInfo);
+    }
+
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    private final void updateGradientUi(ru.mrlargha.commonui.elements.tuningAuto.domain.CategoryInfo r6) {
+        /*
+            r5 = this;
+            r0 = 0
+            if (r6 == 0) goto L8
+            java.lang.String r1 = r6.getType()
+            goto L9
+        L8:
+            r1 = r0
+        L9:
+            java.lang.String r2 = "gradient"
+            boolean r1 = kotlin.jvm.internal.Intrinsics.areEqual(r1, r2)
+            r2 = 0
+            if (r1 == 0) goto L22
+            java.lang.Boolean r1 = r6.getLock()
+            r3 = 1
+            java.lang.Boolean r4 = java.lang.Boolean.valueOf(r3)
+            boolean r1 = kotlin.jvm.internal.Intrinsics.areEqual(r1, r4)
+            if (r1 != 0) goto L22
+            goto L23
+        L22:
+            r3 = r2
+        L23:
+            ru.mrlargha.commonui.databinding.TuningAutoScreenBinding r1 = r5.binding
+            androidx.recyclerview.widget.RecyclerView r1 = r1.rvCategoryComponents
+            java.lang.String r4 = "rvCategoryComponents"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r4)
+            android.view.View r1 = (android.view.View) r1
+            if (r3 != 0) goto L31
+            goto L33
+        L31:
+            r2 = 8
+        L33:
+            r1.setVisibility(r2)
+            if (r3 == 0) goto L6a
+            java.util.List<ru.mrlargha.commonui.elements.tuningAuto.domain.CategoryComponents> r1 = r5.categoryComponentsList
+            java.lang.Iterable r1 = (java.lang.Iterable) r1
+            java.util.Iterator r1 = r1.iterator()
+        L40:
+            boolean r2 = r1.hasNext()
+            if (r2 == 0) goto L60
+            java.lang.Object r2 = r1.next()
+            r3 = r2
+            ru.mrlargha.commonui.elements.tuningAuto.domain.CategoryComponents r3 = (ru.mrlargha.commonui.elements.tuningAuto.domain.CategoryComponents) r3
+            java.lang.Integer r3 = r3.getCategoryId()
+            if (r6 == 0) goto L58
+            java.lang.Integer r4 = r6.getId()
+            goto L59
+        L58:
+            r4 = r0
+        L59:
+            boolean r3 = kotlin.jvm.internal.Intrinsics.areEqual(r3, r4)
+            if (r3 == 0) goto L40
+            r0 = r2
+        L60:
+            ru.mrlargha.commonui.elements.tuningAuto.domain.CategoryComponents r0 = (ru.mrlargha.commonui.elements.tuningAuto.domain.CategoryComponents) r0
+            r5.selectedCategoryComponent = r0
+            ru.mrlargha.commonui.elements.tuningAuto.presentation.gradient.TuningGradientPanel r5 = r5.gradientPanel
+            r5.show(r0)
+            return
+        L6a:
+            ru.mrlargha.commonui.elements.tuningAuto.presentation.gradient.TuningGradientPanel r5 = r5.gradientPanel
+            r5.hide()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.tuningAuto.presentation.TuningAutoScreen.updateGradientUi(ru.mrlargha.commonui.elements.tuningAuto.domain.CategoryInfo):void");
+    }
+
+    private final boolean isGradientSelected() {
+        CategoryInfo categoryInfo = this.selectedSubCategory;
+        return Intrinsics.areEqual(categoryInfo != null ? categoryInfo.getType() : null, TYPE_GRADIENT) && this.gradientPanel.isShown();
+    }
+
+    private final void showLockedTooltip(final View view) {
+        final LinearLayout root = this.binding.lockedTooltip.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
+        root.setVisibility(0);
+        root.post(new Runnable() {
+            @Override
+            public final void run() {
+                TuningAutoScreen.showLockedTooltip$lambda$0(root, view);
+            }
+        });
+        this.handler.removeCallbacks(this.hideLockedTooltip);
+        this.handler.postDelayed(this.hideLockedTooltip, 3000L);
+    }
+
+    static final void showLockedTooltip$lambda$0(LinearLayout linearLayout, View view) {
+        float width;
+        ViewParent parent = linearLayout.getParent();
+        View view2 = parent instanceof View ? (View) parent : null;
+        if (view2 == null) {
+            return;
+        }
+        if (view != null) {
+            int[] iArr = new int[2];
+            view.getLocationInWindow(iArr);
+            int[] iArr2 = new int[2];
+            view2.getLocationInWindow(iArr2);
+            width = (iArr[0] - iArr2[0]) + (view.getWidth() / 2.0f);
+        } else {
+            width = view2.getWidth() / 2.0f;
+        }
+        linearLayout.setTranslationX(RangesKt.coerceIn(width - (linearLayout.getWidth() / 2.0f), 0.0f, RangesKt.coerceAtLeast(view2.getWidth() - linearLayout.getWidth(), 0)));
+    }
+
     private final void setTintedWindowInfo(CategoryComponents categoryComponents) {
         TintedColorAdapter tintedColorAdapter;
         for (TintedWindows tintedWindows : this.listTintedWindows) {
@@ -661,30 +842,18 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
         Integer id;
         Integer id2;
         ArrayList<CategoryInfo> arrayList = new ArrayList();
-        Iterator<T> it = list.iterator();
-        while (true) {
-            boolean z = false;
-            if (!it.hasNext()) {
-                break;
-            }
-            Object next = it.next();
-            CategoryInfo categoryInfo = (CategoryInfo) next;
-            List<CategoryComponents> list2 = this.categoryComponentsList;
-            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                Iterator<T> it2 = list2.iterator();
-                while (true) {
-                    if (it2.hasNext()) {
-                        if (Intrinsics.areEqual(((CategoryComponents) it2.next()).getCategoryId(), categoryInfo.getId())) {
-                            z = true;
+        for (Object obj : list) {
+            CategoryInfo categoryInfo = (CategoryInfo) obj;
+            if (!Intrinsics.areEqual(categoryInfo.getType(), TYPE_GRADIENT)) {
+                List<CategoryComponents> list2 = this.categoryComponentsList;
+                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                    for (CategoryComponents categoryComponents : list2) {
+                        if (Intrinsics.areEqual(categoryComponents.getCategoryId(), categoryInfo.getId())) {
                             break;
                         }
-                    } else {
-                        break;
                     }
                 }
-            }
-            if (!z) {
-                arrayList.add(next);
+                arrayList.add(obj);
             }
         }
         List mutableList = CollectionsKt.toMutableList((Collection) list);
@@ -707,17 +876,29 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
         subCategoriesMenuAdapter2.notifyDataSetChanged();
         try {
             ArrayList arrayList2 = new ArrayList();
-            for (Object obj : this.categoryComponentsList) {
-                Integer categoryId = ((CategoryComponents) obj).getCategoryId();
+            Iterator<T> it = this.categoryComponentsList.iterator();
+            while (true) {
+                int i = 0;
+                if (!it.hasNext()) {
+                    break;
+                }
+                Object next = it.next();
+                Integer categoryId = ((CategoryComponents) next).getCategoryId();
                 CategoryInfo categoryInfo3 = (CategoryInfo) CollectionsKt.firstOrNull((List<? extends Object>) list);
-                int intValue = (categoryInfo3 == null || (id2 = categoryInfo3.getId()) == null) ? 0 : id2.intValue();
-                if (categoryId != null && categoryId.intValue() == intValue) {
-                    arrayList2.add(obj);
+                if (categoryInfo3 != null && (id2 = categoryInfo3.getId()) != null) {
+                    i = id2.intValue();
+                }
+                if (categoryId != null && categoryId.intValue() == i) {
+                    arrayList2.add(next);
                 }
             }
             refreshComponentsList(arrayList2);
             CategoryInfo categoryInfo4 = (CategoryInfo) CollectionsKt.firstOrNull((List<? extends Object>) list);
-            sendData(StringKt.toStringJson(new UpdateCategory((categoryInfo4 == null || (id = categoryInfo4.getId()) == null) ? 0 : id.intValue())), 0);
+            if (categoryInfo4 != null ? Intrinsics.areEqual((Object) categoryInfo4.getLock(), (Object) true) : false) {
+                return;
+            }
+            CategoryInfo categoryInfo5 = (CategoryInfo) CollectionsKt.firstOrNull((List<? extends Object>) list);
+            sendData(StringKt.toStringJson(new UpdateCategory((categoryInfo5 == null || (id = categoryInfo5.getId()) == null) ? 0 : id.intValue())), 0);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -967,7 +1148,6 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
         Intrinsics.checkNotNullParameter(data, "data");
         int i2 = 0;
         TuningSelectColorAdapter tuningSelectColorAdapter = null;
-        CategoryComponentsAdapter categoryComponentsAdapter = null;
         TintedColorAdapter tintedColorAdapter = null;
         switch (i) {
             case 1:
@@ -1066,10 +1246,10 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
                     }
                 }
                 this.categoryComponentsList.set(i2, categoryComponents);
-                CategoryComponentsAdapter categoryComponentsAdapter2 = this.itemComponentsAdapter;
-                if (categoryComponentsAdapter2 == null) {
+                CategoryComponentsAdapter categoryComponentsAdapter = this.itemComponentsAdapter;
+                if (categoryComponentsAdapter == null) {
                     Intrinsics.throwUninitializedPropertyAccessException("itemComponentsAdapter");
-                    categoryComponentsAdapter2 = null;
+                    categoryComponentsAdapter = null;
                 }
                 ArrayList arrayList2 = new ArrayList();
                 for (Object obj2 : this.categoryComponentsList) {
@@ -1079,14 +1259,23 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
                         arrayList2.add(obj2);
                     }
                 }
-                categoryComponentsAdapter2.submitList(arrayList2);
-                CategoryComponentsAdapter categoryComponentsAdapter3 = this.itemComponentsAdapter;
-                if (categoryComponentsAdapter3 == null) {
+                categoryComponentsAdapter.submitList(arrayList2);
+                CategoryComponentsAdapter categoryComponentsAdapter2 = this.itemComponentsAdapter;
+                if (categoryComponentsAdapter2 == null) {
                     Intrinsics.throwUninitializedPropertyAccessException("itemComponentsAdapter");
-                } else {
-                    categoryComponentsAdapter = categoryComponentsAdapter3;
+                    categoryComponentsAdapter2 = null;
                 }
-                categoryComponentsAdapter.notifyItemChanged(i2);
+                categoryComponentsAdapter2.notifyItemChanged(i2);
+                if (isGradientSelected()) {
+                    Integer categoryId2 = categoryComponents.getCategoryId();
+                    CategoryInfo categoryInfo = this.selectedSubCategory;
+                    if (Intrinsics.areEqual(categoryId2, categoryInfo != null ? categoryInfo.getId() : null)) {
+                        this.selectedCategoryComponent = categoryComponents;
+                        this.gradientPanel.setComponent(categoryComponents);
+                        return;
+                    }
+                    return;
+                }
                 return;
             case 10:
                 List listModel3 = MapperKt.toListModel(data, CategoryComponents.class);
@@ -1102,6 +1291,10 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
                     }
                 }
                 CollectionsKt.addAll(this.categoryComponentsList, listModel3);
+                if (isGradientSelected()) {
+                    updateGradientUi(this.selectedSubCategory);
+                    return;
+                }
                 return;
             case 14:
                 Object fromJson5 = GsonStore.INSTANCE.getGson().fromJson(data, (Class<Object>) List.class);
@@ -1129,6 +1322,11 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
                 this.binding.tvCartCount.setText(String.valueOf(list2.size()));
                 this.userCartAdapter.submitList(this.cartItems);
                 this.userCartAdapter.notifyDataSetChanged();
+                return;
+            case 15:
+                Object fromJson6 = GsonStore.INSTANCE.getGson().fromJson(data, (Class<Object>) GradientSettings.class);
+                Intrinsics.checkNotNullExpressionValue(fromJson6, "fromJson(...)");
+                this.gradientPanel.applySettings((GradientSettings) fromJson6);
                 return;
         }
     }
@@ -1158,6 +1356,11 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
         this.categoriesList = CollectionsKt.emptyList();
         this.selectedTintColor = 0;
         this.binding.tvCartCount.setText("0");
+        this.gradientPanel.reset();
+        RecyclerView rvCategoryComponents = this.binding.rvCategoryComponents;
+        Intrinsics.checkNotNullExpressionValue(rvCategoryComponents, "rvCategoryComponents");
+        rvCategoryComponents.setVisibility(0);
+        this.hideLockedTooltip.run();
     }
 
     public final void cartUiVisibility(boolean z) {
@@ -1347,6 +1550,16 @@ public final class TuningAutoScreen extends SAMPUIElement implements InterfaceCo
     private final void closeScreen() {
         this.frontendNotifier.setUIElementVisible(UIElementID.TUNING_SCREEN.getId(), false);
         getNotifier().requestRemoveUIElement(this);
+    }
+
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0086T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lru/mrlargha/commonui/elements/tuningAuto/presentation/TuningAutoScreen$Companion;", "", "<init>", "()V", "TYPE_GRADIENT", "", "SEND_GRADIENT", "", "GRADIENT_SETTINGS", "LOCKED_TOOLTIP_MS", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    private static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
     }
 
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/tuningAuto/presentation/TuningAutoScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)

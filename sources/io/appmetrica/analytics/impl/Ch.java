@@ -15,7 +15,7 @@ public final class Ch extends AbstractC0159c6 {
     @Override
     public final Eh load(C0133b6 c0133b6) {
         Eh eh = (Eh) super.load(c0133b6);
-        eh.m = ((C0765zh) c0133b6.componentArguments).f1321a;
+        eh.m = ((C0765zh) c0133b6.componentArguments).f1324a;
         eh.r = this.b.t.a();
         eh.w = this.b.q.a();
         C0765zh c0765zh = (C0765zh) c0133b6.componentArguments;
@@ -31,12 +31,12 @@ public final class Ch extends AbstractC0159c6 {
         eh.k = bh;
         C0765zh c0765zh2 = (C0765zh) c0133b6.componentArguments;
         eh.v = c0765zh2.j;
-        Hm hm = c0133b6.f906a;
+        Hm hm = c0133b6.f909a;
         C4 c4 = hm.n;
-        eh.n = c4.f491a;
+        eh.n = c4.f494a;
         Ye ye = hm.s;
         if (ye != null) {
-            eh.s = ye.f860a;
+            eh.s = ye.f863a;
             eh.t = ye.b;
         }
         eh.o = c4.b;

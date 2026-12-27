@@ -13,25 +13,25 @@ public final class Border {
         this(f, j);
     }
 
-    public static Border m9862copy4WTKRHQ$default(Border border, float f, long j, int i, Object obj) {
+    public static Border m9871copy4WTKRHQ$default(Border border, float f, long j, int i, Object obj) {
         if ((i & 1) != 0) {
             f = border.wight;
         }
         if ((i & 2) != 0) {
             j = border.color;
         }
-        return border.m9864copy4WTKRHQ(f, j);
+        return border.m9873copy4WTKRHQ(f, j);
     }
 
     public final float component1() {
         return this.wight;
     }
 
-    public final long m9863component20d7_KjU() {
+    public final long m9872component20d7_KjU() {
         return this.color;
     }
 
-    public final Border m9864copy4WTKRHQ(float f, long j) {
+    public final Border m9873copy4WTKRHQ(float f, long j) {
         return new Border(f, j, null);
     }
 
@@ -64,7 +64,7 @@ public final class Border {
         return this.wight;
     }
 
-    public final long m9865getColor0d7_KjU() {
+    public final long m9874getColor0d7_KjU() {
         return this.color;
     }
 }

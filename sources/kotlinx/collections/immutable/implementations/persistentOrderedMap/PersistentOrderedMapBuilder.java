@@ -49,12 +49,12 @@ public final class PersistentOrderedMapBuilder<K, V> extends AbstractMutableMap<
     public PersistentMap<K, V> build() {
         PersistentOrderedMap<K, V> persistentOrderedMap = this.builtMap;
         if (persistentOrderedMap != null) {
-            CommonFunctionsKt.m11496assert(this.hashMapBuilder.getBuiltMap$kotlinx_collections_immutable() != null);
-            CommonFunctionsKt.m11496assert(this.firstKey == persistentOrderedMap.getFirstKey$kotlinx_collections_immutable());
-            CommonFunctionsKt.m11496assert(this.lastKey == persistentOrderedMap.getLastKey$kotlinx_collections_immutable());
+            CommonFunctionsKt.m11508assert(this.hashMapBuilder.getBuiltMap$kotlinx_collections_immutable() != null);
+            CommonFunctionsKt.m11508assert(this.firstKey == persistentOrderedMap.getFirstKey$kotlinx_collections_immutable());
+            CommonFunctionsKt.m11508assert(this.lastKey == persistentOrderedMap.getLastKey$kotlinx_collections_immutable());
             return persistentOrderedMap;
         }
-        CommonFunctionsKt.m11496assert(this.hashMapBuilder.getBuiltMap$kotlinx_collections_immutable() == null);
+        CommonFunctionsKt.m11508assert(this.hashMapBuilder.getBuiltMap$kotlinx_collections_immutable() == null);
         PersistentOrderedMap<K, V> persistentOrderedMap2 = new PersistentOrderedMap<>(this.firstKey, this.lastKey, this.hashMapBuilder.build());
         this.builtMap = persistentOrderedMap2;
         return persistentOrderedMap2;
@@ -110,7 +110,7 @@ public final class PersistentOrderedMapBuilder<K, V> extends AbstractMutableMap<
             LinkedValue<V> linkedValue2 = this.hashMapBuilder.get(obj);
             Intrinsics.checkNotNull(linkedValue2);
             LinkedValue<V> linkedValue3 = linkedValue2;
-            CommonFunctionsKt.m11496assert(!linkedValue3.getHasNext());
+            CommonFunctionsKt.m11508assert(!linkedValue3.getHasNext());
             this.hashMapBuilder.put(obj, linkedValue3.withNext(k));
             this.hashMapBuilder.put(k, new LinkedValue<>(v, obj));
             this.lastKey = k;

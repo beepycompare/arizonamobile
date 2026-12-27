@@ -132,7 +132,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
     }
 
     @Override
-    public void mo11572scheduleResumeAfterDelay(long j, CancellableContinuation<? super Unit> cancellableContinuation) {
+    public void mo11584scheduleResumeAfterDelay(long j, CancellableContinuation<? super Unit> cancellableContinuation) {
         long delayToNanos = EventLoop_commonKt.delayToNanos(j);
         if (delayToNanos < 4611686018427387903L) {
             AbstractTimeSource abstractTimeSource = AbstractTimeSourceKt.timeSource;
@@ -170,7 +170,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
     }
 
     @Override
-    public final void mo11571dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+    public final void mo11583dispatch(CoroutineContext coroutineContext, Runnable runnable) {
         enqueue(runnable);
     }
 

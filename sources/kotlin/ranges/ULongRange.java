@@ -15,7 +15,7 @@ public final class ULongRange extends ULongProgression implements ClosedRange<UL
     }
 
     @Deprecated(message = "Can throw an exception when it's impossible to represent the value with ULong type, for example, when the range includes MAX_VALUE. It's recommended to use 'endInclusive' property that doesn't throw.")
-    public static void m11252getEndExclusivesVKNKU$annotations() {
+    public static void m11264getEndExclusivesVKNKU$annotations() {
     }
 
     private ULongRange(long j, long j2) {
@@ -24,45 +24,45 @@ public final class ULongRange extends ULongProgression implements ClosedRange<UL
 
     @Override
     public boolean contains(ULong uLong) {
-        return m11253containsVKZWuLQ(uLong.m10207unboximpl());
+        return m11265containsVKZWuLQ(uLong.m10219unboximpl());
     }
 
     @Override
     public ULong getEndExclusive() {
-        return ULong.m10149boximpl(m11254getEndExclusivesVKNKU());
+        return ULong.m10161boximpl(m11266getEndExclusivesVKNKU());
     }
 
     @Override
     public ULong getEndInclusive() {
-        return ULong.m10149boximpl(m11255getEndInclusivesVKNKU());
+        return ULong.m10161boximpl(m11267getEndInclusivesVKNKU());
     }
 
     @Override
     public ULong getStart() {
-        return ULong.m10149boximpl(m11256getStartsVKNKU());
+        return ULong.m10161boximpl(m11268getStartsVKNKU());
     }
 
-    public long m11256getStartsVKNKU() {
-        return m11248getFirstsVKNKU();
+    public long m11268getStartsVKNKU() {
+        return m11260getFirstsVKNKU();
     }
 
-    public long m11255getEndInclusivesVKNKU() {
-        return m11249getLastsVKNKU();
+    public long m11267getEndInclusivesVKNKU() {
+        return m11261getLastsVKNKU();
     }
 
-    public long m11254getEndExclusivesVKNKU() {
-        if (m11249getLastsVKNKU() == -1) {
+    public long m11266getEndExclusivesVKNKU() {
+        if (m11261getLastsVKNKU() == -1) {
             throw new IllegalStateException("Cannot return the exclusive upper bound of a range that includes MAX_VALUE.".toString());
         }
-        return ULong.m10155constructorimpl(m11249getLastsVKNKU() + ULong.m10155constructorimpl(1L));
+        return ULong.m10167constructorimpl(m11261getLastsVKNKU() + ULong.m10167constructorimpl(1L));
     }
 
-    public boolean m11253containsVKZWuLQ(long j) {
+    public boolean m11265containsVKZWuLQ(long j) {
         int compare;
         int compare2;
-        compare = Long.compare(m11248getFirstsVKNKU() ^ Long.MIN_VALUE, j ^ Long.MIN_VALUE);
+        compare = Long.compare(m11260getFirstsVKNKU() ^ Long.MIN_VALUE, j ^ Long.MIN_VALUE);
         if (compare <= 0) {
-            compare2 = Long.compare(j ^ Long.MIN_VALUE, m11249getLastsVKNKU() ^ Long.MIN_VALUE);
+            compare2 = Long.compare(j ^ Long.MIN_VALUE, m11261getLastsVKNKU() ^ Long.MIN_VALUE);
             return compare2 <= 0;
         }
         return false;
@@ -71,7 +71,7 @@ public final class ULongRange extends ULongProgression implements ClosedRange<UL
     @Override
     public boolean isEmpty() {
         int compare;
-        compare = Long.compare(m11248getFirstsVKNKU() ^ Long.MIN_VALUE, m11249getLastsVKNKU() ^ Long.MIN_VALUE);
+        compare = Long.compare(m11260getFirstsVKNKU() ^ Long.MIN_VALUE, m11261getLastsVKNKU() ^ Long.MIN_VALUE);
         return compare > 0;
     }
 
@@ -82,7 +82,7 @@ public final class ULongRange extends ULongProgression implements ClosedRange<UL
                 return true;
             }
             ULongRange uLongRange = (ULongRange) obj;
-            return m11248getFirstsVKNKU() == uLongRange.m11248getFirstsVKNKU() && m11249getLastsVKNKU() == uLongRange.m11249getLastsVKNKU();
+            return m11260getFirstsVKNKU() == uLongRange.m11260getFirstsVKNKU() && m11261getLastsVKNKU() == uLongRange.m11261getLastsVKNKU();
         }
         return false;
     }
@@ -92,12 +92,12 @@ public final class ULongRange extends ULongProgression implements ClosedRange<UL
         if (isEmpty()) {
             return -1;
         }
-        return (((int) ULong.m10155constructorimpl(m11248getFirstsVKNKU() ^ ULong.m10155constructorimpl(m11248getFirstsVKNKU() >>> 32))) * 31) + ((int) ULong.m10155constructorimpl(m11249getLastsVKNKU() ^ ULong.m10155constructorimpl(m11249getLastsVKNKU() >>> 32)));
+        return (((int) ULong.m10167constructorimpl(m11260getFirstsVKNKU() ^ ULong.m10167constructorimpl(m11260getFirstsVKNKU() >>> 32))) * 31) + ((int) ULong.m10167constructorimpl(m11261getLastsVKNKU() ^ ULong.m10167constructorimpl(m11261getLastsVKNKU() >>> 32)));
     }
 
     @Override
     public String toString() {
-        return ((Object) ULong.m10201toStringimpl(m11248getFirstsVKNKU())) + ".." + ((Object) ULong.m10201toStringimpl(m11249getLastsVKNKU()));
+        return ((Object) ULong.m10213toStringimpl(m11260getFirstsVKNKU())) + ".." + ((Object) ULong.m10213toStringimpl(m11261getLastsVKNKU()));
     }
 
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003R\u0015\u0010\u0004\u001a\u00020\u0005X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lkotlin/ranges/ULongRange$Companion;", "", "<init>", "()V", "EMPTY", "Lkotlin/ranges/ULongRange;", "getEMPTY", "()Lkotlin/ranges/ULongRange;", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)

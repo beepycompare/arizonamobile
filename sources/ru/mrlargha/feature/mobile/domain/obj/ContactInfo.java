@@ -369,7 +369,7 @@ public final class ContactInfo {
         return (String) (str.length() != 0 ? str : "-");
     }
 
-    public final boolean m12039isBlocked() {
+    public final boolean m12058isBlocked() {
         return isBlockedByMe() || isMeBlocked();
     }
 

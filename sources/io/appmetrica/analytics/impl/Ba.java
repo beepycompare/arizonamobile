@@ -10,7 +10,7 @@ import java.util.List;
 import kotlin.collections.CollectionsKt;
 public final class Ba {
     public static final Ba d = new Ba();
-    public final Sd f477a = new Sd();
+    public final Sd f480a = new Sd();
     public final ServiceComponentsInitializer b = Dk.a();
     public boolean c = false;
 
@@ -18,7 +18,7 @@ public final class Ba {
         Bd bd;
         Na.a(context);
         this.b.onCreate(context);
-        this.f477a.getClass();
+        this.f480a.getClass();
         List<String> a2 = Na.I.s.a();
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(a2, 10));
         for (String str : a2) {
@@ -35,7 +35,7 @@ public final class Ba {
         new Pk(Na.I.D().d).a(context);
         Zo zo = Na.I.D().c;
         synchronized (zo) {
-            zo.f880a.a();
+            zo.f883a.a();
         }
         Na.I.q().a();
         new Cd(Na.I.d.b(), Na.I.y(), "service_modules", new SystemTimeProvider()).a(arrayList);

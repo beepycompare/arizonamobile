@@ -22,20 +22,20 @@ public class Ta extends P2 {
     public final C0513po a(List<Object> list) {
         int i;
         int i2 = 0;
-        if (list == null || (list.size() <= this.f715a && this.b == null)) {
+        if (list == null || (list.size() <= this.f718a && this.b == null)) {
             i = 0;
         } else {
             ArrayList arrayList = new ArrayList();
             i = 0;
             int i3 = 0;
             for (Object obj : list) {
-                if (i3 < this.f715a) {
+                if (i3 < this.f718a) {
                     Wa wa = this.b;
                     if (wa != null) {
                         C0513po a2 = wa.a(obj);
-                        Object obj2 = a2.f1157a;
+                        Object obj2 = a2.f1160a;
                         i += a2.b.getBytesTruncated();
-                        Oo.a(obj, a2.f1157a);
+                        Oo.a(obj, a2.f1160a);
                         obj = obj2;
                     }
                     arrayList.add(obj);

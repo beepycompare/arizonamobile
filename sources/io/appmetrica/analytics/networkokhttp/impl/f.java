@@ -7,7 +7,7 @@ import io.appmetrica.analytics.networkapi.Request;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import okhttp3.OkHttpClient;
 public final class f extends NetworkClient {
-    public final OkHttpClient f1386a;
+    public final OkHttpClient f1389a;
 
     public f(NetworkClientSettings networkClientSettings) {
         this(networkClientSettings, null, 2, null);
@@ -15,7 +15,7 @@ public final class f extends NetworkClient {
 
     @Override
     public final Call newCall(Request request) {
-        return new c(this.f1386a, request, getSettings());
+        return new c(this.f1389a, request, getSettings());
     }
 
     public final String toString() {
@@ -28,6 +28,6 @@ public final class f extends NetworkClient {
 
     public f(NetworkClientSettings networkClientSettings, OkHttpClient okHttpClient) {
         super(networkClientSettings);
-        this.f1386a = okHttpClient;
+        this.f1389a = okHttpClient;
     }
 }

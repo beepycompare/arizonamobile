@@ -15,25 +15,25 @@ public final class ComposableSingletons$MainScaffoldKt {
             return ComposableSingletons$MainScaffoldKt.lambda_1170228028$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-    private static Function2<Composer, Integer, Unit> f49lambda$863503316 = ComposableLambdaKt.composableLambdaInstance(-863503316, false, new Function2() {
+    private static Function2<Composer, Integer, Unit> f51lambda$863503316 = ComposableLambdaKt.composableLambdaInstance(-863503316, false, new Function2() {
         @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$MainScaffoldKt.lambda__863503316$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-    private static Function2<Composer, Integer, Unit> f48lambda$1632204659 = ComposableLambdaKt.composableLambdaInstance(-1632204659, false, new Function2() {
+    private static Function2<Composer, Integer, Unit> f50lambda$1632204659 = ComposableLambdaKt.composableLambdaInstance(-1632204659, false, new Function2() {
         @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$MainScaffoldKt.lambda__1632204659$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
 
-    public final Function2<Composer, Integer, Unit> m9828getLambda$1632204659$app_root() {
-        return f48lambda$1632204659;
+    public final Function2<Composer, Integer, Unit> m9837getLambda$1632204659$app_root() {
+        return f50lambda$1632204659;
     }
 
-    public final Function2<Composer, Integer, Unit> m9829getLambda$863503316$app_root() {
-        return f49lambda$863503316;
+    public final Function2<Composer, Integer, Unit> m9838getLambda$863503316$app_root() {
+        return f51lambda$863503316;
     }
 
     public final Function2<Composer, Integer, Unit> getLambda$1170228028$app_root() {

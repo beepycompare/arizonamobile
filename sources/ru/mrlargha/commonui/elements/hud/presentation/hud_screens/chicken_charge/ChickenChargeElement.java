@@ -1,5 +1,6 @@
 package ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_charge;
 
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.view.View;
@@ -9,7 +10,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
+import com.arizona.launcher.updater.apk.LauncherApkNetworkPolicy;
 import com.bumptech.glide.Glide;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -26,8 +27,11 @@ import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.databinding.HudElementChickenChargeBinding;
 import ru.mrlargha.commonui.databinding.HudElementChickenChargeExpressBinding;
 import ru.mrlargha.commonui.utils.MapperKt;
+import ru.mrlargha.commonui.utils.MinigameSoundPlayer;
+import ru.mrlargha.commonui.utils.MinigameSoundSet;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-@Metadata(d1 = {"\u0000\u0084\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\n\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0005\u0018\u0000 >2\u00020\u0001:\u0001>B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0015J\u000e\u0010\u0016\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0015J\u0016\u0010\u0017\u001a\u00020\u00132\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00190\u000eH\u0002J\u0010\u0010\u001a\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0019H\u0002J\u0010\u0010\u001b\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0019H\u0002J\u0010\u0010\u001c\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0019H\u0002J\u0010\u0010\u001d\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0019H\u0002J\u0010\u0010\u001e\u001a\u00020\u001f2\u0006\u0010\u0014\u001a\u00020\u0019H\u0002J\u0010\u0010 \u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0019H\u0002J\b\u0010!\u001a\u00020\u0013H\u0002J\u0014\u0010\"\u001a\u00020\u00132\f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020#0\u000eJ\u000e\u0010$\u001a\u00020\u00132\u0006\u0010%\u001a\u00020&J\u0010\u0010'\u001a\u00020\u00132\u0006\u0010(\u001a\u00020\u0011H\u0002J\u001c\u0010)\u001a\u00020\u0013*\u00020\u000f2\u0006\u0010(\u001a\u00020\u00112\u0006\u0010*\u001a\u00020\u001fH\u0002J\u0014\u00100\u001a\u000201*\u0002022\u0006\u00103\u001a\u00020&H\u0002J\u0016\u00104\u001a\u00020&2\f\b\u0001\u00105\u001a\u00020&:\u0002\b6H\u0002J/\u00107\u001a\u00020\u00152\f\b\u0001\u00105\u001a\u00020&:\u0002\b82\u0012\u00109\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00010:\"\u00020\u0001H\u0002¢\u0006\u0002\u0010;J\u0016\u0010<\u001a\u00020\u00152\f\b\u0001\u00105\u001a\u00020&:\u0002\b8H\u0002J\b\u0010=\u001a\u00020\u0013H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010+\u001a\u00020\u000f*\u00020\u00118BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b,\u0010-R\u0018\u0010.\u001a\u00020\u000f*\u00020\u00118BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b/\u0010-¨\u0006?"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ChickenChargeElement;", "", "binding", "Lru/mrlargha/commonui/databinding/HudElementChickenChargeBinding;", "notifier", "Lru/mrlargha/commonui/core/SAMPUIElement;", "<init>", "(Lru/mrlargha/commonui/databinding/HudElementChickenChargeBinding;Lru/mrlargha/commonui/core/SAMPUIElement;)V", "animator1", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/PercentMover;", "animator2", "expressRenderer", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ExpressTestRenderer;", "sideImages", "", "Landroid/widget/ImageView;", "currentVariant", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ChickenChargeVariant;", "setVisibility", "", "data", "", "setInfo", "setData", "info", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/StageState;", "renderAction", "renderStage", "renderPlayerOne", "renderPlayerTwo", "renderTargetZone", "", "renderTurnState", "showMainState", "setResult", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/HudChickenChargeResult;", "setType", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "applyVariant", "variant", "applySideImage", "isRight", "leftSideImage", "getLeftSideImage", "(Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ChickenChargeVariant;)Landroid/widget/ImageView;", "rightSideImage", "getRightSideImage", "percentToX", "", "Landroid/view/View;", "percent", "dimen", "resId", "Landroidx/annotation/DimenRes;", TypedValues.Custom.S_STRING, "Landroidx/annotation/StringRes;", "args", "", "(I[Ljava/lang/Object;)Ljava/lang/String;", "stringOrEmpty", "stopAnimations", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+import ru.mrlargha.commonui.utils.ui.LazyBitmapDrawableKt;
+@Metadata(d1 = {"\u0000\u008a\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\n\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0007\u0018\u0000 G2\u00020\u0001:\u0001GB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dJ\u000e\u0010\u001e\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dJ\u0016\u0010\u001f\u001a\u00020\u001b2\f\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00170\u0012H\u0002J\u0010\u0010!\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0017H\u0002J\u0010\u0010\"\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0017H\u0002J\u0010\u0010#\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0017H\u0002J\u0010\u0010$\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0017H\u0002J\u0010\u0010%\u001a\u00020&2\u0006\u0010\u001c\u001a\u00020\u0017H\u0002J\u0010\u0010'\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0017H\u0002J\b\u0010(\u001a\u00020\u001bH\u0002J\u0014\u0010)\u001a\u00020\u001b2\f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020*0\u0012J\u000e\u0010+\u001a\u00020\u001b2\u0006\u0010,\u001a\u00020-J\u0010\u0010.\u001a\u00020\u001b2\u0006\u0010/\u001a\u00020\u0015H\u0002J\u001c\u00100\u001a\u00020\u001b*\u00020\u00132\u0006\u0010/\u001a\u00020\u00152\u0006\u00101\u001a\u00020&H\u0002J\u0014\u00107\u001a\u000208*\u0002092\u0006\u0010:\u001a\u00020-H\u0002J\u0016\u0010;\u001a\u00020-2\f\b\u0001\u0010<\u001a\u00020-:\u0002\b=H\u0002J/\u0010>\u001a\u00020\u001d2\f\b\u0001\u0010<\u001a\u00020-:\u0002\b?2\u0012\u0010@\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00010A\"\u00020\u0001H\u0002¢\u0006\u0002\u0010BJ\u0016\u0010C\u001a\u00020\u001d2\f\b\u0001\u0010<\u001a\u00020-:\u0002\b?H\u0002J\u0010\u0010D\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0017H\u0002J\b\u0010\u0018\u001a\u00020\u0019H\u0002J\b\u0010E\u001a\u00020\u001bH\u0002J\b\u0010F\u001a\u00020\u001bH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000e\u001a\u00020\f8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0010R\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00130\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0016\u001a\u0004\u0018\u00010\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u00102\u001a\u00020\u0013*\u00020\u00158BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b3\u00104R\u0018\u00105\u001a\u00020\u0013*\u00020\u00158BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b6\u00104¨\u0006H"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ChickenChargeElement;", "", "binding", "Lru/mrlargha/commonui/databinding/HudElementChickenChargeBinding;", "notifier", "Lru/mrlargha/commonui/core/SAMPUIElement;", "<init>", "(Lru/mrlargha/commonui/databinding/HudElementChickenChargeBinding;Lru/mrlargha/commonui/core/SAMPUIElement;)V", "animator1", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/PercentMover;", "animator2", "expressRenderer", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ExpressTestRenderer;", "solderRenderer", "scaleRenderer", "getScaleRenderer", "()Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ExpressTestRenderer;", "sideImages", "", "Landroid/widget/ImageView;", "currentVariant", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ChickenChargeVariant;", "lastInfo", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/StageState;", "solderSounds", "Lru/mrlargha/commonui/utils/MinigameSoundPlayer;", "setVisibility", "", "data", "", "setInfo", "setData", "info", "renderAction", "renderStage", "renderPlayerOne", "renderPlayerTwo", "renderTargetZone", "", "renderTurnState", "showMainState", "setResult", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/HudChickenChargeResult;", "setType", "type", "", "applyVariant", "variant", "applySideImage", "isRight", "leftSideImage", "getLeftSideImage", "(Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ChickenChargeVariant;)Landroid/widget/ImageView;", "rightSideImage", "getRightSideImage", "percentToX", "", "Landroid/view/View;", "percent", "dimen", "resId", "Landroidx/annotation/DimenRes;", TypedValues.Custom.S_STRING, "Landroidx/annotation/StringRes;", "args", "", "(I[Ljava/lang/Object;)Ljava/lang/String;", "stringOrEmpty", "playSolderSounds", "releaseSolderSounds", "stopAnimations", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class ChickenChargeElement {
     public static final int CHICKEN = 0;
     private static final int CLICK_CLOSE = 92;
@@ -40,13 +44,17 @@ public final class ChickenChargeElement {
     public static final int HAY = 2;
     public static final int SAFE = 3;
     public static final int SAWMILL = 1;
+    public static final int SOLDERING = 6;
     private final PercentMover animator1;
     private final PercentMover animator2;
     private final HudElementChickenChargeBinding binding;
     private ChickenChargeVariant currentVariant;
     private final ExpressTestRenderer expressRenderer;
+    private StageState lastInfo;
     private final SAMPUIElement notifier;
     private final List<ImageView> sideImages;
+    private final ExpressTestRenderer solderRenderer;
+    private MinigameSoundPlayer solderSounds;
     public static final Companion Companion = new Companion(null);
     private static final int BUTTON_BG_MAIN = Color.parseColor("#000B22");
     private static final int BUTTON_START_BG = Color.parseColor("#1C692D");
@@ -73,11 +81,18 @@ public final class ChickenChargeElement {
         this.animator2 = new PercentMover(player2progressbar, player2target);
         HudElementChickenChargeExpressBinding express = binding.express;
         Intrinsics.checkNotNullExpressionValue(express, "express");
-        this.expressRenderer = new ExpressTestRenderer(express, notifier);
+        this.expressRenderer = new ExpressTestRenderer(express, notifier, null, 4, null);
+        HudElementChickenChargeExpressBinding bind = HudElementChickenChargeExpressBinding.bind(binding.solder.getRoot());
+        Intrinsics.checkNotNullExpressionValue(bind, "bind(...)");
+        this.solderRenderer = new ExpressTestRenderer(bind, notifier, ExpressSkin.Companion.getSOLDERING());
         this.sideImages = CollectionsKt.listOf((Object[]) new ImageView[]{binding.ivBgLeftVariant, binding.ivBgRightVariant});
         ChickenChargeVariant fromType = ChickenChargeVariant.Companion.fromType(0);
         this.currentVariant = fromType;
         applyVariant(fromType);
+    }
+
+    private final ExpressTestRenderer getScaleRenderer() {
+        return this.currentVariant.isSoldering() ? this.solderRenderer : this.expressRenderer;
     }
 
     public final void setVisibility(String data) {
@@ -85,9 +100,16 @@ public final class ChickenChargeElement {
         if (Intrinsics.areEqual(data, "1")) {
             showMainState();
             this.binding.getRoot().setVisibility(0);
+            StageState stageState = this.lastInfo;
+            if (stageState != null) {
+                setData(CollectionsKt.listOf(stageState));
+                return;
+            }
             return;
         }
+        this.lastInfo = null;
         stopAnimations();
+        releaseSolderSounds();
         this.binding.getRoot().setVisibility(8);
     }
 
@@ -96,8 +118,13 @@ public final class ChickenChargeElement {
         if (stageState == null) {
             return;
         }
+        this.lastInfo = stageState;
         if (this.currentVariant.isExpressTest()) {
-            this.expressRenderer.render(stageState);
+            getScaleRenderer().render(stageState);
+            if (this.currentVariant.isSoldering()) {
+                playSolderSounds(stageState);
+                return;
+            }
             return;
         }
         renderAction(stageState);
@@ -312,7 +339,7 @@ public final class ChickenChargeElement {
             ImageView ivBgMain = hudElementChickenChargeBinding.ivBgMain;
             Intrinsics.checkNotNullExpressionValue(ivBgMain, "ivBgMain");
             ivBgMain.setVisibility(8);
-            this.expressRenderer.showMain();
+            getScaleRenderer().showMain();
             return;
         }
         LinearLayout main3 = hudElementChickenChargeBinding.main;
@@ -338,6 +365,7 @@ public final class ChickenChargeElement {
         if (hudChickenChargeResult == null) {
             return;
         }
+        this.lastInfo = null;
         HudElementChickenChargeBinding hudElementChickenChargeBinding = this.binding;
         stopAnimations();
         if (this.currentVariant.isExpressTest()) {
@@ -359,13 +387,23 @@ public final class ChickenChargeElement {
             ImageView ivBgMain = hudElementChickenChargeBinding.ivBgMain;
             Intrinsics.checkNotNullExpressionValue(ivBgMain, "ivBgMain");
             ivBgMain.setVisibility(8);
-            this.expressRenderer.showResult(hudChickenChargeResult);
+            getScaleRenderer().showResult(hudChickenChargeResult);
+            if (this.currentVariant.isSoldering()) {
+                MinigameSoundPlayer minigameSoundPlayer = this.solderSounds;
+                if (minigameSoundPlayer != null) {
+                    minigameSoundPlayer.stopMusic();
+                }
+                solderSounds().playSound(hudChickenChargeResult.getSuccess() == 1 ? R.raw.minigame_ny_success : R.raw.minigame_ny_fail);
+                return;
+            }
             return;
         }
-        hudElementChickenChargeBinding.ivBgMain.setImageResource(this.currentVariant.getFinalBgRes());
         ImageView ivBgMain2 = hudElementChickenChargeBinding.ivBgMain;
         Intrinsics.checkNotNullExpressionValue(ivBgMain2, "ivBgMain");
-        ImageView imageView = ivBgMain2;
+        LazyBitmapDrawableKt.setLazyImageResource(ivBgMain2, this.currentVariant.getFinalBgRes());
+        ImageView ivBgMain3 = hudElementChickenChargeBinding.ivBgMain;
+        Intrinsics.checkNotNullExpressionValue(ivBgMain3, "ivBgMain");
+        ImageView imageView = ivBgMain3;
         ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
         if (layoutParams != null) {
             layoutParams.height = dimen(this.currentVariant.getFinalBgHeightRes());
@@ -399,20 +437,26 @@ public final class ChickenChargeElement {
     }
 
     public final void setType(int i) {
-        if (this.currentVariant.isExpressTest() || i == 5) {
+        this.lastInfo = null;
+        if (this.currentVariant.isExpressTest() || i == 5 || i == 6) {
             stopAnimations();
         }
-        this.currentVariant = ChickenChargeVariant.Companion.fromType(i);
+        ChickenChargeVariant fromType = ChickenChargeVariant.Companion.fromType(i);
+        this.currentVariant = fromType;
+        if (!fromType.isSoldering()) {
+            releaseSolderSounds();
+        }
         showMainState();
         this.binding.getRoot().setVisibility(0);
     }
 
     private final void applyVariant(ChickenChargeVariant chickenChargeVariant) {
         HudElementChickenChargeBinding hudElementChickenChargeBinding = this.binding;
-        if (chickenChargeVariant.isExpressTest()) {
-            FrameLayout root = hudElementChickenChargeBinding.express.getRoot();
-            Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
-            root.setVisibility(0);
+        boolean isExpressTest = chickenChargeVariant.isExpressTest();
+        ExpressTestRenderer expressTestRenderer = this.expressRenderer;
+        if (isExpressTest) {
+            expressTestRenderer.setVisible(!chickenChargeVariant.isSoldering());
+            this.solderRenderer.setVisible(chickenChargeVariant.isSoldering());
             ImageView ivBgText = hudElementChickenChargeBinding.ivBgText;
             Intrinsics.checkNotNullExpressionValue(ivBgText, "ivBgText");
             ivBgText.setVisibility(8);
@@ -427,27 +471,30 @@ public final class ChickenChargeElement {
             ivBgRightVariant.setVisibility(8);
             return;
         }
-        FrameLayout root2 = hudElementChickenChargeBinding.express.getRoot();
-        Intrinsics.checkNotNullExpressionValue(root2, "getRoot(...)");
-        root2.setVisibility(8);
+        expressTestRenderer.setVisible(false);
+        this.solderRenderer.setVisible(false);
         for (ImageView imageView : this.sideImages) {
             imageView.setVisibility(8);
         }
         ImageView ivBgText2 = hudElementChickenChargeBinding.ivBgText;
         Intrinsics.checkNotNullExpressionValue(ivBgText2, "ivBgText");
         ivBgText2.setVisibility(0);
-        hudElementChickenChargeBinding.ivBgText.setImageResource(chickenChargeVariant.getTitleRes());
-        hudElementChickenChargeBinding.ivBgMain.setImageResource(chickenChargeVariant.getMainBgRes());
+        ImageView ivBgText3 = hudElementChickenChargeBinding.ivBgText;
+        Intrinsics.checkNotNullExpressionValue(ivBgText3, "ivBgText");
+        LazyBitmapDrawableKt.setLazyImageResource(ivBgText3, chickenChargeVariant.getTitleRes());
         ImageView ivBgMain2 = hudElementChickenChargeBinding.ivBgMain;
         Intrinsics.checkNotNullExpressionValue(ivBgMain2, "ivBgMain");
-        ImageView imageView2 = ivBgMain2;
+        LazyBitmapDrawableKt.setLazyImageResource(ivBgMain2, chickenChargeVariant.getMainBgRes());
+        ImageView ivBgMain3 = hudElementChickenChargeBinding.ivBgMain;
+        Intrinsics.checkNotNullExpressionValue(ivBgMain3, "ivBgMain");
+        ImageView imageView2 = ivBgMain3;
         ViewGroup.LayoutParams layoutParams = imageView2.getLayoutParams();
         if (layoutParams != null) {
             layoutParams.height = dimen(chickenChargeVariant.getMainBgHeightRes());
             imageView2.setLayoutParams(layoutParams);
-            ImageView ivBgMain3 = hudElementChickenChargeBinding.ivBgMain;
-            Intrinsics.checkNotNullExpressionValue(ivBgMain3, "ivBgMain");
-            ivBgMain3.setVisibility(0);
+            ImageView ivBgMain4 = hudElementChickenChargeBinding.ivBgMain;
+            Intrinsics.checkNotNullExpressionValue(ivBgMain4, "ivBgMain");
+            ivBgMain4.setVisibility(0);
             hudElementChickenChargeBinding.ivBgMain.setImageTintList(null);
             FrameLayout player2target = hudElementChickenChargeBinding.player2target;
             Intrinsics.checkNotNullExpressionValue(player2target, "player2target");
@@ -516,7 +563,7 @@ public final class ChickenChargeElement {
     }
 
     private final void applySideImage(ImageView imageView, ChickenChargeVariant chickenChargeVariant, boolean z) {
-        imageView.setImageResource(chickenChargeVariant.getSideImageRes());
+        LazyBitmapDrawableKt.setLazyImageResource(imageView, chickenChargeVariant.getSideImageRes());
         ImageView imageView2 = imageView;
         ViewGroup.LayoutParams layoutParams = imageView2.getLayoutParams();
         if (layoutParams == null) {
@@ -562,13 +609,50 @@ public final class ChickenChargeElement {
         return i == 0 ? "" : string(i, new Object[0]);
     }
 
+    private final void playSolderSounds(StageState stageState) {
+        MinigameSoundPlayer solderSounds = solderSounds();
+        solderSounds.startMusic();
+        StageUserInfo stageUserInfo = (StageUserInfo) CollectionsKt.getOrNull(stageState.getInfoUser(), 0);
+        if (stageUserInfo != null && stageUserInfo.getMoving() == 1 && stageState.isMyState() == 1) {
+            solderSounds.startLoop(R.raw.hud_solder_loop);
+        } else {
+            solderSounds.stopLoop();
+        }
+    }
+
+    private final MinigameSoundPlayer solderSounds() {
+        MinigameSoundPlayer minigameSoundPlayer = this.solderSounds;
+        if (minigameSoundPlayer == null) {
+            MinigameSoundPlayer minigameSoundPlayer2 = new MinigameSoundPlayer();
+            Context context = this.binding.getRoot().getContext();
+            Intrinsics.checkNotNullExpressionValue(context, "getContext(...)");
+            minigameSoundPlayer2.useSoundSet(context, new MinigameSoundSet(Integer.valueOf(R.raw.hud_solder_music), null, null, null, null, null, null, null, CollectionsKt.listOf((Object[]) new Integer[]{Integer.valueOf(R.raw.hud_solder_loop), Integer.valueOf(R.raw.minigame_ny_success), Integer.valueOf(R.raw.minigame_ny_fail)}), LauncherApkNetworkPolicy.IPV6_UNIQUE_LOCAL_MASK, null));
+            this.solderSounds = minigameSoundPlayer2;
+            return minigameSoundPlayer2;
+        }
+        return minigameSoundPlayer;
+    }
+
+    private final void releaseSolderSounds() {
+        MinigameSoundPlayer minigameSoundPlayer = this.solderSounds;
+        if (minigameSoundPlayer != null) {
+            minigameSoundPlayer.release();
+        }
+        this.solderSounds = null;
+    }
+
     private final void stopAnimations() {
+        MinigameSoundPlayer minigameSoundPlayer = this.solderSounds;
+        if (minigameSoundPlayer != null) {
+            minigameSoundPlayer.stopLoop();
+        }
         this.animator1.stop(false);
         this.animator2.stop(false);
         this.expressRenderer.stopAnimations();
+        this.solderRenderer.stopAnimations();
     }
 
-    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\t\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u000fX\u0082T¢\u0006\u0002\n\u0000R\u0015\u0010\u0011\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0012¢\u0006\u0002\n\u0000R\u0015\u0010\u0013\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0012¢\u0006\u0002\n\u0000R\u0015\u0010\u0014\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0012¢\u0006\u0002\n\u0000R\u0015\u0010\u0015\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0012¢\u0006\u0002\n\u0000R\u0015\u0010\u0016\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0012¢\u0006\u0002\n\u0000R\u0015\u0010\u0017\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0012¢\u0006\u0002\n\u0000R\u0015\u0010\u0018\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0012¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ChickenChargeElement$Companion;", "", "<init>", "()V", "CHICKEN", "", "SAWMILL", "HAY", "SAFE", "FIRE_EXTINGUISHER", "EXPRESS_TEST", "CLICK_START", "CLICK_STOP", "CLICK_CLOSE", "ENABLED_ALPHA", "", "DISABLED_ALPHA", "BUTTON_BG_MAIN", "Landroidx/annotation/ColorInt;", "BUTTON_START_BG", "BUTTON_START_BORDER", "BUTTON_STOP_BG", "BUTTON_STOP_BORDER", "RESULT_SUCCESS_COLOR", "RESULT_FAIL_COLOR", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\n\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0010X\u0082T¢\u0006\u0002\n\u0000R\u0015\u0010\u0012\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0013¢\u0006\u0002\n\u0000R\u0015\u0010\u0014\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0013¢\u0006\u0002\n\u0000R\u0015\u0010\u0015\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0013¢\u0006\u0002\n\u0000R\u0015\u0010\u0016\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0013¢\u0006\u0002\n\u0000R\u0015\u0010\u0017\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0013¢\u0006\u0002\n\u0000R\u0015\u0010\u0018\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0013¢\u0006\u0002\n\u0000R\u0015\u0010\u0019\u001a\u00020\u00058\u0002X\u0083\u0004\u0092\u0002\u0002\b\u0013¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_charge/ChickenChargeElement$Companion;", "", "<init>", "()V", "CHICKEN", "", "SAWMILL", "HAY", "SAFE", "FIRE_EXTINGUISHER", "EXPRESS_TEST", "SOLDERING", "CLICK_START", "CLICK_STOP", "CLICK_CLOSE", "ENABLED_ALPHA", "", "DISABLED_ALPHA", "BUTTON_BG_MAIN", "Landroidx/annotation/ColorInt;", "BUTTON_START_BG", "BUTTON_START_BORDER", "BUTTON_STOP_BG", "BUTTON_STOP_BORDER", "RESULT_SUCCESS_COLOR", "RESULT_FAIL_COLOR", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -597,6 +681,7 @@ public final class ChickenChargeElement {
             setData(arrayList);
         } catch (Exception e) {
             e.printStackTrace();
+            this.lastInfo = null;
             stopAnimations();
             this.binding.getRoot().setVisibility(8);
         }

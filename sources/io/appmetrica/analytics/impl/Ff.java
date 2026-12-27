@@ -3,7 +3,7 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.coreapi.internal.data.ProtobufConverter;
 import java.util.ArrayList;
 public final class Ff implements ProtobufConverter {
-    public final Rf f550a;
+    public final Rf f553a;
     public final Af b;
 
     public Ff() {
@@ -13,7 +13,7 @@ public final class Ff implements ProtobufConverter {
     @Override
     public final Nf fromModel(Df df) {
         Nf nf = new Nf();
-        nf.f689a = this.f550a.fromModel(df.f517a);
+        nf.f692a = this.f553a.fromModel(df.f520a);
         nf.b = new Mf[df.b.size()];
         int i = 0;
         for (Cf cf : df.b) {
@@ -24,7 +24,7 @@ public final class Ff implements ProtobufConverter {
     }
 
     public Ff(Rf rf, Af af) {
-        this.f550a = rf;
+        this.f553a = rf;
         this.b = af;
     }
 
@@ -35,8 +35,8 @@ public final class Ff implements ProtobufConverter {
         for (Mf mf : nf.b) {
             arrayList.add(this.b.toModel(mf));
         }
-        Lf lf = nf.f689a;
-        Rf rf = this.f550a;
+        Lf lf = nf.f692a;
+        Rf rf = this.f553a;
         if (lf == null) {
             model = rf.toModel(new Lf());
         } else {

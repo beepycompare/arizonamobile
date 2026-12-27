@@ -2,10 +2,10 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.internal.CounterConfigurationReporterType;
 public final class Z6 {
-    public final CounterConfigurationReporterType f871a;
+    public final CounterConfigurationReporterType f874a;
 
     public Z6(CounterConfigurationReporterType counterConfigurationReporterType) {
-        this.f871a = counterConfigurationReporterType;
+        this.f874a = counterConfigurationReporterType;
     }
 
     /*

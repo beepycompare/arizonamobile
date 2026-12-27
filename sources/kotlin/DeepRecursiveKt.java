@@ -15,6 +15,6 @@ public final class DeepRecursiveKt {
 
     static {
         Result.Companion companion = Result.Companion;
-        UNDEFINED_RESULT = Result.m9975constructorimpl(IntrinsicsKt.getCOROUTINE_SUSPENDED());
+        UNDEFINED_RESULT = Result.m9987constructorimpl(IntrinsicsKt.getCOROUTINE_SUSPENDED());
     }
 }

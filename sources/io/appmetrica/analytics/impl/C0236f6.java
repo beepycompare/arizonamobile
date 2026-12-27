@@ -19,7 +19,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 public class C0236f6 implements CounterReportApi, Parcelable {
     public static final Parcelable.Creator<C0236f6> CREATOR = new C0210e6();
-    protected String f979a;
+    protected String f982a;
     protected String b;
     public String c;
     public int d;
@@ -92,7 +92,7 @@ public class C0236f6 implements CounterReportApi, Parcelable {
 
     @Override
     public final String getName() {
-        return this.f979a;
+        return this.f982a;
     }
 
     @Override
@@ -131,7 +131,7 @@ public class C0236f6 implements CounterReportApi, Parcelable {
     }
 
     public final boolean l() {
-        return this.f979a == null;
+        return this.f982a == null;
     }
 
     public final boolean m() {
@@ -156,7 +156,7 @@ public class C0236f6 implements CounterReportApi, Parcelable {
 
     @Override
     public void setName(String str) {
-        this.f979a = str;
+        this.f982a = str;
     }
 
     @Override
@@ -176,7 +176,7 @@ public class C0236f6 implements CounterReportApi, Parcelable {
 
     public final String toString() {
         Locale locale = Locale.US;
-        String str = this.f979a;
+        String str = this.f982a;
         String str2 = Db.a(this.d).b;
         String str3 = this.b;
         if (str3 == null) {
@@ -190,13 +190,13 @@ public class C0236f6 implements CounterReportApi, Parcelable {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         Bundle bundle = new Bundle();
-        bundle.putString("CounterReport.Event", this.f979a);
+        bundle.putString("CounterReport.Event", this.f982a);
         bundle.putString("CounterReport.Value", this.b);
         bundle.putInt("CounterReport.Type", this.d);
         bundle.putInt("CounterReport.CustomType", this.e);
         bundle.putInt("CounterReport.TRUNCATED", this.g);
         bundle.putString("CounterReport.ProfileID", this.h);
-        bundle.putInt("CounterReport.UniquenessStatus", this.k.f460a);
+        bundle.putInt("CounterReport.UniquenessStatus", this.k.f463a);
         Bundle bundle2 = this.m;
         if (bundle2 != null) {
             bundle.putParcelable("CounterReport.Payload", bundle2);
@@ -214,7 +214,7 @@ public class C0236f6 implements CounterReportApi, Parcelable {
         bundle.putLong("CounterReport.CreationTimestamp", this.j);
         G9 g9 = this.l;
         if (g9 != null) {
-            bundle.putInt("CounterReport.Source", g9.f566a);
+            bundle.putInt("CounterReport.Source", g9.f569a);
         }
         Boolean bool = this.n;
         if (bool != null) {
@@ -256,7 +256,7 @@ public class C0236f6 implements CounterReportApi, Parcelable {
         this.k = Aa.UNKNOWN;
         this.p = new HashMap();
         SystemTimeProvider systemTimeProvider = new SystemTimeProvider();
-        this.f979a = str2;
+        this.f982a = str2;
         this.d = i;
         this.b = str;
         this.i = systemTimeProvider.elapsedRealtime();
@@ -330,7 +330,7 @@ public class C0236f6 implements CounterReportApi, Parcelable {
 
     public static C0236f6 a(C0236f6 c0236f6, Db db) {
         C0236f6 d = d(c0236f6);
-        d.d = db.f515a;
+        d.d = db.f518a;
         return d;
     }
 
@@ -362,7 +362,7 @@ public class C0236f6 implements CounterReportApi, Parcelable {
             JSONObject jSONObject = new JSONObject();
             if (k2 != null) {
                 jSONObject.put("background_restricted", k2.b);
-                J2 j2 = k2.f627a;
+                J2 j2 = k2.f630a;
                 c0491p2.getClass();
                 if (j2 != null) {
                     int ordinal = j2.ordinal();

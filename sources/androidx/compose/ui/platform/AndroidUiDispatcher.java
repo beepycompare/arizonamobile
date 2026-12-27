@@ -138,7 +138,7 @@ public final class AndroidUiDispatcher extends CoroutineDispatcher {
     }
 
     @Override
-    public void mo11571dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+    public void mo11583dispatch(CoroutineContext coroutineContext, Runnable runnable) {
         synchronized (this.lock) {
             this.toRunTrampolined.addLast(runnable);
             if (!this.scheduledTrampolineDispatch) {

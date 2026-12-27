@@ -2,15 +2,15 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.data.Savable;
 public final class N implements Savable {
-    public final O f676a;
+    public final O f679a;
 
     public N(O o) {
-        this.f676a = o;
+        this.f679a = o;
     }
 
     @Override
     public final Boolean getValue() {
-        return Boolean.valueOf(this.f676a.f696a.a(false));
+        return Boolean.valueOf(this.f679a.f699a.a(false));
     }
 
     @Override
@@ -19,6 +19,6 @@ public final class N implements Savable {
     }
 
     public final void a(boolean z) {
-        this.f676a.f696a.e(z);
+        this.f679a.f699a.e(z);
     }
 }

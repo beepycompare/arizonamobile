@@ -3,7 +3,7 @@ package io.appmetrica.analytics.billing.impl;
 import io.appmetrica.analytics.billinginterface.internal.Period;
 import io.appmetrica.analytics.billinginterface.internal.ProductType;
 public abstract class n {
-    public static final int[] f272a;
+    public static final int[] f275a;
     public static final int[] b;
 
     static {
@@ -16,7 +16,7 @@ public abstract class n {
             iArr[ProductType.SUBS.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
-        f272a = iArr;
+        f275a = iArr;
         int[] iArr2 = new int[Period.TimeUnit.values().length];
         try {
             iArr2[Period.TimeUnit.DAY.ordinal()] = 1;

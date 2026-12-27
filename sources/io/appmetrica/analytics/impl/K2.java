@@ -2,11 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class K2 {
-    public final J2 f627a;
+    public final J2 f630a;
     public final Boolean b;
 
     public K2(J2 j2, Boolean bool) {
-        this.f627a = j2;
+        this.f630a = j2;
         this.b = bool;
     }
 
@@ -16,7 +16,7 @@ public final class K2 {
         }
         if (obj != null && K2.class == obj.getClass()) {
             K2 k2 = (K2) obj;
-            if (this.f627a != k2.f627a) {
+            if (this.f630a != k2.f630a) {
                 return false;
             }
             Boolean bool = this.b;
@@ -31,13 +31,13 @@ public final class K2 {
     }
 
     public final int hashCode() {
-        J2 j2 = this.f627a;
+        J2 j2 = this.f630a;
         int hashCode = (j2 != null ? j2.hashCode() : 0) * 31;
         Boolean bool = this.b;
         return hashCode + (bool != null ? bool.hashCode() : 0);
     }
 
     public final String toString() {
-        return "BackgroundRestrictionsState{mAppStandByBucket=" + this.f627a + ", mBackgroundRestricted=" + this.b + AbstractJsonLexerKt.END_OBJ;
+        return "BackgroundRestrictionsState{mAppStandByBucket=" + this.f630a + ", mBackgroundRestricted=" + this.b + AbstractJsonLexerKt.END_OBJ;
     }
 }

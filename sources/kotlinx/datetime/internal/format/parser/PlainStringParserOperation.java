@@ -28,10 +28,10 @@ public final class PlainStringParserOperation<Output> implements ParserOperation
     }
 
     @Override
-    public Object mo11610consumeFANa98k(Output output, final CharSequence input, final int i) {
+    public Object mo11622consumeFANa98k(Output output, final CharSequence input, final int i) {
         Intrinsics.checkNotNullParameter(input, "input");
         if (this.string.length() + i > input.length()) {
-            return ParseResult.Companion.m11620ErrorRg3Co2E(i, new Function0() {
+            return ParseResult.Companion.m11632ErrorRg3Co2E(i, new Function0() {
                 @Override
                 public final Object invoke() {
                     return PlainStringParserOperation.consume_FANa98k$lambda$3(PlainStringParserOperation.this);
@@ -41,7 +41,7 @@ public final class PlainStringParserOperation<Output> implements ParserOperation
         int length = this.string.length();
         for (final int i2 = 0; i2 < length; i2++) {
             if (input.charAt(i + i2) != this.string.charAt(i2)) {
-                return ParseResult.Companion.m11620ErrorRg3Co2E(i, new Function0() {
+                return ParseResult.Companion.m11632ErrorRg3Co2E(i, new Function0() {
                     @Override
                     public final Object invoke() {
                         return PlainStringParserOperation.consume_FANa98k$lambda$4(PlainStringParserOperation.this, input, i, i2);
@@ -49,7 +49,7 @@ public final class PlainStringParserOperation<Output> implements ParserOperation
                 });
             }
         }
-        return ParseResult.Companion.m11621OkQi1bsqg(i + this.string.length());
+        return ParseResult.Companion.m11633OkQi1bsqg(i + this.string.length());
     }
 
     static final String consume_FANa98k$lambda$3(PlainStringParserOperation plainStringParserOperation) {

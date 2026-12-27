@@ -7,7 +7,7 @@ import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.util.HashMap;
 import java.util.Set;
 public final class C0376kh {
-    public final Context f1070a;
+    public final Context f1073a;
     public final Fl b;
     public final D6 c;
     public final Pb d = new Pb();
@@ -15,7 +15,7 @@ public final class C0376kh {
     public final Consumer f;
 
     public C0376kh(Context context, final InterfaceC0598t6 interfaceC0598t6, final Db db, Fl fl, D6 d6) {
-        this.f1070a = context;
+        this.f1073a = context;
         this.b = fl;
         this.c = d6;
         this.f = new Consumer() {
@@ -30,14 +30,14 @@ public final class C0376kh {
         String str = lb.h;
         C0260g4 c0260g4 = new C0260g4(str, lb.e, lb.f, lb.g, lb.i);
         String str2 = lb.b;
-        byte[] bArr = lb.f648a;
+        byte[] bArr = lb.f651a;
         int i = lb.c;
         HashMap hashMap = lb.d;
         String str3 = lb.j;
         PublicLogger orCreatePublicLogger = LoggerStorage.getOrCreatePublicLogger(str);
         long a2 = ((C0602ta) c0376kh.c).a(lb);
-        Set set = Q9.f732a;
-        C0183d4 c0183d4 = new C0183d4(bArr, str2, db.f515a, orCreatePublicLogger);
+        Set set = Q9.f735a;
+        C0183d4 c0183d4 = new C0183d4(bArr, str2, db.f518a, orCreatePublicLogger);
         c0183d4.b(a2);
         c0183d4.q = hashMap;
         c0183d4.g = i;

@@ -2,11 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import java.util.HashMap;
 public final class C0563rn {
-    public final HashMap f1190a;
+    public final HashMap f1193a;
 
     public C0563rn() {
         HashMap hashMap = new HashMap();
-        this.f1190a = hashMap;
+        this.f1193a = hashMap;
         C0408ln c0408ln = new C0408ln();
         C0434mn c0434mn = new C0434mn();
         C0460nn c0460nn = new C0460nn();
@@ -18,6 +18,6 @@ public final class C0563rn {
     }
 
     public static InterfaceC0589sn a(Class cls) {
-        return (InterfaceC0589sn) AbstractC0538qn.f1175a.f1190a.get(cls);
+        return (InterfaceC0589sn) AbstractC0538qn.f1178a.f1193a.get(cls);
     }
 }

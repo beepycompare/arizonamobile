@@ -13,7 +13,7 @@ public final class Cg extends MessageNano {
     public static final int g = 2;
     public static final int h = 3;
     public static volatile Cg[] i;
-    public String f502a;
+    public String f505a;
     public long b;
     public long c;
     public int d;
@@ -34,7 +34,7 @@ public final class Cg extends MessageNano {
     }
 
     public final Cg a() {
-        this.f502a = "";
+        this.f505a = "";
         this.b = 0L;
         this.c = 0L;
         this.d = 0;
@@ -45,8 +45,8 @@ public final class Cg extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f502a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f502a);
+        if (!this.f505a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f505a);
         }
         long j = this.b;
         if (j != 0) {
@@ -62,8 +62,8 @@ public final class Cg extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f502a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f502a);
+        if (!this.f505a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f505a);
         }
         long j = this.b;
         if (j != 0) {
@@ -87,7 +87,7 @@ public final class Cg extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f502a = codedInputByteBufferNano.readString();
+                this.f505a = codedInputByteBufferNano.readString();
             } else if (readTag == 16) {
                 this.b = codedInputByteBufferNano.readUInt64();
             } else if (readTag == 24) {

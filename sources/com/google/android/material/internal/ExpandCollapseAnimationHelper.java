@@ -99,7 +99,7 @@ public class ExpandCollapseAnimationHelper {
         ofObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                ExpandCollapseAnimationHelper.this.m9640xeb41e2ac(rect, valueAnimator);
+                ExpandCollapseAnimationHelper.this.m9649xeb41e2ac(rect, valueAnimator);
             }
         });
         ValueAnimator.AnimatorUpdateListener animatorUpdateListener = this.additionalUpdateListener;
@@ -111,7 +111,7 @@ public class ExpandCollapseAnimationHelper {
         return ofObject;
     }
 
-    void m9640xeb41e2ac(Rect rect, ValueAnimator valueAnimator) {
+    void m9649xeb41e2ac(Rect rect, ValueAnimator valueAnimator) {
         ViewUtils.setBoundsFromRect(this.expandedView, rect);
     }
 

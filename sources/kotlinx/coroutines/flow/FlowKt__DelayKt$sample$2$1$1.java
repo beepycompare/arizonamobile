@@ -31,17 +31,17 @@ final class FlowKt__DelayKt$sample$2$1$1 extends SuspendLambda implements Functi
     @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         FlowKt__DelayKt$sample$2$1$1 flowKt__DelayKt$sample$2$1$1 = new FlowKt__DelayKt$sample$2$1$1(this.$lastValue, this.$ticker, continuation);
-        flowKt__DelayKt$sample$2$1$1.L$0 = ((ChannelResult) obj).m11535unboximpl();
+        flowKt__DelayKt$sample$2$1$1.L$0 = ((ChannelResult) obj).m11547unboximpl();
         return flowKt__DelayKt$sample$2$1$1;
     }
 
     @Override
     public Object invoke(ChannelResult<? extends Object> channelResult, Continuation<? super Unit> continuation) {
-        return m11552invokeWpGqRn0(channelResult.m11535unboximpl(), continuation);
+        return m11564invokeWpGqRn0(channelResult.m11547unboximpl(), continuation);
     }
 
-    public final Object m11552invokeWpGqRn0(Object obj, Continuation<? super Unit> continuation) {
-        return ((FlowKt__DelayKt$sample$2$1$1) create(ChannelResult.m11523boximpl(obj), continuation)).invokeSuspend(Unit.INSTANCE);
+    public final Object m11564invokeWpGqRn0(Object obj, Continuation<? super Unit> continuation) {
+        return ((FlowKt__DelayKt$sample$2$1$1) create(ChannelResult.m11535boximpl(obj), continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
     @Override
@@ -60,9 +60,9 @@ final class FlowKt__DelayKt$sample$2$1$1 extends SuspendLambda implements Functi
         ReceiveChannel<Unit> receiveChannel = this.$ticker;
         Ref.ObjectRef<Object> objectRef2 = this.$lastValue;
         if (z) {
-            Throwable m11527exceptionOrNullimpl = ChannelResult.m11527exceptionOrNullimpl(r0);
-            if (m11527exceptionOrNullimpl != null) {
-                throw m11527exceptionOrNullimpl;
+            Throwable m11539exceptionOrNullimpl = ChannelResult.m11539exceptionOrNullimpl(r0);
+            if (m11539exceptionOrNullimpl != null) {
+                throw m11539exceptionOrNullimpl;
             }
             receiveChannel.cancel((CancellationException) new ChildCancelledException());
             objectRef2.element = NullSurrogateKt.DONE;

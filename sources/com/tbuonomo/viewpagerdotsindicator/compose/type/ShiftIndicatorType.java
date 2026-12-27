@@ -61,7 +61,7 @@ public final class ShiftIndicatorType extends IndicatorType {
     }
 
     @Override
-    public void mo9951IndicatorTypeComposablejt2gSs(final Function0<Float> globalOffsetProvider, final Modifier modifier, final int i, final float f, final Function1<? super Integer, Unit> function1, Composer composer, final int i2) {
+    public void mo9963IndicatorTypeComposablejt2gSs(final Function0<Float> globalOffsetProvider, final Modifier modifier, final int i, final float f, final Function1<? super Integer, Unit> function1, Composer composer, final int i2) {
         int i3;
         Composer composer2;
         Intrinsics.checkNotNullParameter(globalOffsetProvider, "globalOffsetProvider");
@@ -179,13 +179,13 @@ public final class ShiftIndicatorType extends IndicatorType {
 
                                             @Override
                                             public Dp invoke() {
-                                                return Dp.m8158boximpl(m9954invokeD9Ej5fM());
+                                                return Dp.m8158boximpl(m9966invokeD9Ej5fM());
                                             }
 
-                                            public final float m9954invokeD9Ej5fM() {
-                                                float m9953computeDotWidthchRvn1I;
-                                                m9953computeDotWidthchRvn1I = ShiftIndicatorType.this.m9953computeDotWidthchRvn1I(i6, function02.invoke().floatValue());
-                                                return m9953computeDotWidthchRvn1I;
+                                            public final float m9966invokeD9Ej5fM() {
+                                                float m9965computeDotWidthchRvn1I;
+                                                m9965computeDotWidthchRvn1I = ShiftIndicatorType.this.m9965computeDotWidthchRvn1I(i6, function02.invoke().floatValue());
+                                                return m9965computeDotWidthchRvn1I;
                                             }
                                         });
                                         composer3.updateRememberedValue(rememberedValue2);
@@ -271,13 +271,13 @@ public final class ShiftIndicatorType extends IndicatorType {
                 }
 
                 public final void invoke(Composer composer3, int i5) {
-                    ShiftIndicatorType.this.mo9951IndicatorTypeComposablejt2gSs(globalOffsetProvider, modifier, i, f, function1, composer3, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
+                    ShiftIndicatorType.this.mo9963IndicatorTypeComposablejt2gSs(globalOffsetProvider, modifier, i, f, function1, composer3, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
                 }
             });
         }
     }
 
-    public final float m9953computeDotWidthchRvn1I(int i, float f) {
-        return Dp.m8160constructorimpl(this.dotsGraphic.m9950getSizeD9Ej5fM() + Dp.m8160constructorimpl(Dp.m8160constructorimpl(RangesKt.coerceAtLeast(this.shiftSizeFactor - 1.0f, 0.0f) * this.dotsGraphic.m9950getSizeD9Ej5fM()) * (1.0f - RangesKt.coerceAtMost(Math.abs(i - f), 1.0f))));
+    public final float m9965computeDotWidthchRvn1I(int i, float f) {
+        return Dp.m8160constructorimpl(this.dotsGraphic.m9962getSizeD9Ej5fM() + Dp.m8160constructorimpl(Dp.m8160constructorimpl(RangesKt.coerceAtLeast(this.shiftSizeFactor - 1.0f, 0.0f) * this.dotsGraphic.m9962getSizeD9Ej5fM()) * (1.0f - RangesKt.coerceAtMost(Math.abs(i - f), 1.0f))));
     }
 }

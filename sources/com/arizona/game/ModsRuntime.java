@@ -110,21 +110,21 @@ public final class ModsRuntime {
     }
 
     public static final void start$lambda$2$0(AtomicBoolean atomicBoolean, Context context, String str) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             Intrinsics.checkNotNull(context);
-            m9975constructorimpl = Result.m9975constructorimpl(ModsSynchronizer.synchronize$default(new ModsSynchronizer(context), str, true, null, 4, null));
+            m9987constructorimpl = Result.m9987constructorimpl(ModsSynchronizer.synchronize$default(new ModsSynchronizer(context), str, true, null, 4, null));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            Log.e("Mods", "Runtime import failed", m9978exceptionOrNullimpl);
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            Log.e("Mods", "Runtime import failed", m9990exceptionOrNullimpl);
         }
         atomicBoolean.set(false);
-        String message = m9978exceptionOrNullimpl != null ? m9978exceptionOrNullimpl.getMessage() : null;
+        String message = m9990exceptionOrNullimpl != null ? m9990exceptionOrNullimpl.getMessage() : null;
         if (message == null) {
             message = "";
         }

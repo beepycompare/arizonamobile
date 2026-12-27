@@ -7,7 +7,7 @@ public final class C0771zn extends Z2 {
     }
 
     public final int b() {
-        return this.f869a;
+        return this.f872a;
     }
 
     public C0771zn(int i, String str, PublicLogger publicLogger) {
@@ -18,10 +18,10 @@ public final class C0771zn extends Z2 {
     public final String a(String str) {
         if (str != null) {
             int length = str.length();
-            int i = this.f869a;
+            int i = this.f872a;
             if (length > i) {
                 String substring = str.substring(0, i);
-                this.c.warning("\"%s\" %s size exceeded limit of %d characters", this.b, str, Integer.valueOf(this.f869a));
+                this.c.warning("\"%s\" %s size exceeded limit of %d characters", this.b, str, Integer.valueOf(this.f872a));
                 return substring;
             }
         }

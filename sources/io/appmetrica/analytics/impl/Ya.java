@@ -41,15 +41,15 @@ public final class Ya extends P2 {
                 C0513po a2 = this.b.a((String) entry.getKey());
                 C0513po a3 = this.c.a((String) entry.getValue());
                 int utf8BytesLength = StringUtils.getUtf8BytesLength((String) entry.getValue()) + StringUtils.getUtf8BytesLength((String) entry.getKey());
-                int utf8BytesLength2 = StringUtils.getUtf8BytesLength((String) a3.f1157a) + StringUtils.getUtf8BytesLength((String) a2.f1157a);
-                if (z || utf8BytesLength2 + i4 > this.f715a) {
+                int utf8BytesLength2 = StringUtils.getUtf8BytesLength((String) a3.f1160a) + StringUtils.getUtf8BytesLength((String) a2.f1160a);
+                if (z || utf8BytesLength2 + i4 > this.f718a) {
                     i3++;
                     i += utf8BytesLength;
                     z = true;
                 } else {
                     i = a3.b.getBytesTruncated() + a2.b.getBytesTruncated() + i;
-                    int utf8BytesLength3 = StringUtils.getUtf8BytesLength((String) a3.f1157a) + StringUtils.getUtf8BytesLength((String) a2.f1157a) + i4;
-                    hashMap.put((String) a2.f1157a, (String) a3.f1157a);
+                    int utf8BytesLength3 = StringUtils.getUtf8BytesLength((String) a3.f1160a) + StringUtils.getUtf8BytesLength((String) a2.f1160a) + i4;
+                    hashMap.put((String) a2.f1160a, (String) a3.f1160a);
                     i4 = utf8BytesLength3;
                 }
                 i2++;

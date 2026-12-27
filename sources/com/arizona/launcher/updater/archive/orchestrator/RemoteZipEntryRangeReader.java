@@ -721,10 +721,10 @@ public final class RemoteZipEntryRangeReader {
                 java.lang.String r0 = "result"
                 kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r0)
                 java.lang.String r0 = r2.getDetail()
-                if (r0 != 0) goto L14
+                if (r0 != 0) goto L13
                 com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryReadErrorCode r0 = r2.getCode()
                 java.lang.String r0 = r0.name()
-            L14:
+            L13:
                 r1.<init>(r0)
                 r1.result = r2
                 return

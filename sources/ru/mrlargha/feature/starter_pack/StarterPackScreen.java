@@ -185,14 +185,14 @@ public final class StarterPackScreen extends SAMPUIElement implements InterfaceC
 
     private final void initArizona() {
         StarterPackBinding starterPackBinding = this.binding;
-        starterPackBinding.getRoot().setBackgroundResource(R.drawable.starter_pack_bg_arizona);
+        starterPackBinding.getRoot().setBackgroundResource(R.drawable.lazy_starter_pack_bg_arizona);
         starterPackBinding.ivSecondContainerBg.setImageResource(R.drawable.starter_pack_bg_gradient1_arizona);
         starterPackBinding.button2.setBackgroundResource(R.drawable.starter_pack_gradient_button2_arizona);
     }
 
     private final void initRodina() {
         StarterPackBinding starterPackBinding = this.binding;
-        starterPackBinding.getRoot().setBackgroundResource(R.drawable.starter_pack_bg);
+        starterPackBinding.getRoot().setBackgroundResource(R.drawable.lazy_starter_pack_bg);
         starterPackBinding.ivSecondContainerBg.setImageResource(R.drawable.starter_pack_bg_gradient1);
         starterPackBinding.button2.setBackgroundResource(R.drawable.starter_pack_gradient_button2);
     }

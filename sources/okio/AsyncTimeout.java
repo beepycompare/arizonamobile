@@ -2,6 +2,7 @@ package okio;
 
 import android.support.v4.media.session.PlaybackStateCompat;
 import androidx.exifinterface.media.ExifInterface;
+import com.arizonagames.feature.minigames.cupgame.CupGameProtocol;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import java.io.IOException;
@@ -309,7 +310,7 @@ public class AsyncTimeout extends Timeout {
     }
 
     protected IOException newTimeoutException(IOException iOException) {
-        InterruptedIOException interruptedIOException = new InterruptedIOException("timeout");
+        InterruptedIOException interruptedIOException = new InterruptedIOException(CupGameProtocol.REASON_TIMEOUT);
         if (iOException != null) {
             interruptedIOException.initCause(iOException);
         }

@@ -5,14 +5,14 @@ import io.appmetrica.analytics.AppMetricaConfig;
 import io.appmetrica.analytics.coreapi.internal.executors.ICommonExecutor;
 import io.appmetrica.analytics.coreapi.internal.executors.IHandlerExecutor;
 public final class C0696x0 implements InterfaceC0190db {
-    public final Handler f1276a;
+    public final Handler f1279a;
     public final IHandlerExecutor b;
     public final C0648v4 c;
 
     public C0696x0() {
         IHandlerExecutor a2 = C0570s4.l().g().a();
         this.b = a2;
-        this.f1276a = a2.getHandler();
+        this.f1279a = a2.getHandler();
         this.c = new C0648v4();
     }
 
@@ -22,7 +22,7 @@ public final class C0696x0 implements InterfaceC0190db {
 
     @Override
     public final Handler b() {
-        return this.f1276a;
+        return this.f1279a;
     }
 
     @Override

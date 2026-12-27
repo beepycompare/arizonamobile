@@ -95,7 +95,7 @@ public class SettingsController implements SettingsProvider {
             JSONObject jSONObject = (JSONObject) this.val$crashlyticsWorkers.network.getExecutor().submit(new Callable() {
                 @Override
                 public final Object call() {
-                    return SettingsController.AnonymousClass1.this.m9776xd7ba6dd6();
+                    return SettingsController.AnonymousClass1.this.m9785xd7ba6dd6();
                 }
             }).get();
             if (jSONObject != null) {
@@ -110,7 +110,7 @@ public class SettingsController implements SettingsProvider {
             return Tasks.forResult(null);
         }
 
-        JSONObject m9776xd7ba6dd6() throws Exception {
+        JSONObject m9785xd7ba6dd6() throws Exception {
             return SettingsController.this.settingsSpiCall.invoke(SettingsController.this.settingsRequest, true);
         }
     }

@@ -17,44 +17,44 @@ import kotlinx.datetime.internal.format.parser.Copyable;
 public final class Parser<Output extends Copyable<Output>> {
     private final ParserStructure<Output> commands;
 
-    public static final Parser m11622boximpl(ParserStructure parserStructure) {
+    public static final Parser m11634boximpl(ParserStructure parserStructure) {
         return new Parser(parserStructure);
     }
 
-    public static <Output extends Copyable<Output>> ParserStructure<Output> m11623constructorimpl(ParserStructure<? super Output> commands) {
+    public static <Output extends Copyable<Output>> ParserStructure<Output> m11635constructorimpl(ParserStructure<? super Output> commands) {
         Intrinsics.checkNotNullParameter(commands, "commands");
         return commands;
     }
 
-    public static boolean m11624equalsimpl(ParserStructure<? super Output> parserStructure, Object obj) {
-        return (obj instanceof Parser) && Intrinsics.areEqual(parserStructure, ((Parser) obj).m11633unboximpl());
+    public static boolean m11636equalsimpl(ParserStructure<? super Output> parserStructure, Object obj) {
+        return (obj instanceof Parser) && Intrinsics.areEqual(parserStructure, ((Parser) obj).m11645unboximpl());
     }
 
-    public static final boolean m11625equalsimpl0(ParserStructure<? super Output> parserStructure, ParserStructure<? super Output> parserStructure2) {
+    public static final boolean m11637equalsimpl0(ParserStructure<? super Output> parserStructure, ParserStructure<? super Output> parserStructure2) {
         return Intrinsics.areEqual(parserStructure, parserStructure2);
     }
 
-    public static int m11626hashCodeimpl(ParserStructure<? super Output> parserStructure) {
+    public static int m11638hashCodeimpl(ParserStructure<? super Output> parserStructure) {
         return parserStructure.hashCode();
     }
 
-    public static String m11632toStringimpl(ParserStructure<? super Output> parserStructure) {
+    public static String m11644toStringimpl(ParserStructure<? super Output> parserStructure) {
         return "Parser(commands=" + parserStructure + ')';
     }
 
     public boolean equals(Object obj) {
-        return m11624equalsimpl(this.commands, obj);
+        return m11636equalsimpl(this.commands, obj);
     }
 
     public int hashCode() {
-        return m11626hashCodeimpl(this.commands);
+        return m11638hashCodeimpl(this.commands);
     }
 
     public String toString() {
-        return m11632toStringimpl(this.commands);
+        return m11644toStringimpl(this.commands);
     }
 
-    public final ParserStructure m11633unboximpl() {
+    public final ParserStructure m11645unboximpl() {
         return this.commands;
     }
 
@@ -62,7 +62,7 @@ public final class Parser<Output extends Copyable<Output>> {
         this.commands = parserStructure;
     }
 
-    private static final void m11631parseimpl(ParserStructure<? super Output> parserStructure, CharSequence charSequence, int i, Output output, boolean z, Function1<? super ParseError, Unit> function1, Function2<? super Integer, ? super Output, Unit> function2) {
+    private static final void m11643parseimpl(ParserStructure<? super Output> parserStructure, CharSequence charSequence, int i, Output output, boolean z, Function1<? super ParseError, Unit> function1, Function2<? super Integer, ? super Output, Unit> function2) {
         List mutableListOf = CollectionsKt.mutableListOf(new ParserState(output, parserStructure, i));
         while (true) {
             ParserState parserState = (ParserState) CollectionsKt.removeLastOrNull(mutableListOf);
@@ -76,14 +76,14 @@ public final class Parser<Output extends Copyable<Output>> {
             int i2 = 0;
             while (true) {
                 if (i2 < size) {
-                    Object mo11610consumeFANa98k = ((ParserOperation) parserStructure2.getOperations().get(i2)).mo11610consumeFANa98k(copyable, charSequence, inputPosition);
-                    if (mo11610consumeFANa98k instanceof Integer) {
-                        inputPosition = ((Number) mo11610consumeFANa98k).intValue();
+                    Object mo11622consumeFANa98k = ((ParserOperation) parserStructure2.getOperations().get(i2)).mo11622consumeFANa98k(copyable, charSequence, inputPosition);
+                    if (mo11622consumeFANa98k instanceof Integer) {
+                        inputPosition = ((Number) mo11622consumeFANa98k).intValue();
                         i2++;
-                    } else if (mo11610consumeFANa98k instanceof ParseError) {
-                        function1.invoke((ParseError) mo11610consumeFANa98k);
+                    } else if (mo11622consumeFANa98k instanceof ParseError) {
+                        function1.invoke((ParseError) mo11622consumeFANa98k);
                     } else {
-                        throw new IllegalStateException(("Unexpected parse result: " + mo11610consumeFANa98k).toString());
+                        throw new IllegalStateException(("Unexpected parse result: " + mo11622consumeFANa98k).toString());
                     }
                 } else if (parserStructure2.getFollowedBy().isEmpty()) {
                     if (z || inputPosition == charSequence.length()) {
@@ -108,14 +108,14 @@ public final class Parser<Output extends Copyable<Output>> {
         }
     }
 
-    public static Copyable m11628matchimpl$default(ParserStructure parserStructure, CharSequence charSequence, Copyable copyable, int i, int i2, Object obj) {
+    public static Copyable m11640matchimpl$default(ParserStructure parserStructure, CharSequence charSequence, Copyable copyable, int i, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             i = 0;
         }
-        return m11627matchimpl(parserStructure, charSequence, copyable, i);
+        return m11639matchimpl(parserStructure, charSequence, copyable, i);
     }
 
-    public static final Output m11627matchimpl(ParserStructure<? super Output> parserStructure, CharSequence input, Output initialContainer, int i) {
+    public static final Output m11639matchimpl(ParserStructure<? super Output> parserStructure, CharSequence input, Output initialContainer, int i) {
         Intrinsics.checkNotNullParameter(input, "input");
         Intrinsics.checkNotNullParameter(initialContainer, "initialContainer");
         ArrayList arrayList = new ArrayList();
@@ -130,14 +130,14 @@ public final class Parser<Output extends Copyable<Output>> {
                 int i2 = 0;
                 while (true) {
                     if (i2 < size) {
-                        Object mo11610consumeFANa98k = ((ParserOperation) parserStructure2.getOperations().get(i2)).mo11610consumeFANa98k(output, input, inputPosition);
-                        if (mo11610consumeFANa98k instanceof Integer) {
-                            inputPosition = ((Number) mo11610consumeFANa98k).intValue();
+                        Object mo11622consumeFANa98k = ((ParserOperation) parserStructure2.getOperations().get(i2)).mo11622consumeFANa98k(output, input, inputPosition);
+                        if (mo11622consumeFANa98k instanceof Integer) {
+                            inputPosition = ((Number) mo11622consumeFANa98k).intValue();
                             i2++;
-                        } else if (mo11610consumeFANa98k instanceof ParseError) {
-                            arrayList.add((ParseError) mo11610consumeFANa98k);
+                        } else if (mo11622consumeFANa98k instanceof ParseError) {
+                            arrayList.add((ParseError) mo11622consumeFANa98k);
                         } else {
-                            throw new IllegalStateException(("Unexpected parse result: " + mo11610consumeFANa98k).toString());
+                            throw new IllegalStateException(("Unexpected parse result: " + mo11622consumeFANa98k).toString());
                         }
                     } else if (parserStructure2.getFollowedBy().isEmpty()) {
                         if (inputPosition == input.length()) {
@@ -172,11 +172,11 @@ public final class Parser<Output extends Copyable<Output>> {
         }
     }
 
-    public static Copyable m11630matchOrNullimpl$default(ParserStructure parserStructure, CharSequence charSequence, Copyable copyable, int i, int i2, Object obj) {
+    public static Copyable m11642matchOrNullimpl$default(ParserStructure parserStructure, CharSequence charSequence, Copyable copyable, int i, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             i = 0;
         }
-        return m11629matchOrNullimpl(parserStructure, charSequence, copyable, i);
+        return m11641matchOrNullimpl(parserStructure, charSequence, copyable, i);
     }
 
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\n\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\u00020\u0002B%\u0012\u0006\u0010\u0003\u001a\u00028\u0001\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00028\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tR\u0013\u0010\u0003\u001a\u00028\u0001¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00028\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u0011"}, d2 = {"Lkotlinx/datetime/internal/format/parser/Parser$ParserState;", "Output", "", "output", "parserStructure", "Lkotlinx/datetime/internal/format/parser/ParserStructure;", "inputPosition", "", "<init>", "(Ljava/lang/Object;Lkotlinx/datetime/internal/format/parser/ParserStructure;I)V", "getOutput", "()Ljava/lang/Object;", "Ljava/lang/Object;", "getParserStructure", "()Lkotlinx/datetime/internal/format/parser/ParserStructure;", "getInputPosition", "()I", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
@@ -205,7 +205,7 @@ public final class Parser<Output extends Copyable<Output>> {
         }
     }
 
-    public static final Output m11629matchOrNullimpl(ParserStructure<? super Output> parserStructure, CharSequence input, Output initialContainer, int i) {
+    public static final Output m11641matchOrNullimpl(ParserStructure<? super Output> parserStructure, CharSequence input, Output initialContainer, int i) {
         Intrinsics.checkNotNullParameter(input, "input");
         Intrinsics.checkNotNullParameter(initialContainer, "initialContainer");
         List mutableListOf = CollectionsKt.mutableListOf(new ParserState(initialContainer, parserStructure, i));
@@ -221,14 +221,14 @@ public final class Parser<Output extends Copyable<Output>> {
             int i2 = 0;
             while (true) {
                 if (i2 < size) {
-                    Object mo11610consumeFANa98k = ((ParserOperation) parserStructure2.getOperations().get(i2)).mo11610consumeFANa98k(output, input, inputPosition);
-                    if (mo11610consumeFANa98k instanceof Integer) {
-                        inputPosition = ((Number) mo11610consumeFANa98k).intValue();
+                    Object mo11622consumeFANa98k = ((ParserOperation) parserStructure2.getOperations().get(i2)).mo11622consumeFANa98k(output, input, inputPosition);
+                    if (mo11622consumeFANa98k instanceof Integer) {
+                        inputPosition = ((Number) mo11622consumeFANa98k).intValue();
                         i2++;
-                    } else if (!(mo11610consumeFANa98k instanceof ParseError)) {
-                        throw new IllegalStateException(("Unexpected parse result: " + mo11610consumeFANa98k).toString());
+                    } else if (!(mo11622consumeFANa98k instanceof ParseError)) {
+                        throw new IllegalStateException(("Unexpected parse result: " + mo11622consumeFANa98k).toString());
                     } else {
-                        ParseError parseError = (ParseError) mo11610consumeFANa98k;
+                        ParseError parseError = (ParseError) mo11622consumeFANa98k;
                     }
                 } else if (parserStructure2.getFollowedBy().isEmpty()) {
                     if (inputPosition == input.length()) {

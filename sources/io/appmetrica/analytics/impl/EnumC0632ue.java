@@ -3,13 +3,13 @@ package io.appmetrica.analytics.impl;
 import com.google.android.gms.stats.CodePackage;
 import kotlin.enums.EnumEntriesKt;
 public final class EnumC0632ue {
-    public static final EnumC0632ue f1236a;
+    public static final EnumC0632ue f1239a;
     public static final EnumC0632ue b;
     public static final EnumC0632ue[] c;
 
     static {
         EnumC0632ue enumC0632ue = new EnumC0632ue("REPORT", 0);
-        f1236a = enumC0632ue;
+        f1239a = enumC0632ue;
         EnumC0632ue enumC0632ue2 = new EnumC0632ue(CodePackage.LOCATION, 1);
         EnumC0632ue enumC0632ue3 = new EnumC0632ue("STARTUP", 2);
         b = enumC0632ue3;

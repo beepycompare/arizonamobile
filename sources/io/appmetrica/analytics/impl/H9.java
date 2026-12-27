@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.Arrays;
 public final class H9 extends MessageNano {
     public static volatile H9[] b;
-    public byte[] f580a;
+    public byte[] f583a;
 
     public H9() {
         a();
@@ -28,7 +28,7 @@ public final class H9 extends MessageNano {
     }
 
     public final H9 a() {
-        this.f580a = WireFormatNano.EMPTY_BYTES;
+        this.f583a = WireFormatNano.EMPTY_BYTES;
         this.cachedSize = -1;
         return this;
     }
@@ -36,13 +36,13 @@ public final class H9 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        return !Arrays.equals(this.f580a, WireFormatNano.EMPTY_BYTES) ? CodedOutputByteBufferNano.computeBytesSize(1, this.f580a) + computeSerializedSize : computeSerializedSize;
+        return !Arrays.equals(this.f583a, WireFormatNano.EMPTY_BYTES) ? CodedOutputByteBufferNano.computeBytesSize(1, this.f583a) + computeSerializedSize : computeSerializedSize;
     }
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!Arrays.equals(this.f580a, WireFormatNano.EMPTY_BYTES)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f580a);
+        if (!Arrays.equals(this.f583a, WireFormatNano.EMPTY_BYTES)) {
+            codedOutputByteBufferNano.writeBytes(1, this.f583a);
         }
         super.writeTo(codedOutputByteBufferNano);
     }
@@ -58,7 +58,7 @@ public final class H9 extends MessageNano {
                     break;
                 }
             } else {
-                this.f580a = codedInputByteBufferNano.readBytes();
+                this.f583a = codedInputByteBufferNano.readBytes();
             }
         }
         return this;

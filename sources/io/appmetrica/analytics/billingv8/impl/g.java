@@ -15,12 +15,12 @@ import java.util.Map;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 public final class g extends SafeRunnable {
-    public final i f313a;
+    public final i f316a;
     public final BillingResult b;
     public final List c;
 
     public g(i iVar, BillingResult billingResult, List list) {
-        this.f313a = iVar;
+        this.f316a = iVar;
         this.b = billingResult;
         this.c = list;
     }
@@ -28,7 +28,7 @@ public final class g extends SafeRunnable {
     @Override
     public final void runSafety() {
         ProductType productType;
-        i iVar = this.f313a;
+        i iVar = this.f316a;
         BillingResult billingResult = this.b;
         List<Purchase> list = this.c;
         iVar.getClass();
@@ -48,7 +48,7 @@ public final class g extends SafeRunnable {
                     linkedHashMap.put(billingInfo.productId, billingInfo);
                 }
             }
-            Map<String, BillingInfo> billingInfoToUpdate = iVar.c.getUpdatePolicy().getBillingInfoToUpdate(iVar.f315a, linkedHashMap, iVar.c.getBillingInfoManager());
+            Map<String, BillingInfo> billingInfoToUpdate = iVar.c.getUpdatePolicy().getBillingInfoToUpdate(iVar.f318a, linkedHashMap, iVar.c.getBillingInfoManager());
             if (billingInfoToUpdate.isEmpty()) {
                 m.a(linkedHashMap, billingInfoToUpdate, iVar.d, iVar.c.getBillingInfoManager());
                 iVar.f.onUpdateFinished();
@@ -76,7 +76,7 @@ public final class g extends SafeRunnable {
                 }
             }
         }
-        i iVar2 = this.f313a;
+        i iVar2 = this.f316a;
         iVar2.e.a(iVar2);
     }
 }

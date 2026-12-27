@@ -1,5 +1,6 @@
 package org.checkerframework.checker.i18nformatter.qual;
 
+import com.arizonagames.feature.minigames.ashinspection.AshInspectionProtocol;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashSet;
@@ -8,7 +9,7 @@ import java.util.StringJoiner;
 public enum I18nConversionCategory {
     UNUSED(null, null),
     GENERAL(null, null),
-    DATE(new Class[]{Date.class, Number.class}, new String[]{"date", "time"}),
+    DATE(new Class[]{Date.class, Number.class}, new String[]{"date", AshInspectionProtocol.REASON_TIME}),
     NUMBER(new Class[]{Number.class}, new String[]{"number", "choice"});
 
     private static final I18nConversionCategory[] conversionCategoriesForIntersect;

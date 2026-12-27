@@ -14,7 +14,7 @@ final class SafePublicationLazyImpl<T> implements Lazy<T>, Serializable {
     public static final Companion Companion = new Companion(null);
     private static final AtomicReferenceFieldUpdater<SafePublicationLazyImpl<?>, Object> valueUpdater = AtomicReferenceFieldUpdater.newUpdater(SafePublicationLazyImpl.class, Object.class, "_value");
     private volatile Object _value;
-    private final Object f78final;
+    private final Object f80final;
     private volatile Function0<? extends T> initializer;
 
     private static void getFinal$annotations() {
@@ -24,7 +24,7 @@ final class SafePublicationLazyImpl<T> implements Lazy<T>, Serializable {
         Intrinsics.checkNotNullParameter(initializer, "initializer");
         this.initializer = initializer;
         this._value = UNINITIALIZED_VALUE.INSTANCE;
-        this.f78final = UNINITIALIZED_VALUE.INSTANCE;
+        this.f80final = UNINITIALIZED_VALUE.INSTANCE;
     }
 
     @Override

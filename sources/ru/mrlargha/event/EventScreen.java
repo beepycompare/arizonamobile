@@ -15,13 +15,15 @@ import android.widget.Toast;
 import androidx.core.content.ContextCompat;
 import androidx.media3.common.MediaItem;
 import androidx.media3.exoplayer.ExoPlayer;
+import com.arizonagames.feature.minigames.ashinspection.AshInspectionProtocol;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import com.google.android.gms.common.internal.ImagesContract;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.miami.game.core.connection.resolver.FirebaseConfigHelper;
 import com.squareup.picasso.Picasso;
 import java.io.File;
-import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -37,6 +39,7 @@ import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
@@ -74,7 +77,6 @@ import ru.mrlargha.event.data.ShopResult;
 import ru.mrlargha.event.data.TraderData;
 import ru.mrlargha.feature.arizona.cases.pages.adapters.CasesSameCasesAdapter;
 import ru.mrlargha.feature.event.R;
-import ru.mrlargha.feature.event.databinding.EventActivitiesScreenBinding;
 import ru.mrlargha.feature.event.databinding.EventEventsItemBinding;
 import ru.mrlargha.feature.event.databinding.EventMainResultScreenBinding;
 import ru.mrlargha.feature.event.databinding.EventMainScreenBinding;
@@ -84,15 +86,18 @@ import ru.mrlargha.feature.event.databinding.EventShipScreenBinding;
 import ru.mrlargha.feature.event.databinding.EventShipUpgradeItemBinding;
 import ru.mrlargha.feature.event.databinding.EventShopSceenBinding;
 import ru.mrlargha.feature.event.databinding.EventTopbarBinding;
-@Metadata(d1 = {"\u0000\u0094\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u00012\u00020\u0002:\u0006\u0084\u0001\u0085\u0001\u0086\u0001B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u00107\u001a\u0002082\u0006\u00109\u001a\u00020:H\u0016J\b\u0010;\u001a\u000208H\u0016J\u0010\u0010<\u001a\u0002082\u0006\u0010=\u001a\u00020>H\u0016J\u0018\u0010?\u001a\u0002082\u0006\u0010@\u001a\u00020,2\u0006\u0010A\u001a\u00020\u0006H\u0016J\u0010\u0010B\u001a\u0002082\u0006\u0010@\u001a\u00020CH\u0002J\u0016\u0010D\u001a\u0002082\f\u0010E\u001a\b\u0012\u0004\u0012\u00020F0\u001eH\u0002J\u0010\u0010G\u001a\u0002082\u0006\u0010H\u001a\u00020,H\u0002J \u0010I\u001a\u0002082\u0006\u0010J\u001a\u00020K2\u0006\u0010@\u001a\u00020L2\u0006\u0010M\u001a\u00020\u0006H\u0002J\u0016\u0010N\u001a\u0002082\f\u0010E\u001a\b\u0012\u0004\u0012\u00020O0\u001eH\u0002J\u0010\u0010P\u001a\u0002082\u0006\u0010E\u001a\u00020!H\u0002J\u0016\u0010Q\u001a\u0002082\f\u0010R\u001a\b\u0012\u0004\u0012\u00020S0\u001eH\u0002J\u0010\u0010T\u001a\u0002082\u0006\u0010E\u001a\u00020UH\u0002J\u0010\u0010V\u001a\u0002082\u0006\u0010E\u001a\u00020UH\u0002J\u0016\u0010W\u001a\u0002082\f\u0010E\u001a\b\u0012\u0004\u0012\u00020%0\u001eH\u0002J\u0016\u0010X\u001a\u0002082\f\u0010E\u001a\b\u0012\u0004\u0012\u00020%0\u001eH\u0002J\u0013\u0010Y\u001a\r\u0012\t\u0012\u00070Z¢\u0006\u0002\b[0\u001eH\u0002J\u0014\u0010\\\u001a\u00020%*\u00020%2\u0006\u0010]\u001a\u00020%H\u0002J\u0016\u0010^\u001a\u0002082\f\u0010_\u001a\b\u0012\u0004\u0012\u00020\u00060\u001eH\u0002J\u0016\u0010`\u001a\u0002082\f\u0010a\u001a\b\u0012\u0004\u0012\u00020\u001f0\u001eH\u0002J\u0010\u0010b\u001a\u0002082\u0006\u0010c\u001a\u00020\u0006H\u0002J\u0018\u0010d\u001a\u0002082\u0006\u0010e\u001a\u00020Z2\u0006\u0010f\u001a\u00020%H\u0002J\u0018\u0010g\u001a\u0002082\u0006\u0010h\u001a\u00020i2\u0006\u0010f\u001a\u00020%H\u0002J\u0019\u0010j\u001a\u0004\u0018\u00010\u00062\b\u0010k\u001a\u0004\u0018\u00010,H\u0002¢\u0006\u0002\u0010lJ\u0010\u0010m\u001a\u00020,2\u0006\u0010n\u001a\u00020\u0006H\u0002J\u0010\u0010o\u001a\u0002082\u0006\u0010E\u001a\u00020pH\u0002J\u000e\u0010q\u001a\u00020,2\u0006\u0010n\u001a\u00020\u0006J\u0018\u0010r\u001a\u0002082\u0006\u0010e\u001a\u00020s2\u0006\u0010t\u001a\u00020uH\u0002J\b\u0010v\u001a\u000208H\u0002J\b\u0010w\u001a\u000208H\u0002J\b\u0010x\u001a\u000208H\u0002J\u0010\u0010y\u001a\u0002082\u0006\u0010f\u001a\u00020OH\u0002J\u0010\u0010z\u001a\u0002082\u0006\u0010f\u001a\u00020SH\u0002J\u0018\u0010{\u001a\u0002082\u0006\u0010|\u001a\u00020,2\u0006\u0010e\u001a\u00020\nH\u0002J\b\u0010}\u001a\u000208H\u0002J\b\u0010~\u001a\u000208H\u0002J\b\u0010\u007f\u001a\u000208H\u0002J\t\u0010\u0080\u0001\u001a\u000208H\u0002J\u0013\u0010\u0081\u0001\u001a\u0002082\b\u0010\u0082\u0001\u001a\u00030\u0083\u0001H\u0002R\u0016\u0010\t\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001f0\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\"\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060#X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010$\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020%0#X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010&\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u001c0#X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010'\u001a\u0004\u0018\u00010(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010+\u001a\u00020,¢\u0006\b\n\u0000\u001a\u0004\b-\u0010.R\u0011\u0010/\u001a\u000200¢\u0006\b\n\u0000\u001a\u0004\b1\u00102R\u000e\u00103\u001a\u000204X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u000206X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0087\u0001"}, d2 = {"Lru/mrlargha/event/EventScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroid/view/View;", "kotlin.jvm.PlatformType", "binding", "Lru/mrlargha/feature/event/databinding/EventScreenBinding;", "textSelectedColor", "completeColor", "questAdapter", "Lru/mrlargha/event/adapters/QuestAdapter;", "shopAdapter", "Lru/mrlargha/event/adapters/ShopAdapter;", "levelItemsAdapter", "Lru/mrlargha/event/adapters/AwardsAdapter;", "tradersAdapter", "Lru/mrlargha/event/adapters/TradersAdapter;", "activitiesAdapter", "Lru/mrlargha/event/adapters/ActivitiesAdapter;", "timersList", "", "Landroid/os/CountDownTimer;", "_bpUsualData", "", "Lru/mrlargha/event/data/AwardItemData;", "battlePassInfo", "Lru/mrlargha/event/data/MainInfo;", "eventPosition", "", "eventsById", "Lru/mrlargha/event/data/EventData;", "eventTimers", "player", "Landroidx/media3/exoplayer/ExoPlayer;", "ratingAdapter", "Lru/mrlargha/event/adapters/RatingAdapter;", ImagesContract.URL, "", "getUrl", "()Ljava/lang/String;", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/event/EventApi;", "passApi", "Lru/mrlargha/event/EventPassApi;", "setVisible", "", "visible", "", "onEnterHiddenCache", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "onBackendMessageHandled", "data", "subId", "setShipInfo", "Lru/mrlargha/event/data/ShipData;", "setRatingInfo", "info", "Lru/mrlargha/event/data/RatingData;", "setRatingTime", "time", "setShipUpgrade", "elementBinding", "Lru/mrlargha/feature/event/databinding/EventShipUpgradeItemBinding;", "Lru/mrlargha/event/data/ShipData$ShipComponent;", "stage", "setListQuest", "Lru/mrlargha/event/data/QuestData;", "setMainPageInfo", "setShopInfo", "items", "Lru/mrlargha/event/data/ShopItem;", "setShopResult", "Lru/mrlargha/event/data/ShopResult;", "setMainResult", "setListEvent", "updateListEvent", "eventViews", "Lru/mrlargha/feature/event/databinding/EventEventsItemBinding;", "Lkotlin/jvm/internal/EnhancedNullability;", "mergedWith", "update", "updateBpAwards", "awardsStatusList", "updateLevelItems", "pairList", "onClaimItem", "position", "setEvent", "view", "item", "bindEventButton", "button", "Landroid/widget/TextView;", "eventArt", "image", "(Ljava/lang/String;)Ljava/lang/Integer;", "formatClock", "seconds", "setActivities", "Lru/mrlargha/event/data/ActivitiesInfo;", "formatSeconds", "setPriseItem", "Lru/mrlargha/feature/event/databinding/EventPriseItemEventBinding;", "prise", "Lru/mrlargha/event/data/EasterItem;", "stopVideo", "releasePlayer", "setVideo", "onTaskItemClick", "onShopItemClick", "onPriseInfo", "text", "setupAdapters", "clearAdapters", "clearTimers", "setupNavigation", "navigateTo", "nav", "Lru/mrlargha/event/EventScreen$Navigation;", "EasterBites", "Navigation", "Spawner", "event"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000\u009c\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 \u0089\u00012\u00020\u00012\u00020\u0002:\b\u0089\u0001\u008a\u0001\u008b\u0001\u008c\u0001B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u00107\u001a\u0002082\u0006\u00109\u001a\u00020:H\u0016J\b\u0010;\u001a\u000208H\u0016J\u0010\u0010<\u001a\u0002082\u0006\u0010=\u001a\u00020>H\u0016J\u0018\u0010?\u001a\u0002082\u0006\u0010@\u001a\u00020,2\u0006\u0010A\u001a\u00020\u0006H\u0016J\u0010\u0010B\u001a\u0002082\u0006\u0010@\u001a\u00020CH\u0002J\u0016\u0010D\u001a\u0002082\f\u0010E\u001a\b\u0012\u0004\u0012\u00020F0\u001eH\u0002J\u0010\u0010G\u001a\u0002082\u0006\u0010H\u001a\u00020,H\u0002J \u0010I\u001a\u0002082\u0006\u0010J\u001a\u00020K2\u0006\u0010@\u001a\u00020L2\u0006\u0010M\u001a\u00020\u0006H\u0002J\u0016\u0010N\u001a\u0002082\f\u0010E\u001a\b\u0012\u0004\u0012\u00020O0\u001eH\u0002J\u0010\u0010P\u001a\u0002082\u0006\u0010E\u001a\u00020!H\u0002J\u0010\u0010Q\u001a\u00020,2\u0006\u0010R\u001a\u00020SH\u0002J\u0016\u0010T\u001a\u0002082\f\u0010U\u001a\b\u0012\u0004\u0012\u00020V0\u001eH\u0002J\u0010\u0010W\u001a\u0002082\u0006\u0010E\u001a\u00020XH\u0002J\u0010\u0010Y\u001a\u0002082\u0006\u0010E\u001a\u00020XH\u0002J\u0016\u0010Z\u001a\u0002082\f\u0010E\u001a\b\u0012\u0004\u0012\u00020%0\u001eH\u0002J\u0016\u0010[\u001a\u0002082\f\u0010E\u001a\b\u0012\u0004\u0012\u00020%0\u001eH\u0002J\u0013\u0010\\\u001a\r\u0012\t\u0012\u00070]¢\u0006\u0002\b^0\u001eH\u0002J\u0014\u0010_\u001a\u00020%*\u00020%2\u0006\u0010`\u001a\u00020%H\u0002J\u0016\u0010a\u001a\u0002082\f\u0010b\u001a\b\u0012\u0004\u0012\u00020\u00060\u001eH\u0002J\u0016\u0010c\u001a\u0002082\f\u0010d\u001a\b\u0012\u0004\u0012\u00020\u001f0\u001eH\u0002J\u0010\u0010e\u001a\u0002082\u0006\u0010f\u001a\u00020\u0006H\u0002J\u0018\u0010g\u001a\u0002082\u0006\u0010h\u001a\u00020]2\u0006\u0010i\u001a\u00020%H\u0002J\u0018\u0010j\u001a\u0002082\u0006\u0010k\u001a\u00020l2\u0006\u0010i\u001a\u00020%H\u0002J\u0019\u0010m\u001a\u0004\u0018\u00010\u00062\b\u0010n\u001a\u0004\u0018\u00010,H\u0002¢\u0006\u0002\u0010oJ\u0010\u0010p\u001a\u00020\u00062\u0006\u0010q\u001a\u00020\u0006H\u0002J\u0010\u0010r\u001a\u00020,2\u0006\u0010s\u001a\u00020\u0006H\u0002J\u0010\u0010t\u001a\u0002082\u0006\u0010E\u001a\u00020uH\u0002J\u000e\u0010v\u001a\u00020,2\u0006\u0010s\u001a\u00020\u0006J\u0018\u0010w\u001a\u0002082\u0006\u0010h\u001a\u00020x2\u0006\u0010y\u001a\u00020zH\u0002J\b\u0010{\u001a\u000208H\u0002J\b\u0010|\u001a\u000208H\u0002J\b\u0010}\u001a\u000208H\u0002J\u0010\u0010~\u001a\u0002082\u0006\u0010i\u001a\u00020OH\u0002J\u0010\u0010\u007f\u001a\u0002082\u0006\u0010i\u001a\u00020VH\u0002J\u001a\u0010\u0080\u0001\u001a\u0002082\u0007\u0010\u0081\u0001\u001a\u00020,2\u0006\u0010h\u001a\u00020\nH\u0002J\t\u0010\u0082\u0001\u001a\u000208H\u0002J\t\u0010\u0083\u0001\u001a\u000208H\u0002J\t\u0010\u0084\u0001\u001a\u000208H\u0002J\t\u0010\u0085\u0001\u001a\u000208H\u0002J\u0013\u0010\u0086\u0001\u001a\u0002082\b\u0010\u0087\u0001\u001a\u00030\u0088\u0001H\u0002R\u0016\u0010\t\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001f0\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\"\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060#X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010$\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020%0#X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010&\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u001c0#X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010'\u001a\u0004\u0018\u00010(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010+\u001a\u00020,¢\u0006\b\n\u0000\u001a\u0004\b-\u0010.R\u0011\u0010/\u001a\u000200¢\u0006\b\n\u0000\u001a\u0004\b1\u00102R\u000e\u00103\u001a\u000204X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u000206X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u008d\u0001"}, d2 = {"Lru/mrlargha/event/EventScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroid/view/View;", "kotlin.jvm.PlatformType", "binding", "Lru/mrlargha/feature/event/databinding/EventScreenBinding;", "textSelectedColor", "doneColor", "questAdapter", "Lru/mrlargha/event/adapters/QuestAdapter;", "shopAdapter", "Lru/mrlargha/event/adapters/ShopAdapter;", "levelItemsAdapter", "Lru/mrlargha/event/adapters/AwardsAdapter;", "tradersAdapter", "Lru/mrlargha/event/adapters/TradersAdapter;", "activitiesAdapter", "Lru/mrlargha/event/adapters/ActivitiesAdapter;", "timersList", "", "Landroid/os/CountDownTimer;", "_bpUsualData", "", "Lru/mrlargha/event/data/AwardItemData;", "battlePassInfo", "Lru/mrlargha/event/data/MainInfo;", "eventPosition", "", "eventsById", "Lru/mrlargha/event/data/EventData;", "eventTimers", "player", "Landroidx/media3/exoplayer/ExoPlayer;", "ratingAdapter", "Lru/mrlargha/event/adapters/RatingAdapter;", ImagesContract.URL, "", "getUrl", "()Ljava/lang/String;", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/event/EventApi;", "passApi", "Lru/mrlargha/event/EventPassApi;", "setVisible", "", "visible", "", "onEnterHiddenCache", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "onBackendMessageHandled", "data", "subId", "setShipInfo", "Lru/mrlargha/event/data/ShipData;", "setRatingInfo", "info", "Lru/mrlargha/event/data/RatingData;", "setRatingTime", AshInspectionProtocol.REASON_TIME, "setShipUpgrade", "elementBinding", "Lru/mrlargha/feature/event/databinding/EventShipUpgradeItemBinding;", "Lru/mrlargha/event/data/ShipData$ShipComponent;", "stage", "setListQuest", "Lru/mrlargha/event/data/QuestData;", "setMainPageInfo", "remainingTimeText", "timestampEnd", "", "setShopInfo", "items", "Lru/mrlargha/event/data/ShopItem;", "setShopResult", "Lru/mrlargha/event/data/ShopResult;", "setMainResult", "setListEvent", "updateListEvent", "eventViews", "Lru/mrlargha/feature/event/databinding/EventEventsItemBinding;", "Lkotlin/jvm/internal/EnhancedNullability;", "mergedWith", "update", "updateBpAwards", "awardsStatusList", "updateLevelItems", "pairList", "onClaimItem", "position", "setEvent", "view", FishingGameProtocol.CATCH_TYPE_ITEM, "bindEventButton", "button", "Landroid/widget/TextView;", "eventArt", "image", "(Ljava/lang/String;)Ljava/lang/Integer;", "eventArtByPosition", FirebaseAnalytics.Param.INDEX, "formatClock", "seconds", "setActivities", "Lru/mrlargha/event/data/ActivitiesInfo;", "formatSeconds", "setPriseItem", "Lru/mrlargha/feature/event/databinding/EventPriseItemEventBinding;", "prise", "Lru/mrlargha/event/data/EasterItem;", "stopVideo", "releasePlayer", "setVideo", "onTaskItemClick", "onShopItemClick", "onPriseInfo", "text", "setupAdapters", "clearAdapters", "clearTimers", "setupNavigation", "navigateTo", "nav", "Lru/mrlargha/event/EventScreen$Navigation;", "Companion", "EasterBites", "Navigation", "Spawner", "event"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class EventScreen extends SAMPUIElement implements InterfaceController {
+    private static final Companion Companion = new Companion(null);
+    @Deprecated
+    public static final long DAY_MILLIS = 86400000;
     private List<AwardItemData> _bpUsualData;
     private final ActivitiesAdapter activitiesAdapter;
     private final EventApi api;
     private MainInfo battlePassInfo;
     private final EventScreenBinding binding;
     private final ArizonaRetrofit client;
-    private final int completeColor;
+    private final int doneColor;
     private final Map<Integer, Integer> eventPosition;
     private final Map<Integer, CountDownTimer> eventTimers;
     private final Map<Integer, EventData> eventsById;
@@ -163,8 +168,8 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
         this.binding = bind;
         Activity activity = targetActivity;
         this.textSelectedColor = ContextCompat.getColor(activity, R.color.event_tab_selected_text);
-        int color = ContextCompat.getColor(activity, R.color.event_main);
-        this.completeColor = color;
+        int color = ContextCompat.getColor(activity, R.color.event_done);
+        this.doneColor = color;
         this.questAdapter = new QuestAdapter(color, new Function1() {
             @Override
             public final Object invoke(Object obj) {
@@ -182,7 +187,7 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
                 return EventScreen.shopAdapter$lambda$0(EventScreen.this, (ShopItem) obj);
             }
         });
-        this.levelItemsAdapter = new AwardsAdapter(color, new Function2() {
+        this.levelItemsAdapter = new AwardsAdapter(new Function2() {
             @Override
             public final Object invoke(Object obj, Object obj2) {
                 return EventScreen.levelItemsAdapter$lambda$0(EventScreen.this, ((Boolean) obj).booleanValue(), ((Integer) obj2).intValue());
@@ -363,7 +368,7 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
                 updateListEvent(CollectionsKt.listOf(MapperKt.toModel(data, EventData.class)));
                 return;
             case 4:
-                this.questAdapter.updateItem((QuestData) MapperKt.toModel(data, QuestData.class));
+                this.questAdapter.putItem((QuestData) MapperKt.toModel(data, QuestData.class));
                 return;
             case 5:
                 setMainPageInfo((MainInfo) MapperKt.toModel(data, MainInfo.class));
@@ -520,10 +525,20 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
         eventMainScreenBinding.levelPassText.setText(String.valueOf(mainInfo.getLevel()));
         TextView textView = eventMainScreenBinding.mainExperienceText;
         int exp = mainInfo.getExp();
-        textView.setText(exp + "/" + mainInfo.getMaxExp());
+        textView.setText(exp + " / " + mainInfo.getMaxExp());
         eventMainScreenBinding.progressExperience.setMax(mainInfo.getMaxExp());
         eventMainScreenBinding.progressExperience.setProgress(mainInfo.getExp());
-        eventMainScreenBinding.remainingTimeTextMain.setText(TimeConverterKt.mainPageTimeConvert(mainInfo.getTimestampEnd()));
+        eventMainScreenBinding.remainingTimeTextMain.setText(remainingTimeText(mainInfo.getTimestampEnd()));
+    }
+
+    private final String remainingTimeText(long j) {
+        int currentTimeMillis = (int) (((1000 * j) - System.currentTimeMillis()) / 86400000);
+        if (currentTimeMillis > 0) {
+            String quantityString = getTargetActivity().getResources().getQuantityString(R.plurals.event_days_left, currentTimeMillis, Integer.valueOf(currentTimeMillis));
+            Intrinsics.checkNotNull(quantityString);
+            return quantityString;
+        }
+        return TimeConverterKt.mainPageTimeConvert(j);
     }
 
     private final void setShopInfo(List<ShopItem> list) {
@@ -671,9 +686,8 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
     }
 
     public final void updateLevelItems(List<AwardItemData> list) {
-        AwardsAdapter awardsAdapter = this.levelItemsAdapter;
         MainInfo mainInfo = this.battlePassInfo;
-        awardsAdapter.setData(list, mainInfo != null ? mainInfo.getLevel() : 0);
+        this.levelItemsAdapter.setData(list, mainInfo != null ? mainInfo.getLevel() : 0, (mainInfo == null || mainInfo.getMaxExp() <= 0) ? 0.0f : mainInfo.getExp() / mainInfo.getMaxExp());
     }
 
     private final void onClaimItem(int i) {
@@ -681,8 +695,6 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
     }
 
     private final void setEvent(final EventEventsItemBinding eventEventsItemBinding, EventData eventData) {
-        CountedItem attempts;
-        CountedItem players;
         Integer intOrNull;
         TextView textView = eventEventsItemBinding.tvEventName;
         String name = eventData.getName();
@@ -697,12 +709,14 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
         Intrinsics.checkNotNullExpressionValue(btnJoin, "btnJoin");
         bindEventButton(btnJoin, eventData);
         eventEventsItemBinding.attempsContainer.setVisibility(eventData.getAttempts() != null ? 0 : 8);
-        if (eventData.getAttempts() != null) {
-            eventEventsItemBinding.tvAttemptsAvailable.setText(attempts.getCurrent() + "/" + attempts.getMax());
+        CountedItem attempts = eventData.getAttempts();
+        if (attempts != null) {
+            eventEventsItemBinding.tvAttemptsAvailable.setText(String.valueOf(attempts.getCurrent()));
         }
         eventEventsItemBinding.playersContainer.setVisibility(eventData.getPlayers() != null ? 0 : 8);
-        if (eventData.getPlayers() != null) {
-            eventEventsItemBinding.tvParticipants.setText(players.getCurrent() + "/" + players.getMax());
+        CountedItem players = eventData.getPlayers();
+        if (players != null) {
+            eventEventsItemBinding.tvParticipants.setText(players.getMax() > 0 ? players.getCurrent() + " / " + players.getMax() : String.valueOf(players.getCurrent()));
         }
         Iterator it = CollectionsKt.listOf((Object[]) new EventPriseItemEventBinding[]{eventEventsItemBinding.item1, eventEventsItemBinding.item2, eventEventsItemBinding.item3}).iterator();
         int i = 0;
@@ -774,19 +788,22 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
                 eventEventsItemBinding.tvErrorText.setText(error);
             }
         }
-        Integer eventArt = eventArt(eventData.getImage());
-        if (eventArt != null) {
-            eventEventsItemBinding.ivEventBg.setImageResource(eventArt.intValue());
+        if (UtilsKt.isArizonaType()) {
+            Integer eventArt = eventArt(eventData.getImage());
+            eventEventsItemBinding.ivEventBg.setImageResource(eventArt != null ? eventArt.intValue() : eventArtByPosition(eventViews().indexOf(eventEventsItemBinding)));
+            ImageView ivEventRemote = eventEventsItemBinding.ivEventRemote;
+            Intrinsics.checkNotNullExpressionValue(ivEventRemote, "ivEventRemote");
+            UtilKt.bindEventPassArt(ivEventRemote, Boolean.valueOf(eventArt == null).booleanValue() ? eventData.getImage() : null);
             return;
         }
         String image = eventData.getImage();
         if (image != null) {
-            BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getMain()), null, null, new EventScreen$setEvent$1$9$1(image, eventEventsItemBinding, null), 3, null);
+            BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getMain()), null, null, new EventScreen$setEvent$1$10$1(image, eventEventsItemBinding, null), 3, null);
         }
     }
 
     private final void bindEventButton(TextView textView, EventData eventData) {
-        int color = ContextCompat.getColor(getTargetActivity(), R.color.event_tab_selected_text);
+        int color = ContextCompat.getColor(getTargetActivity(), R.color.event_button_text);
         int color2 = ContextCompat.getColor(getTargetActivity(), R.color.event_button_disabled_text);
         String buttonType = eventData.getButtonType();
         if (buttonType != null) {
@@ -850,26 +867,38 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
     }
 
     private final Integer eventArt(String str) {
-        if (UtilsKt.isArizonaType() && str != null) {
+        if (str != null) {
             switch (str.hashCode()) {
                 case -1291329321:
                     if (str.equals("event1")) {
                         return Integer.valueOf(R.drawable.event_activity_event1);
                     }
-                    break;
+                    return null;
                 case -1291329320:
                     if (str.equals("event2")) {
                         return Integer.valueOf(R.drawable.event_activity_event2);
                     }
-                    break;
+                    return null;
                 case -1291329319:
                     if (str.equals("event3")) {
                         return Integer.valueOf(R.drawable.event_activity_event3);
                     }
-                    break;
+                    return null;
+                default:
+                    return null;
             }
         }
         return null;
+    }
+
+    private final int eventArtByPosition(int i) {
+        if (i != 1) {
+            if (i == 2) {
+                return R.drawable.event_activity_event3;
+            }
+            return R.drawable.event_activity_event1;
+        }
+        return R.drawable.event_activity_event2;
     }
 
     public final String formatClock(int i) {
@@ -880,19 +909,6 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
     }
 
     private final void setActivities(ActivitiesInfo activitiesInfo) {
-        DecimalFormat decimalFormat;
-        DecimalFormat decimalFormat2;
-        int coerceAtLeast = RangesKt.coerceAtLeast(activitiesInfo.getMaxBoxes(), 1);
-        int coerceIn = RangesKt.coerceIn(activitiesInfo.getCurrentBoxes(), 0, coerceAtLeast);
-        EventActivitiesScreenBinding eventActivitiesScreenBinding = this.binding.activities;
-        TextView textView = eventActivitiesScreenBinding.bonfireBoxes;
-        Activity targetActivity = getTargetActivity();
-        int i = R.string.event_bonfire_boxes;
-        decimalFormat = EventScreenKt.boxesFormat;
-        String format = decimalFormat.format(Integer.valueOf(coerceIn));
-        decimalFormat2 = EventScreenKt.boxesFormat;
-        textView.setText(targetActivity.getString(i, new Object[]{format, decimalFormat2.format(Integer.valueOf(RangesKt.coerceAtLeast(activitiesInfo.getMaxBoxes(), 0)))}));
-        eventActivitiesScreenBinding.bonfireProgress.setPercentWidth(coerceIn / coerceAtLeast);
         ActivitiesAdapter activitiesAdapter = this.activitiesAdapter;
         List<ActivityData> activities = activitiesInfo.getActivities();
         if (activities == null) {
@@ -939,16 +955,16 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
         int i;
         String str;
         if (UtilsKt.isArizonaType()) {
-            LinearLayout root = eventPriseItemEventBinding.getRoot();
+            FrameLayout root = eventPriseItemEventBinding.getRoot();
             Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
-            LinearLayout linearLayout = root;
+            FrameLayout frameLayout = root;
             FrameLayout bg = eventPriseItemEventBinding.bg;
             Intrinsics.checkNotNullExpressionValue(bg, "bg");
             View rarity = eventPriseItemEventBinding.rarity;
             Intrinsics.checkNotNullExpressionValue(rarity, "rarity");
             ImageView imagePrise = eventPriseItemEventBinding.imagePrise;
             Intrinsics.checkNotNullExpressionValue(imagePrise, "imagePrise");
-            UtilKt.bindEventReward(linearLayout, bg, rarity, imagePrise, String.valueOf(easterItem.getItemid()), easterItem.getColor(), easterItem.getName(), new Function2() {
+            UtilKt.bindEventReward(frameLayout, bg, rarity, imagePrise, String.valueOf(easterItem.getItemid()), easterItem.getColor(), easterItem.getName(), new Function2() {
                 @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit priseItem$lambda$0$0;
@@ -1236,17 +1252,11 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
                 EventScreen.setupNavigation$lambda$1$5(EventScreen.this, view);
             }
         });
-        this.binding.activities.bonfireInfo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public final void onClick(View view) {
-                EventScreen.setupNavigation$lambda$1$6(EventScreen.this, view);
-            }
-        });
         this.binding.main.buyLevels.setVisibility(UtilsKt.isArizonaType() ? 0 : 8);
         this.binding.main.buyLevels.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                EventScreen.setupNavigation$lambda$1$7(EventScreen.this, view);
+                EventScreen.setupNavigation$lambda$1$6(EventScreen.this, view);
             }
         });
         if (UtilsKt.isArizonaType()) {
@@ -1256,13 +1266,14 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
         eventTopbarBinding.backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                EventScreen.setupNavigation$lambda$1$9(EventScreen.this, view);
+                EventScreen.setupNavigation$lambda$1$8(EventScreen.this, view);
             }
         });
-        String str = UtilsKt.isArizonaType() ? "/systems/battlepass/easter-2026/preview.webp" : "/systems/pirate-event/preview.webp";
-        Picasso picasso = Picasso.get();
-        Intrinsics.checkNotNullExpressionValue(picasso, "get(...)");
-        PicassoLoadSafeKt.loadSafe(picasso, FirebaseConfigHelper.INSTANCE.getProjectResourceUrl(false) + str).into(this.binding.main.ivVideo);
+        if (!UtilsKt.isArizonaType()) {
+            Picasso picasso = Picasso.get();
+            Intrinsics.checkNotNullExpressionValue(picasso, "get(...)");
+            PicassoLoadSafeKt.loadSafe(picasso, FirebaseConfigHelper.INSTANCE.getProjectResourceUrl(false) + "/systems/pirate-event/preview.webp").into(this.binding.main.ivVideo);
+        }
         this.binding.main.ivVideo.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
@@ -1318,14 +1329,10 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
     }
 
     public static final void setupNavigation$lambda$1$6(EventScreen eventScreen, View view) {
-        SAMPUIElement.notifyClick$default(eventScreen, 0, 11, null, 4, null);
-    }
-
-    public static final void setupNavigation$lambda$1$7(EventScreen eventScreen, View view) {
         SAMPUIElement.notifyClick$default(eventScreen, 0, 7, null, 4, null);
     }
 
-    public static final void setupNavigation$lambda$1$9(EventScreen eventScreen, View view) {
+    public static final void setupNavigation$lambda$1$8(EventScreen eventScreen, View view) {
         eventScreen.stopVideo();
         SAMPUIElement.notifyClick$default(eventScreen, 0, 0, null, 4, null);
     }
@@ -1415,6 +1422,16 @@ public final class EventScreen extends SAMPUIElement implements InterfaceControl
                 return;
             default:
                 return;
+        }
+    }
+
+    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lru/mrlargha/event/EventScreen$Companion;", "", "<init>", "()V", "DAY_MILLIS", "", "event"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    private static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
         }
     }
 

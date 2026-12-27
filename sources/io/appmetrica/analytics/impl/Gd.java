@@ -29,14 +29,14 @@ public final class Gd extends AbstractC0299hh {
 
     @Override
     public final boolean a(C0236f6 c0236f6) {
-        if (this.f1021a.t.c()) {
+        if (this.f1024a.t.c()) {
             ArrayList arrayList = this.b;
             if (!(arrayList instanceof Collection) || !arrayList.isEmpty()) {
                 Iterator it = arrayList.iterator();
                 while (it.hasNext()) {
                     Pair pair = (Pair) it.next();
                     C0605td c0605td = (C0605td) pair.component2();
-                    if (((ModuleServiceEventHandler) pair.component1()).handle(new C0683wd(c0605td.b, c0605td.f1219a, new C0657vd(c0605td.e, c0605td.d, c0605td.c, c0236f6)), c0236f6)) {
+                    if (((ModuleServiceEventHandler) pair.component1()).handle(new C0683wd(c0605td.b, c0605td.f1222a, new C0657vd(c0605td.e, c0605td.d, c0605td.c, c0236f6)), c0236f6)) {
                         return true;
                     }
                 }

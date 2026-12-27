@@ -1,6 +1,7 @@
 package io.appmetrica.analytics.impl;
 
 import android.text.TextUtils;
+import com.arizonagames.feature.minigames.ashinspection.AshInspectionProtocol;
 import com.google.android.gms.common.internal.ImagesContract;
 import io.appmetrica.analytics.coreutils.internal.parsing.RemoteConfigJsonUtils;
 import io.appmetrica.analytics.networktasks.internal.RetryPolicyConfig;
@@ -12,7 +13,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import org.json.JSONObject;
 public final class Am {
-    public final C0112ab f468a;
+    public final C0112ab f471a;
     public final C0550ra b;
     public final C0120aj c;
     public final C0116af d;
@@ -67,7 +68,7 @@ public final class Am {
             str = optJSONObject.optString("value", "");
         }
         fm.m = str;
-        JSONObject optJSONObject8 = hb.optJSONObject("time");
+        JSONObject optJSONObject8 = hb.optJSONObject(AshInspectionProtocol.REASON_TIME);
         if (optJSONObject8 != null) {
             try {
                 fm.l = Long.valueOf(optJSONObject8.getLong("max_valid_difference_seconds"));
@@ -77,10 +78,10 @@ public final class Am {
         Xm xm = new Xm();
         JSONObject optJSONObject9 = hb.optJSONObject("stat_sending");
         if (optJSONObject9 != null) {
-            xm.f847a = RemoteConfigJsonUtils.extractMillisFromSecondsOrDefault(optJSONObject9, "disabled_reporting_interval_seconds", xm.f847a);
+            xm.f850a = RemoteConfigJsonUtils.extractMillisFromSecondsOrDefault(optJSONObject9, "disabled_reporting_interval_seconds", xm.f850a);
         }
         this.e.getClass();
-        fm.p = new C0330in(xm.f847a);
+        fm.p = new C0330in(xm.f850a);
         this.b.getClass();
         Tm tm = new Tm();
         try {
@@ -92,7 +93,7 @@ public final class Am {
             JSONObject optJSONObject10 = ((JSONObject) jSONObject2).optJSONObject("list");
             if (optJSONObject10 != null) {
                 A4 a4 = new A4();
-                a4.f454a = C0550ra.a(optJSONObject10, "permissions_collecting", tm.f785a);
+                a4.f457a = C0550ra.a(optJSONObject10, "permissions_collecting", tm.f788a);
                 a4.b = C0550ra.a(optJSONObject10, "features_collecting", tm.b);
                 a4.c = C0550ra.a(optJSONObject10, "google_aid", tm.c);
                 a4.d = C0550ra.a(optJSONObject10, "sim_info", tm.d);
@@ -102,7 +103,7 @@ public final class Am {
             }
         } catch (Throwable unused4) {
         }
-        this.f468a.getClass();
+        this.f471a.getClass();
         try {
             Object jSONObject3 = new JSONObject();
             try {
@@ -142,7 +143,7 @@ public final class Am {
                 Iterator<String> keys2 = optJSONObject11.keys();
                 while (keys2.hasNext()) {
                     String next2 = keys2.next();
-                    if (!C0112ab.f888a.contains(next2) && (a2 = C0112ab.a(optJSONObject11, next2)) != null) {
+                    if (!C0112ab.f891a.contains(next2) && (a2 = C0112ab.a(optJSONObject11, next2)) != null) {
                         hashMap2.put(next2, a2);
                     }
                 }
@@ -161,14 +162,14 @@ public final class Am {
         }
         fm.q = new RetryPolicyConfig(i, i2);
         this.d.getClass();
-        if (fm.b.f491a) {
+        if (fm.b.f494a) {
             JSONObject optJSONObject13 = hb.optJSONObject("permissions_collecting");
             Vm vm = new Vm();
             if (optJSONObject13 != null) {
-                j = optJSONObject13.optLong("check_interval_seconds", vm.f817a);
+                j = optJSONObject13.optLong("check_interval_seconds", vm.f820a);
                 j2 = optJSONObject13.optLong("force_send_interval_seconds", vm.b);
             } else {
-                j = vm.f817a;
+                j = vm.f820a;
                 j2 = vm.b;
             }
             fm.k = new Ye(j, j2);
@@ -178,10 +179,10 @@ public final class Am {
         Qm qm = new Qm();
         JSONObject optJSONObject14 = hb.optJSONObject("cache_control");
         if (optJSONObject14 != null) {
-            qm.f741a = RemoteConfigJsonUtils.extractMillisFromSecondsOrDefault(optJSONObject14, "last_known_location_ttl", qm.f741a);
+            qm.f744a = RemoteConfigJsonUtils.extractMillisFromSecondsOrDefault(optJSONObject14, "last_known_location_ttl", qm.f744a);
         }
-        c0673w3.f1261a.getClass();
-        fm.r = new C0595t3(qm.f741a);
+        c0673w3.f1264a.getClass();
+        fm.r = new C0595t3(qm.f744a);
         this.g.getClass();
         B2.a(fm, hb);
         C0279gn c0279gn = this.i;
@@ -190,11 +191,11 @@ public final class Am {
         Wm wm = new Wm();
         Integer a7 = Ib.a(optJSONObject15, "interval_seconds", null);
         if (a7 != null) {
-            wm.f835a = a7.intValue();
+            wm.f838a = a7.intValue();
         }
-        c0279gn.f1006a.getClass();
-        fm.t = new C0227en(wm.f835a);
-        Map<String, C0735yd> b = this.j.f749a.b();
+        c0279gn.f1009a.getClass();
+        fm.t = new C0227en(wm.f838a);
+        Map<String, C0735yd> b = this.j.f752a.b();
         Qd qd = new Qd(hb);
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (Map.Entry<String, C0735yd> entry : b.entrySet()) {
@@ -204,18 +205,18 @@ public final class Am {
             }
         }
         fm.u = linkedHashMap;
-        X9 x9 = this.k.f859a;
+        X9 x9 = this.k.f862a;
         Sm sm = new Sm();
         JSONObject optJSONObject16 = hb.optJSONObject("external_attribution");
         if (optJSONObject16 != null) {
-            sm.f771a = RemoteConfigJsonUtils.extractMillisFromSecondsOrDefault(optJSONObject16, "collecting_interval_seconds", sm.f771a);
+            sm.f774a = RemoteConfigJsonUtils.extractMillisFromSecondsOrDefault(optJSONObject16, "collecting_interval_seconds", sm.f774a);
         }
         x9.getClass();
-        fm.v = new W9(sm.f771a);
+        fm.v = new W9(sm.f774a);
     }
 
     public Am(Jb jb, C0112ab c0112ab, C0550ra c0550ra, C0120aj c0120aj, C0116af c0116af, C0356jn c0356jn, C0673w3 c0673w3, B2 b2, C0279gn c0279gn, Rd rd, Y9 y9) {
-        this.f468a = c0112ab;
+        this.f471a = c0112ab;
         this.b = c0550ra;
         this.c = c0120aj;
         this.d = c0116af;

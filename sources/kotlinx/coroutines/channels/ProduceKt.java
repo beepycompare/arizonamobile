@@ -82,7 +82,7 @@ public final class ProduceKt {
             kotlinx.coroutines.channels.ProduceKt$awaitClose$4$1 r3 = new kotlinx.coroutines.channels.ProduceKt$awaitClose$4$1     // Catch: java.lang.Throwable -> L35
             r3.<init>()     // Catch: java.lang.Throwable -> L35
             kotlin.jvm.functions.Function1 r3 = (kotlin.jvm.functions.Function1) r3     // Catch: java.lang.Throwable -> L35
-            r4.mo11583invokeOnClose(r3)     // Catch: java.lang.Throwable -> L35
+            r4.mo11595invokeOnClose(r3)     // Catch: java.lang.Throwable -> L35
             java.lang.Object r4 = r2.getResult()     // Catch: java.lang.Throwable -> L35
             java.lang.Object r6 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()     // Catch: java.lang.Throwable -> L35
             if (r4 != r6) goto L84

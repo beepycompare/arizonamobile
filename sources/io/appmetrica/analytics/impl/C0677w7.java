@@ -1,12 +1,12 @@
 package io.appmetrica.analytics.impl;
 
 import android.content.ContentValues;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
+import com.arizonagames.feature.minigames.ashinspection.AshInspectionProtocol;
 import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class C0677w7 implements Converter {
-    public final C0599t7 f1264a;
+    public final C0599t7 f1267a;
 
     public C0677w7() {
         this(null, 1, null);
@@ -15,13 +15,13 @@ public final class C0677w7 implements Converter {
     @Override
     public final ContentValues fromModel(C0651v7 c0651v7) {
         ContentValues contentValues = new ContentValues();
-        Long l = c0651v7.f1248a;
+        Long l = c0651v7.f1251a;
         if (l != null) {
             contentValues.put("session_id", Long.valueOf(l.longValue()));
         }
         Al al = c0651v7.b;
         if (al != null) {
-            contentValues.put("session_type", Integer.valueOf(al.f467a));
+            contentValues.put("session_type", Integer.valueOf(al.f470a));
         }
         Long l2 = c0651v7.c;
         if (l2 != null) {
@@ -29,7 +29,7 @@ public final class C0677w7 implements Converter {
         }
         Db db = c0651v7.d;
         if (db != null) {
-            contentValues.put(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, Integer.valueOf(db.f515a));
+            contentValues.put("type", Integer.valueOf(db.f518a));
         }
         Long l3 = c0651v7.e;
         if (l3 != null) {
@@ -37,15 +37,15 @@ public final class C0677w7 implements Converter {
         }
         Long l4 = c0651v7.f;
         if (l4 != null) {
-            contentValues.put("time", Long.valueOf(l4.longValue()));
+            contentValues.put(AshInspectionProtocol.REASON_TIME, Long.valueOf(l4.longValue()));
         }
-        C0599t7 c0599t7 = this.f1264a;
-        contentValues.put("event_description", MessageNano.toByteArray(c0599t7.f1215a.fromModel(c0651v7.g)));
+        C0599t7 c0599t7 = this.f1267a;
+        contentValues.put("event_description", MessageNano.toByteArray(c0599t7.f1218a.fromModel(c0651v7.g)));
         return contentValues;
     }
 
     public C0677w7(C0599t7 c0599t7) {
-        this.f1264a = c0599t7;
+        this.f1267a = c0599t7;
     }
 
     public C0677w7(C0599t7 c0599t7, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -68,7 +68,7 @@ public final class C0677w7 implements Converter {
             al = null;
         }
         Long asLong2 = contentValues.getAsLong("number_in_session");
-        Integer asInteger2 = contentValues.getAsInteger(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
-        return new C0651v7(asLong, al, asLong2, asInteger2 != null ? Db.a(asInteger2.intValue()) : null, contentValues.getAsLong("global_number"), contentValues.getAsLong("time"), this.f1264a.toModel(contentValues.getAsByteArray("event_description")));
+        Integer asInteger2 = contentValues.getAsInteger("type");
+        return new C0651v7(asLong, al, asLong2, asInteger2 != null ? Db.a(asInteger2.intValue()) : null, contentValues.getAsLong("global_number"), contentValues.getAsLong(AshInspectionProtocol.REASON_TIME), this.f1267a.toModel(contentValues.getAsByteArray("event_description")));
     }
 }

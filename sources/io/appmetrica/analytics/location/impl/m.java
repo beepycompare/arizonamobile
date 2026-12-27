@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
 public final class m extends SynchronizedDataCache {
     public static final long d = 200;
     public static final long e = 50;
-    public final l f1342a;
+    public final l f1345a;
     public static final long b = TimeUnit.SECONDS.toMillis(10);
     public static final long c = TimeUnit.MINUTES.toMillis(2);
     public static final List<String> f = Arrays.asList("gps", "network");
@@ -37,14 +37,14 @@ public final class m extends SynchronizedDataCache {
     @Override
     public final boolean shouldUpdate(Location location) {
         if (f.contains(location.getProvider())) {
-            return this.mCachedData.isEmpty() || this.mCachedData.shouldUpdateData() || a(location, (Location) this.mCachedData.getData(), this.f1342a.f1341a, 200L);
+            return this.mCachedData.isEmpty() || this.mCachedData.shouldUpdateData() || a(location, (Location) this.mCachedData.getData(), this.f1345a.f1344a, 200L);
         }
         return false;
     }
 
     public m(l lVar, long j, long j2) {
         super(j, j2, FirebaseAnalytics.Param.LOCATION);
-        this.f1342a = lVar;
+        this.f1345a = lVar;
     }
 
     public static boolean a(Location location, Location location2, long j, long j2) {

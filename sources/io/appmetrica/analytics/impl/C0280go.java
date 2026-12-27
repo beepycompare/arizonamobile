@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.TreeMap;
 public final class C0280go {
-    public final InterfaceC0254fo f1007a;
+    public final InterfaceC0254fo f1010a;
     public final BiFunction b;
     public final InterfaceC0195dg c;
 
@@ -18,7 +18,7 @@ public final class C0280go {
         ArrayList arrayList = new ArrayList();
         TreeMap treeMap = new TreeMap(new C0228eo());
         try {
-            map = this.f1007a.c();
+            map = this.f1010a.c();
         } catch (SecurityException unused) {
             map = null;
         }
@@ -38,7 +38,7 @@ public final class C0280go {
     }
 
     public C0280go(InterfaceC0254fo interfaceC0254fo, Ia ia, J6 j6) {
-        this.f1007a = interfaceC0254fo;
+        this.f1010a = interfaceC0254fo;
         this.b = ia;
         this.c = j6;
     }

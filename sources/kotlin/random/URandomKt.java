@@ -12,18 +12,18 @@ import kotlin.ranges.ULongRange;
 public final class URandomKt {
     public static final int nextUInt(Random random) {
         Intrinsics.checkNotNullParameter(random, "<this>");
-        return UInt.m10076constructorimpl(random.nextInt());
+        return UInt.m10088constructorimpl(random.nextInt());
     }
 
-    public static final int m11236nextUIntqCasIEU(Random nextUInt, int i) {
+    public static final int m11248nextUIntqCasIEU(Random nextUInt, int i) {
         Intrinsics.checkNotNullParameter(nextUInt, "$this$nextUInt");
-        return m11235nextUInta8DCA5k(nextUInt, 0, i);
+        return m11247nextUInta8DCA5k(nextUInt, 0, i);
     }
 
-    public static final int m11235nextUInta8DCA5k(Random nextUInt, int i, int i2) {
+    public static final int m11247nextUInta8DCA5k(Random nextUInt, int i, int i2) {
         Intrinsics.checkNotNullParameter(nextUInt, "$this$nextUInt");
-        m11230checkUIntRangeBoundsJ1ME1BU(i, i2);
-        return UInt.m10076constructorimpl(nextUInt.nextInt(i ^ Integer.MIN_VALUE, i2 ^ Integer.MIN_VALUE) ^ Integer.MIN_VALUE);
+        m11242checkUIntRangeBoundsJ1ME1BU(i, i2);
+        return UInt.m10088constructorimpl(nextUInt.nextInt(i ^ Integer.MIN_VALUE, i2 ^ Integer.MIN_VALUE) ^ Integer.MIN_VALUE);
     }
 
     public static final int nextUInt(Random random, UIntRange range) {
@@ -34,28 +34,28 @@ public final class URandomKt {
         if (range.isEmpty()) {
             throw new IllegalArgumentException("Cannot get random in empty range: " + range);
         }
-        compare = Integer.compare(range.m11240getLastpVg5ArA() ^ Integer.MIN_VALUE, (-1) ^ Integer.MIN_VALUE);
+        compare = Integer.compare(range.m11252getLastpVg5ArA() ^ Integer.MIN_VALUE, (-1) ^ Integer.MIN_VALUE);
         if (compare < 0) {
-            return m11235nextUInta8DCA5k(random, range.m11239getFirstpVg5ArA(), UInt.m10076constructorimpl(range.m11240getLastpVg5ArA() + 1));
+            return m11247nextUInta8DCA5k(random, range.m11251getFirstpVg5ArA(), UInt.m10088constructorimpl(range.m11252getLastpVg5ArA() + 1));
         }
-        compare2 = Integer.compare(range.m11239getFirstpVg5ArA() ^ Integer.MIN_VALUE, 0 ^ Integer.MIN_VALUE);
-        return compare2 > 0 ? UInt.m10076constructorimpl(m11235nextUInta8DCA5k(random, UInt.m10076constructorimpl(range.m11239getFirstpVg5ArA() - 1), range.m11240getLastpVg5ArA()) + 1) : nextUInt(random);
+        compare2 = Integer.compare(range.m11251getFirstpVg5ArA() ^ Integer.MIN_VALUE, 0 ^ Integer.MIN_VALUE);
+        return compare2 > 0 ? UInt.m10088constructorimpl(m11247nextUInta8DCA5k(random, UInt.m10088constructorimpl(range.m11251getFirstpVg5ArA() - 1), range.m11252getLastpVg5ArA()) + 1) : nextUInt(random);
     }
 
     public static final long nextULong(Random random) {
         Intrinsics.checkNotNullParameter(random, "<this>");
-        return ULong.m10155constructorimpl(random.nextLong());
+        return ULong.m10167constructorimpl(random.nextLong());
     }
 
-    public static final long m11237nextULongV1Xi4fY(Random nextULong, long j) {
+    public static final long m11249nextULongV1Xi4fY(Random nextULong, long j) {
         Intrinsics.checkNotNullParameter(nextULong, "$this$nextULong");
-        return m11238nextULongjmpaWc(nextULong, 0L, j);
+        return m11250nextULongjmpaWc(nextULong, 0L, j);
     }
 
-    public static final long m11238nextULongjmpaWc(Random nextULong, long j, long j2) {
+    public static final long m11250nextULongjmpaWc(Random nextULong, long j, long j2) {
         Intrinsics.checkNotNullParameter(nextULong, "$this$nextULong");
-        m11231checkULongRangeBoundseb3DHEI(j, j2);
-        return ULong.m10155constructorimpl(nextULong.nextLong(j ^ Long.MIN_VALUE, j2 ^ Long.MIN_VALUE) ^ Long.MIN_VALUE);
+        m11243checkULongRangeBoundseb3DHEI(j, j2);
+        return ULong.m10167constructorimpl(nextULong.nextLong(j ^ Long.MIN_VALUE, j2 ^ Long.MIN_VALUE) ^ Long.MIN_VALUE);
     }
 
     public static final long nextULong(Random random, ULongRange range) {
@@ -66,16 +66,16 @@ public final class URandomKt {
         if (range.isEmpty()) {
             throw new IllegalArgumentException("Cannot get random in empty range: " + range);
         }
-        compare = Long.compare(range.m11249getLastsVKNKU() ^ Long.MIN_VALUE, (-1) ^ Long.MIN_VALUE);
+        compare = Long.compare(range.m11261getLastsVKNKU() ^ Long.MIN_VALUE, (-1) ^ Long.MIN_VALUE);
         if (compare < 0) {
-            return m11238nextULongjmpaWc(random, range.m11248getFirstsVKNKU(), ULong.m10155constructorimpl(range.m11249getLastsVKNKU() + ULong.m10155constructorimpl(1L)));
+            return m11250nextULongjmpaWc(random, range.m11260getFirstsVKNKU(), ULong.m10167constructorimpl(range.m11261getLastsVKNKU() + ULong.m10167constructorimpl(1L)));
         }
-        compare2 = Long.compare(range.m11248getFirstsVKNKU() ^ Long.MIN_VALUE, 0 ^ Long.MIN_VALUE);
-        return compare2 > 0 ? ULong.m10155constructorimpl(m11238nextULongjmpaWc(random, ULong.m10155constructorimpl(range.m11248getFirstsVKNKU() - ULong.m10155constructorimpl(1L)), range.m11249getLastsVKNKU()) + ULong.m10155constructorimpl(1L)) : nextULong(random);
+        compare2 = Long.compare(range.m11260getFirstsVKNKU() ^ Long.MIN_VALUE, 0 ^ Long.MIN_VALUE);
+        return compare2 > 0 ? ULong.m10167constructorimpl(m11250nextULongjmpaWc(random, ULong.m10167constructorimpl(range.m11260getFirstsVKNKU() - ULong.m10167constructorimpl(1L)), range.m11261getLastsVKNKU()) + ULong.m10167constructorimpl(1L)) : nextULong(random);
     }
 
     @IgnorableReturnValue
-    public static final byte[] m11232nextUBytesEVgfTAA(Random nextUBytes, byte[] array) {
+    public static final byte[] m11244nextUBytesEVgfTAA(Random nextUBytes, byte[] array) {
         Intrinsics.checkNotNullParameter(nextUBytes, "$this$nextUBytes");
         Intrinsics.checkNotNullParameter(array, "array");
         nextUBytes.nextBytes(array);
@@ -84,40 +84,40 @@ public final class URandomKt {
 
     public static final byte[] nextUBytes(Random random, int i) {
         Intrinsics.checkNotNullParameter(random, "<this>");
-        return UByteArray.m10052constructorimpl(random.nextBytes(i));
+        return UByteArray.m10064constructorimpl(random.nextBytes(i));
     }
 
-    public static byte[] m11234nextUBytesWvrt4B4$default(Random random, byte[] bArr, int i, int i2, int i3, Object obj) {
+    public static byte[] m11246nextUBytesWvrt4B4$default(Random random, byte[] bArr, int i, int i2, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i = 0;
         }
         if ((i3 & 4) != 0) {
-            i2 = UByteArray.m10058getSizeimpl(bArr);
+            i2 = UByteArray.m10070getSizeimpl(bArr);
         }
-        return m11233nextUBytesWvrt4B4(random, bArr, i, i2);
+        return m11245nextUBytesWvrt4B4(random, bArr, i, i2);
     }
 
     @IgnorableReturnValue
-    public static final byte[] m11233nextUBytesWvrt4B4(Random nextUBytes, byte[] array, int i, int i2) {
+    public static final byte[] m11245nextUBytesWvrt4B4(Random nextUBytes, byte[] array, int i, int i2) {
         Intrinsics.checkNotNullParameter(nextUBytes, "$this$nextUBytes");
         Intrinsics.checkNotNullParameter(array, "array");
         nextUBytes.nextBytes(array, i, i2);
         return array;
     }
 
-    public static final void m11230checkUIntRangeBoundsJ1ME1BU(int i, int i2) {
+    public static final void m11242checkUIntRangeBoundsJ1ME1BU(int i, int i2) {
         int compare;
         compare = Integer.compare(i2 ^ Integer.MIN_VALUE, i ^ Integer.MIN_VALUE);
         if (compare <= 0) {
-            throw new IllegalArgumentException(RandomKt.boundsErrorMessage(UInt.m10070boximpl(i), UInt.m10070boximpl(i2)).toString());
+            throw new IllegalArgumentException(RandomKt.boundsErrorMessage(UInt.m10082boximpl(i), UInt.m10082boximpl(i2)).toString());
         }
     }
 
-    public static final void m11231checkULongRangeBoundseb3DHEI(long j, long j2) {
+    public static final void m11243checkULongRangeBoundseb3DHEI(long j, long j2) {
         int compare;
         compare = Long.compare(j2 ^ Long.MIN_VALUE, j ^ Long.MIN_VALUE);
         if (compare <= 0) {
-            throw new IllegalArgumentException(RandomKt.boundsErrorMessage(ULong.m10149boximpl(j), ULong.m10149boximpl(j2)).toString());
+            throw new IllegalArgumentException(RandomKt.boundsErrorMessage(ULong.m10161boximpl(j), ULong.m10161boximpl(j2)).toString());
         }
     }
 }

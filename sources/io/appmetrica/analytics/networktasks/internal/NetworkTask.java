@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.concurrent.Executor;
 import javax.net.ssl.SSLSocketFactory;
 public class NetworkTask {
-    private int f1402a = 1;
+    private int f1405a = 1;
     private final Executor b;
     private final IExecutionPolicy c;
     private final ExponentialBackoffPolicy d;
@@ -34,7 +34,7 @@ public class NetworkTask {
 
     private synchronized boolean a(int i) {
         if (a(i)) {
-            this.f1402a = i;
+            this.f1405a = i;
             return true;
         }
         return false;
@@ -85,7 +85,7 @@ public class NetworkTask {
     }
 
     public boolean isRemoved() {
-        return this.f1402a == 9;
+        return this.f1405a == 9;
     }
 
     public boolean onCreateNetworkTask() {
@@ -112,9 +112,9 @@ public class NetworkTask {
             if (a(5, 6)) {
                 z = this.e.onRequestComplete();
                 if (z) {
-                    this.f1402a = 5;
+                    this.f1405a = 5;
                 } else {
-                    this.f1402a = 6;
+                    this.f1405a = 6;
                 }
                 z2 = true;
             } else {
@@ -152,7 +152,7 @@ public class NetworkTask {
         int i;
         boolean a2;
         synchronized (this) {
-            i = this.f1402a;
+            i = this.f1405a;
             a2 = a(8);
         }
         if (a2) {
@@ -187,7 +187,7 @@ public class NetworkTask {
                 break;
             }
         }
-        int i = this.f1402a;
+        int i = this.f1405a;
         if (i != 9 && i != 8 && hasMoreHosts && z2) {
             z = true;
         }
@@ -203,7 +203,7 @@ public class NetworkTask {
             r13 = this;
             monitor-enter(r13)
             java.lang.Boolean r0 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L8c
-            int r1 = r13.f1402a     // Catch: java.lang.Throwable -> L8c
+            int r1 = r13.f1405a     // Catch: java.lang.Throwable -> L8c
             int r2 = r14.length     // Catch: java.lang.Throwable -> L8c
             r3 = 0
             r4 = r3

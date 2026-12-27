@@ -146,12 +146,12 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9593x24678954((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9602x24678954((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 3.0d, 4.5d, 7.0d), null);
     }
 
-    DynamicColor m9593x24678954(DynamicScheme dynamicScheme) {
+    DynamicColor m9602x24678954(DynamicScheme dynamicScheme) {
         return background();
     }
 
@@ -427,12 +427,12 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9591xcbcaf83d((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9600xcbcaf83d((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    DynamicColor m9591xcbcaf83d(DynamicScheme dynamicScheme) {
+    DynamicColor m9600xcbcaf83d(DynamicScheme dynamicScheme) {
         return inverseSurface();
     }
 
@@ -547,7 +547,7 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9617x39203b5((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9626x39203b5((DynamicScheme) obj);
             }
         });
     }
@@ -559,7 +559,7 @@ public final class MaterialDynamicColors {
         return Double.valueOf(dynamicScheme.isDark ? 80.0d : 40.0d);
     }
 
-    ToneDeltaPair m9617x39203b5(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9626x39203b5(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(primaryContainer(), primary(), 10.0d, TonePolarity.NEARER, false);
     }
 
@@ -579,7 +579,7 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9596x16f20f37((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9605x16f20f37((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
@@ -591,7 +591,7 @@ public final class MaterialDynamicColors {
         return Double.valueOf(dynamicScheme.isDark ? 20.0d : 100.0d);
     }
 
-    DynamicColor m9596x16f20f37(DynamicScheme dynamicScheme) {
+    DynamicColor m9605x16f20f37(DynamicScheme dynamicScheme) {
         return primary();
     }
 
@@ -606,17 +606,17 @@ public final class MaterialDynamicColors {
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9618x9fd70f23((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9627x9fd70f23((DynamicScheme) obj);
             }
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9619x8277b1b9((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9628x8277b1b9((DynamicScheme) obj);
             }
         });
     }
 
-    Double m9618x9fd70f23(DynamicScheme dynamicScheme) {
+    Double m9627x9fd70f23(DynamicScheme dynamicScheme) {
         if (isFidelity(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.sourceColorHct.getTone());
         }
@@ -626,7 +626,7 @@ public final class MaterialDynamicColors {
         return Double.valueOf(dynamicScheme.isDark ? 30.0d : 90.0d);
     }
 
-    ToneDeltaPair m9619x8277b1b9(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9628x8277b1b9(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(primaryContainer(), primary(), 10.0d, TonePolarity.NEARER, false);
     }
 
@@ -641,17 +641,17 @@ public final class MaterialDynamicColors {
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9597x617ce7dc((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9606x617ce7dc((DynamicScheme) obj);
             }
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9598x3d3e639d((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9607x3d3e639d((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    Double m9597x617ce7dc(DynamicScheme dynamicScheme) {
+    Double m9606x617ce7dc(DynamicScheme dynamicScheme) {
         if (isFidelity(dynamicScheme)) {
             return Double.valueOf(DynamicColor.foregroundTone(primaryContainer().tone.apply(dynamicScheme).doubleValue(), 4.5d));
         }
@@ -661,7 +661,7 @@ public final class MaterialDynamicColors {
         return Double.valueOf(dynamicScheme.isDark ? 90.0d : 30.0d);
     }
 
-    DynamicColor m9598x3d3e639d(DynamicScheme dynamicScheme) {
+    DynamicColor m9607x3d3e639d(DynamicScheme dynamicScheme) {
         return primaryContainer();
     }
 
@@ -684,12 +684,12 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9592x6f94cccc((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9601x6f94cccc((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), null);
     }
 
-    DynamicColor m9592x6f94cccc(DynamicScheme dynamicScheme) {
+    DynamicColor m9601x6f94cccc(DynamicScheme dynamicScheme) {
         return inverseSurface();
     }
 
@@ -712,12 +712,12 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9622x991d7367((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9631x991d7367((DynamicScheme) obj);
             }
         });
     }
 
-    ToneDeltaPair m9622x991d7367(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9631x991d7367(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(secondaryContainer(), secondary(), 10.0d, TonePolarity.NEARER, false);
     }
 
@@ -737,7 +737,7 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9603x1ad791fe((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9612x1ad791fe((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
@@ -749,7 +749,7 @@ public final class MaterialDynamicColors {
         return Double.valueOf(dynamicScheme.isDark ? 20.0d : 100.0d);
     }
 
-    DynamicColor m9603x1ad791fe(DynamicScheme dynamicScheme) {
+    DynamicColor m9612x1ad791fe(DynamicScheme dynamicScheme) {
         return secondary();
     }
 
@@ -764,17 +764,17 @@ public final class MaterialDynamicColors {
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9623x6c9b544e((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9632x6c9b544e((DynamicScheme) obj);
             }
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9624x485cd00f((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9633x485cd00f((DynamicScheme) obj);
             }
         });
     }
 
-    Double m9623x6c9b544e(DynamicScheme dynamicScheme) {
+    Double m9632x6c9b544e(DynamicScheme dynamicScheme) {
         double d = dynamicScheme.isDark ? 30.0d : 90.0d;
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 30.0d : 85.0d);
@@ -785,7 +785,7 @@ public final class MaterialDynamicColors {
         }
     }
 
-    ToneDeltaPair m9624x485cd00f(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9633x485cd00f(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(secondaryContainer(), secondary(), 10.0d, TonePolarity.NEARER, false);
     }
 
@@ -800,17 +800,17 @@ public final class MaterialDynamicColors {
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9604x4fcce1f2((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9613x4fcce1f2((DynamicScheme) obj);
             }
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9605x2b8e5db3((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9614x2b8e5db3((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    Double m9604x4fcce1f2(DynamicScheme dynamicScheme) {
+    Double m9613x4fcce1f2(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 90.0d : 10.0d);
         } else if (isFidelity(dynamicScheme)) {
@@ -820,7 +820,7 @@ public final class MaterialDynamicColors {
         }
     }
 
-    DynamicColor m9605x2b8e5db3(DynamicScheme dynamicScheme) {
+    DynamicColor m9614x2b8e5db3(DynamicScheme dynamicScheme) {
         return secondaryContainer();
     }
 
@@ -840,7 +840,7 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9627x1f6aa165((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9636x1f6aa165((DynamicScheme) obj);
             }
         });
     }
@@ -852,7 +852,7 @@ public final class MaterialDynamicColors {
         return Double.valueOf(dynamicScheme.isDark ? 80.0d : 40.0d);
     }
 
-    ToneDeltaPair m9627x1f6aa165(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9636x1f6aa165(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(tertiaryContainer(), tertiary(), 10.0d, TonePolarity.NEARER, false);
     }
 
@@ -872,7 +872,7 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9610x36068449((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9619x36068449((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
@@ -884,7 +884,7 @@ public final class MaterialDynamicColors {
         return Double.valueOf(dynamicScheme.isDark ? 20.0d : 100.0d);
     }
 
-    DynamicColor m9610x36068449(DynamicScheme dynamicScheme) {
+    DynamicColor m9619x36068449(DynamicScheme dynamicScheme) {
         return tertiary();
     }
 
@@ -899,17 +899,17 @@ public final class MaterialDynamicColors {
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9628x59bc65e7((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9637x59bc65e7((DynamicScheme) obj);
             }
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9629x357de1a8((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9638x357de1a8((DynamicScheme) obj);
             }
         });
     }
 
-    Double m9628x59bc65e7(DynamicScheme dynamicScheme) {
+    Double m9637x59bc65e7(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 60.0d : 49.0d);
         } else if (isFidelity(dynamicScheme)) {
@@ -919,7 +919,7 @@ public final class MaterialDynamicColors {
         }
     }
 
-    ToneDeltaPair m9629x357de1a8(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9638x357de1a8(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(tertiaryContainer(), tertiary(), 10.0d, TonePolarity.NEARER, false);
     }
 
@@ -934,17 +934,17 @@ public final class MaterialDynamicColors {
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9611xb5c66ea9((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9620xb5c66ea9((DynamicScheme) obj);
             }
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9612x9867113f((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9621x9867113f((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    Double m9611xb5c66ea9(DynamicScheme dynamicScheme) {
+    Double m9620xb5c66ea9(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE : 100.0d);
         } else if (isFidelity(dynamicScheme)) {
@@ -954,7 +954,7 @@ public final class MaterialDynamicColors {
         }
     }
 
-    DynamicColor m9612x9867113f(DynamicScheme dynamicScheme) {
+    DynamicColor m9621x9867113f(DynamicScheme dynamicScheme) {
         return tertiaryContainer();
     }
 
@@ -977,12 +977,12 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9589x590ec46a((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9598x590ec46a((DynamicScheme) obj);
             }
         });
     }
 
-    ToneDeltaPair m9589x590ec46a(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9598x590ec46a(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(errorContainer(), error(), 10.0d, TonePolarity.NEARER, false);
     }
 
@@ -1005,12 +1005,12 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9594xb6a5d3ac((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9603xb6a5d3ac((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    DynamicColor m9594xb6a5d3ac(DynamicScheme dynamicScheme) {
+    DynamicColor m9603xb6a5d3ac(DynamicScheme dynamicScheme) {
         return error();
     }
 
@@ -1033,12 +1033,12 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9590x33346ee5((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9599x33346ee5((DynamicScheme) obj);
             }
         });
     }
 
-    ToneDeltaPair m9590x33346ee5(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9599x33346ee5(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(errorContainer(), error(), 10.0d, TonePolarity.NEARER, false);
     }
 
@@ -1058,7 +1058,7 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9595x2dffdbdb((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9604x2dffdbdb((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
@@ -1070,7 +1070,7 @@ public final class MaterialDynamicColors {
         return Double.valueOf(dynamicScheme.isDark ? 90.0d : 30.0d);
     }
 
-    DynamicColor m9595x2dffdbdb(DynamicScheme dynamicScheme) {
+    DynamicColor m9604x2dffdbdb(DynamicScheme dynamicScheme) {
         return errorContainer();
     }
 
@@ -1093,12 +1093,12 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9620xcb141198((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9629xcb141198((DynamicScheme) obj);
             }
         });
     }
 
-    ToneDeltaPair m9620xcb141198(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9629xcb141198(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(primaryFixed(), primaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
@@ -1121,12 +1121,12 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9621x8f195ac5((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9630x8f195ac5((DynamicScheme) obj);
             }
         });
     }
 
-    ToneDeltaPair m9621x8f195ac5(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9630x8f195ac5(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(primaryFixed(), primaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
@@ -1149,21 +1149,21 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9599x702e4bf2((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9608x702e4bf2((DynamicScheme) obj);
             }
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9600x4befc7b3((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9609x4befc7b3((DynamicScheme) obj);
             }
         }, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    DynamicColor m9599x702e4bf2(DynamicScheme dynamicScheme) {
+    DynamicColor m9608x702e4bf2(DynamicScheme dynamicScheme) {
         return primaryFixedDim();
     }
 
-    DynamicColor m9600x4befc7b3(DynamicScheme dynamicScheme) {
+    DynamicColor m9609x4befc7b3(DynamicScheme dynamicScheme) {
         return primaryFixed();
     }
 
@@ -1186,21 +1186,21 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9601x19d0bbbf((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9610x19d0bbbf((DynamicScheme) obj);
             }
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9602xf5923780((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9611xf5923780((DynamicScheme) obj);
             }
         }, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    DynamicColor m9601x19d0bbbf(DynamicScheme dynamicScheme) {
+    DynamicColor m9610x19d0bbbf(DynamicScheme dynamicScheme) {
         return primaryFixedDim();
     }
 
-    DynamicColor m9602xf5923780(DynamicScheme dynamicScheme) {
+    DynamicColor m9611xf5923780(DynamicScheme dynamicScheme) {
         return primaryFixed();
     }
 
@@ -1223,12 +1223,12 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9625x75ece309((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9634x75ece309((DynamicScheme) obj);
             }
         });
     }
 
-    ToneDeltaPair m9625x75ece309(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9634x75ece309(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(secondaryFixed(), secondaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
@@ -1251,12 +1251,12 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9626x801c242f((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9635x801c242f((DynamicScheme) obj);
             }
         });
     }
 
-    ToneDeltaPair m9626x801c242f(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9635x801c242f(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(secondaryFixed(), secondaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
@@ -1279,21 +1279,21 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9606xf72fd9a3((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9615xf72fd9a3((DynamicScheme) obj);
             }
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9607xd2f15564((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9616xd2f15564((DynamicScheme) obj);
             }
         }, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    DynamicColor m9606xf72fd9a3(DynamicScheme dynamicScheme) {
+    DynamicColor m9615xf72fd9a3(DynamicScheme dynamicScheme) {
         return secondaryFixedDim();
     }
 
-    DynamicColor m9607xd2f15564(DynamicScheme dynamicScheme) {
+    DynamicColor m9616xd2f15564(DynamicScheme dynamicScheme) {
         return secondaryFixed();
     }
 
@@ -1316,21 +1316,21 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9608x26187114((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9617x26187114((DynamicScheme) obj);
             }
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9609x8b913aa((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9618x8b913aa((DynamicScheme) obj);
             }
         }, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    DynamicColor m9608x26187114(DynamicScheme dynamicScheme) {
+    DynamicColor m9617x26187114(DynamicScheme dynamicScheme) {
         return secondaryFixedDim();
     }
 
-    DynamicColor m9609x8b913aa(DynamicScheme dynamicScheme) {
+    DynamicColor m9618x8b913aa(DynamicScheme dynamicScheme) {
         return secondaryFixed();
     }
 
@@ -1353,12 +1353,12 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9630x59237289((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9639x59237289((DynamicScheme) obj);
             }
         });
     }
 
-    ToneDeltaPair m9630x59237289(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9639x59237289(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(tertiaryFixed(), tertiaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
@@ -1381,12 +1381,12 @@ public final class MaterialDynamicColors {
         }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9631x24c02d4a((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9640x24c02d4a((DynamicScheme) obj);
             }
         });
     }
 
-    ToneDeltaPair m9631x24c02d4a(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9640x24c02d4a(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(tertiaryFixed(), tertiaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
@@ -1409,21 +1409,21 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9613xfe3fcbf0((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9622xfe3fcbf0((DynamicScheme) obj);
             }
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9614xe0e06e86((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9623xe0e06e86((DynamicScheme) obj);
             }
         }, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    DynamicColor m9613xfe3fcbf0(DynamicScheme dynamicScheme) {
+    DynamicColor m9622xfe3fcbf0(DynamicScheme dynamicScheme) {
         return tertiaryFixedDim();
     }
 
-    DynamicColor m9614xe0e06e86(DynamicScheme dynamicScheme) {
+    DynamicColor m9623xe0e06e86(DynamicScheme dynamicScheme) {
         return tertiaryFixed();
     }
 
@@ -1446,21 +1446,21 @@ public final class MaterialDynamicColors {
         }, false, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9615x702fc122((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9624x702fc122((DynamicScheme) obj);
             }
         }, new Function() {
             @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9616x4bf13ce3((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9625x4bf13ce3((DynamicScheme) obj);
             }
         }, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    DynamicColor m9615x702fc122(DynamicScheme dynamicScheme) {
+    DynamicColor m9624x702fc122(DynamicScheme dynamicScheme) {
         return tertiaryFixedDim();
     }
 
-    DynamicColor m9616x4bf13ce3(DynamicScheme dynamicScheme) {
+    DynamicColor m9625x4bf13ce3(DynamicScheme dynamicScheme) {
         return tertiaryFixed();
     }
 

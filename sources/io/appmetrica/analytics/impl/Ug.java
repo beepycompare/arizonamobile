@@ -6,7 +6,7 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import io.appmetrica.analytics.coreutils.internal.WrapUtils;
 import java.util.List;
 public final class Ug implements ProtobufConverter {
-    public final C0331io f798a;
+    public final C0331io f801a;
     public final Y b;
     public final C0702x6 c;
     public final C0201dm d;
@@ -20,12 +20,12 @@ public final class Ug implements ProtobufConverter {
     @Override
     public final C0443n6 fromModel(Tg tg) {
         C0443n6 c0443n6 = new C0443n6();
-        c0443n6.f = StringUtils.correctIllFormedString((String) WrapUtils.getOrDefault(tg.f782a, c0443n6.f));
+        c0443n6.f = StringUtils.correctIllFormedString((String) WrapUtils.getOrDefault(tg.f785a, c0443n6.f));
         C0616to c0616to = tg.b;
         if (c0616to != null) {
-            C0357jo c0357jo = c0616to.f1225a;
+            C0357jo c0357jo = c0616to.f1228a;
             if (c0357jo != null) {
-                c0443n6.f1114a = this.f798a.fromModel(c0357jo);
+                c0443n6.f1117a = this.f801a.fromModel(c0357jo);
             }
             X x = c0616to.b;
             if (x != null) {
@@ -57,7 +57,7 @@ public final class Ug implements ProtobufConverter {
     }
 
     public Ug(C0331io c0331io, Y y, C0702x6 c0702x6, C0201dm c0201dm, Cif cif, C0348jf c0348jf) {
-        this.f798a = c0331io;
+        this.f801a = c0331io;
         this.b = y;
         this.c = c0702x6;
         this.d = c0201dm;

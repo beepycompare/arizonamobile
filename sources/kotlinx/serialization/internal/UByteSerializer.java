@@ -19,12 +19,12 @@ public final class UByteSerializer implements KSerializer<UByte> {
 
     @Override
     public Object deserialize(Decoder decoder) {
-        return UByte.m9987boximpl(m11666deserializeWa3L5BU(decoder));
+        return UByte.m9999boximpl(m11678deserializeWa3L5BU(decoder));
     }
 
     @Override
     public void serialize(Encoder encoder, Object obj) {
-        m11667serializeEK6454(encoder, ((UByte) obj).m10043unboximpl());
+        m11679serializeEK6454(encoder, ((UByte) obj).m10055unboximpl());
     }
 
     @Override
@@ -32,13 +32,13 @@ public final class UByteSerializer implements KSerializer<UByte> {
         return descriptor;
     }
 
-    public void m11667serializeEK6454(Encoder encoder, byte b) {
+    public void m11679serializeEK6454(Encoder encoder, byte b) {
         Intrinsics.checkNotNullParameter(encoder, "encoder");
         encoder.encodeInline(getDescriptor()).encodeByte(b);
     }
 
-    public byte m11666deserializeWa3L5BU(Decoder decoder) {
+    public byte m11678deserializeWa3L5BU(Decoder decoder) {
         Intrinsics.checkNotNullParameter(decoder, "decoder");
-        return UByte.m9993constructorimpl(decoder.decodeInline(getDescriptor()).decodeByte());
+        return UByte.m10005constructorimpl(decoder.decodeInline(getDescriptor()).decodeByte());
     }
 }

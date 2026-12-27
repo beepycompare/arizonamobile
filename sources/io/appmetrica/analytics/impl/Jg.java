@@ -2,11 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class Jg implements Lg {
-    public final String f617a;
+    public final String f620a;
     public final Throwable b;
 
     public Jg(String str, Throwable th) {
-        this.f617a = str;
+        this.f620a = str;
         this.b = th;
     }
 
@@ -16,7 +16,7 @@ public final class Jg implements Lg {
     }
 
     public final String b() {
-        return this.f617a;
+        return this.f620a;
     }
 
     public final Throwable c() {
@@ -24,7 +24,7 @@ public final class Jg implements Lg {
     }
 
     public final String toString() {
-        return "Failure(message='" + this.f617a + "', throwable=" + this.b + ')';
+        return "Failure(message='" + this.f620a + "', throwable=" + this.b + ')';
     }
 
     public Jg(String str, Throwable th, int i, DefaultConstructorMarker defaultConstructorMarker) {

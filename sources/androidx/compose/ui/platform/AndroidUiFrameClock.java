@@ -67,17 +67,17 @@ public final class AndroidUiFrameClock implements MonotonicFrameClock {
         final Choreographer.FrameCallback frameCallback = new Choreographer.FrameCallback() {
             @Override
             public final void doFrame(long j) {
-                Object m9975constructorimpl;
+                Object m9987constructorimpl;
                 Continuation continuation2 = cancellableContinuationImpl2;
                 Function1<Long, R> function12 = function1;
                 try {
                     Result.Companion companion = Result.Companion;
-                    m9975constructorimpl = Result.m9975constructorimpl(function12.invoke(Long.valueOf(j)));
+                    m9987constructorimpl = Result.m9987constructorimpl(function12.invoke(Long.valueOf(j)));
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                    m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
                 }
-                continuation2.resumeWith(m9975constructorimpl);
+                continuation2.resumeWith(m9987constructorimpl);
             }
         };
         if (androidUiDispatcher != null && Intrinsics.areEqual(androidUiDispatcher.getChoreographer(), getChoreographer())) {

@@ -66,12 +66,12 @@ public final class SaveLogToDownloadsKt {
                     return null;
                 } catch (Exception unused) {
                     Result.Companion companion = Result.Companion;
-                    Result.m9975constructorimpl(Integer.valueOf(contentResolver.delete(insert, null, null)));
+                    Result.m9987constructorimpl(Integer.valueOf(contentResolver.delete(insert, null, null)));
                     return null;
                 }
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                Result.m9975constructorimpl(ResultKt.createFailure(th));
+                Result.m9987constructorimpl(ResultKt.createFailure(th));
                 return null;
             }
         }

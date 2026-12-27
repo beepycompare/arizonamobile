@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import android.location.Location;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import io.appmetrica.analytics.AnrListener;
 import io.appmetrica.analytics.AppMetricaConfig;
 import io.appmetrica.analytics.ExternalAttribution;
@@ -40,7 +39,7 @@ public final class Jc extends V2 implements InterfaceC0370kb {
         if (c0437n0.b) {
             clearAppEnvironment();
         }
-        List<String> list = c0437n0.f1108a;
+        List<String> list = c0437n0.f1111a;
         if (!CollectionUtils.isNullOrEmpty(list)) {
             this.b.b.addAutoCollectedDataSubscribers(list);
         }
@@ -50,8 +49,8 @@ public final class Jc extends V2 implements InterfaceC0370kb {
         this.c.info("native crash reporting enabled: %b", Boolean.valueOf(booleanValue));
         if (booleanValue) {
             C0141be c0141be = this.p.c;
-            Context context = this.f806a;
-            c0141be.d = new J0(this.b.b.getApiKey(), c0141be.f911a.f932a.getAsString("PROCESS_CFG_PACKAGE_NAME"), CounterConfigurationReporterType.MAIN, c0141be.f911a.f932a.getAsInteger("PROCESS_CFG_PROCESS_ID").intValue(), c0141be.f911a.f932a.getAsString("PROCESS_CFG_PROCESS_SESSION_ID"), this.b.d());
+            Context context = this.f809a;
+            c0141be.d = new J0(this.b.b.getApiKey(), c0141be.f914a.f935a.getAsString("PROCESS_CFG_PACKAGE_NAME"), CounterConfigurationReporterType.MAIN, c0141be.f914a.f935a.getAsInteger("PROCESS_CFG_PROCESS_ID").intValue(), c0141be.f914a.f935a.getAsString("PROCESS_CFG_PROCESS_SESSION_ID"), this.b.d());
             File nativeCrashDirectory = FileUtils.getNativeCrashDirectory(context);
             J0 j0 = null;
             String absolutePath = nativeCrashDirectory != null ? nativeCrashDirectory.getAbsolutePath() : null;
@@ -71,13 +70,13 @@ public final class Jc extends V2 implements InterfaceC0370kb {
         Kc kc = this.q;
         synchronized (kc) {
             Integer num = appMetricaConfig.anrMonitoringTimeout;
-            kc.f631a = num != null ? num.intValue() : 5;
+            kc.f634a = num != null ? num.intValue() : 5;
             Boolean bool = appMetricaConfig.anrMonitoring;
             if (bool == null) {
                 bool = Boolean.FALSE;
             }
             if (bool.booleanValue()) {
-                kc.b.a(kc.f631a);
+                kc.b.a(kc.f634a);
             } else {
                 kc.b.b();
             }
@@ -92,7 +91,7 @@ public final class Jc extends V2 implements InterfaceC0370kb {
             C0542r2 c0542r2 = this.p.g;
             synchronized (c0542r2) {
                 c0542r2.getClass();
-                for (C0517q2 c0517q2 : c0542r2.f1179a) {
+                for (C0517q2 c0517q2 : c0542r2.f1182a) {
                     if (!c0517q2.d) {
                         c0517q2.d = true;
                         c0517q2.b.executeDelayed(c0517q2.e, c0517q2.c);
@@ -106,13 +105,13 @@ public final class Jc extends V2 implements InterfaceC0370kb {
     public final void c() {
         Kc kc = this.q;
         synchronized (kc) {
-            kc.b.a(kc.f631a);
+            kc.b.a(kc.f634a);
         }
     }
 
     @Override
     public final List<String> f() {
-        return this.b.f854a.b();
+        return this.b.f857a.b();
     }
 
     @Override
@@ -128,7 +127,7 @@ public final class Jc extends V2 implements InterfaceC0370kb {
 
     public final void l() {
         Qi qi = this.h;
-        qi.c.a(this.b.f854a);
+        qi.c.a(this.b.f857a);
         C0542r2 c0542r2 = this.p.g;
         Ic ic = new Ic(this);
         long longValue = r.longValue();
@@ -142,9 +141,9 @@ public final class Jc extends V2 implements InterfaceC0370kb {
         this.c.info("App opened via deeplink: " + WrapUtils.wrapToTag(str), new Object[0]);
         Qi qi = this.h;
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         HashMap hashMap = new HashMap();
-        hashMap.put(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, TtmlNode.TEXT_EMPHASIS_MARK_OPEN);
+        hashMap.put("type", TtmlNode.TEXT_EMPHASIS_MARK_OPEN);
         hashMap.put("link", str);
         hashMap.put("auto", Boolean.valueOf(z));
         String b = Ib.b(hashMap);
@@ -160,7 +159,7 @@ public final class Jc extends V2 implements InterfaceC0370kb {
         if (enumC0436n == EnumC0436n.b) {
             this.c.info("Enable activity auto tracking", new Object[0]);
         } else {
-            this.c.warning("Could not enable activity auto tracking. " + enumC0436n.f1107a, new Object[0]);
+            this.c.warning("Could not enable activity auto tracking. " + enumC0436n.f1110a, new Object[0]);
         }
     }
 
@@ -172,12 +171,12 @@ public final class Jc extends V2 implements InterfaceC0370kb {
             C0542r2 c0542r2 = this.p.g;
             synchronized (c0542r2) {
                 c0542r2.getClass();
-                for (C0517q2 c0517q2 : c0542r2.f1179a) {
+                for (C0517q2 c0517q2 : c0542r2.f1182a) {
                     if (c0517q2.d) {
                         c0517q2.d = false;
                         c0517q2.b.remove(c0517q2.e);
-                        Jc jc = c0517q2.f1161a.f597a;
-                        jc.h.c.b(jc.b.f854a);
+                        Jc jc = c0517q2.f1164a.f600a;
+                        jc.h.c.b(jc.b.f857a);
                     }
                 }
             }
@@ -207,11 +206,11 @@ public final class Jc extends V2 implements InterfaceC0370kb {
         synchronized (lpVar) {
             lpVar.b = publicLogger;
         }
-        Iterator it = lpVar.f1089a.iterator();
+        Iterator it = lpVar.f1092a.iterator();
         while (it.hasNext()) {
             ((Consumer) it.next()).consume(publicLogger);
         }
-        lpVar.f1089a.clear();
+        lpVar.f1092a.clear();
     }
 
     @Override
@@ -225,7 +224,7 @@ public final class Jc extends V2 implements InterfaceC0370kb {
         Qi qi = this.h;
         byte[] bytes = externalAttribution.toBytes();
         PublicLogger publicLogger = this.c;
-        Set set = Q9.f732a;
+        Set set = Q9.f735a;
         Db db = Db.EVENT_TYPE_UNDEFINED;
         C0183d4 c0183d4 = new C0183d4(bytes, "", 42, publicLogger);
         Zh zh = this.b;
@@ -240,7 +239,7 @@ public final class Jc extends V2 implements InterfaceC0370kb {
         String d = this.b.d();
         J0 j0 = c0141be.d;
         if (j0 != null) {
-            J0 j02 = new J0(j0.f606a, j0.b, j0.c, j0.d, j0.e, d);
+            J0 j02 = new J0(j0.f609a, j0.b, j0.c, j0.d, j0.e, d);
             c0141be.d = j02;
             NativeCrashClientModule nativeCrashClientModule = c0141be.b;
             c0141be.c.getClass();

@@ -14,7 +14,7 @@ public final class w extends MessageNano {
     public static final int f = 3;
     public static final int g = 4;
     public static volatile w[] h;
-    public int f280a;
+    public int f283a;
     public int b;
 
     public w() {
@@ -33,7 +33,7 @@ public final class w extends MessageNano {
     }
 
     public final w a() {
-        this.f280a = 0;
+        this.f283a = 0;
         this.b = 0;
         this.cachedSize = -1;
         return this;
@@ -42,7 +42,7 @@ public final class w extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i = this.f280a;
+        int i = this.f283a;
         if (i != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeUInt32Size(1, i);
         }
@@ -52,7 +52,7 @@ public final class w extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i = this.f280a;
+        int i = this.f283a;
         if (i != 0) {
             codedOutputByteBufferNano.writeUInt32(1, i);
         }
@@ -70,7 +70,7 @@ public final class w extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f280a = codedInputByteBufferNano.readUInt32();
+                this.f283a = codedInputByteBufferNano.readUInt32();
             } else if (readTag != 16) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

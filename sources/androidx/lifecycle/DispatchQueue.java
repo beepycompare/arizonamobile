@@ -59,7 +59,7 @@ public final class DispatchQueue {
         Intrinsics.checkNotNullParameter(runnable, "runnable");
         MainCoroutineDispatcher immediate = Dispatchers.getMain().getImmediate();
         if (immediate.isDispatchNeeded(context) || canRun()) {
-            immediate.mo11571dispatch(context, new Runnable() {
+            immediate.mo11583dispatch(context, new Runnable() {
                 @Override
                 public final void run() {
                     DispatchQueue.this.enqueue(runnable);

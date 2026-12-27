@@ -56,7 +56,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return true;
     }
 
-    void m9586x2ff337cb(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    void m9595x2ff337cb(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         if (i3 - i == i7 - i5 && i4 - i2 == i8 - i6) {
             return;
         }
@@ -97,7 +97,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         this.recyclerViewSizeChangeListener = new View.OnLayoutChangeListener() {
             @Override
             public final void onLayoutChange(View view, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-                CarouselLayoutManager.this.m9586x2ff337cb(view, i2, i3, i4, i5, i6, i7, i8, i9);
+                CarouselLayoutManager.this.m9595x2ff337cb(view, i2, i3, i4, i5, i6, i7, i8, i9);
             }
         };
         this.currentEstimatedPosition = -1;
@@ -113,7 +113,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         this.recyclerViewSizeChangeListener = new View.OnLayoutChangeListener() {
             @Override
             public final void onLayoutChange(View view, int i22, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-                CarouselLayoutManager.this.m9586x2ff337cb(view, i22, i3, i4, i5, i6, i7, i8, i9);
+                CarouselLayoutManager.this.m9595x2ff337cb(view, i22, i3, i4, i5, i6, i7, i8, i9);
             }
         };
         this.currentEstimatedPosition = -1;

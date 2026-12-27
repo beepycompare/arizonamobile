@@ -10,7 +10,7 @@ import io.appmetrica.analytics.profile.UserProfile;
 import java.util.ArrayList;
 import java.util.Map;
 public final class C0535qk implements InterfaceC0500pb, IPluginReporter {
-    public final ArrayList f1172a = new ArrayList();
+    public final ArrayList f1175a = new ArrayList();
     public volatile Ai b;
 
     @Override
@@ -144,7 +144,7 @@ public final class C0535qk implements InterfaceC0500pb, IPluginReporter {
 
     public final synchronized void a(InterfaceC0474ob interfaceC0474ob) {
         if (this.b == null) {
-            this.f1172a.add(interfaceC0474ob);
+            this.f1175a.add(interfaceC0474ob);
         } else {
             interfaceC0474ob.a(this.b);
         }

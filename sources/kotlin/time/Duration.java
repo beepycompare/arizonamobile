@@ -27,26 +27,26 @@ import kotlin.text.StringsKt;
 public final class Duration implements Comparable<Duration> {
     private final long rawValue;
     public static final Companion Companion = new Companion(null);
-    private static final long ZERO = m11352constructorimpl(0);
+    private static final long ZERO = m11364constructorimpl(0);
     private static final long INFINITE = DurationKt.access$durationOfMillis(4611686018427387903L);
     private static final long NEG_INFINITE = DurationKt.access$durationOfMillis(-4611686018427387903L);
     public static final long INVALID_RAW_VALUE = 9223372036854759646L;
-    private static final long INVALID = m11352constructorimpl(INVALID_RAW_VALUE);
+    private static final long INVALID = m11364constructorimpl(INVALID_RAW_VALUE);
 
-    public static final Duration m11350boximpl(long j) {
+    public static final Duration m11362boximpl(long j) {
         return new Duration(j);
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "Don't call this constructor directly.")
-    public static long m11352constructorimpl(long j) {
+    public static long m11364constructorimpl(long j) {
         return j;
     }
 
-    public static boolean m11356equalsimpl(long j, Object obj) {
-        return (obj instanceof Duration) && j == ((Duration) obj).m11398unboximpl();
+    public static boolean m11368equalsimpl(long j, Object obj) {
+        return (obj instanceof Duration) && j == ((Duration) obj).m11410unboximpl();
     }
 
-    public static final boolean m11357equalsimpl0(long j, long j2) {
+    public static final boolean m11369equalsimpl0(long j, long j2) {
         return j == j2;
     }
 
@@ -62,49 +62,49 @@ public final class Duration implements Comparable<Duration> {
     public static void getSecondsComponent$annotations() {
     }
 
-    private static final int m11371getUnitDiscriminatorimpl(long j) {
+    private static final int m11383getUnitDiscriminatorimpl(long j) {
         return ((int) j) & 1;
     }
 
-    public static final long m11372getValueimpl(long j) {
+    public static final long m11384getValueimpl(long j) {
         return j >> 1;
     }
 
-    public static int m11373hashCodeimpl(long j) {
+    public static int m11385hashCodeimpl(long j) {
         return Long.hashCode(j);
     }
 
-    private static final boolean m11375isInMillisimpl(long j) {
+    private static final boolean m11387isInMillisimpl(long j) {
         return (((int) j) & 1) == 1;
     }
 
-    public static final boolean m11376isInNanosimpl(long j) {
+    public static final boolean m11388isInNanosimpl(long j) {
         return (((int) j) & 1) == 0;
     }
 
-    public static final boolean m11378isNegativeimpl(long j) {
+    public static final boolean m11390isNegativeimpl(long j) {
         return j < 0;
     }
 
-    public static final boolean m11379isPositiveimpl(long j) {
+    public static final boolean m11391isPositiveimpl(long j) {
         return j > 0;
     }
 
     public boolean equals(Object obj) {
-        return m11356equalsimpl(this.rawValue, obj);
+        return m11368equalsimpl(this.rawValue, obj);
     }
 
     public int hashCode() {
-        return m11373hashCodeimpl(this.rawValue);
+        return m11385hashCodeimpl(this.rawValue);
     }
 
-    public final long m11398unboximpl() {
+    public final long m11410unboximpl() {
         return this.rawValue;
     }
 
     @Override
     public int compareTo(Duration duration) {
-        return m11397compareToLRDsOJo(duration.m11398unboximpl());
+        return m11409compareToLRDsOJo(duration.m11410unboximpl());
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "Don't call this constructor directly.")
@@ -112,8 +112,8 @@ public final class Duration implements Comparable<Duration> {
         this.rawValue = j;
     }
 
-    private static final DurationUnit m11370getStorageUnitimpl(long j) {
-        return m11376isInNanosimpl(j) ? DurationUnit.NANOSECONDS : DurationUnit.MILLISECONDS;
+    private static final DurationUnit m11382getStorageUnitimpl(long j) {
+        return m11388isInNanosimpl(j) ? DurationUnit.NANOSECONDS : DurationUnit.MILLISECONDS;
     }
 
     @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0010\n\u0002\u0010\u0006\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0010\u000e\n\u0002\b\t\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003J\u0019\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0080\u0080\u0004¢\u0006\u0004\b\b\u0010\tJ&\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u00182\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001bH\u0087\u0080\u0004b\u0002\b\u001dJ\u0019\u0010:\u001a\u00020\u00052\u0006\u0010\u0019\u001a\u00020;H\u0086\u0080\u0004¢\u0006\u0004\b<\u0010=J\u0019\u0010>\u001a\u00020\u00052\u0006\u0010\u0019\u001a\u00020;H\u0086\u0080\u0004¢\u0006\u0004\b?\u0010=J\u0019\u0010@\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0019\u001a\u00020;H\u0086\u0080\u0004¢\u0006\u0002\bAJ\u0019\u0010B\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0019\u001a\u00020;H\u0086\u0080\u0004¢\u0006\u0002\bCR\u001d\u0010\n\u001a\u00020\u0005X\u0086\u0084\b¢\u0006\u0010\n\u0002\u0010\u000e\u0012\u0004\b\u000b\u0010\u0003\u001a\u0004\b\f\u0010\rR\u0017\u0010\u000f\u001a\u00020\u0005X\u0086\u0084\b¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0010\u0010\rR\u0017\u0010\u0011\u001a\u00020\u0005X\u0080\u0084\b¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0012\u0010\rR\u000f\u0010\u0013\u001a\u00020\u0007X\u0080Ô\b¢\u0006\u0002\n\u0000R\u001d\u0010\u0014\u001a\u00020\u0005X\u0080\u0084\b¢\u0006\u0010\n\u0002\u0010\u000e\u0012\u0004\b\u0015\u0010\u0003\u001a\u0004\b\u0016\u0010\rR$\u0010\u001e\u001a\u00020\u0005*\u00020\u001f8Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b \u0010!\u001a\u0004\b\"\u0010#R$\u0010\u001e\u001a\u00020\u0005*\u00020\u00078Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b \u0010%\u001a\u0004\b\"\u0010\tR$\u0010\u001e\u001a\u00020\u0005*\u00020\u00188Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b \u0010&\u001a\u0004\b\"\u0010'R$\u0010(\u001a\u00020\u0005*\u00020\u001f8Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b)\u0010!\u001a\u0004\b*\u0010#R$\u0010(\u001a\u00020\u0005*\u00020\u00078Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b)\u0010%\u001a\u0004\b*\u0010\tR$\u0010(\u001a\u00020\u0005*\u00020\u00188Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b)\u0010&\u001a\u0004\b*\u0010'R$\u0010+\u001a\u00020\u0005*\u00020\u001f8Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b,\u0010!\u001a\u0004\b-\u0010#R$\u0010+\u001a\u00020\u0005*\u00020\u00078Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b,\u0010%\u001a\u0004\b-\u0010\tR$\u0010+\u001a\u00020\u0005*\u00020\u00188Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b,\u0010&\u001a\u0004\b-\u0010'R$\u0010.\u001a\u00020\u0005*\u00020\u001f8Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b/\u0010!\u001a\u0004\b0\u0010#R$\u0010.\u001a\u00020\u0005*\u00020\u00078Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b/\u0010%\u001a\u0004\b0\u0010\tR$\u0010.\u001a\u00020\u0005*\u00020\u00188Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b/\u0010&\u001a\u0004\b0\u0010'R$\u00101\u001a\u00020\u0005*\u00020\u001f8Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b2\u0010!\u001a\u0004\b3\u0010#R$\u00101\u001a\u00020\u0005*\u00020\u00078Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b2\u0010%\u001a\u0004\b3\u0010\tR$\u00101\u001a\u00020\u0005*\u00020\u00188Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b2\u0010&\u001a\u0004\b3\u0010'R$\u00104\u001a\u00020\u0005*\u00020\u001f8Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b5\u0010!\u001a\u0004\b6\u0010#R$\u00104\u001a\u00020\u0005*\u00020\u00078Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b5\u0010%\u001a\u0004\b6\u0010\tR$\u00104\u001a\u00020\u0005*\u00020\u00188Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b5\u0010&\u001a\u0004\b6\u0010'R$\u00107\u001a\u00020\u0005*\u00020\u001f8Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b8\u0010!\u001a\u0004\b9\u0010#R$\u00107\u001a\u00020\u0005*\u00020\u00078Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b8\u0010%\u001a\u0004\b9\u0010\tR$\u00107\u001a\u00020\u0005*\u00020\u00188Æ\u0002X\u0087\u0084\br\u0002\b$¢\u0006\f\u0012\u0004\b8\u0010&\u001a\u0004\b9\u0010'¨\u0006D"}, d2 = {"Lkotlin/time/Duration$Companion;", "", "<init>", "()V", "fromRawValue", "Lkotlin/time/Duration;", "rawValue", "", "fromRawValue-UwyO8pc$kotlin_stdlib", "(J)J", "ZERO", "getZERO-UwyO8pc$annotations", "getZERO-UwyO8pc", "()J", "J", "INFINITE", "getINFINITE-UwyO8pc", "NEG_INFINITE", "getNEG_INFINITE-UwyO8pc$kotlin_stdlib", "INVALID_RAW_VALUE", "INVALID", "getINVALID-UwyO8pc$kotlin_stdlib$annotations", "getINVALID-UwyO8pc$kotlin_stdlib", "convert", "", "value", "sourceUnit", "Lkotlin/time/DurationUnit;", "targetUnit", "Lkotlin/time/ExperimentalTime;", "nanoseconds", "", "getNanoseconds-UwyO8pc$annotations", "(I)V", "getNanoseconds-UwyO8pc", "(I)J", "Lkotlin/internal/InlineOnly;", "(J)V", "(D)V", "(D)J", "microseconds", "getMicroseconds-UwyO8pc$annotations", "getMicroseconds-UwyO8pc", "milliseconds", "getMilliseconds-UwyO8pc$annotations", "getMilliseconds-UwyO8pc", "seconds", "getSeconds-UwyO8pc$annotations", "getSeconds-UwyO8pc", "minutes", "getMinutes-UwyO8pc$annotations", "getMinutes-UwyO8pc", "hours", "getHours-UwyO8pc$annotations", "getHours-UwyO8pc", "days", "getDays-UwyO8pc$annotations", "getDays-UwyO8pc", "parse", "", "parse-UwyO8pc", "(Ljava/lang/String;)J", "parseIsoString", "parseIsoString-UwyO8pc", "parseOrNull", "parseOrNull-FghU774", "parseIsoStringOrNull", "parseIsoStringOrNull-FghU774", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
@@ -122,117 +122,117 @@ public final class Duration implements Comparable<Duration> {
             this();
         }
 
-        public static void m11402getDaysUwyO8pc$annotations(double d) {
+        public static void m11414getDaysUwyO8pc$annotations(double d) {
         }
 
-        public static void m11403getDaysUwyO8pc$annotations(int i) {
+        public static void m11415getDaysUwyO8pc$annotations(int i) {
         }
 
-        public static void m11404getDaysUwyO8pc$annotations(long j) {
+        public static void m11416getDaysUwyO8pc$annotations(long j) {
         }
 
-        public static void m11408getHoursUwyO8pc$annotations(double d) {
+        public static void m11420getHoursUwyO8pc$annotations(double d) {
         }
 
-        public static void m11409getHoursUwyO8pc$annotations(int i) {
+        public static void m11421getHoursUwyO8pc$annotations(int i) {
         }
 
-        public static void m11410getHoursUwyO8pc$annotations(long j) {
+        public static void m11422getHoursUwyO8pc$annotations(long j) {
         }
 
-        public static void m11411getINVALIDUwyO8pc$kotlin_stdlib$annotations() {
+        public static void m11423getINVALIDUwyO8pc$kotlin_stdlib$annotations() {
         }
 
-        public static void m11415getMicrosecondsUwyO8pc$annotations(double d) {
+        public static void m11427getMicrosecondsUwyO8pc$annotations(double d) {
         }
 
-        public static void m11416getMicrosecondsUwyO8pc$annotations(int i) {
+        public static void m11428getMicrosecondsUwyO8pc$annotations(int i) {
         }
 
-        public static void m11417getMicrosecondsUwyO8pc$annotations(long j) {
+        public static void m11429getMicrosecondsUwyO8pc$annotations(long j) {
         }
 
-        public static void m11421getMillisecondsUwyO8pc$annotations(double d) {
+        public static void m11433getMillisecondsUwyO8pc$annotations(double d) {
         }
 
-        public static void m11422getMillisecondsUwyO8pc$annotations(int i) {
+        public static void m11434getMillisecondsUwyO8pc$annotations(int i) {
         }
 
-        public static void m11423getMillisecondsUwyO8pc$annotations(long j) {
+        public static void m11435getMillisecondsUwyO8pc$annotations(long j) {
         }
 
-        public static void m11427getMinutesUwyO8pc$annotations(double d) {
+        public static void m11439getMinutesUwyO8pc$annotations(double d) {
         }
 
-        public static void m11428getMinutesUwyO8pc$annotations(int i) {
+        public static void m11440getMinutesUwyO8pc$annotations(int i) {
         }
 
-        public static void m11429getMinutesUwyO8pc$annotations(long j) {
+        public static void m11441getMinutesUwyO8pc$annotations(long j) {
         }
 
-        public static void m11433getNanosecondsUwyO8pc$annotations(double d) {
+        public static void m11445getNanosecondsUwyO8pc$annotations(double d) {
         }
 
-        public static void m11434getNanosecondsUwyO8pc$annotations(int i) {
+        public static void m11446getNanosecondsUwyO8pc$annotations(int i) {
         }
 
-        public static void m11435getNanosecondsUwyO8pc$annotations(long j) {
+        public static void m11447getNanosecondsUwyO8pc$annotations(long j) {
         }
 
-        public static void m11439getSecondsUwyO8pc$annotations(double d) {
+        public static void m11451getSecondsUwyO8pc$annotations(double d) {
         }
 
-        public static void m11440getSecondsUwyO8pc$annotations(int i) {
+        public static void m11452getSecondsUwyO8pc$annotations(int i) {
         }
 
-        public static void m11441getSecondsUwyO8pc$annotations(long j) {
+        public static void m11453getSecondsUwyO8pc$annotations(long j) {
         }
 
-        public static void m11442getZEROUwyO8pc$annotations() {
+        public static void m11454getZEROUwyO8pc$annotations() {
         }
 
         private Companion() {
         }
 
-        public final long m11443fromRawValueUwyO8pc$kotlin_stdlib(long j) {
-            long m11352constructorimpl = Duration.m11352constructorimpl(j);
+        public final long m11455fromRawValueUwyO8pc$kotlin_stdlib(long j) {
+            long m11364constructorimpl = Duration.m11364constructorimpl(j);
             if (DurationJvmKt.getDurationAssertionsEnabled()) {
-                if (Duration.m11376isInNanosimpl(m11352constructorimpl)) {
-                    long m11372getValueimpl = Duration.m11372getValueimpl(m11352constructorimpl);
-                    if (-4611686018426999999L > m11372getValueimpl || m11372getValueimpl >= 4611686018427000000L) {
-                        throw new AssertionError(Duration.m11372getValueimpl(m11352constructorimpl) + " ns is out of nanoseconds range");
+                if (Duration.m11388isInNanosimpl(m11364constructorimpl)) {
+                    long m11384getValueimpl = Duration.m11384getValueimpl(m11364constructorimpl);
+                    if (-4611686018426999999L > m11384getValueimpl || m11384getValueimpl >= 4611686018427000000L) {
+                        throw new AssertionError(Duration.m11384getValueimpl(m11364constructorimpl) + " ns is out of nanoseconds range");
                     }
-                    return m11352constructorimpl;
+                    return m11364constructorimpl;
                 }
-                long m11372getValueimpl2 = Duration.m11372getValueimpl(m11352constructorimpl);
-                if (-4611686018427387903L >= m11372getValueimpl2 || m11372getValueimpl2 >= 4611686018427387903L) {
-                    long m11372getValueimpl3 = Duration.m11372getValueimpl(m11352constructorimpl);
-                    if (m11372getValueimpl3 != 4611686018427387903L && m11372getValueimpl3 != -4611686018427387903L) {
-                        throw new AssertionError(Duration.m11372getValueimpl(m11352constructorimpl) + " ms is out of milliseconds range");
+                long m11384getValueimpl2 = Duration.m11384getValueimpl(m11364constructorimpl);
+                if (-4611686018427387903L >= m11384getValueimpl2 || m11384getValueimpl2 >= 4611686018427387903L) {
+                    long m11384getValueimpl3 = Duration.m11384getValueimpl(m11364constructorimpl);
+                    if (m11384getValueimpl3 != 4611686018427387903L && m11384getValueimpl3 != -4611686018427387903L) {
+                        throw new AssertionError(Duration.m11384getValueimpl(m11364constructorimpl) + " ms is out of milliseconds range");
                     }
                 }
-                long m11372getValueimpl4 = Duration.m11372getValueimpl(m11352constructorimpl);
-                if (-4611686018426L > m11372getValueimpl4 || m11372getValueimpl4 >= 4611686018427L) {
-                    return m11352constructorimpl;
+                long m11384getValueimpl4 = Duration.m11384getValueimpl(m11364constructorimpl);
+                if (-4611686018426L > m11384getValueimpl4 || m11384getValueimpl4 >= 4611686018427L) {
+                    return m11364constructorimpl;
                 }
-                throw new AssertionError(Duration.m11372getValueimpl(m11352constructorimpl) + " ms is denormalized");
+                throw new AssertionError(Duration.m11384getValueimpl(m11364constructorimpl) + " ms is denormalized");
             }
-            return m11352constructorimpl;
+            return m11364constructorimpl;
         }
 
-        public final long m11447getZEROUwyO8pc() {
+        public final long m11459getZEROUwyO8pc() {
             return Duration.ZERO;
         }
 
-        public final long m11444getINFINITEUwyO8pc() {
+        public final long m11456getINFINITEUwyO8pc() {
             return Duration.INFINITE;
         }
 
-        public final long m11446getNEG_INFINITEUwyO8pc$kotlin_stdlib() {
+        public final long m11458getNEG_INFINITEUwyO8pc$kotlin_stdlib() {
             return Duration.NEG_INFINITE;
         }
 
-        public final long m11445getINVALIDUwyO8pc$kotlin_stdlib() {
+        public final long m11457getINVALIDUwyO8pc$kotlin_stdlib() {
             return Duration.INVALID;
         }
 
@@ -242,95 +242,95 @@ public final class Duration implements Comparable<Duration> {
             return DurationUnitKt.convertDurationUnit(d, sourceUnit, targetUnit);
         }
 
-        private final long m11431getNanosecondsUwyO8pc(int i) {
+        private final long m11443getNanosecondsUwyO8pc(int i) {
             return DurationKt.toDuration(i, DurationUnit.NANOSECONDS);
         }
 
-        private final long m11432getNanosecondsUwyO8pc(long j) {
+        private final long m11444getNanosecondsUwyO8pc(long j) {
             return DurationKt.toDuration(j, DurationUnit.NANOSECONDS);
         }
 
-        private final long m11430getNanosecondsUwyO8pc(double d) {
+        private final long m11442getNanosecondsUwyO8pc(double d) {
             return DurationKt.toDuration(d, DurationUnit.NANOSECONDS);
         }
 
-        private final long m11413getMicrosecondsUwyO8pc(int i) {
+        private final long m11425getMicrosecondsUwyO8pc(int i) {
             return DurationKt.toDuration(i, DurationUnit.MICROSECONDS);
         }
 
-        private final long m11414getMicrosecondsUwyO8pc(long j) {
+        private final long m11426getMicrosecondsUwyO8pc(long j) {
             return DurationKt.toDuration(j, DurationUnit.MICROSECONDS);
         }
 
-        private final long m11412getMicrosecondsUwyO8pc(double d) {
+        private final long m11424getMicrosecondsUwyO8pc(double d) {
             return DurationKt.toDuration(d, DurationUnit.MICROSECONDS);
         }
 
-        private final long m11419getMillisecondsUwyO8pc(int i) {
+        private final long m11431getMillisecondsUwyO8pc(int i) {
             return DurationKt.toDuration(i, DurationUnit.MILLISECONDS);
         }
 
-        private final long m11420getMillisecondsUwyO8pc(long j) {
+        private final long m11432getMillisecondsUwyO8pc(long j) {
             return DurationKt.toDuration(j, DurationUnit.MILLISECONDS);
         }
 
-        private final long m11418getMillisecondsUwyO8pc(double d) {
+        private final long m11430getMillisecondsUwyO8pc(double d) {
             return DurationKt.toDuration(d, DurationUnit.MILLISECONDS);
         }
 
-        private final long m11437getSecondsUwyO8pc(int i) {
+        private final long m11449getSecondsUwyO8pc(int i) {
             return DurationKt.toDuration(i, DurationUnit.SECONDS);
         }
 
-        private final long m11438getSecondsUwyO8pc(long j) {
+        private final long m11450getSecondsUwyO8pc(long j) {
             return DurationKt.toDuration(j, DurationUnit.SECONDS);
         }
 
-        private final long m11436getSecondsUwyO8pc(double d) {
+        private final long m11448getSecondsUwyO8pc(double d) {
             return DurationKt.toDuration(d, DurationUnit.SECONDS);
         }
 
-        private final long m11425getMinutesUwyO8pc(int i) {
+        private final long m11437getMinutesUwyO8pc(int i) {
             return DurationKt.toDuration(i, DurationUnit.MINUTES);
         }
 
-        private final long m11426getMinutesUwyO8pc(long j) {
+        private final long m11438getMinutesUwyO8pc(long j) {
             return DurationKt.toDuration(j, DurationUnit.MINUTES);
         }
 
-        private final long m11424getMinutesUwyO8pc(double d) {
+        private final long m11436getMinutesUwyO8pc(double d) {
             return DurationKt.toDuration(d, DurationUnit.MINUTES);
         }
 
-        private final long m11406getHoursUwyO8pc(int i) {
+        private final long m11418getHoursUwyO8pc(int i) {
             return DurationKt.toDuration(i, DurationUnit.HOURS);
         }
 
-        private final long m11407getHoursUwyO8pc(long j) {
+        private final long m11419getHoursUwyO8pc(long j) {
             return DurationKt.toDuration(j, DurationUnit.HOURS);
         }
 
-        private final long m11405getHoursUwyO8pc(double d) {
+        private final long m11417getHoursUwyO8pc(double d) {
             return DurationKt.toDuration(d, DurationUnit.HOURS);
         }
 
-        private final long m11400getDaysUwyO8pc(int i) {
+        private final long m11412getDaysUwyO8pc(int i) {
             return DurationKt.toDuration(i, DurationUnit.DAYS);
         }
 
-        private final long m11401getDaysUwyO8pc(long j) {
+        private final long m11413getDaysUwyO8pc(long j) {
             return DurationKt.toDuration(j, DurationUnit.DAYS);
         }
 
-        private final long m11399getDaysUwyO8pc(double d) {
+        private final long m11411getDaysUwyO8pc(double d) {
             return DurationKt.toDuration(d, DurationUnit.DAYS);
         }
 
-        public final long m11448parseUwyO8pc(String value) {
+        public final long m11460parseUwyO8pc(String value) {
             Intrinsics.checkNotNullParameter(value, "value");
             try {
                 long parseDuration$default = DurationKt.parseDuration$default(value, false, false, 4, null);
-                if (Duration.m11357equalsimpl0(parseDuration$default, Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib())) {
+                if (Duration.m11369equalsimpl0(parseDuration$default, Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib())) {
                     throw new IllegalStateException("invariant failed".toString());
                 }
                 return parseDuration$default;
@@ -339,11 +339,11 @@ public final class Duration implements Comparable<Duration> {
             }
         }
 
-        public final long m11449parseIsoStringUwyO8pc(String value) {
+        public final long m11461parseIsoStringUwyO8pc(String value) {
             Intrinsics.checkNotNullParameter(value, "value");
             try {
                 long parseDuration$default = DurationKt.parseDuration$default(value, true, false, 4, null);
-                if (Duration.m11357equalsimpl0(parseDuration$default, Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib())) {
+                if (Duration.m11369equalsimpl0(parseDuration$default, Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib())) {
                     throw new IllegalStateException("invariant failed".toString());
                 }
                 return parseDuration$default;
@@ -352,36 +352,36 @@ public final class Duration implements Comparable<Duration> {
             }
         }
 
-        public final Duration m11451parseOrNullFghU774(String value) {
+        public final Duration m11463parseOrNullFghU774(String value) {
             Intrinsics.checkNotNullParameter(value, "value");
             long access$parseDuration = DurationKt.access$parseDuration(value, false, false);
-            if (Duration.m11357equalsimpl0(access$parseDuration, Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib())) {
+            if (Duration.m11369equalsimpl0(access$parseDuration, Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib())) {
                 return null;
             }
-            return Duration.m11350boximpl(access$parseDuration);
+            return Duration.m11362boximpl(access$parseDuration);
         }
 
-        public final Duration m11450parseIsoStringOrNullFghU774(String value) {
+        public final Duration m11462parseIsoStringOrNullFghU774(String value) {
             Intrinsics.checkNotNullParameter(value, "value");
             long access$parseDuration = DurationKt.access$parseDuration(value, true, false);
-            if (Duration.m11357equalsimpl0(access$parseDuration, Duration.Companion.m11445getINVALIDUwyO8pc$kotlin_stdlib())) {
+            if (Duration.m11369equalsimpl0(access$parseDuration, Duration.Companion.m11457getINVALIDUwyO8pc$kotlin_stdlib())) {
                 return null;
             }
-            return Duration.m11350boximpl(access$parseDuration);
+            return Duration.m11362boximpl(access$parseDuration);
         }
     }
 
-    public static final long m11396unaryMinusUwyO8pc(long j) {
-        return DurationKt.access$durationOf(-m11372getValueimpl(j), ((int) j) & 1);
+    public static final long m11408unaryMinusUwyO8pc(long j) {
+        return DurationKt.access$durationOf(-m11384getValueimpl(j), ((int) j) & 1);
     }
 
-    public static final long m11381plusLRDsOJo(long j, long j2) {
+    public static final long m11393plusLRDsOJo(long j, long j2) {
         if ((((int) j) & 1) != (((int) j2) & 1)) {
-            return m11375isInMillisimpl(j) ? m11348addValuesMixedRangesUwyO8pc(j, m11372getValueimpl(j), m11372getValueimpl(j2)) : m11348addValuesMixedRangesUwyO8pc(j, m11372getValueimpl(j2), m11372getValueimpl(j));
-        } else if (m11376isInNanosimpl(j)) {
-            return DurationKt.access$durationOfNanosNormalized(m11372getValueimpl(j) + m11372getValueimpl(j2));
+            return m11387isInMillisimpl(j) ? m11360addValuesMixedRangesUwyO8pc(j, m11384getValueimpl(j), m11384getValueimpl(j2)) : m11360addValuesMixedRangesUwyO8pc(j, m11384getValueimpl(j2), m11384getValueimpl(j));
+        } else if (m11388isInNanosimpl(j)) {
+            return DurationKt.access$durationOfNanosNormalized(m11384getValueimpl(j) + m11384getValueimpl(j2));
         } else {
-            long access$addMillisWithoutOverflow = DurationKt.access$addMillisWithoutOverflow(m11372getValueimpl(j), m11372getValueimpl(j2));
+            long access$addMillisWithoutOverflow = DurationKt.access$addMillisWithoutOverflow(m11384getValueimpl(j), m11384getValueimpl(j2));
             if (access$addMillisWithoutOverflow != INVALID_RAW_VALUE) {
                 if (access$addMillisWithoutOverflow == 4611686018427387903L || access$addMillisWithoutOverflow == -4611686018427387903L) {
                     return DurationKt.access$durationOfMillis(access$addMillisWithoutOverflow);
@@ -392,7 +392,7 @@ public final class Duration implements Comparable<Duration> {
         }
     }
 
-    private static final long m11348addValuesMixedRangesUwyO8pc(long j, long j2, long j3) {
+    private static final long m11360addValuesMixedRangesUwyO8pc(long j, long j2, long j3) {
         long access$nanosToMillis = DurationKt.access$nanosToMillis(j3);
         long access$addMillisWithoutOverflow = DurationKt.access$addMillisWithoutOverflow(j2, access$nanosToMillis);
         if (-4611686018426L <= access$addMillisWithoutOverflow && access$addMillisWithoutOverflow < 4611686018427L) {
@@ -401,174 +401,174 @@ public final class Duration implements Comparable<Duration> {
         return DurationKt.access$durationOfMillis(access$addMillisWithoutOverflow);
     }
 
-    public static final long m11380minusLRDsOJo(long j, long j2) {
-        return m11381plusLRDsOJo(j, m11396unaryMinusUwyO8pc(j2));
+    public static final long m11392minusLRDsOJo(long j, long j2) {
+        return m11393plusLRDsOJo(j, m11408unaryMinusUwyO8pc(j2));
     }
 
-    public static final long m11383timesUwyO8pc(long j, int i) {
-        if (m11377isInfiniteimpl(j)) {
+    public static final long m11395timesUwyO8pc(long j, int i) {
+        if (m11389isInfiniteimpl(j)) {
             if (i != 0) {
-                return i > 0 ? j : m11396unaryMinusUwyO8pc(j);
+                return i > 0 ? j : m11408unaryMinusUwyO8pc(j);
             }
             throw new IllegalArgumentException("Multiplying infinite duration by zero yields an undefined result.");
         } else if (i == 0) {
             return ZERO;
         } else {
-            long m11372getValueimpl = m11372getValueimpl(j);
+            long m11384getValueimpl = m11384getValueimpl(j);
             long j2 = i;
-            long j3 = m11372getValueimpl * j2;
-            if (!m11376isInNanosimpl(j)) {
-                if (j3 / j2 == m11372getValueimpl) {
+            long j3 = m11384getValueimpl * j2;
+            if (!m11388isInNanosimpl(j)) {
+                if (j3 / j2 == m11384getValueimpl) {
                     return DurationKt.access$durationOfMillis(RangesKt.coerceIn(j3, new LongRange(-4611686018427387903L, 4611686018427387903L)));
                 }
-                return MathKt.getSign(m11372getValueimpl) * MathKt.getSign(i) > 0 ? INFINITE : NEG_INFINITE;
-            } else if (-2147483647L <= m11372getValueimpl && m11372getValueimpl < 2147483648L) {
+                return MathKt.getSign(m11384getValueimpl) * MathKt.getSign(i) > 0 ? INFINITE : NEG_INFINITE;
+            } else if (-2147483647L <= m11384getValueimpl && m11384getValueimpl < 2147483648L) {
                 return DurationKt.access$durationOfNanos(j3);
             } else {
-                if (j3 / j2 == m11372getValueimpl) {
+                if (j3 / j2 == m11384getValueimpl) {
                     return DurationKt.access$durationOfNanosNormalized(j3);
                 }
-                long access$nanosToMillis = DurationKt.access$nanosToMillis(m11372getValueimpl);
+                long access$nanosToMillis = DurationKt.access$nanosToMillis(m11384getValueimpl);
                 long j4 = access$nanosToMillis * j2;
-                long access$nanosToMillis2 = DurationKt.access$nanosToMillis((m11372getValueimpl - DurationKt.access$millisToNanos(access$nanosToMillis)) * j2) + j4;
+                long access$nanosToMillis2 = DurationKt.access$nanosToMillis((m11384getValueimpl - DurationKt.access$millisToNanos(access$nanosToMillis)) * j2) + j4;
                 if (j4 / j2 != access$nanosToMillis || (access$nanosToMillis2 ^ j4) < 0) {
-                    return MathKt.getSign(m11372getValueimpl) * MathKt.getSign(i) > 0 ? INFINITE : NEG_INFINITE;
+                    return MathKt.getSign(m11384getValueimpl) * MathKt.getSign(i) > 0 ? INFINITE : NEG_INFINITE;
                 }
                 return DurationKt.access$durationOfMillis(RangesKt.coerceIn(access$nanosToMillis2, new LongRange(-4611686018427387903L, 4611686018427387903L)));
             }
         }
     }
 
-    public static final long m11382timesUwyO8pc(long j, double d) {
+    public static final long m11394timesUwyO8pc(long j, double d) {
         int roundToInt = MathKt.roundToInt(d);
         if (roundToInt == d) {
-            return m11383timesUwyO8pc(j, roundToInt);
+            return m11395timesUwyO8pc(j, roundToInt);
         }
-        DurationUnit m11370getStorageUnitimpl = m11370getStorageUnitimpl(j);
-        return DurationKt.toDuration(m11388toDoubleimpl(j, m11370getStorageUnitimpl) * d, m11370getStorageUnitimpl);
+        DurationUnit m11382getStorageUnitimpl = m11382getStorageUnitimpl(j);
+        return DurationKt.toDuration(m11400toDoubleimpl(j, m11382getStorageUnitimpl) * d, m11382getStorageUnitimpl);
     }
 
-    public static final long m11355divUwyO8pc(long j, int i) {
+    public static final long m11367divUwyO8pc(long j, int i) {
         if (i == 0) {
-            if (m11379isPositiveimpl(j)) {
+            if (m11391isPositiveimpl(j)) {
                 return INFINITE;
             }
-            if (m11378isNegativeimpl(j)) {
+            if (m11390isNegativeimpl(j)) {
                 return NEG_INFINITE;
             }
             throw new IllegalArgumentException("Dividing zero duration by zero yields an undefined result.");
-        } else if (m11376isInNanosimpl(j)) {
-            return DurationKt.access$durationOfNanos(m11372getValueimpl(j) / i);
+        } else if (m11388isInNanosimpl(j)) {
+            return DurationKt.access$durationOfNanos(m11384getValueimpl(j) / i);
         } else {
-            if (m11377isInfiniteimpl(j)) {
-                return m11383timesUwyO8pc(j, MathKt.getSign(i));
+            if (m11389isInfiniteimpl(j)) {
+                return m11395timesUwyO8pc(j, MathKt.getSign(i));
             }
             long j2 = i;
-            long m11372getValueimpl = m11372getValueimpl(j) / j2;
-            if (-4611686018426L <= m11372getValueimpl && m11372getValueimpl < 4611686018427L) {
-                return DurationKt.access$durationOfNanos(DurationKt.access$millisToNanos(m11372getValueimpl) + (DurationKt.access$millisToNanos(m11372getValueimpl(j) - (m11372getValueimpl * j2)) / j2));
+            long m11384getValueimpl = m11384getValueimpl(j) / j2;
+            if (-4611686018426L <= m11384getValueimpl && m11384getValueimpl < 4611686018427L) {
+                return DurationKt.access$durationOfNanos(DurationKt.access$millisToNanos(m11384getValueimpl) + (DurationKt.access$millisToNanos(m11384getValueimpl(j) - (m11384getValueimpl * j2)) / j2));
             }
-            return DurationKt.access$durationOfMillis(m11372getValueimpl);
+            return DurationKt.access$durationOfMillis(m11384getValueimpl);
         }
     }
 
-    public static final long m11354divUwyO8pc(long j, double d) {
+    public static final long m11366divUwyO8pc(long j, double d) {
         int roundToInt = MathKt.roundToInt(d);
         if (roundToInt == d && roundToInt != 0) {
-            return m11355divUwyO8pc(j, roundToInt);
+            return m11367divUwyO8pc(j, roundToInt);
         }
-        DurationUnit m11370getStorageUnitimpl = m11370getStorageUnitimpl(j);
-        return DurationKt.toDuration(m11388toDoubleimpl(j, m11370getStorageUnitimpl) / d, m11370getStorageUnitimpl);
+        DurationUnit m11382getStorageUnitimpl = m11382getStorageUnitimpl(j);
+        return DurationKt.toDuration(m11400toDoubleimpl(j, m11382getStorageUnitimpl) / d, m11382getStorageUnitimpl);
     }
 
-    public static final double m11353divLRDsOJo(long j, long j2) {
-        DurationUnit durationUnit = (DurationUnit) ComparisonsKt.maxOf(m11370getStorageUnitimpl(j), m11370getStorageUnitimpl(j2));
-        return m11388toDoubleimpl(j, durationUnit) / m11388toDoubleimpl(j2, durationUnit);
+    public static final double m11365divLRDsOJo(long j, long j2) {
+        DurationUnit durationUnit = (DurationUnit) ComparisonsKt.maxOf(m11382getStorageUnitimpl(j), m11382getStorageUnitimpl(j2));
+        return m11400toDoubleimpl(j, durationUnit) / m11400toDoubleimpl(j2, durationUnit);
     }
 
-    public static final long m11395truncateToUwyO8pc$kotlin_stdlib(long j, DurationUnit unit) {
+    public static final long m11407truncateToUwyO8pc$kotlin_stdlib(long j, DurationUnit unit) {
         Intrinsics.checkNotNullParameter(unit, "unit");
-        DurationUnit m11370getStorageUnitimpl = m11370getStorageUnitimpl(j);
-        if (unit.compareTo(m11370getStorageUnitimpl) <= 0 || m11377isInfiniteimpl(j)) {
+        DurationUnit m11382getStorageUnitimpl = m11382getStorageUnitimpl(j);
+        if (unit.compareTo(m11382getStorageUnitimpl) <= 0 || m11389isInfiniteimpl(j)) {
             return j;
         }
-        return DurationKt.toDuration(m11372getValueimpl(j) - (m11372getValueimpl(j) % DurationUnitKt.convertDurationUnit(1L, unit, m11370getStorageUnitimpl)), m11370getStorageUnitimpl);
+        return DurationKt.toDuration(m11384getValueimpl(j) - (m11384getValueimpl(j) % DurationUnitKt.convertDurationUnit(1L, unit, m11382getStorageUnitimpl)), m11382getStorageUnitimpl);
     }
 
-    public static final boolean m11377isInfiniteimpl(long j) {
+    public static final boolean m11389isInfiniteimpl(long j) {
         return j == INFINITE || j == NEG_INFINITE;
     }
 
-    public static final boolean m11374isFiniteimpl(long j) {
-        return !m11377isInfiniteimpl(j);
+    public static final boolean m11386isFiniteimpl(long j) {
+        return !m11389isInfiniteimpl(j);
     }
 
-    public static final long m11358getAbsoluteValueUwyO8pc(long j) {
-        return m11378isNegativeimpl(j) ? m11396unaryMinusUwyO8pc(j) : j;
+    public static final long m11370getAbsoluteValueUwyO8pc(long j) {
+        return m11390isNegativeimpl(j) ? m11408unaryMinusUwyO8pc(j) : j;
     }
 
-    public int m11397compareToLRDsOJo(long j) {
-        return m11351compareToLRDsOJo(this.rawValue, j);
+    public int m11409compareToLRDsOJo(long j) {
+        return m11363compareToLRDsOJo(this.rawValue, j);
     }
 
-    public static int m11351compareToLRDsOJo(long j, long j2) {
+    public static int m11363compareToLRDsOJo(long j, long j2) {
         long j3 = j ^ j2;
         if (j3 < 0 || (((int) j3) & 1) == 0) {
             return Intrinsics.compare(j, j2);
         }
         int i = (((int) j) & 1) - (((int) j2) & 1);
-        return m11378isNegativeimpl(j) ? -i : i;
+        return m11390isNegativeimpl(j) ? -i : i;
     }
 
-    public static final <T> T m11387toComponentsimpl(long j, Function5<? super Long, ? super Integer, ? super Integer, ? super Integer, ? super Integer, ? extends T> action) {
+    public static final <T> T m11399toComponentsimpl(long j, Function5<? super Long, ? super Integer, ? super Integer, ? super Integer, ? super Integer, ? extends T> action) {
         Intrinsics.checkNotNullParameter(action, "action");
-        return action.invoke(Long.valueOf(m11360getInWholeDaysimpl(j)), Integer.valueOf(m11359getHoursComponentimpl(j)), Integer.valueOf(m11367getMinutesComponentimpl(j)), Integer.valueOf(m11369getSecondsComponentimpl(j)), Integer.valueOf(m11368getNanosecondsComponentimpl(j)));
+        return action.invoke(Long.valueOf(m11372getInWholeDaysimpl(j)), Integer.valueOf(m11371getHoursComponentimpl(j)), Integer.valueOf(m11379getMinutesComponentimpl(j)), Integer.valueOf(m11381getSecondsComponentimpl(j)), Integer.valueOf(m11380getNanosecondsComponentimpl(j)));
     }
 
-    public static final <T> T m11386toComponentsimpl(long j, Function4<? super Long, ? super Integer, ? super Integer, ? super Integer, ? extends T> action) {
+    public static final <T> T m11398toComponentsimpl(long j, Function4<? super Long, ? super Integer, ? super Integer, ? super Integer, ? extends T> action) {
         Intrinsics.checkNotNullParameter(action, "action");
-        return action.invoke(Long.valueOf(m11361getInWholeHoursimpl(j)), Integer.valueOf(m11367getMinutesComponentimpl(j)), Integer.valueOf(m11369getSecondsComponentimpl(j)), Integer.valueOf(m11368getNanosecondsComponentimpl(j)));
+        return action.invoke(Long.valueOf(m11373getInWholeHoursimpl(j)), Integer.valueOf(m11379getMinutesComponentimpl(j)), Integer.valueOf(m11381getSecondsComponentimpl(j)), Integer.valueOf(m11380getNanosecondsComponentimpl(j)));
     }
 
-    public static final <T> T m11385toComponentsimpl(long j, Function3<? super Long, ? super Integer, ? super Integer, ? extends T> action) {
+    public static final <T> T m11397toComponentsimpl(long j, Function3<? super Long, ? super Integer, ? super Integer, ? extends T> action) {
         Intrinsics.checkNotNullParameter(action, "action");
-        return action.invoke(Long.valueOf(m11364getInWholeMinutesimpl(j)), Integer.valueOf(m11369getSecondsComponentimpl(j)), Integer.valueOf(m11368getNanosecondsComponentimpl(j)));
+        return action.invoke(Long.valueOf(m11376getInWholeMinutesimpl(j)), Integer.valueOf(m11381getSecondsComponentimpl(j)), Integer.valueOf(m11380getNanosecondsComponentimpl(j)));
     }
 
-    public static final <T> T m11384toComponentsimpl(long j, Function2<? super Long, ? super Integer, ? extends T> action) {
+    public static final <T> T m11396toComponentsimpl(long j, Function2<? super Long, ? super Integer, ? extends T> action) {
         Intrinsics.checkNotNullParameter(action, "action");
-        return action.invoke(Long.valueOf(m11366getInWholeSecondsimpl(j)), Integer.valueOf(m11368getNanosecondsComponentimpl(j)));
+        return action.invoke(Long.valueOf(m11378getInWholeSecondsimpl(j)), Integer.valueOf(m11380getNanosecondsComponentimpl(j)));
     }
 
-    public static final int m11359getHoursComponentimpl(long j) {
-        if (m11377isInfiniteimpl(j)) {
+    public static final int m11371getHoursComponentimpl(long j) {
+        if (m11389isInfiniteimpl(j)) {
             return 0;
         }
-        return (int) (m11361getInWholeHoursimpl(j) % 24);
+        return (int) (m11373getInWholeHoursimpl(j) % 24);
     }
 
-    public static final int m11367getMinutesComponentimpl(long j) {
-        if (m11377isInfiniteimpl(j)) {
+    public static final int m11379getMinutesComponentimpl(long j) {
+        if (m11389isInfiniteimpl(j)) {
             return 0;
         }
-        return (int) (m11364getInWholeMinutesimpl(j) % 60);
+        return (int) (m11376getInWholeMinutesimpl(j) % 60);
     }
 
-    public static final int m11369getSecondsComponentimpl(long j) {
-        if (m11377isInfiniteimpl(j)) {
+    public static final int m11381getSecondsComponentimpl(long j) {
+        if (m11389isInfiniteimpl(j)) {
             return 0;
         }
-        return (int) (m11366getInWholeSecondsimpl(j) % 60);
+        return (int) (m11378getInWholeSecondsimpl(j) % 60);
     }
 
-    public static final int m11368getNanosecondsComponentimpl(long j) {
-        if (m11377isInfiniteimpl(j)) {
+    public static final int m11380getNanosecondsComponentimpl(long j) {
+        if (m11389isInfiniteimpl(j)) {
             return 0;
         }
-        return (int) (m11375isInMillisimpl(j) ? DurationKt.access$millisToNanos(m11372getValueimpl(j) % 1000) : m11372getValueimpl(j) % C.NANOS_PER_SECOND);
+        return (int) (m11387isInMillisimpl(j) ? DurationKt.access$millisToNanos(m11384getValueimpl(j) % 1000) : m11384getValueimpl(j) % C.NANOS_PER_SECOND);
     }
 
-    public static final double m11388toDoubleimpl(long j, DurationUnit unit) {
+    public static final double m11400toDoubleimpl(long j, DurationUnit unit) {
         Intrinsics.checkNotNullParameter(unit, "unit");
         if (j == INFINITE) {
             return Double.POSITIVE_INFINITY;
@@ -576,10 +576,10 @@ public final class Duration implements Comparable<Duration> {
         if (j == NEG_INFINITE) {
             return Double.NEGATIVE_INFINITY;
         }
-        return DurationUnitKt.convertDurationUnit(m11372getValueimpl(j), m11370getStorageUnitimpl(j), unit);
+        return DurationUnitKt.convertDurationUnit(m11384getValueimpl(j), m11382getStorageUnitimpl(j), unit);
     }
 
-    public static final long m11391toLongimpl(long j, DurationUnit unit) {
+    public static final long m11403toLongimpl(long j, DurationUnit unit) {
         Intrinsics.checkNotNullParameter(unit, "unit");
         if (j == INFINITE) {
             return Long.MAX_VALUE;
@@ -587,57 +587,57 @@ public final class Duration implements Comparable<Duration> {
         if (j == NEG_INFINITE) {
             return Long.MIN_VALUE;
         }
-        return DurationUnitKt.convertDurationUnit(m11372getValueimpl(j), m11370getStorageUnitimpl(j), unit);
+        return DurationUnitKt.convertDurationUnit(m11384getValueimpl(j), m11382getStorageUnitimpl(j), unit);
     }
 
-    public static final int m11389toIntimpl(long j, DurationUnit unit) {
+    public static final int m11401toIntimpl(long j, DurationUnit unit) {
         Intrinsics.checkNotNullParameter(unit, "unit");
-        return (int) RangesKt.coerceIn(m11391toLongimpl(j, unit), (long) SieveCacheKt.NodeMetaAndPreviousMask, (long) SieveCacheKt.NodeLinkMask);
+        return (int) RangesKt.coerceIn(m11403toLongimpl(j, unit), (long) SieveCacheKt.NodeMetaAndPreviousMask, (long) SieveCacheKt.NodeLinkMask);
     }
 
-    public static final long m11360getInWholeDaysimpl(long j) {
-        return m11391toLongimpl(j, DurationUnit.DAYS);
+    public static final long m11372getInWholeDaysimpl(long j) {
+        return m11403toLongimpl(j, DurationUnit.DAYS);
     }
 
-    public static final long m11361getInWholeHoursimpl(long j) {
-        return m11391toLongimpl(j, DurationUnit.HOURS);
+    public static final long m11373getInWholeHoursimpl(long j) {
+        return m11403toLongimpl(j, DurationUnit.HOURS);
     }
 
-    public static final long m11364getInWholeMinutesimpl(long j) {
-        return m11391toLongimpl(j, DurationUnit.MINUTES);
+    public static final long m11376getInWholeMinutesimpl(long j) {
+        return m11403toLongimpl(j, DurationUnit.MINUTES);
     }
 
-    public static final long m11366getInWholeSecondsimpl(long j) {
-        return m11391toLongimpl(j, DurationUnit.SECONDS);
+    public static final long m11378getInWholeSecondsimpl(long j) {
+        return m11403toLongimpl(j, DurationUnit.SECONDS);
     }
 
-    public static final long m11363getInWholeMillisecondsimpl(long j) {
-        return (m11375isInMillisimpl(j) && m11374isFiniteimpl(j)) ? m11372getValueimpl(j) : m11391toLongimpl(j, DurationUnit.MILLISECONDS);
+    public static final long m11375getInWholeMillisecondsimpl(long j) {
+        return (m11387isInMillisimpl(j) && m11386isFiniteimpl(j)) ? m11384getValueimpl(j) : m11403toLongimpl(j, DurationUnit.MILLISECONDS);
     }
 
-    public static final long m11362getInWholeMicrosecondsimpl(long j) {
-        return m11391toLongimpl(j, DurationUnit.MICROSECONDS);
+    public static final long m11374getInWholeMicrosecondsimpl(long j) {
+        return m11403toLongimpl(j, DurationUnit.MICROSECONDS);
     }
 
-    public static final long m11365getInWholeNanosecondsimpl(long j) {
-        long m11372getValueimpl = m11372getValueimpl(j);
-        if (m11376isInNanosimpl(j)) {
-            return m11372getValueimpl;
+    public static final long m11377getInWholeNanosecondsimpl(long j) {
+        long m11384getValueimpl = m11384getValueimpl(j);
+        if (m11388isInNanosimpl(j)) {
+            return m11384getValueimpl;
         }
-        if (m11372getValueimpl > 9223372036854L) {
+        if (m11384getValueimpl > 9223372036854L) {
             return Long.MAX_VALUE;
         }
-        if (m11372getValueimpl < -9223372036854L) {
+        if (m11384getValueimpl < -9223372036854L) {
             return Long.MIN_VALUE;
         }
-        return DurationKt.access$millisToNanos(m11372getValueimpl);
+        return DurationKt.access$millisToNanos(m11384getValueimpl);
     }
 
     public String toString() {
-        return m11392toStringimpl(this.rawValue);
+        return m11404toStringimpl(this.rawValue);
     }
 
-    public static String m11392toStringimpl(long j) {
+    public static String m11404toStringimpl(long j) {
         if (j == 0) {
             return "0s";
         }
@@ -647,24 +647,24 @@ public final class Duration implements Comparable<Duration> {
         if (j == NEG_INFINITE) {
             return "-Infinity";
         }
-        boolean m11378isNegativeimpl = m11378isNegativeimpl(j);
+        boolean m11390isNegativeimpl = m11390isNegativeimpl(j);
         StringBuilder sb = new StringBuilder();
-        if (m11378isNegativeimpl) {
+        if (m11390isNegativeimpl) {
             sb.append('-');
         }
-        long m11358getAbsoluteValueUwyO8pc = m11358getAbsoluteValueUwyO8pc(j);
-        long m11360getInWholeDaysimpl = m11360getInWholeDaysimpl(m11358getAbsoluteValueUwyO8pc);
-        int m11359getHoursComponentimpl = m11359getHoursComponentimpl(m11358getAbsoluteValueUwyO8pc);
-        int m11367getMinutesComponentimpl = m11367getMinutesComponentimpl(m11358getAbsoluteValueUwyO8pc);
-        int m11369getSecondsComponentimpl = m11369getSecondsComponentimpl(m11358getAbsoluteValueUwyO8pc);
-        int m11368getNanosecondsComponentimpl = m11368getNanosecondsComponentimpl(m11358getAbsoluteValueUwyO8pc);
+        long m11370getAbsoluteValueUwyO8pc = m11370getAbsoluteValueUwyO8pc(j);
+        long m11372getInWholeDaysimpl = m11372getInWholeDaysimpl(m11370getAbsoluteValueUwyO8pc);
+        int m11371getHoursComponentimpl = m11371getHoursComponentimpl(m11370getAbsoluteValueUwyO8pc);
+        int m11379getMinutesComponentimpl = m11379getMinutesComponentimpl(m11370getAbsoluteValueUwyO8pc);
+        int m11381getSecondsComponentimpl = m11381getSecondsComponentimpl(m11370getAbsoluteValueUwyO8pc);
+        int m11380getNanosecondsComponentimpl = m11380getNanosecondsComponentimpl(m11370getAbsoluteValueUwyO8pc);
         int i = 0;
-        boolean z = m11360getInWholeDaysimpl != 0;
-        boolean z2 = m11359getHoursComponentimpl != 0;
-        boolean z3 = m11367getMinutesComponentimpl != 0;
-        boolean z4 = (m11369getSecondsComponentimpl == 0 && m11368getNanosecondsComponentimpl == 0) ? false : true;
+        boolean z = m11372getInWholeDaysimpl != 0;
+        boolean z2 = m11371getHoursComponentimpl != 0;
+        boolean z3 = m11379getMinutesComponentimpl != 0;
+        boolean z4 = (m11381getSecondsComponentimpl == 0 && m11380getNanosecondsComponentimpl == 0) ? false : true;
         if (z) {
-            sb.append(m11360getInWholeDaysimpl).append('d');
+            sb.append(m11372getInWholeDaysimpl).append('d');
             i = 1;
         }
         if (z2 || (z && (z3 || z4))) {
@@ -672,7 +672,7 @@ public final class Duration implements Comparable<Duration> {
             if (i > 0) {
                 sb.append(' ');
             }
-            sb.append(m11359getHoursComponentimpl).append('h');
+            sb.append(m11371getHoursComponentimpl).append('h');
             i = i2;
         }
         if (z3 || (z4 && (z2 || z))) {
@@ -680,7 +680,7 @@ public final class Duration implements Comparable<Duration> {
             if (i > 0) {
                 sb.append(' ');
             }
-            sb.append(m11367getMinutesComponentimpl).append('m');
+            sb.append(m11379getMinutesComponentimpl).append('m');
             i = i3;
         }
         if (z4) {
@@ -688,24 +688,24 @@ public final class Duration implements Comparable<Duration> {
             if (i > 0) {
                 sb.append(' ');
             }
-            if (m11369getSecondsComponentimpl != 0 || z || z2 || z3) {
-                m11349appendFractionalimpl(j, sb, m11369getSecondsComponentimpl, m11368getNanosecondsComponentimpl, 9, CmcdData.STREAMING_FORMAT_SS, false);
-            } else if (m11368getNanosecondsComponentimpl >= 1000000) {
-                m11349appendFractionalimpl(j, sb, m11368getNanosecondsComponentimpl / 1000000, m11368getNanosecondsComponentimpl % 1000000, 6, AccessibilityNodeInfoCompat.MathInfoCompat.MATH_TAG_STRING_LITERAL, false);
-            } else if (m11368getNanosecondsComponentimpl >= 1000) {
-                m11349appendFractionalimpl(j, sb, m11368getNanosecondsComponentimpl / 1000, m11368getNanosecondsComponentimpl % 1000, 3, "us", false);
+            if (m11381getSecondsComponentimpl != 0 || z || z2 || z3) {
+                m11361appendFractionalimpl(j, sb, m11381getSecondsComponentimpl, m11380getNanosecondsComponentimpl, 9, CmcdData.STREAMING_FORMAT_SS, false);
+            } else if (m11380getNanosecondsComponentimpl >= 1000000) {
+                m11361appendFractionalimpl(j, sb, m11380getNanosecondsComponentimpl / 1000000, m11380getNanosecondsComponentimpl % 1000000, 6, AccessibilityNodeInfoCompat.MathInfoCompat.MATH_TAG_STRING_LITERAL, false);
+            } else if (m11380getNanosecondsComponentimpl >= 1000) {
+                m11361appendFractionalimpl(j, sb, m11380getNanosecondsComponentimpl / 1000, m11380getNanosecondsComponentimpl % 1000, 3, "us", false);
             } else {
-                sb.append(m11368getNanosecondsComponentimpl).append("ns");
+                sb.append(m11380getNanosecondsComponentimpl).append("ns");
             }
             i = i4;
         }
-        if (m11378isNegativeimpl && i > 1) {
+        if (m11390isNegativeimpl && i > 1) {
             sb.insert(1, '(').append(')');
         }
         return sb.toString();
     }
 
-    private static final void m11349appendFractionalimpl(long j, StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
+    private static final void m11361appendFractionalimpl(long j, StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
         sb.append(i);
         if (i2 != 0) {
             sb.append('.');
@@ -735,48 +735,48 @@ public final class Duration implements Comparable<Duration> {
         sb.append(str);
     }
 
-    public static String m11394toStringimpl$default(long j, DurationUnit durationUnit, int i, int i2, Object obj) {
+    public static String m11406toStringimpl$default(long j, DurationUnit durationUnit, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
-        return m11393toStringimpl(j, durationUnit, i);
+        return m11405toStringimpl(j, durationUnit, i);
     }
 
-    public static final String m11393toStringimpl(long j, DurationUnit unit, int i) {
+    public static final String m11405toStringimpl(long j, DurationUnit unit, int i) {
         Intrinsics.checkNotNullParameter(unit, "unit");
         if (i < 0) {
             throw new IllegalArgumentException(("decimals must be not negative, but was " + i).toString());
         }
-        double m11388toDoubleimpl = m11388toDoubleimpl(j, unit);
-        return Double.isInfinite(m11388toDoubleimpl) ? String.valueOf(m11388toDoubleimpl) : DurationJvmKt.formatToExactDecimals(m11388toDoubleimpl, RangesKt.coerceAtMost(i, 12)) + DurationUnitKt.shortName(unit);
+        double m11400toDoubleimpl = m11400toDoubleimpl(j, unit);
+        return Double.isInfinite(m11400toDoubleimpl) ? String.valueOf(m11400toDoubleimpl) : DurationJvmKt.formatToExactDecimals(m11400toDoubleimpl, RangesKt.coerceAtMost(i, 12)) + DurationUnitKt.shortName(unit);
     }
 
-    public static final String m11390toIsoStringimpl(long j) {
+    public static final String m11402toIsoStringimpl(long j) {
         StringBuilder sb = new StringBuilder();
-        if (m11378isNegativeimpl(j)) {
+        if (m11390isNegativeimpl(j)) {
             sb.append('-');
         }
         sb.append("PT");
-        long m11358getAbsoluteValueUwyO8pc = m11358getAbsoluteValueUwyO8pc(j);
-        long m11361getInWholeHoursimpl = m11361getInWholeHoursimpl(m11358getAbsoluteValueUwyO8pc);
-        int m11367getMinutesComponentimpl = m11367getMinutesComponentimpl(m11358getAbsoluteValueUwyO8pc);
-        int m11369getSecondsComponentimpl = m11369getSecondsComponentimpl(m11358getAbsoluteValueUwyO8pc);
-        int m11368getNanosecondsComponentimpl = m11368getNanosecondsComponentimpl(m11358getAbsoluteValueUwyO8pc);
-        long j2 = m11377isInfiniteimpl(j) ? 9999999999999L : m11361getInWholeHoursimpl;
+        long m11370getAbsoluteValueUwyO8pc = m11370getAbsoluteValueUwyO8pc(j);
+        long m11373getInWholeHoursimpl = m11373getInWholeHoursimpl(m11370getAbsoluteValueUwyO8pc);
+        int m11379getMinutesComponentimpl = m11379getMinutesComponentimpl(m11370getAbsoluteValueUwyO8pc);
+        int m11381getSecondsComponentimpl = m11381getSecondsComponentimpl(m11370getAbsoluteValueUwyO8pc);
+        int m11380getNanosecondsComponentimpl = m11380getNanosecondsComponentimpl(m11370getAbsoluteValueUwyO8pc);
+        long j2 = m11389isInfiniteimpl(j) ? 9999999999999L : m11373getInWholeHoursimpl;
         boolean z = true;
         boolean z2 = j2 != 0;
-        boolean z3 = (m11369getSecondsComponentimpl == 0 && m11368getNanosecondsComponentimpl == 0) ? false : true;
-        if (m11367getMinutesComponentimpl == 0 && (!z3 || !z2)) {
+        boolean z3 = (m11381getSecondsComponentimpl == 0 && m11380getNanosecondsComponentimpl == 0) ? false : true;
+        if (m11379getMinutesComponentimpl == 0 && (!z3 || !z2)) {
             z = false;
         }
         if (z2) {
             sb.append(j2).append('H');
         }
         if (z) {
-            sb.append(m11367getMinutesComponentimpl).append('M');
+            sb.append(m11379getMinutesComponentimpl).append('M');
         }
         if (z3 || (!z2 && !z)) {
-            m11349appendFractionalimpl(j, sb, m11369getSecondsComponentimpl, m11368getNanosecondsComponentimpl, 9, ExifInterface.LATITUDE_SOUTH, true);
+            m11361appendFractionalimpl(j, sb, m11381getSecondsComponentimpl, m11380getNanosecondsComponentimpl, 9, ExifInterface.LATITUDE_SOUTH, true);
         }
         return sb.toString();
     }

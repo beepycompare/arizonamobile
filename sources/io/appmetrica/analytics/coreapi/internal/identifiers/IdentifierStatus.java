@@ -18,7 +18,7 @@ public final class IdentifierStatus {
     public static final IdentifierStatus UNKNOWN;
     private static final IdentifierStatus[] b;
     private static final EnumEntries c;
-    private final String f326a;
+    private final String f329a;
 
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001J\u0012\u0010\u0005\u001a\u00020\u00042\b\u0010\u0003\u001a\u0004\u0018\u00010\u0002H\u0007¨\u0006\u0006"}, d2 = {"Lio/appmetrica/analytics/coreapi/internal/identifiers/IdentifierStatus$Companion;", "", "", "stringValue", "Lio/appmetrica/analytics/coreapi/internal/identifiers/IdentifierStatus;", "from", "core-api_release"}, k = 1, mv = {1, 9, 0})
     public static final class Companion {
@@ -70,7 +70,7 @@ public final class IdentifierStatus {
     }
 
     private IdentifierStatus(String str, int i, String str2) {
-        this.f326a = str2;
+        this.f329a = str2;
     }
 
     @JvmStatic
@@ -91,6 +91,6 @@ public final class IdentifierStatus {
     }
 
     public final String getValue() {
-        return this.f326a;
+        return this.f329a;
     }
 }

@@ -1,5 +1,6 @@
 package okio.internal;
 
+import com.arizonagames.feature.minigames.cupgame.CupGameProtocol;
 import java.io.IOException;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
@@ -19,7 +20,7 @@ public final class SocketAsyncTimeout extends AsyncTimeout {
 
     @Override
     protected IOException newTimeoutException(IOException iOException) {
-        SocketTimeoutException socketTimeoutException = new SocketTimeoutException("timeout");
+        SocketTimeoutException socketTimeoutException = new SocketTimeoutException(CupGameProtocol.REASON_TIMEOUT);
         if (iOException != null) {
             socketTimeoutException.initCause(iOException);
         }

@@ -141,7 +141,7 @@ public final class HttpLoggingInterceptor implements Interceptor {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to var", replaceWith = @ReplaceWith(expression = FirebaseAnalytics.Param.LEVEL, imports = {}))
-    public final Level m11851deprecated_level() {
+    public final Level m11863deprecated_level() {
         return this.level;
     }
 

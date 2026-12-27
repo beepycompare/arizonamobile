@@ -32,7 +32,7 @@ public abstract class TransitionOptions<CHILD extends TransitionOptions<CHILD, T
         return self();
     }
 
-    public final CHILD m9542clone() {
+    public final CHILD m9551clone() {
         try {
             return (CHILD) super.clone();
         } catch (CloneNotSupportedException e) {

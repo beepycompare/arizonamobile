@@ -33,7 +33,7 @@ import ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePage;
 import ru.mrlargha.commonui.elements.donate.utils.DonateUtilsKt;
 import ru.mrlargha.commonui.utils.StringKt;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$2", f = "DonateScreen.kt", i = {}, l = {373}, m = "invokeSuspend", n = {}, nl = {417}, s = {}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$2", f = "DonateScreen.kt", i = {}, l = {444}, m = "invokeSuspend", n = {}, nl = {488}, s = {}, v = 2)
 final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final long $currentSessionGeneration;
     final DonateStates $sessionStates;
@@ -60,7 +60,7 @@ final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implements Fu
     }
 
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-    @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$2$1", f = "DonateScreen.kt", i = {}, l = {374}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
+    @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$2$1", f = "DonateScreen.kt", i = {}, l = {445}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
     static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         final long $currentSessionGeneration;
         final DonateStates $sessionStates;
@@ -117,7 +117,7 @@ final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implements Fu
                         if (isCurrentSession) {
                             if (uiState instanceof UiState.Loading) {
                                 pages4 = DonateScreen.this.currentPage;
-                                if (pages4 != DonateScreen.Pages.PAYPASS) {
+                                if (!pages4.getHasOwnState()) {
                                     FrameLayout pagesContainer = donateScreenBinding.pagesContainer;
                                     Intrinsics.checkNotNullExpressionValue(pagesContainer, "pagesContainer");
                                     pagesContainer.setVisibility(4);
@@ -131,7 +131,7 @@ final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implements Fu
                                 Boxing.boxInt(Log.d(DonateUtilsKt.DONATE_TAG, "loading"));
                             } else if (uiState instanceof UiState.Error) {
                                 pages3 = DonateScreen.this.currentPage;
-                                if (pages3 != DonateScreen.Pages.PAYPASS) {
+                                if (!pages3.getHasOwnState()) {
                                     FrameLayout pagesContainer2 = donateScreenBinding.pagesContainer;
                                     Intrinsics.checkNotNullExpressionValue(pagesContainer2, "pagesContainer");
                                     pagesContainer2.setVisibility(8);
@@ -157,7 +157,7 @@ final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implements Fu
                                     notifier.clickedWrapper(DonateScreen.this.getBackendID(), 0, 6);
                                 }
                                 pages = DonateScreen.this.currentPage;
-                                if (pages == DonateScreen.Pages.PAYPASS) {
+                                if (pages.getHasOwnState()) {
                                     return Unit.INSTANCE;
                                 }
                                 if (!z || !((Collection) ((UiState.Successful) uiState).getData()).isEmpty()) {

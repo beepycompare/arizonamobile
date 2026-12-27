@@ -99,54 +99,50 @@ public final class ArchiveResumableHttpEngine {
             if (ArchiveDownloadDestinationRegistry.INSTANCE.tryAcquire(destinationKey, session)) {
                 try {
                     try {
-                        try {
-                            try {
-                                ensureActiveAtTaskStart.invoke();
-                            } catch (IOException e) {
-                                if (!session.isCancellationRequested() && !isCanceledIo(e)) {
-                                    failed = new AttemptResult.Failed(e, false, null, false, false, isStorageFailure(e), 30, null);
-                                }
-                                AttemptResult.Canceled canceled = AttemptResult.Canceled.INSTANCE;
-                                ArchiveDownloadDestinationRegistry.INSTANCE.release(destinationKey, session);
-                                return canceled;
-                            }
-                        } catch (RuntimeException e2) {
-                            failed = new AttemptResult.Failed(e2, false, null, false, false, false, 62, null);
+                        ensureActiveAtTaskStart.invoke();
+                    } catch (InterruptedIOException e) {
+                        if (!session.isCancellationRequested() && !Thread.currentThread().isInterrupted() && !isCanceledIo(e)) {
+                            failed = new AttemptResult.Failed(e, false, null, false, false, isStorageFailure(e), 30, null);
                         }
-                    } catch (InterruptedIOException e3) {
-                        if (!session.isCancellationRequested() && !Thread.currentThread().isInterrupted() && !isCanceledIo(e3)) {
-                            failed = new AttemptResult.Failed(e3, false, null, false, false, isStorageFailure(e3), 30, null);
-                        }
+                        AttemptResult.Canceled canceled = AttemptResult.Canceled.INSTANCE;
+                        ArchiveDownloadDestinationRegistry.INSTANCE.release(destinationKey, session);
+                        return canceled;
+                    } catch (InterruptedException unused) {
+                        Thread.currentThread().interrupt();
+                        session.cancel();
                         AttemptResult.Canceled canceled2 = AttemptResult.Canceled.INSTANCE;
                         ArchiveDownloadDestinationRegistry.INSTANCE.release(destinationKey, session);
                         return canceled2;
                     }
-                    if (session.isCancellationRequested()) {
-                        AttemptResult.Canceled canceled3 = AttemptResult.Canceled.INSTANCE;
-                        ArchiveDownloadDestinationRegistry.INSTANCE.release(destinationKey, session);
-                        return canceled3;
+                } catch (IOException e2) {
+                    if (!session.isCancellationRequested() && !isCanceledIo(e2)) {
+                        failed = new AttemptResult.Failed(e2, false, null, false, false, isStorageFailure(e2), 30, null);
                     }
-                    ResumePreparation prepareOwned = prepareOwned(request);
-                    if (prepareOwned instanceof ResumePreparation.Failed) {
-                        failed = new AttemptResult.Failed(((ResumePreparation.Failed) prepareOwned).getCause(), false, null, false, true, ((ResumePreparation.Failed) prepareOwned).getStorageFailure(), 14, null);
-                    } else if (Intrinsics.areEqual(prepareOwned, ResumePreparation.AlreadyComplete.INSTANCE)) {
-                        progress.invoke(Long.valueOf(request.getExpectedSize()));
-                        failed = AttemptResult.Completed.INSTANCE;
-                    } else if (!(prepareOwned instanceof ResumePreparation.Ready)) {
-                        throw new NoWhenBranchMatchedException();
-                    } else {
-                        progress.invoke(Long.valueOf(RangesKt.coerceAtMost(((ResumePreparation.Ready) prepareOwned).getOffset(), request.getExpectedSize())));
-                        failed = normalizeOwnedResult(request, ((ResumePreparation.Ready) prepareOwned).getOffset(), z, runDownload(request, (ResumePreparation.Ready) prepareOwned, session, progress));
-                    }
+                    AttemptResult.Canceled canceled3 = AttemptResult.Canceled.INSTANCE;
                     ArchiveDownloadDestinationRegistry.INSTANCE.release(destinationKey, session);
-                    return failed;
-                } catch (InterruptedException unused) {
-                    Thread.currentThread().interrupt();
-                    session.cancel();
+                    return canceled3;
+                } catch (RuntimeException e3) {
+                    failed = new AttemptResult.Failed(e3, false, null, false, false, false, 62, null);
+                }
+                if (session.isCancellationRequested()) {
                     AttemptResult.Canceled canceled4 = AttemptResult.Canceled.INSTANCE;
                     ArchiveDownloadDestinationRegistry.INSTANCE.release(destinationKey, session);
                     return canceled4;
                 }
+                ResumePreparation prepareOwned = prepareOwned(request);
+                if (prepareOwned instanceof ResumePreparation.Failed) {
+                    failed = new AttemptResult.Failed(((ResumePreparation.Failed) prepareOwned).getCause(), false, null, false, true, ((ResumePreparation.Failed) prepareOwned).getStorageFailure(), 14, null);
+                } else if (Intrinsics.areEqual(prepareOwned, ResumePreparation.AlreadyComplete.INSTANCE)) {
+                    progress.invoke(Long.valueOf(request.getExpectedSize()));
+                    failed = AttemptResult.Completed.INSTANCE;
+                } else if (!(prepareOwned instanceof ResumePreparation.Ready)) {
+                    throw new NoWhenBranchMatchedException();
+                } else {
+                    progress.invoke(Long.valueOf(RangesKt.coerceAtMost(((ResumePreparation.Ready) prepareOwned).getOffset(), request.getExpectedSize())));
+                    failed = normalizeOwnedResult(request, ((ResumePreparation.Ready) prepareOwned).getOffset(), z, runDownload(request, (ResumePreparation.Ready) prepareOwned, session, progress));
+                }
+                ArchiveDownloadDestinationRegistry.INSTANCE.release(destinationKey, session);
+                return failed;
             }
             return AttemptResult.SameDestinationBusy.INSTANCE;
         } catch (Throwable th) {
@@ -397,7 +393,7 @@ public final class ArchiveResumableHttpEngine {
     */
     private final com.arizona.launcher.updater.archive.download.ArchiveResumableHttpEngine.AttemptResult writeBody(com.arizona.launcher.updater.archive.download.ArchiveDownloadRequest r33, long r34, long r36, okhttp3.Response r38, kotlin.jvm.functions.Function1<? super java.lang.Long, kotlin.Unit> r39, com.arizona.launcher.updater.archive.download.ArchiveOwnedDownloadSession r40) {
         /*
-            Method dump skipped, instructions count: 941
+            Method dump skipped, instructions count: 937
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.download.ArchiveResumableHttpEngine.writeBody(com.arizona.launcher.updater.archive.download.ArchiveDownloadRequest, long, long, okhttp3.Response, kotlin.jvm.functions.Function1, com.arizona.launcher.updater.archive.download.ArchiveOwnedDownloadSession):com.arizona.launcher.updater.archive.download.ArchiveResumableHttpEngine$AttemptResult");

@@ -1,13 +1,13 @@
 package io.appmetrica.analytics.impl;
 public abstract class P2 implements Wa {
-    public final int f715a;
+    public final int f718a;
 
     public P2(int i) {
-        this.f715a = i;
+        this.f718a = i;
     }
 
     public final int a() {
-        return this.f715a;
+        return this.f718a;
     }
 
     @Override

@@ -6,7 +6,7 @@ import io.appmetrica.analytics.modulesapi.internal.client.BundleToServiceConfigC
 public final class d implements BundleToServiceConfigConverter {
     @Override
     public final ClientSideAdRevenueOtherConfigWrapper fromBundle(Bundle bundle) {
-        boolean z = f.f242a;
-        return ClientSideAdRevenueOtherConfigWrapper.Companion.toWrapper$ad_revenue_other_release(new e(bundle.getBoolean("enabled", f.f242a), bundle.getBoolean("include_source", f.b)));
+        boolean z = f.f245a;
+        return ClientSideAdRevenueOtherConfigWrapper.Companion.toWrapper$ad_revenue_other_release(new e(bundle.getBoolean("enabled", f.f245a), bundle.getBoolean("include_source", f.b)));
     }
 }

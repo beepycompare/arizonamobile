@@ -8,10 +8,10 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
 import org.json.JSONObject;
 public final class Zo {
-    public final bp f880a;
+    public final bp f883a;
 
     public Zo(C0763zf c0763zf, C0732ya c0732ya) {
-        this.f880a = new bp(c0763zf, c0732ya, new cp() {
+        this.f883a = new bp(c0763zf, c0732ya, new cp() {
             @Override
             public final JSONObject a(JSONObject jSONObject, JSONObject jSONObject2) {
                 return Zo.a(jSONObject, jSONObject2);
@@ -30,29 +30,29 @@ public final class Zo {
         } else {
             str = null;
         }
-        JSONObject a2 = this.f880a.a();
+        JSONObject a2 = this.f883a.a();
         if (!Intrinsics.areEqual(JsonUtils.optStringOrNull(a2, Constants.REFERRER), str)) {
-            this.f880a.a(a2.put(Constants.REFERRER, str));
+            this.f883a.a(a2.put(Constants.REFERRER, str));
         }
-        bp bpVar = this.f880a;
-        bp.a(bpVar.f918a);
+        bp bpVar = this.f883a;
+        bp.a(bpVar.f921a);
         bp.a(bpVar.b);
     }
 
     public final synchronized void b(String str) {
-        JSONObject a2 = this.f880a.a();
+        JSONObject a2 = this.f883a.a();
         if (!Intrinsics.areEqual(JsonUtils.optStringOrNull(a2, "device_id_hash"), str)) {
-            this.f880a.a(a2.put("device_id_hash", str));
+            this.f883a.a(a2.put("device_id_hash", str));
         }
-        bp bpVar = this.f880a;
-        bp.a(bpVar.f918a);
+        bp bpVar = this.f883a;
+        bp.a(bpVar.f921a);
         bp.a(bpVar.b);
     }
 
     public final synchronized Bg b() {
         byte[] decode;
         Bg bg;
-        String optStringOrNull = JsonUtils.optStringOrNull(this.f880a.a(), Constants.REFERRER);
+        String optStringOrNull = JsonUtils.optStringOrNull(this.f883a.a(), Constants.REFERRER);
         if (optStringOrNull != null) {
             try {
                 decode = Base64.decode(optStringOrNull.getBytes(Charsets.UTF_8), 0);
@@ -77,16 +77,16 @@ public final class Zo {
     }
 
     public final synchronized void a(String str) {
-        JSONObject a2 = this.f880a.a();
+        JSONObject a2 = this.f883a.a();
         if (!Intrinsics.areEqual(JsonUtils.optStringOrNull(a2, NotificationStatsPayloadFactory.KEY_DEVICE_ID), str)) {
-            this.f880a.a(a2.put(NotificationStatsPayloadFactory.KEY_DEVICE_ID, str));
+            this.f883a.a(a2.put(NotificationStatsPayloadFactory.KEY_DEVICE_ID, str));
         }
-        bp bpVar = this.f880a;
-        bp.a(bpVar.f918a);
+        bp bpVar = this.f883a;
+        bp.a(bpVar.f921a);
         bp.a(bpVar.b);
     }
 
     public final synchronized String a() {
-        return JsonUtils.optStringOrNull(this.f880a.a(), "device_id_hash");
+        return JsonUtils.optStringOrNull(this.f883a.a(), "device_id_hash");
     }
 }

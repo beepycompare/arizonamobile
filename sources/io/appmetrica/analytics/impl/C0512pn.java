@@ -7,12 +7,12 @@ import io.appmetrica.analytics.coreapi.internal.data.ProtobufStateSerializer;
 import io.appmetrica.analytics.coreapi.internal.data.ProtobufStateStorage;
 import io.appmetrica.analytics.coreutils.internal.encryption.AESEncrypter;
 public final class C0512pn extends AbstractC0615tn {
-    public final String f1156a;
+    public final String f1159a;
     public final ProtobufStateSerializer b;
     public final ProtobufConverter c;
 
     public C0512pn(String str, ProtobufStateSerializer protobufStateSerializer, ProtobufConverter protobufConverter) {
-        this.f1156a = str;
+        this.f1159a = str;
         this.b = protobufStateSerializer;
         this.c = protobufConverter;
     }
@@ -36,7 +36,7 @@ public final class C0512pn extends AbstractC0615tn {
     public final ProtobufStateStorage a(Context context, IBinaryDataHelper iBinaryDataHelper) {
         byte[] bArr;
         byte[] bArr2;
-        String str = this.f1156a;
+        String str = this.f1159a;
         ProtobufStateSerializer protobufStateSerializer = this.b;
         try {
             bArr = AbstractC0396lb.a(context.getPackageName());

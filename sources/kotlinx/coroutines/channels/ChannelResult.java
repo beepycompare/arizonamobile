@@ -1,7 +1,7 @@
 package kotlinx.coroutines.channels;
 
 import androidx.exifinterface.media.ExifInterface;
-import com.google.firebase.analytics.FirebaseAnalytics;
+import com.arizonagames.feature.minigames.fishcutting.FishCuttingProtocol;
 import kotlin.Metadata;
 import kotlin.jvm.JvmInline;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -13,26 +13,26 @@ public final class ChannelResult<T> {
     private static final Failed failed = new Failed();
     private final Object holder;
 
-    public static final ChannelResult m11523boximpl(Object obj) {
+    public static final ChannelResult m11535boximpl(Object obj) {
         return new ChannelResult(obj);
     }
 
-    public static <T> Object m11524constructorimpl(Object obj) {
+    public static <T> Object m11536constructorimpl(Object obj) {
         return obj;
     }
 
-    public static boolean m11525equalsimpl(Object obj, Object obj2) {
-        return (obj2 instanceof ChannelResult) && Intrinsics.areEqual(obj, ((ChannelResult) obj2).m11535unboximpl());
+    public static boolean m11537equalsimpl(Object obj, Object obj2) {
+        return (obj2 instanceof ChannelResult) && Intrinsics.areEqual(obj, ((ChannelResult) obj2).m11547unboximpl());
     }
 
-    public static final boolean m11526equalsimpl0(Object obj, Object obj2) {
+    public static final boolean m11538equalsimpl0(Object obj, Object obj2) {
         return Intrinsics.areEqual(obj, obj2);
     }
 
     public static void getHolder$annotations() {
     }
 
-    public static int m11530hashCodeimpl(Object obj) {
+    public static int m11542hashCodeimpl(Object obj) {
         if (obj == null) {
             return 0;
         }
@@ -40,14 +40,14 @@ public final class ChannelResult<T> {
     }
 
     public boolean equals(Object obj) {
-        return m11525equalsimpl(this.holder, obj);
+        return m11537equalsimpl(this.holder, obj);
     }
 
     public int hashCode() {
-        return m11530hashCodeimpl(this.holder);
+        return m11542hashCodeimpl(this.holder);
     }
 
-    public final Object m11535unboximpl() {
+    public final Object m11547unboximpl() {
         return this.holder;
     }
 
@@ -55,26 +55,26 @@ public final class ChannelResult<T> {
         this.holder = obj;
     }
 
-    public static final boolean m11533isSuccessimpl(Object obj) {
+    public static final boolean m11545isSuccessimpl(Object obj) {
         return !(obj instanceof Failed);
     }
 
-    public static final boolean m11532isFailureimpl(Object obj) {
+    public static final boolean m11544isFailureimpl(Object obj) {
         return obj instanceof Failed;
     }
 
-    public static final boolean m11531isClosedimpl(Object obj) {
+    public static final boolean m11543isClosedimpl(Object obj) {
         return obj instanceof Closed;
     }
 
-    public static final T m11528getOrNullimpl(Object obj) {
+    public static final T m11540getOrNullimpl(Object obj) {
         if (obj instanceof Failed) {
             return null;
         }
         return obj;
     }
 
-    public static final T m11529getOrThrowimpl(Object obj) {
+    public static final T m11541getOrThrowimpl(Object obj) {
         if (obj instanceof Failed) {
             if (obj instanceof Closed) {
                 Closed closed = (Closed) obj;
@@ -88,7 +88,7 @@ public final class ChannelResult<T> {
         return obj;
     }
 
-    public static final Throwable m11527exceptionOrNullimpl(Object obj) {
+    public static final Throwable m11539exceptionOrNullimpl(Object obj) {
         Closed closed = obj instanceof Closed ? (Closed) obj : null;
         if (closed != null) {
             return closed.cause;
@@ -129,7 +129,7 @@ public final class ChannelResult<T> {
         }
     }
 
-    @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0003\n\u0002\b\u0003\b\u0087\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J#\u0010\u0006\u001a\b\u0012\u0004\u0012\u0002H\b0\u0007\"\u0004\b\u0001\u0010\b2\u0006\u0010\t\u001a\u0002H\bH\u0007¢\u0006\u0004\b\n\u0010\u000bJ\u001b\u0010\f\u001a\b\u0012\u0004\u0012\u0002H\b0\u0007\"\u0004\b\u0001\u0010\bH\u0007¢\u0006\u0004\b\r\u0010\u000eJ%\u0010\u000f\u001a\b\u0012\u0004\u0012\u0002H\b0\u0007\"\u0004\b\u0001\u0010\b2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0007¢\u0006\u0004\b\u0012\u0010\u0013R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lkotlinx/coroutines/channels/ChannelResult$Companion;", "", "<init>", "()V", "failed", "Lkotlinx/coroutines/channels/ChannelResult$Failed;", FirebaseAnalytics.Param.SUCCESS, "Lkotlinx/coroutines/channels/ChannelResult;", ExifInterface.LONGITUDE_EAST, "value", "success-JP2dKIU", "(Ljava/lang/Object;)Ljava/lang/Object;", "failure", "failure-PtdJZtk", "()Ljava/lang/Object;", "closed", "cause", "", "closed-JP2dKIU", "(Ljava/lang/Throwable;)Ljava/lang/Object;", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0003\n\u0002\b\u0003\b\u0087\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J#\u0010\u0006\u001a\b\u0012\u0004\u0012\u0002H\b0\u0007\"\u0004\b\u0001\u0010\b2\u0006\u0010\t\u001a\u0002H\bH\u0007¢\u0006\u0004\b\n\u0010\u000bJ\u001b\u0010\f\u001a\b\u0012\u0004\u0012\u0002H\b0\u0007\"\u0004\b\u0001\u0010\bH\u0007¢\u0006\u0004\b\r\u0010\u000eJ%\u0010\u000f\u001a\b\u0012\u0004\u0012\u0002H\b0\u0007\"\u0004\b\u0001\u0010\b2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0007¢\u0006\u0004\b\u0012\u0010\u0013R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lkotlinx/coroutines/channels/ChannelResult$Companion;", "", "<init>", "()V", "failed", "Lkotlinx/coroutines/channels/ChannelResult$Failed;", "success", "Lkotlinx/coroutines/channels/ChannelResult;", ExifInterface.LONGITUDE_EAST, "value", "success-JP2dKIU", "(Ljava/lang/Object;)Ljava/lang/Object;", FishCuttingProtocol.RESULT_FAILURE, "failure-PtdJZtk", "()Ljava/lang/Object;", "closed", "cause", "", "closed-JP2dKIU", "(Ljava/lang/Throwable;)Ljava/lang/Object;", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
     public static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -138,24 +138,24 @@ public final class ChannelResult<T> {
         private Companion() {
         }
 
-        public final <E> Object m11538successJP2dKIU(E e) {
-            return ChannelResult.m11524constructorimpl(e);
+        public final <E> Object m11550successJP2dKIU(E e) {
+            return ChannelResult.m11536constructorimpl(e);
         }
 
-        public final <E> Object m11537failurePtdJZtk() {
-            return ChannelResult.m11524constructorimpl(ChannelResult.failed);
+        public final <E> Object m11549failurePtdJZtk() {
+            return ChannelResult.m11536constructorimpl(ChannelResult.failed);
         }
 
-        public final <E> Object m11536closedJP2dKIU(Throwable th) {
-            return ChannelResult.m11524constructorimpl(new Closed(th));
+        public final <E> Object m11548closedJP2dKIU(Throwable th) {
+            return ChannelResult.m11536constructorimpl(new Closed(th));
         }
     }
 
     public String toString() {
-        return m11534toStringimpl(this.holder);
+        return m11546toStringimpl(this.holder);
     }
 
-    public static String m11534toStringimpl(Object obj) {
+    public static String m11546toStringimpl(Object obj) {
         return obj instanceof Closed ? ((Closed) obj).toString() : "Value(" + obj + ')';
     }
 }

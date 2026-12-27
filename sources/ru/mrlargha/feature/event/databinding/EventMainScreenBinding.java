@@ -3,10 +3,10 @@ package ru.mrlargha.feature.event.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
@@ -23,11 +23,11 @@ public final class EventMainScreenBinding implements ViewBinding {
     public final LinearProgressIndicator progressExperience;
     public final LinearLayout remainingTime;
     public final TextView remainingTimeTextMain;
-    private final ConstraintLayout rootView;
+    private final FrameLayout rootView;
     public final RecyclerView rvPrice;
 
-    private EventMainScreenBinding(ConstraintLayout constraintLayout, CustomCardView customCardView, ImageView imageView, LinearLayout linearLayout, TextView textView, ImageView imageView2, TextView textView2, LinearProgressIndicator linearProgressIndicator, LinearLayout linearLayout2, TextView textView3, RecyclerView recyclerView) {
-        this.rootView = constraintLayout;
+    private EventMainScreenBinding(FrameLayout frameLayout, CustomCardView customCardView, ImageView imageView, LinearLayout linearLayout, TextView textView, ImageView imageView2, TextView textView2, LinearProgressIndicator linearProgressIndicator, LinearLayout linearLayout2, TextView textView3, RecyclerView recyclerView) {
+        this.rootView = frameLayout;
         this.buyLevels = customCardView;
         this.ivVideo = imageView;
         this.levelContainer = linearLayout;
@@ -41,7 +41,7 @@ public final class EventMainScreenBinding implements ViewBinding {
     }
 
     @Override
-    public ConstraintLayout getRoot() {
+    public FrameLayout getRoot() {
         return this.rootView;
     }
 
@@ -88,7 +88,7 @@ public final class EventMainScreenBinding implements ViewBinding {
                                             i = R.id.rv_price;
                                             RecyclerView recyclerView = (RecyclerView) ViewBindings.findChildViewById(view, i);
                                             if (recyclerView != null) {
-                                                return new EventMainScreenBinding((ConstraintLayout) view, customCardView, imageView, linearLayout, textView, imageView2, textView2, linearProgressIndicator, linearLayout2, textView3, recyclerView);
+                                                return new EventMainScreenBinding((FrameLayout) view, customCardView, imageView, linearLayout, textView, imageView2, textView2, linearProgressIndicator, linearLayout2, textView3, recyclerView);
                                             }
                                         }
                                     }

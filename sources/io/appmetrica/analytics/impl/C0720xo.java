@@ -8,9 +8,9 @@ public final class C0720xo extends Ra {
 
     @Override
     public final void a(List<AbstractC0299hh> list) {
-        list.add(this.f747a.f653a);
-        list.add(this.f747a.b);
-        list.add(this.f747a.n);
-        list.add(this.f747a.d);
+        list.add(this.f750a.f656a);
+        list.add(this.f750a.b);
+        list.add(this.f750a.n);
+        list.add(this.f750a.d);
     }
 }

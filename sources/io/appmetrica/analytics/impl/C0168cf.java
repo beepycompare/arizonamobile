@@ -3,7 +3,7 @@ package io.appmetrica.analytics.impl;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 public final class C0168cf implements InterfaceC0698x2 {
-    public final int f931a = 10;
+    public final int f934a = 10;
     public final int b = 13;
     public final Regex c = new Regex("^[0-9()\\-+\\s]+$");
 
@@ -21,7 +21,7 @@ public final class C0168cf implements InterfaceC0698x2 {
         int length2 = sb2.length();
         Character firstOrNull = StringsKt.firstOrNull(str);
         Character firstOrNull2 = StringsKt.firstOrNull(sb2);
-        if (length2 < this.f931a || length2 > this.b || ((firstOrNull2 != null && firstOrNull2.charValue() == '0') || !this.c.matches(str))) {
+        if (length2 < this.f934a || length2 > this.b || ((firstOrNull2 != null && firstOrNull2.charValue() == '0') || !this.c.matches(str))) {
             return null;
         }
         if (length2 == 10 && (firstOrNull == null || firstOrNull.charValue() != '+')) {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <ImageView android:id="@+id/iv_name" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/_25sdp" android:scaleType="fitStart" android:adjustViewBounds="true"/>
+    <ImageView android:id="@+id/iv_sparkle_left" android:layout_width="@dimen/_12sdp" android:layout_height="@dimen/_14sdp" android:src="@drawable/new_year_gifts_ic_sparkle_left" android:layout_marginEnd="@dimen/_3sdp"/>
+    <TextView android:textSize="@dimen/_18sdp" android:textColor="@color/white" android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:shadowColor="#99000000" android:shadowDy="2" android:shadowRadius="4" android:fontFamily="@font/harreegh_popped_cyrillic"/>
+    <ImageView android:id="@+id/iv_sparkle_right" android:layout_width="@dimen/_12sdp" android:layout_height="@dimen/_14sdp" android:src="@drawable/new_year_gifts_ic_sparkle_right" android:layout_marginStart="@dimen/_3sdp"/>
+</LinearLayout>

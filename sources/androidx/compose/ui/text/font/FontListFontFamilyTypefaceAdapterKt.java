@@ -19,7 +19,7 @@ public final class FontListFontFamilyTypefaceAdapterKt {
     public static final Pair<List<Font>, Object> firstImmediatelyAvailable(List<? extends Font> list, TypefaceRequest typefaceRequest, AsyncTypefaceCache asyncTypefaceCache, PlatformFontLoader platformFontLoader, Function1<? super TypefaceRequest, ? extends Object> function1) {
         Object invoke;
         Object obj;
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         Object obj2;
         int size = list.size();
         List list2 = null;
@@ -65,12 +65,12 @@ public final class FontListFontFamilyTypefaceAdapterKt {
                         Unit unit2 = Unit.INSTANCE;
                         try {
                             Result.Companion companion = Result.Companion;
-                            m9975constructorimpl = Result.m9975constructorimpl(platformFontLoader.loadBlocking(font));
+                            m9987constructorimpl = Result.m9987constructorimpl(platformFontLoader.loadBlocking(font));
                         } catch (Throwable th) {
                             Result.Companion companion2 = Result.Companion;
-                            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
                         }
-                        Object obj4 = Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+                        Object obj4 = Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
                         AsyncTypefaceCache.put$default(asyncTypefaceCache, font, platformFontLoader, obj4, false, 8, null);
                         obj2 = obj4;
                     }

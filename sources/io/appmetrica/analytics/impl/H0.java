@@ -13,13 +13,13 @@ import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class H0 {
-    public final C0191dc f573a = new C0191dc(C0570s4.l().d());
+    public final C0191dc f576a = new C0191dc(C0570s4.l().d());
     public final C0216ec b = new C0216ec();
     public final C0268gc c = new C0268gc();
 
     public final void a(final String str, final String str2, final String str3) {
-        C0191dc c0191dc = this.f573a;
-        if (c0191dc.c.a((Void) null).f786a && c0191dc.d.a(str).f786a && c0191dc.e.a(str2).f786a && c0191dc.f.a(str3).f786a) {
+        C0191dc c0191dc = this.f576a;
+        if (c0191dc.c.a((Void) null).f789a && c0191dc.d.a(str).f789a && c0191dc.e.a(str2).f789a && c0191dc.f.a(str3).f789a) {
             this.b.getClass();
             IHandlerExecutor a2 = C0570s4.l().c.a();
             ((U9) a2).b.post(new Runnable() {
@@ -54,10 +54,10 @@ public final class H0 {
         Map<String, Object> mutableMapOf = MapsKt.mutableMapOf(pairArr);
         ModuleEvent.Builder withName = ModuleEvent.newBuilder(4).withName("appmetrica_system_event_42");
         synchronized (c0268gc) {
-            if (c0268gc.f999a == null && (a2 = C0570s4.l().g.a()) != null) {
-                c0268gc.f999a = CollectionsKt.listOf((Object[]) new InterfaceC0617u[]{new C0529qe(), new Gn(a2), new np()});
+            if (c0268gc.f1002a == null && (a2 = C0570s4.l().g.a()) != null) {
+                c0268gc.f1002a = CollectionsKt.listOf((Object[]) new InterfaceC0617u[]{new C0529qe(), new Gn(a2), new np()});
             }
-            list = c0268gc.f999a;
+            list = c0268gc.f1002a;
         }
         if (list != null) {
             for (InterfaceC0617u interfaceC0617u : list) {

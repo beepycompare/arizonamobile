@@ -3,6 +3,7 @@ package androidx.core.provider;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Message;
+import com.arizonagames.feature.minigames.cupgame.CupGameProtocol;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -134,7 +135,7 @@ public class SelfDestructiveThread {
                     return (T) atomicReference.get();
                 }
             } while (nanos > 0);
-            throw new InterruptedException("timeout");
+            throw new InterruptedException(CupGameProtocol.REASON_TIMEOUT);
         } finally {
             reentrantLock.unlock();
         }

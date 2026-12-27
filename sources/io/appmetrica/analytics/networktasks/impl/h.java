@@ -21,12 +21,12 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 public final class h implements Runnable {
-    public final NetworkTask f1390a;
+    public final NetworkTask f1393a;
     public final InterruptionSafeThread b;
     public final f c;
 
     public h(NetworkTask networkTask, InterruptionSafeThread interruptionSafeThread, f fVar) {
-        this.f1390a = networkTask;
+        this.f1393a = networkTask;
         this.b = interruptionSafeThread;
         this.c = fVar;
     }
@@ -35,15 +35,15 @@ public final class h implements Runnable {
     public final void run() {
         boolean z;
         byte[] postData;
-        ExponentialBackoffPolicy exponentialBackoffPolicy = this.f1390a.getExponentialBackoffPolicy();
-        boolean canBeExecuted = this.f1390a.getConnectionExecutionPolicy().canBeExecuted();
-        boolean canBeExecuted2 = this.f1390a.getExponentialBackoffPolicy().canBeExecuted(this.f1390a.getRetryPolicyConfig());
+        ExponentialBackoffPolicy exponentialBackoffPolicy = this.f1393a.getExponentialBackoffPolicy();
+        boolean canBeExecuted = this.f1393a.getConnectionExecutionPolicy().canBeExecuted();
+        boolean canBeExecuted2 = this.f1393a.getExponentialBackoffPolicy().canBeExecuted(this.f1393a.getRetryPolicyConfig());
         if (this.b.isRunning() && canBeExecuted && canBeExecuted2) {
-            boolean onCreateNetworkTask = this.f1390a.onCreateNetworkTask();
+            boolean onCreateNetworkTask = this.f1393a.onCreateNetworkTask();
             Boolean bool = null;
-            while (this.b.isRunning() && onCreateNetworkTask && exponentialBackoffPolicy.canBeExecuted(this.f1390a.getRetryPolicyConfig())) {
+            while (this.b.isRunning() && onCreateNetworkTask && exponentialBackoffPolicy.canBeExecuted(this.f1393a.getRetryPolicyConfig())) {
                 f fVar = this.c;
-                NetworkTask networkTask = this.f1390a;
+                NetworkTask networkTask = this.f1393a;
                 fVar.getClass();
                 if (networkTask.onPerformRequest()) {
                     String url = networkTask.getUrl();
@@ -71,7 +71,7 @@ public final class h implements Runnable {
                         }
                         NetworkClientBuilder networkClientBuilder = new NetworkClientBuilder();
                         NetworkClientSettings.Builder builder = new NetworkClientSettings.Builder();
-                        int i = b.f1387a;
+                        int i = b.f1390a;
                         Response execute = networkClientBuilder.withSettings(builder.withConnectTimeout(i).withReadTimeout(i).withSslSocketFactory(networkTask.getSslSocketFactory()).build()).build().newCall(addHeader.build()).execute();
                         int code = execute.getCode();
                         ResponseDataHolder responseDataHolder = networkTask.getResponseDataHolder();
@@ -83,7 +83,7 @@ public final class h implements Runnable {
                         if (execute.isCompleted()) {
                             z = networkTask.onRequestComplete();
                             bool = Boolean.valueOf(z);
-                            onCreateNetworkTask = bool.booleanValue() && this.f1390a.shouldTryNextHost();
+                            onCreateNetworkTask = bool.booleanValue() && this.f1393a.shouldTryNextHost();
                             exponentialBackoffPolicy.onHostAttemptFinished(bool.booleanValue());
                         } else {
                             networkTask.onRequestError(execute.getException());
@@ -105,6 +105,6 @@ public final class h implements Runnable {
             exponentialBackoffPolicy.onAllHostsAttemptsFinished(Intrinsics.areEqual(bool, Boolean.TRUE));
             return;
         }
-        this.f1390a.onShouldNotExecute();
+        this.f1393a.onShouldNotExecute();
     }
 }

@@ -436,7 +436,7 @@ public final class DataStoreImpl<T> implements CurrentDataProviderStore<T> {
             r9 = r7
             r7 = r6
         L66:
-            java.lang.Object r8 = kotlin.Result.m9975constructorimpl(r9)     // Catch: java.lang.Throwable -> L2e
+            java.lang.Object r8 = kotlin.Result.m9987constructorimpl(r9)     // Catch: java.lang.Throwable -> L2e
             goto L77
         L6b:
             r8 = move-exception
@@ -444,7 +444,7 @@ public final class DataStoreImpl<T> implements CurrentDataProviderStore<T> {
         L6d:
             kotlin.Result$Companion r9 = kotlin.Result.Companion
             java.lang.Object r8 = kotlin.ResultKt.createFailure(r8)
-            java.lang.Object r8 = kotlin.Result.m9975constructorimpl(r8)
+            java.lang.Object r8 = kotlin.Result.m9987constructorimpl(r8)
         L77:
             kotlinx.coroutines.CompletableDeferredKt.completeWith(r7, r8)
             kotlin.Unit r7 = kotlin.Unit.INSTANCE

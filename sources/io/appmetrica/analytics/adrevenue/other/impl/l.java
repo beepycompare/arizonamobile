@@ -6,7 +6,7 @@ import io.appmetrica.analytics.coreutils.internal.parsing.RemoteConfigJsonUtils;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import org.json.JSONObject;
 public final class l implements JsonParser {
-    public final a f247a;
+    public final a f250a;
 
     public l() {
         this(null, 1, null);
@@ -14,8 +14,8 @@ public final class l implements JsonParser {
 
     @Override
     public final ServiceSideAdRevenueOtherConfigWrapper parse(JSONObject jSONObject) {
-        this.f247a.getClass();
-        return ServiceSideAdRevenueOtherConfigWrapper.Companion.toWrapper$ad_revenue_other_release(new j(RemoteConfigJsonUtils.extractFeature(jSONObject, "ad_revenue_other", f.f242a), RemoteConfigJsonUtils.extractFeature(jSONObject, "ad_revenue_other_include_source", f.b)));
+        this.f250a.getClass();
+        return ServiceSideAdRevenueOtherConfigWrapper.Companion.toWrapper$ad_revenue_other_release(new j(RemoteConfigJsonUtils.extractFeature(jSONObject, "ad_revenue_other", f.f245a), RemoteConfigJsonUtils.extractFeature(jSONObject, "ad_revenue_other_include_source", f.b)));
     }
 
     public final ServiceSideAdRevenueOtherConfigWrapper b(JSONObject jSONObject) {
@@ -28,7 +28,7 @@ public final class l implements JsonParser {
     }
 
     public l(a aVar) {
-        this.f247a = aVar;
+        this.f250a = aVar;
     }
 
     public l(a aVar, int i, DefaultConstructorMarker defaultConstructorMarker) {

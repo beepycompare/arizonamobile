@@ -4,23 +4,23 @@ import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class C0599t7 implements Converter {
-    public final C0573s7 f1215a;
+    public final C0573s7 f1218a;
 
     public C0599t7() {
         this(null, 1, null);
     }
 
     public final byte[] a(C0625u7 c0625u7) {
-        return MessageNano.toByteArray(this.f1215a.fromModel(c0625u7));
+        return MessageNano.toByteArray(this.f1218a.fromModel(c0625u7));
     }
 
     @Override
     public final Object fromModel(Object obj) {
-        return MessageNano.toByteArray(this.f1215a.fromModel((C0625u7) obj));
+        return MessageNano.toByteArray(this.f1218a.fromModel((C0625u7) obj));
     }
 
     public C0599t7(C0573s7 c0573s7) {
-        this.f1215a = c0573s7;
+        this.f1218a = c0573s7;
     }
 
     @Override
@@ -45,7 +45,7 @@ public final class C0599t7 implements Converter {
             io.appmetrica.analytics.impl.D7 r2 = new io.appmetrica.analytics.impl.D7
             r2.<init>()
         L1a:
-            io.appmetrica.analytics.impl.s7 r1 = r1.f1215a
+            io.appmetrica.analytics.impl.s7 r1 = r1.f1218a
             io.appmetrica.analytics.impl.u7 r1 = r1.toModel(r2)
             return r1
         */

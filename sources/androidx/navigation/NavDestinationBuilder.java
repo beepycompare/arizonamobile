@@ -184,35 +184,35 @@ public class NavDestinationBuilder<D extends NavDestination> {
             kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r10, r0)
             java.util.Map<kotlin.reflect.KType, ? extends androidx.navigation.NavType<?>> r0 = r7.typeMap
             java.lang.String r1 = "Cannot add deeplink from KClass ["
-            if (r0 == 0) goto L99
+            if (r0 == 0) goto L98
             kotlinx.serialization.KSerializer r0 = kotlinx.serialization.SerializersKt.serializer(r8)
             java.util.Map<kotlin.reflect.KType, ? extends androidx.navigation.NavType<?>> r2 = r7.typeMap
             r3 = 0
             java.lang.String r4 = "typeMap"
-            if (r2 != 0) goto L26
+            if (r2 != 0) goto L25
             kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r4)
             r2 = r3
-        L26:
+        L25:
             java.util.List r0 = androidx.navigation.serialization.RouteSerializerKt.generateNavArguments(r0, r2)
             java.lang.Iterable r0 = (java.lang.Iterable) r0
             java.util.Iterator r0 = r0.iterator()
-        L30:
+        L2f:
             boolean r2 = r0.hasNext()
-            if (r2 == 0) goto L88
+            if (r2 == 0) goto L87
             java.lang.Object r2 = r0.next()
             androidx.navigation.NamedNavArgument r2 = (androidx.navigation.NamedNavArgument) r2
             java.util.Map<java.lang.String, androidx.navigation.NavArgument> r5 = r7.arguments
             java.lang.String r6 = r2.getName()
             java.lang.Object r5 = r5.get(r6)
             androidx.navigation.NavArgument r5 = (androidx.navigation.NavArgument) r5
-            if (r5 == 0) goto L5d
+            if (r5 == 0) goto L5c
             androidx.navigation.NavType r5 = r5.getType()
             androidx.navigation.NavArgument r6 = r2.getArgument()
             androidx.navigation.NavType r6 = r6.getType()
             boolean r5 = kotlin.jvm.internal.Intrinsics.areEqual(r5, r6)
-            if (r5 == 0) goto L5d
-            goto L30
-        L5d:
+            if (r5 == 0) goto L5c
+            goto L2f
+        L5c:
             java.lang.StringBuilder r7 = new java.lang.StringBuilder
             r7.<init>(r1)
             java.lang.StringBuilder r7 = r7.append(r8)
@@ -227,18 +227,18 @@ public class NavDestinationBuilder<D extends NavDestination> {
             java.lang.String r7 = r7.toString()
             r8.<init>(r7)
             throw r8
-        L88:
+        L87:
             java.util.Map<kotlin.reflect.KType, ? extends androidx.navigation.NavType<?>> r0 = r7.typeMap
-            if (r0 != 0) goto L90
+            if (r0 != 0) goto L8f
             kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r4)
-            goto L91
-        L90:
+            goto L90
+        L8f:
             r3 = r0
-        L91:
+        L90:
             androidx.navigation.NavDeepLink r8 = androidx.navigation.NavDeepLinkDslBuilderKt.navDeepLink(r8, r9, r3, r10)
             r7.deepLink(r8)
             return
-        L99:
+        L98:
             java.lang.StringBuilder r7 = new java.lang.StringBuilder
             r7.<init>(r1)
             java.lang.StringBuilder r7 = r7.append(r8)

@@ -104,19 +104,19 @@ public final class LauncherApkNetworkPolicy {
     }
 
     private final InetAddress toLiteralInetAddressOrNull(String str) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         String str2 = str;
         boolean matches = IPV4_LITERAL.matches(str2);
         boolean contains$default = StringsKt.contains$default((CharSequence) str2, (char) AbstractJsonLexerKt.COLON, false, 2, (Object) null);
         if (matches || contains$default) {
             try {
                 Result.Companion companion = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(InetAddress.getByName(str));
+                m9987constructorimpl = Result.m9987constructorimpl(InetAddress.getByName(str));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+            return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
         }
         return null;
     }

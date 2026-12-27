@@ -5,7 +5,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Lambda;
 public final class C0578sc extends Lambda implements Function1 {
-    public static final C0578sc f1200a = new C0578sc();
+    public static final C0578sc f1203a = new C0578sc();
 
     public C0578sc() {
         super(1);

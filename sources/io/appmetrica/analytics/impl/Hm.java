@@ -6,7 +6,7 @@ import java.util.Map;
 public final class Hm {
     public final Map A;
     public final W9 B;
-    public final String f586a;
+    public final String f589a;
     public final String b;
     public final Lm c;
     public final String d;
@@ -34,10 +34,10 @@ public final class Hm {
     public final C0227en z;
 
     public Hm(String str, String str2, Lm lm) {
-        this.f586a = str;
+        this.f589a = str;
         this.b = str2;
         this.c = lm;
-        this.d = lm.f655a;
+        this.d = lm.f658a;
         this.e = lm.b;
         this.f = lm.f;
         this.g = lm.g;
@@ -68,7 +68,7 @@ public final class Hm {
     }
 
     public final String a() {
-        return this.f586a;
+        return this.f589a;
     }
 
     public final String b() {
@@ -80,6 +80,6 @@ public final class Hm {
     }
 
     public final String toString() {
-        return "StartupState(deviceId=" + this.f586a + ", deviceIdHash=" + this.b + ", startupStateModel=" + this.c + ')';
+        return "StartupState(deviceId=" + this.f589a + ", deviceIdHash=" + this.b + ", startupStateModel=" + this.c + ')';
     }
 }

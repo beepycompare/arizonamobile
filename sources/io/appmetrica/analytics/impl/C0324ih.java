@@ -4,12 +4,12 @@ import android.content.Context;
 import android.os.Bundle;
 import io.appmetrica.analytics.coreapi.internal.executors.IHandlerExecutor;
 public final class C0324ih implements InterfaceC0598t6 {
-    public final Context f1038a;
+    public final Context f1041a;
     public final C0544r4 b;
     public final IHandlerExecutor c = Na.k().w().f();
 
     public C0324ih(Context context, C0544r4 c0544r4) {
-        this.f1038a = context;
+        this.f1041a = context;
         this.b = c0544r4;
     }
 
@@ -17,7 +17,7 @@ public final class C0324ih implements InterfaceC0598t6 {
         if (c0236f6.m()) {
             return;
         }
-        this.c.execute(new Fh(this.f1038a, c0236f6, bundle, this.b));
+        this.c.execute(new Fh(this.f1041a, c0236f6, bundle, this.b));
     }
 
     public final void a(C0260g4 c0260g4, C0236f6 c0236f6, G4 g4) {

@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class C0165cc extends MessageNano {
     public static volatile C0165cc[] f;
-    public String f928a;
+    public String f931a;
     public String b;
     public boolean c;
     public String d;
@@ -31,7 +31,7 @@ public final class C0165cc extends MessageNano {
     }
 
     public final C0165cc a() {
-        this.f928a = "";
+        this.f931a = "";
         this.b = "";
         this.c = false;
         this.d = "";
@@ -43,8 +43,8 @@ public final class C0165cc extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f928a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f928a);
+        if (!this.f931a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f931a);
         }
         if (!this.b.equals("")) {
             computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(19, this.b);
@@ -61,8 +61,8 @@ public final class C0165cc extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f928a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f928a);
+        if (!this.f931a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f931a);
         }
         if (!this.b.equals("")) {
             codedOutputByteBufferNano.writeString(19, this.b);
@@ -87,7 +87,7 @@ public final class C0165cc extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f928a = codedInputByteBufferNano.readString();
+                this.f931a = codedInputByteBufferNano.readString();
             } else if (readTag == 154) {
                 this.b = codedInputByteBufferNano.readString();
             } else if (readTag == 176) {

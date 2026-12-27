@@ -7,6 +7,7 @@ import android.content.res.XmlResourceParser;
 import android.util.AttributeSet;
 import android.util.StateSet;
 import android.util.Xml;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import com.google.android.material.R;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import java.io.IOException;
@@ -183,7 +184,7 @@ public class StateListShapeAppearanceModel implements ShapeAppearance {
             if (depth2 < depth && next == 3) {
                 return;
             }
-            if (next == 2 && depth2 <= depth && xmlPullParser.getName().equals("item")) {
+            if (next == 2 && depth2 <= depth && xmlPullParser.getName().equals(FishingGameProtocol.CATCH_TYPE_ITEM)) {
                 Resources resources = context.getResources();
                 if (theme == null) {
                     obtainStyledAttributes = resources.obtainAttributes(attributeSet, R.styleable.MaterialShape);

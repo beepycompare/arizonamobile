@@ -33,7 +33,7 @@ final class ContinuationBroadcastReceiver extends BroadcastReceiver {
                 throw th;
             }
             Result.Companion companion = Result.Companion;
-            continuation.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(th)));
+            continuation.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(th)));
             this.continuation = null;
         }
     }

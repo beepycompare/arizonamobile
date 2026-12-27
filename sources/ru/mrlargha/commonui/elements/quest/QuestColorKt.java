@@ -22,7 +22,7 @@ public final class QuestColorKt {
 
     public static final Integer parseQuestColor(String str) {
         String obj;
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         if (str != null && (obj = StringsKt.trim((CharSequence) str).toString()) != null) {
             if (obj.length() <= 0) {
                 obj = null;
@@ -31,12 +31,12 @@ public final class QuestColorKt {
                 if (StringsKt.startsWith$default(obj, "#", false, 2, (Object) null)) {
                     try {
                         Result.Companion companion = Result.Companion;
-                        m9975constructorimpl = Result.m9975constructorimpl(Integer.valueOf(Color.parseColor(obj)));
+                        m9987constructorimpl = Result.m9987constructorimpl(Integer.valueOf(Color.parseColor(obj)));
                     } catch (Throwable th) {
                         Result.Companion companion2 = Result.Companion;
-                        m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                        m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
                     }
-                    return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+                    return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
                 }
                 MatchResult matchEntire = RGBA_REGEX.matchEntire(obj);
                 if (matchEntire == null) {

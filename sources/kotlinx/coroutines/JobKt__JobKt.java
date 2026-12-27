@@ -34,17 +34,17 @@ final class JobKt__JobKt {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Since 1.2.0, binary compatibility with versions <= 1.1.x")
-    public static final Job m11504Job(Job job) {
+    public static final Job m11516Job(Job job) {
         return JobKt.Job(job);
     }
 
-    public static Job m11505Job$default(Job job, int i, Object obj) {
-        Job m11504Job;
+    public static Job m11517Job$default(Job job, int i, Object obj) {
+        Job m11516Job;
         if ((i & 1) != 0) {
             job = null;
         }
-        m11504Job = m11504Job(job);
-        return m11504Job;
+        m11516Job = m11516Job(job);
+        return m11516Job;
     }
 
     public static final DisposableHandle disposeOnCompletion(Job job, DisposableHandle disposableHandle) {

@@ -181,7 +181,7 @@ public class SessionReportingCoordinator {
             this.crashlyticsWorkers.diskWrite.submit(new Runnable() {
                 @Override
                 public final void run() {
-                    SessionReportingCoordinator.this.m9765x631b9fbf(addMetaDataToEvent, eventMetadata, equals);
+                    SessionReportingCoordinator.this.m9774x631b9fbf(addMetaDataToEvent, eventMetadata, equals);
                 }
             });
         } else {
@@ -189,7 +189,7 @@ public class SessionReportingCoordinator {
         }
     }
 
-    void m9765x631b9fbf(CrashlyticsReport.Session.Event event, EventMetadata eventMetadata, boolean z) {
+    void m9774x631b9fbf(CrashlyticsReport.Session.Event event, EventMetadata eventMetadata, boolean z) {
         Logger.getLogger().d("disk worker: log non-fatal event to persistence");
         this.reportPersistence.persistEvent(event, eventMetadata.getSessionId(), z);
     }

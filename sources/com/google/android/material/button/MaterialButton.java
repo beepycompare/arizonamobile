@@ -180,13 +180,13 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         post(new Runnable() {
             @Override
             public final void run() {
-                MaterialButton.this.m9576x69e9bdf6(runnable);
+                MaterialButton.this.m9585x69e9bdf6(runnable);
             }
         });
         return true;
     }
 
-    void m9576x69e9bdf6(Runnable runnable) {
+    void m9585x69e9bdf6(Runnable runnable) {
         runnable.run();
         recoverOriginalLayoutParams();
         requestLayout();
@@ -622,14 +622,14 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return this.iconPadding;
     }
 
-    public void m9578xc9d1887c(final int i) {
+    public void m9587xc9d1887c(final int i) {
         if (i < 0) {
             throw new IllegalArgumentException("iconSize cannot be less than 0");
         }
         if (this.iconSize == i || maybeRunAfterWidthAnimation(new Runnable() {
             @Override
             public final void run() {
-                MaterialButton.this.m9578xc9d1887c(i);
+                MaterialButton.this.m9587xc9d1887c(i);
             }
         })) {
             return;
@@ -644,11 +644,11 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return this.iconSize;
     }
 
-    public void m9581x11712a47(final Drawable drawable) {
+    public void m9590x11712a47(final Drawable drawable) {
         if (this.icon == drawable || maybeRunAfterWidthAnimation(new Runnable() {
             @Override
             public final void run() {
-                MaterialButton.this.m9577x85a2f9c(drawable);
+                MaterialButton.this.m9586x85a2f9c(drawable);
             }
         })) {
             return;
@@ -660,7 +660,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
     }
 
     public void setIconResource(int i) {
-        m9581x11712a47(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
+        m9590x11712a47(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
     }
 
     public Drawable getIcon() {
@@ -697,7 +697,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         if (this.secondaryIcon == drawable || maybeRunAfterWidthAnimation(new Runnable() {
             @Override
             public final void run() {
-                MaterialButton.this.m9581x11712a47(drawable);
+                MaterialButton.this.m9590x11712a47(drawable);
             }
         })) {
             return;
@@ -1296,7 +1296,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
                 materialButtonHelper.setCornerSizeChangeListener(new MaterialShapeDrawable.OnCornerSizeChangeListener() {
                     @Override
                     public final void onCornerSizeChange(float f) {
-                        MaterialButton.this.m9579x6fa58539(f);
+                        MaterialButton.this.m9588x6fa58539(f);
                     }
                 });
             } else {
@@ -1305,13 +1305,13 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
             post(new Runnable() {
                 @Override
                 public final void run() {
-                    MaterialButton.this.m9580xb330a2fa();
+                    MaterialButton.this.m9589xb330a2fa();
                 }
             });
         }
     }
 
-    void m9579x6fa58539(float f) {
+    void m9588x6fa58539(float f) {
         int i = (int) (f * 0.11f);
         if (this.opticalCenterShift != i) {
             this.opticalCenterShift = i;
@@ -1320,7 +1320,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    void m9580xb330a2fa() {
+    void m9589xb330a2fa() {
         this.opticalCenterShift = getOpticalCenterShift();
         updatePaddingsAndSizeForWidthAnimation();
         invalidate();

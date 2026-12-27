@@ -27,8 +27,8 @@ final class ClassValueParametrizedCache<T> implements ParametrizedSerializerCach
     }
 
     @Override
-    public Object mo11652getgIAlus(KClass<Object> key, List<? extends KType> types) {
-        Object m9975constructorimpl;
+    public Object mo11664getgIAlus(KClass<Object> key, List<? extends KType> types) {
+        Object m9987constructorimpl;
         Intrinsics.checkNotNullParameter(key, "key");
         Intrinsics.checkNotNullParameter(types, "types");
         Object obj = this.classValue.get(JvmClassMappingKt.getJavaClass((KClass) key));
@@ -55,16 +55,16 @@ final class ClassValueParametrizedCache<T> implements ParametrizedSerializerCach
         if (obj2 == null) {
             try {
                 Result.Companion companion = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(this.compute.invoke(key, types));
+                m9987constructorimpl = Result.m9987constructorimpl(this.compute.invoke(key, types));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            Result m9974boximpl = Result.m9974boximpl(m9975constructorimpl);
-            Object putIfAbsent = concurrentHashMap.putIfAbsent(arrayList2, m9974boximpl);
-            obj2 = putIfAbsent == null ? m9974boximpl : putIfAbsent;
+            Result m9986boximpl = Result.m9986boximpl(m9987constructorimpl);
+            Object putIfAbsent = concurrentHashMap.putIfAbsent(arrayList2, m9986boximpl);
+            obj2 = putIfAbsent == null ? m9986boximpl : putIfAbsent;
         }
         Intrinsics.checkNotNullExpressionValue(obj2, "getOrPut(...)");
-        return ((Result) obj2).m9984unboximpl();
+        return ((Result) obj2).m9996unboximpl();
     }
 }

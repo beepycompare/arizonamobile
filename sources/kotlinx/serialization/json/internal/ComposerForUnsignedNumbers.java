@@ -20,15 +20,15 @@ public final class ComposerForUnsignedNumbers extends Composer {
     @Override
     public void print(int i) {
         String mNm;
-        String m10045m2;
+        String m10057m2;
         boolean z = this.forceQuoting;
-        int m10076constructorimpl = UInt.m10076constructorimpl(i);
+        int m10088constructorimpl = UInt.m10088constructorimpl(i);
         if (z) {
-            m10045m2 = UByte$$ExternalSyntheticBackportN.mNm(m10076constructorimpl, 10);
-            printQuoted(m10045m2);
+            m10057m2 = UByte$$ExternalSyntheticBackportN.mNm(m10088constructorimpl, 10);
+            printQuoted(m10057m2);
             return;
         }
-        mNm = UByte$$ExternalSyntheticBackportN.mNm(m10076constructorimpl, 10);
+        mNm = UByte$$ExternalSyntheticBackportN.mNm(m10088constructorimpl, 10);
         print(mNm);
     }
 
@@ -37,35 +37,35 @@ public final class ComposerForUnsignedNumbers extends Composer {
         String m;
         String m2;
         boolean z = this.forceQuoting;
-        long m10155constructorimpl = ULong.m10155constructorimpl(j);
+        long m10167constructorimpl = ULong.m10167constructorimpl(j);
         if (z) {
-            m2 = UByte$$ExternalSyntheticBackportN.m(m10155constructorimpl, 10);
+            m2 = UByte$$ExternalSyntheticBackportN.m(m10167constructorimpl, 10);
             printQuoted(m2);
             return;
         }
-        m = UByte$$ExternalSyntheticBackportN.m(m10155constructorimpl, 10);
+        m = UByte$$ExternalSyntheticBackportN.m(m10167constructorimpl, 10);
         print(m);
     }
 
     @Override
     public void print(byte b) {
         boolean z = this.forceQuoting;
-        String m10037toStringimpl = UByte.m10037toStringimpl(UByte.m9993constructorimpl(b));
+        String m10049toStringimpl = UByte.m10049toStringimpl(UByte.m10005constructorimpl(b));
         if (z) {
-            printQuoted(m10037toStringimpl);
+            printQuoted(m10049toStringimpl);
         } else {
-            print(m10037toStringimpl);
+            print(m10049toStringimpl);
         }
     }
 
     @Override
     public void print(short s) {
         boolean z = this.forceQuoting;
-        String m10306toStringimpl = UShort.m10306toStringimpl(UShort.m10262constructorimpl(s));
+        String m10318toStringimpl = UShort.m10318toStringimpl(UShort.m10274constructorimpl(s));
         if (z) {
-            printQuoted(m10306toStringimpl);
+            printQuoted(m10318toStringimpl);
         } else {
-            print(m10306toStringimpl);
+            print(m10318toStringimpl);
         }
     }
 }

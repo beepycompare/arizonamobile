@@ -138,7 +138,7 @@ public class HideViewOnScrollBehavior<V extends View> extends CoordinatorLayout.
         AccessibilityManager.TouchExplorationStateChangeListener touchExplorationStateChangeListener = new AccessibilityManager.TouchExplorationStateChangeListener() {
             @Override
             public final void onTouchExplorationStateChanged(boolean z) {
-                HideViewOnScrollBehavior.this.m9574xa484d69d(v, z);
+                HideViewOnScrollBehavior.this.m9583xa484d69d(v, z);
             }
         };
         this.touchExplorationListener = touchExplorationStateChangeListener;
@@ -159,7 +159,7 @@ public class HideViewOnScrollBehavior<V extends View> extends CoordinatorLayout.
         });
     }
 
-    void m9574xa484d69d(View view, boolean z) {
+    void m9583xa484d69d(View view, boolean z) {
         if (this.disableOnTouchExploration && z && isScrolledOut()) {
             slideIn(view);
         }

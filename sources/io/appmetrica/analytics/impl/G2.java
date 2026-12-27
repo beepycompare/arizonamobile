@@ -6,11 +6,11 @@ import android.content.Intent;
 import io.appmetrica.analytics.coreapi.internal.backport.BiConsumer;
 import io.appmetrica.analytics.coreapi.internal.executors.ICommonExecutor;
 public final class G2 extends BroadcastReceiver {
-    public final BiConsumer f560a;
+    public final BiConsumer f563a;
     public final ICommonExecutor b;
 
     public G2(C0104a3 c0104a3, ICommonExecutor iCommonExecutor) {
-        this.f560a = c0104a3;
+        this.f563a = c0104a3;
         this.b = iCommonExecutor;
     }
 

@@ -83,9 +83,9 @@ public final class ParserOperationKt {
     public static final <Object, Type> Object setWithoutReassigning(final AssignableField<? super Object, Type> assignableField, Object object, final Type type, int i, int i2) {
         final Type trySetWithoutReassigning = assignableField.trySetWithoutReassigning(object, type);
         if (trySetWithoutReassigning == null) {
-            return ParseResult.Companion.m11621OkQi1bsqg(i2);
+            return ParseResult.Companion.m11633OkQi1bsqg(i2);
         }
-        return ParseResult.Companion.m11620ErrorRg3Co2E(i, new Function0() {
+        return ParseResult.Companion.m11632ErrorRg3Co2E(i, new Function0() {
             @Override
             public final Object invoke() {
                 return ParserOperationKt.setWithoutReassigning$lambda$2(trySetWithoutReassigning, type, assignableField);

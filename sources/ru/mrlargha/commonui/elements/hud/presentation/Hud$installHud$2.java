@@ -22,7 +22,7 @@ import ru.mrlargha.commonui.databinding.HudPageBinding;
 import ru.mrlargha.commonui.elements.hud.presentation.api.obj.Query;
 import ru.mrlargha.commonui.utils.PicassoLoadSafeKt;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.elements.hud.presentation.Hud$installHud$2", f = "Hud.kt", i = {4, 4}, l = {651, 652, 653, 654, 662}, m = "invokeSuspend", n = {"resp", SearchIntents.EXTRA_QUERY}, nl = {652, 653, 654, 655, 674}, s = {"L$0", "L$1"}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.elements.hud.presentation.Hud$installHud$2", f = "Hud.kt", i = {4, 4}, l = {655, 656, 657, 658, 666}, m = "invokeSuspend", n = {"resp", SearchIntents.EXTRA_QUERY}, nl = {656, 657, 658, 659, 678}, s = {"L$0", "L$1"}, v = 2)
 final class Hud$installHud$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final int $serverId;
     final int $serverType;

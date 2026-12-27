@@ -7,7 +7,7 @@ import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class Oe extends ECommerceEvent {
     public static final int d = 6;
     public static final int e = 7;
-    public final int f705a;
+    public final int f708a;
     public final Qe b;
     public final InterfaceC0626u8 c;
 
@@ -30,11 +30,11 @@ public final class Oe extends ECommerceEvent {
     }
 
     public final String toString() {
-        return "OrderInfoEvent{eventType=" + this.f705a + ", order=" + this.b + ", converter=" + this.c + AbstractJsonLexerKt.END_OBJ;
+        return "OrderInfoEvent{eventType=" + this.f708a + ", order=" + this.b + ", converter=" + this.c + AbstractJsonLexerKt.END_OBJ;
     }
 
     public Oe(int i, Qe qe, InterfaceC0626u8 interfaceC0626u8) {
-        this.f705a = i;
+        this.f708a = i;
         this.b = qe;
         this.c = interfaceC0626u8;
     }

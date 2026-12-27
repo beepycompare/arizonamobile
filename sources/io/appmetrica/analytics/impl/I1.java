@@ -3,16 +3,16 @@ package io.appmetrica.analytics.impl;
 import android.content.Intent;
 import io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable;
 public final class I1 extends SafeRunnable {
-    public final Intent f590a;
+    public final Intent f593a;
     public final N1 b;
 
     public I1(N1 n1, Intent intent) {
         this.b = n1;
-        this.f590a = intent;
+        this.f593a = intent;
     }
 
     @Override
     public final void runSafety() {
-        this.b.b.c(this.f590a);
+        this.b.b.c(this.f593a);
     }
 }

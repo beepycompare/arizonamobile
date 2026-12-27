@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class C0314i6 extends MessageNano {
     public static volatile C0314i6[] d;
-    public C0288h6 f1033a;
+    public C0288h6 f1036a;
     public String b;
     public int c;
 
@@ -29,7 +29,7 @@ public final class C0314i6 extends MessageNano {
     }
 
     public final C0314i6 a() {
-        this.f1033a = null;
+        this.f1036a = null;
         this.b = "";
         this.c = -1;
         this.cachedSize = -1;
@@ -39,7 +39,7 @@ public final class C0314i6 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        C0288h6 c0288h6 = this.f1033a;
+        C0288h6 c0288h6 = this.f1036a;
         if (c0288h6 != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, c0288h6);
         }
@@ -52,7 +52,7 @@ public final class C0314i6 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        C0288h6 c0288h6 = this.f1033a;
+        C0288h6 c0288h6 = this.f1036a;
         if (c0288h6 != null) {
             codedOutputByteBufferNano.writeMessage(1, c0288h6);
         }
@@ -73,10 +73,10 @@ public final class C0314i6 extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                if (this.f1033a == null) {
-                    this.f1033a = new C0288h6();
+                if (this.f1036a == null) {
+                    this.f1036a = new C0288h6();
                 }
-                codedInputByteBufferNano.readMessage(this.f1033a);
+                codedInputByteBufferNano.readMessage(this.f1036a);
             } else if (readTag == 18) {
                 this.b = codedInputByteBufferNano.readString();
             } else if (readTag != 24) {

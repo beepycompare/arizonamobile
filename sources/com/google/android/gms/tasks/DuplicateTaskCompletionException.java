@@ -1,4 +1,6 @@
 package com.google.android.gms.tasks;
+
+import com.arizonagames.feature.minigames.fishcutting.FishCuttingProtocol;
 public final class DuplicateTaskCompletionException extends IllegalStateException {
     private DuplicateTaskCompletionException(String str, Throwable th) {
         super(str, th);
@@ -11,7 +13,7 @@ public final class DuplicateTaskCompletionException extends IllegalStateExceptio
         }
         Exception exception = task.getException();
         if (exception != null) {
-            str = "failure";
+            str = FishCuttingProtocol.RESULT_FAILURE;
         } else if (task.isSuccessful()) {
             String valueOf = String.valueOf(task.getResult());
             String.valueOf(valueOf);

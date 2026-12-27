@@ -2,7 +2,6 @@ package io.appmetrica.analytics.impl;
 
 import android.content.ContentValues;
 import android.database.sqlite.SQLiteDatabase;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import io.appmetrica.analytics.coreapi.internal.executors.IHandlerExecutor;
 import io.appmetrica.analytics.coreutils.internal.buffering.BatchProcessor;
 import io.appmetrica.analytics.coreutils.internal.buffering.DeferredBatchExecutor;
@@ -23,7 +22,7 @@ import kotlin.jvm.internal.ArrayIteratorKt;
 import kotlin.jvm.internal.Intrinsics;
 public final class Ub implements InterfaceC0344jb, Closeable {
     public static final Tb g = new Tb();
-    public final String f793a;
+    public final String f796a;
     public final Q6 b;
     public final LinkedHashMap c = new LinkedHashMap();
     public final Object d = new Object();
@@ -31,7 +30,7 @@ public final class Ub implements InterfaceC0344jb, Closeable {
     public final DeferredBatchExecutor f;
 
     public Ub(String str, Q6 q6, IHandlerExecutor iHandlerExecutor) {
-        this.f793a = str;
+        this.f796a = str;
         this.b = q6;
         this.f = new DeferredBatchExecutor(iHandlerExecutor, new MapMergingBuffer(), new BatchProcessor() {
             @Override
@@ -60,19 +59,19 @@ public final class Ub implements InterfaceC0344jb, Closeable {
                 contentValues.putNull("value");
             } else if (value instanceof String) {
                 contentValues.put("value", (String) value);
-                contentValues.put(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, (Integer) 4);
+                contentValues.put("type", (Integer) 4);
             } else if (value instanceof Long) {
                 contentValues.put("value", (Long) value);
-                contentValues.put(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, (Integer) 3);
+                contentValues.put("type", (Integer) 3);
             } else if (value instanceof Integer) {
                 contentValues.put("value", (Integer) value);
-                contentValues.put(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, (Integer) 2);
+                contentValues.put("type", (Integer) 2);
             } else if (value instanceof Boolean) {
                 contentValues.put("value", String.valueOf(((Boolean) value).booleanValue()));
-                contentValues.put(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, (Integer) 1);
+                contentValues.put("type", (Integer) 1);
             } else if (value instanceof Float) {
                 contentValues.put("value", (Float) value);
-                contentValues.put(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, (Integer) 5);
+                contentValues.put("type", (Integer) 5);
             }
             arrayList.add(contentValues);
         }
@@ -90,9 +89,9 @@ public final class Ub implements InterfaceC0344jb, Closeable {
                     while (it.hasNext()) {
                         ContentValues contentValues2 = (ContentValues) it.next();
                         if (contentValues2.getAsString("value") == null) {
-                            sQLiteDatabase.delete(ub.f793a, "key = ?", new String[]{contentValues2.getAsString("key")});
+                            sQLiteDatabase.delete(ub.f796a, "key = ?", new String[]{contentValues2.getAsString("key")});
                         } else {
-                            sQLiteDatabase.insertWithOnConflict(ub.f793a, null, contentValues2, 5);
+                            sQLiteDatabase.insertWithOnConflict(ub.f796a, null, contentValues2, 5);
                         }
                     }
                     sQLiteDatabase.setTransactionSuccessful();
@@ -127,7 +126,7 @@ public final class Ub implements InterfaceC0344jb, Closeable {
             io.appmetrica.analytics.impl.Q6 r4 = r15.b     // Catch: java.lang.Throwable -> L9c
             android.database.sqlite.SQLiteDatabase r5 = r4.a()     // Catch: java.lang.Throwable -> L9c
             if (r5 == 0) goto L9d
-            java.lang.String r6 = r15.f793a     // Catch: java.lang.Throwable -> L9b
+            java.lang.String r6 = r15.f796a     // Catch: java.lang.Throwable -> L9b
             r4 = 3
             java.lang.String[] r7 = new java.lang.String[r4]     // Catch: java.lang.Throwable -> L9b
             r8 = 0

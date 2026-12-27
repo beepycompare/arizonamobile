@@ -140,7 +140,7 @@ class FieldData implements Cloneable {
         }
     }
 
-    public final FieldData m9968clone() {
+    public final FieldData m9980clone() {
         FieldData fieldData = new FieldData();
         try {
             fieldData.cachedExtension = this.cachedExtension;
@@ -153,7 +153,7 @@ class FieldData implements Cloneable {
             Object obj = this.value;
             if (obj != null) {
                 if (obj instanceof MessageNano) {
-                    fieldData.value = ((MessageNano) obj).mo9966clone();
+                    fieldData.value = ((MessageNano) obj).mo9978clone();
                     return fieldData;
                 } else if (obj instanceof byte[]) {
                     fieldData.value = ((byte[]) obj).clone();
@@ -188,7 +188,7 @@ class FieldData implements Cloneable {
                         MessageNano[] messageNanoArr2 = new MessageNano[messageNanoArr.length];
                         fieldData.value = messageNanoArr2;
                         while (i < messageNanoArr.length) {
-                            messageNanoArr2[i] = messageNanoArr[i].mo9966clone();
+                            messageNanoArr2[i] = messageNanoArr[i].mo9978clone();
                             i++;
                         }
                     }

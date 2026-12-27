@@ -88,10 +88,10 @@ public final class AndroidArchiveNetworkMonitor implements ArchiveNetworkMonitor
                             networkCallback2 = objectRef2.element;
                         }
                         connectivityManager.unregisterNetworkCallback(networkCallback2);
-                        Result.m9975constructorimpl(Unit.INSTANCE);
+                        Result.m9987constructorimpl(Unit.INSTANCE);
                     } catch (Throwable th2) {
                         Result.Companion companion2 = Result.Companion;
-                        Result.m9975constructorimpl(ResultKt.createFailure(th2));
+                        Result.m9987constructorimpl(ResultKt.createFailure(th2));
                     }
                 }
             }
@@ -133,14 +133,14 @@ public final class AndroidArchiveNetworkMonitor implements ArchiveNetworkMonitor
                     networkCallback = objectRef.element;
                 }
                 connectivityManager.unregisterNetworkCallback(networkCallback);
-                Result.m9975constructorimpl(Unit.INSTANCE);
+                Result.m9987constructorimpl(Unit.INSTANCE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                Result.m9975constructorimpl(ResultKt.createFailure(th));
+                Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
             if (cancellableContinuation.isActive()) {
                 Result.Companion companion3 = Result.Companion;
-                cancellableContinuation.resumeWith(Result.m9975constructorimpl(Boolean.valueOf(z)));
+                cancellableContinuation.resumeWith(Result.m9987constructorimpl(Boolean.valueOf(z)));
             }
         }
     }

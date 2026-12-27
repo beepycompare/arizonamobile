@@ -20,7 +20,7 @@ public final class DotGraphic {
         this(f, j, shape, dp, j2);
     }
 
-    public static DotGraphic m9941copye8K48GY$default(DotGraphic dotGraphic, float f, long j, Shape shape, Dp dp, long j2, int i, Object obj) {
+    public static DotGraphic m9953copye8K48GY$default(DotGraphic dotGraphic, float f, long j, Shape shape, Dp dp, long j2, int i, Object obj) {
         if ((i & 1) != 0) {
             f = dotGraphic.size;
         }
@@ -36,14 +36,14 @@ public final class DotGraphic {
         if ((i & 16) != 0) {
             j2 = dotGraphic.borderColor;
         }
-        return dotGraphic.m9946copye8K48GY(f, j, shape, dp, j2);
+        return dotGraphic.m9958copye8K48GY(f, j, shape, dp, j2);
     }
 
-    public final float m9942component1D9Ej5fM() {
+    public final float m9954component1D9Ej5fM() {
         return this.size;
     }
 
-    public final long m9943component20d7_KjU() {
+    public final long m9955component20d7_KjU() {
         return this.color;
     }
 
@@ -51,15 +51,15 @@ public final class DotGraphic {
         return this.shape;
     }
 
-    public final Dp m9944component4lTKBWiU() {
+    public final Dp m9956component4lTKBWiU() {
         return this.borderWidth;
     }
 
-    public final long m9945component50d7_KjU() {
+    public final long m9957component50d7_KjU() {
         return this.borderColor;
     }
 
-    public final DotGraphic m9946copye8K48GY(float f, long j, Shape shape, Dp dp, long j2) {
+    public final DotGraphic m9958copye8K48GY(float f, long j, Shape shape, Dp dp, long j2) {
         Intrinsics.checkNotNullParameter(shape, "shape");
         return new DotGraphic(f, j, shape, dp, j2, null);
     }
@@ -98,11 +98,11 @@ public final class DotGraphic {
         this.borderColor = j2;
     }
 
-    public final float m9950getSizeD9Ej5fM() {
+    public final float m9962getSizeD9Ej5fM() {
         return this.size;
     }
 
-    public final long m9949getColor0d7_KjU() {
+    public final long m9961getColor0d7_KjU() {
         return this.color;
     }
 
@@ -110,11 +110,11 @@ public final class DotGraphic {
         return this.shape;
     }
 
-    public final Dp m9948getBorderWidthlTKBWiU() {
+    public final Dp m9960getBorderWidthlTKBWiU() {
         return this.borderWidth;
     }
 
-    public final long m9947getBorderColor0d7_KjU() {
+    public final long m9959getBorderColor0d7_KjU() {
         return this.borderColor;
     }
 

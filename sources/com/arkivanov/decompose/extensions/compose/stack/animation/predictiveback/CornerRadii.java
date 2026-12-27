@@ -15,7 +15,7 @@ final class CornerRadii {
         this(dp, dp2, dp3, dp4);
     }
 
-    public static CornerRadii m9522copyWZe73OQ$default(CornerRadii cornerRadii, Dp dp, Dp dp2, Dp dp3, Dp dp4, int i, Object obj) {
+    public static CornerRadii m9531copyWZe73OQ$default(CornerRadii cornerRadii, Dp dp, Dp dp2, Dp dp3, Dp dp4, int i, Object obj) {
         if ((i & 1) != 0) {
             dp = cornerRadii.topLeft;
         }
@@ -28,26 +28,26 @@ final class CornerRadii {
         if ((i & 8) != 0) {
             dp4 = cornerRadii.bottomLeft;
         }
-        return cornerRadii.m9527copyWZe73OQ(dp, dp2, dp3, dp4);
+        return cornerRadii.m9536copyWZe73OQ(dp, dp2, dp3, dp4);
     }
 
-    public final Dp m9523component1lTKBWiU() {
+    public final Dp m9532component1lTKBWiU() {
         return this.topLeft;
     }
 
-    public final Dp m9524component2lTKBWiU() {
+    public final Dp m9533component2lTKBWiU() {
         return this.topRight;
     }
 
-    public final Dp m9525component3lTKBWiU() {
+    public final Dp m9534component3lTKBWiU() {
         return this.bottomRight;
     }
 
-    public final Dp m9526component4lTKBWiU() {
+    public final Dp m9535component4lTKBWiU() {
         return this.bottomLeft;
     }
 
-    public final CornerRadii m9527copyWZe73OQ(Dp dp, Dp dp2, Dp dp3, Dp dp4) {
+    public final CornerRadii m9536copyWZe73OQ(Dp dp, Dp dp2, Dp dp3, Dp dp4) {
         return new CornerRadii(dp, dp2, dp3, dp4, null);
     }
 
@@ -88,19 +88,19 @@ final class CornerRadii {
         this((i & 1) != 0 ? null : dp, (i & 2) != 0 ? null : dp2, (i & 4) != 0 ? null : dp3, (i & 8) != 0 ? null : dp4, null);
     }
 
-    public final Dp m9530getTopLeftlTKBWiU() {
+    public final Dp m9539getTopLeftlTKBWiU() {
         return this.topLeft;
     }
 
-    public final Dp m9531getTopRightlTKBWiU() {
+    public final Dp m9540getTopRightlTKBWiU() {
         return this.topRight;
     }
 
-    public final Dp m9529getBottomRightlTKBWiU() {
+    public final Dp m9538getBottomRightlTKBWiU() {
         return this.bottomRight;
     }
 
-    public final Dp m9528getBottomLeftlTKBWiU() {
+    public final Dp m9537getBottomLeftlTKBWiU() {
         return this.bottomLeft;
     }
 }

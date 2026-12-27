@@ -1,11 +1,11 @@
 package io.appmetrica.analytics.impl;
 public final class Oh {
-    public final C0160c7 f708a;
+    public final C0160c7 f711a;
     public final C0665vl b;
     public final ap c;
 
     public Oh(C0442n5 c0442n5) {
-        this.f708a = c0442n5.i();
+        this.f711a = c0442n5.i();
         this.b = c0442n5.s();
         this.c = c0442n5.u();
     }
@@ -17,8 +17,8 @@ public final class Oh {
     public final java.util.List a(java.util.LinkedHashMap r13) {
         /*
             r12 = this;
-            io.appmetrica.analytics.impl.c7 r12 = r12.f708a
-            java.util.concurrent.locks.ReentrantReadWriteLock$ReadLock r0 = r12.f926a
+            io.appmetrica.analytics.impl.c7 r12 = r12.f711a
+            java.util.concurrent.locks.ReentrantReadWriteLock$ReadLock r0 = r12.f929a
             r0.lock()
             r0 = 1
             r1 = 0
@@ -61,7 +61,7 @@ public final class Oh {
         L5d:
             r13 = r1
         L5e:
-            java.util.concurrent.locks.ReentrantReadWriteLock$ReadLock r12 = r12.f926a
+            java.util.concurrent.locks.ReentrantReadWriteLock$ReadLock r12 = r12.f929a
             r12.unlock()
             if (r13 != 0) goto L6a
             java.util.List r12 = kotlin.collections.CollectionsKt.emptyList()
@@ -102,7 +102,7 @@ public final class Oh {
         int optInt;
         ap apVar = this.c;
         synchronized (apVar) {
-            optInt = apVar.f898a.a().optInt("report_request_id", -1);
+            optInt = apVar.f901a.a().optInt("report_request_id", -1);
         }
         return optInt + 1;
     }

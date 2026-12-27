@@ -1243,7 +1243,7 @@ class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return doubleValue;
     }
 
-    private static final float m11316maxOf(CharSequence charSequence, Function1<? super Character, Float> selector) {
+    private static final float m11328maxOf(CharSequence charSequence, Function1<? super Character, Float> selector) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         if (charSequence.length() == 0) {
@@ -1264,7 +1264,7 @@ class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return floatValue;
     }
 
-    private static final <R extends Comparable<? super R>> R m11317maxOf(CharSequence charSequence, Function1<? super Character, ? extends R> selector) {
+    private static final <R extends Comparable<? super R>> R m11329maxOf(CharSequence charSequence, Function1<? super Character, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         if (charSequence.length() == 0) {
@@ -1288,7 +1288,7 @@ class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return invoke;
     }
 
-    private static final Double m11318maxOfOrNull(CharSequence charSequence, Function1<? super Character, Double> selector) {
+    private static final Double m11330maxOfOrNull(CharSequence charSequence, Function1<? super Character, Double> selector) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         if (charSequence.length() == 0) {
@@ -1309,7 +1309,7 @@ class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return Double.valueOf(doubleValue);
     }
 
-    private static final Float m11319maxOfOrNull(CharSequence charSequence, Function1<? super Character, Float> selector) {
+    private static final Float m11331maxOfOrNull(CharSequence charSequence, Function1<? super Character, Float> selector) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         if (charSequence.length() == 0) {
@@ -1578,7 +1578,7 @@ class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return doubleValue;
     }
 
-    private static final float m11320minOf(CharSequence charSequence, Function1<? super Character, Float> selector) {
+    private static final float m11332minOf(CharSequence charSequence, Function1<? super Character, Float> selector) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         if (charSequence.length() == 0) {
@@ -1599,7 +1599,7 @@ class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return floatValue;
     }
 
-    private static final <R extends Comparable<? super R>> R m11321minOf(CharSequence charSequence, Function1<? super Character, ? extends R> selector) {
+    private static final <R extends Comparable<? super R>> R m11333minOf(CharSequence charSequence, Function1<? super Character, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         if (charSequence.length() == 0) {
@@ -1623,7 +1623,7 @@ class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return invoke;
     }
 
-    private static final Double m11322minOfOrNull(CharSequence charSequence, Function1<? super Character, Double> selector) {
+    private static final Double m11334minOfOrNull(CharSequence charSequence, Function1<? super Character, Double> selector) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         if (charSequence.length() == 0) {
@@ -1644,7 +1644,7 @@ class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return Double.valueOf(doubleValue);
     }
 
-    private static final Float m11323minOfOrNull(CharSequence charSequence, Function1<? super Character, Float> selector) {
+    private static final Float m11335minOfOrNull(CharSequence charSequence, Function1<? super Character, Float> selector) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         if (charSequence.length() == 0) {
@@ -2099,7 +2099,7 @@ class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         Intrinsics.checkNotNullParameter(selector, "selector");
         int i = 0;
         for (int i2 = 0; i2 < charSequence.length(); i2++) {
-            i = UInt.m10076constructorimpl(i + selector.invoke(Character.valueOf(charSequence.charAt(i2))).m10128unboximpl());
+            i = UInt.m10088constructorimpl(i + selector.invoke(Character.valueOf(charSequence.charAt(i2))).m10140unboximpl());
         }
         return i;
     }
@@ -2109,7 +2109,7 @@ class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         Intrinsics.checkNotNullParameter(selector, "selector");
         long j = 0;
         for (int i = 0; i < charSequence.length(); i++) {
-            j = ULong.m10155constructorimpl(j + selector.invoke(Character.valueOf(charSequence.charAt(i))).m10207unboximpl());
+            j = ULong.m10167constructorimpl(j + selector.invoke(Character.valueOf(charSequence.charAt(i))).m10219unboximpl());
         }
         return j;
     }

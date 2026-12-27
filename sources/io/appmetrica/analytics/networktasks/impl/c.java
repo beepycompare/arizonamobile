@@ -4,10 +4,10 @@ import android.net.Uri;
 import com.adjust.sdk.Constants;
 import kotlin.jvm.internal.Intrinsics;
 public final class c {
-    public final String f1388a;
+    public final String f1391a;
 
     public c(String str) {
-        this.f1388a = a(str);
+        this.f1391a = a(str);
     }
 
     public static String a(String str) {

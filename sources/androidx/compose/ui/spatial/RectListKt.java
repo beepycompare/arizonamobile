@@ -25,8 +25,8 @@ public final class RectListKt {
     public static final int MaxSupportedLastChildOffset = 1023;
     private static final long PackedIntsHighestBit = -9223372034707292160L;
     private static final long PackedIntsLowestBit = 4294967297L;
-    private static final long EverythingButLastChildOffset = ULong.m10155constructorimpl(ULong.m10155constructorimpl(ULong.m10155constructorimpl(1023) << 50) ^ (-1));
-    private static final long EverythingButParentId = ULong.m10155constructorimpl(ULong.m10155constructorimpl(ULong.m10155constructorimpl(33554431) << 25) ^ (-1));
+    private static final long EverythingButLastChildOffset = ULong.m10167constructorimpl(ULong.m10167constructorimpl(ULong.m10167constructorimpl(1023) << 50) ^ (-1));
+    private static final long EverythingButParentId = ULong.m10167constructorimpl(ULong.m10167constructorimpl(ULong.m10167constructorimpl(33554431) << 25) ^ (-1));
     private static final long TombStone = (Math.min(0, 1023) << 50) | 1125899906842623L;
 
     public static final long metaMarkFlags(long j, boolean z, boolean z2) {

@@ -6,7 +6,7 @@ import java.io.File;
 import kotlin.text.StringsKt;
 public final class C0570s4 {
     public static volatile C0570s4 y;
-    public final J6 f1196a;
+    public final J6 f1199a;
     public final V7 b;
     public final C0312i4 c;
     public final S1 d;
@@ -106,7 +106,7 @@ public final class C0570s4 {
     }
 
     public final J6 i() {
-        return this.f1196a;
+        return this.f1199a;
     }
 
     public final V7 j() {
@@ -134,7 +134,7 @@ public final class C0570s4 {
     }
 
     public final J6 n() {
-        return this.f1196a;
+        return this.f1199a;
     }
 
     public final Bl o() {
@@ -208,7 +208,7 @@ public final class C0570s4 {
         this.s = new C0758za();
         new U7();
         this.v = new Y7();
-        this.f1196a = j6;
+        this.f1199a = j6;
         this.b = v7;
         this.c = c0312i4;
         this.h = c0410m;

@@ -1,103 +1,74 @@
 package ru.mrlargha.commonui.elements.keyboard.inGameKeyboard;
 
-import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import androidx.media3.extractor.text.ttml.TtmlNode;
-import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import com.arizona.common.ui.KeyboardButton;
+import java.util.List;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.commonui.R;
-import ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.BindersAdapter;
+import ru.mrlargha.commonui.elements.binder.BinderSlot;
+import ru.mrlargha.commonui.elements.binder.CommandBinder;
 import ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.models.BinderData;
-@Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001:\u0001\u0014B,\u0012#\b\u0002\u0010\u0004\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\n0\u0005¢\u0006\u0004\b\u000b\u0010\fJ\u0018\u0010\r\u001a\u00020\u00032\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0006H\u0016J\u0018\u0010\u0011\u001a\u00020\n2\u0006\u0010\u0012\u001a\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u0006H\u0016R)\u0010\u0004\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\n0\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/BindersAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/models/BinderData;", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/BindersAdapter$BindDataViewHolder;", "click", "Lkotlin/Function1;", "", "Lkotlin/ParameterName;", "name", TtmlNode.ATTR_ID, "", "<init>", "(Lkotlin/jvm/functions/Function1;)V", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "BindDataViewHolder", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-public final class BindersAdapter extends ListAdapter<BinderData, BindDataViewHolder> {
+@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0000\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B1\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b0\t¢\u0006\u0004\b\f\u0010\rJ\b\u0010\u000e\u001a\u00020\nH\u0016J\u0018\u0010\u000f\u001a\u00020\u00022\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\nH\u0016J\u0018\u0010\u0013\u001a\u00020\u000b2\u0006\u0010\u0014\u001a\u00020\u00022\u0006\u0010\u0015\u001a\u00020\nH\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b0\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/BindersAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/commonui/elements/binder/BinderSlot;", "host", "Lru/mrlargha/commonui/elements/binder/CommandBinder$BinderListener;", "items", "", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/models/BinderData;", "click", "Lkotlin/Function1;", "", "", "<init>", "(Lru/mrlargha/commonui/elements/binder/CommandBinder$BinderListener;Ljava/util/List;Lkotlin/jvm/functions/Function1;)V", "getItemCount", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+public final class BindersAdapter extends RecyclerView.Adapter<BinderSlot> {
     private final Function1<Integer, Unit> click;
+    private final CommandBinder.BinderListener host;
+    private final List<BinderData> items;
 
-    public BindersAdapter() {
-        this(null, 1, null);
-    }
-
-    public BindersAdapter(Function1<? super Integer, Unit> click) {
-        super(new BindDataDiffCallback());
+    public BindersAdapter(CommandBinder.BinderListener host, List<BinderData> items, Function1<? super Integer, Unit> click) {
+        Intrinsics.checkNotNullParameter(host, "host");
+        Intrinsics.checkNotNullParameter(items, "items");
         Intrinsics.checkNotNullParameter(click, "click");
+        this.host = host;
+        this.items = items;
         this.click = click;
     }
 
-    public BindersAdapter(Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this((i & 1) != 0 ? new Function1() {
-            @Override
-            public final Object invoke(Object obj) {
-                Unit unit;
-                ((Integer) obj).intValue();
-                unit = Unit.INSTANCE;
-                return unit;
-            }
-        } : function1);
+    @Override
+    public int getItemCount() {
+        return this.items.size();
     }
 
     @Override
-    public BindDataViewHolder onCreateViewHolder(ViewGroup parent, int i) {
+    public BinderSlot onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
-        View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.binder_buttoin_item_view, parent, false);
-        Function1<Integer, Unit> function1 = this.click;
-        Intrinsics.checkNotNull(inflate);
-        return new BindDataViewHolder(function1, inflate);
+        return new BinderSlot(parent, R.layout.binder_buttoin_item_view, true);
     }
 
     @Override
-    public void onBindViewHolder(BindDataViewHolder holder, int i) {
+    public void onBindViewHolder(BinderSlot holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
-        BinderData item = getItem(i);
-        Intrinsics.checkNotNullExpressionValue(item, "getItem(...)");
-        holder.bind(item);
+        final BinderData binderData = this.items.get(i);
+        View button = holder.getButton();
+        Intrinsics.checkNotNull(button, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
+        final KeyboardButton keyboardButton = (KeyboardButton) button;
+        keyboardButton.setText(binderData.getBinderName());
+        keyboardButton.setBinderButtonType(binderData.getBinderType());
+        keyboardButton.onActionUp();
+        keyboardButton.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public final boolean onTouch(View view, MotionEvent motionEvent) {
+                return BindersAdapter.onBindViewHolder$lambda$0(KeyboardButton.this, this, binderData, view, motionEvent);
+            }
+        });
+        holder.bindPin(this.host, binderData.getId());
     }
 
-    @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B2\u0012!\u0010\u0002\u001a\u001d\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b\u0005\u0012\b\b\u0006\u0012\u0004\b\b(\u0007\u0012\u0004\u0012\u00020\b0\u0003\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u000b\u0010\fJ\u000e\u0010\r\u001a\u00020\b2\u0006\u0010\u000e\u001a\u00020\u000fR)\u0010\u0002\u001a\u001d\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b\u0005\u0012\b\b\u0006\u0012\u0004\b\b(\u0007\u0012\u0004\u0012\u00020\b0\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/BindersAdapter$BindDataViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "click", "Lkotlin/Function1;", "", "Lkotlin/ParameterName;", "name", TtmlNode.ATTR_ID, "", "itemView", "Landroid/view/View;", "<init>", "(Lkotlin/jvm/functions/Function1;Landroid/view/View;)V", "bind", "item", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/models/BinderData;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    public static final class BindDataViewHolder extends RecyclerView.ViewHolder {
-        private final Function1<Integer, Unit> click;
-
-        public BindDataViewHolder(Function1<? super Integer, Unit> click, View itemView) {
-            super(itemView);
-            Intrinsics.checkNotNullParameter(click, "click");
-            Intrinsics.checkNotNullParameter(itemView, "itemView");
-            this.click = click;
+    static final boolean onBindViewHolder$lambda$0(KeyboardButton keyboardButton, BindersAdapter bindersAdapter, BinderData binderData, View view, MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            keyboardButton.onActionDown();
+        } else if (actionMasked == 1) {
+            keyboardButton.onActionUp();
+            bindersAdapter.click.invoke(Integer.valueOf(binderData.getId()));
+        } else if (actionMasked == 3) {
+            keyboardButton.onActionUp();
         }
-
-        public final void bind(final BinderData item) {
-            Intrinsics.checkNotNullParameter(item, "item");
-            View view = this.itemView;
-            final KeyboardButton keyboardButton = view instanceof KeyboardButton ? (KeyboardButton) view : null;
-            if (keyboardButton != null) {
-                keyboardButton.setText(item.getBinderName());
-                keyboardButton.setBinderButtonType(item.getBinderType());
-                keyboardButton.onActionUp();
-                keyboardButton.setOnTouchListener(new View.OnTouchListener() {
-                    @Override
-                    public final boolean onTouch(View view2, MotionEvent motionEvent) {
-                        boolean bind$lambda$0$0;
-                        bind$lambda$0$0 = BindersAdapter.BindDataViewHolder.bind$lambda$0$0(KeyboardButton.this, this, item, view2, motionEvent);
-                        return bind$lambda$0$0;
-                    }
-                });
-            }
-        }
-
-        public static final boolean bind$lambda$0$0(KeyboardButton keyboardButton, BindDataViewHolder bindDataViewHolder, BinderData binderData, View view, MotionEvent motionEvent) {
-            int action = motionEvent.getAction();
-            if (action == 0) {
-                keyboardButton.onActionDown();
-            } else if (action == 1) {
-                keyboardButton.onActionUp();
-                bindDataViewHolder.click.invoke(Integer.valueOf(binderData.getId()));
-            }
-            return true;
-        }
+        return true;
     }
 }

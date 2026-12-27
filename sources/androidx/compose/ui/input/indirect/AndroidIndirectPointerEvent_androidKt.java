@@ -112,10 +112,10 @@ public final class AndroidIndirectPointerEvent_androidKt {
             if (motionRange != null && motionRange2 != null) {
                 float range = motionRange.getRange();
                 float range2 = motionRange2.getRange();
-                if (range > range2 && (range2 == 0.0f || range / range2 >= RATIO_CUTOFF)) {
+                if (range > range2 && (range2 == 0.0f || range / range2 >= 5.0f)) {
                     return IndirectPointerEventPrimaryDirectionalMotionAxis.Companion.m6176getXnZO2Niw();
                 }
-                if (range2 > range && (range == 0.0f || range2 / range >= RATIO_CUTOFF)) {
+                if (range2 > range && (range == 0.0f || range2 / range >= 5.0f)) {
                     return IndirectPointerEventPrimaryDirectionalMotionAxis.Companion.m6177getYnZO2Niw();
                 }
             }

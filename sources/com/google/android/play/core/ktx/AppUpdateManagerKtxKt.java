@@ -159,24 +159,24 @@ public final class AppUpdateManagerKtxKt {
         });
         if (task.isComplete()) {
             if (task.isSuccessful()) {
-                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(task.getResult()));
+                cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(task.getResult()));
             } else {
                 Exception exception = task.getException();
                 Intrinsics.checkNotNull(exception);
-                cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(exception)));
+                cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(exception)));
             }
         } else {
             task.addOnSuccessListener(new OnSuccessListener() {
                 @Override
                 public final void onSuccess(T t) {
-                    cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(t));
+                    cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(t));
                 }
             });
             task.addOnFailureListener(new OnFailureListener() {
                 @Override
                 public final void onFailure(Exception exception2) {
                     Intrinsics.checkNotNullParameter(exception2, "exception");
-                    cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(exception2)));
+                    cancellableContinuationImpl2.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(exception2)));
                 }
             });
         }
@@ -247,6 +247,6 @@ public final class AppUpdateManagerKtxKt {
 
     public static final <E> boolean tryOffer(SendChannel<? super E> sendChannel, E e) {
         Intrinsics.checkNotNullParameter(sendChannel, "<this>");
-        return ChannelResult.m11533isSuccessimpl(sendChannel.mo9057trySendJP2dKIU(e));
+        return ChannelResult.m11545isSuccessimpl(sendChannel.mo9057trySendJP2dKIU(e));
     }
 }

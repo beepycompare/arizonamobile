@@ -7,7 +7,7 @@ import io.appmetrica.analytics.coreapi.internal.identifiers.IdentifierStatus;
 import io.appmetrica.analytics.internal.IdentifiersResult;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class C0337j4 {
-    public final IdentifiersResult f1049a;
+    public final IdentifiersResult f1052a;
     public final IdentifiersResult b;
     public final IdentifiersResult c;
     public final IdentifiersResult d;
@@ -24,7 +24,7 @@ public final class C0337j4 {
     public final Bundle o;
 
     public C0337j4(IdentifiersResult identifiersResult, IdentifiersResult identifiersResult2, IdentifiersResult identifiersResult3, IdentifiersResult identifiersResult4, IdentifiersResult identifiersResult5, IdentifiersResult identifiersResult6, IdentifiersResult identifiersResult7, IdentifiersResult identifiersResult8, IdentifiersResult identifiersResult9, IdentifiersResult identifiersResult10, IdentifiersResult identifiersResult11, long j, long j2, C0525qa c0525qa, Bundle bundle) {
-        this.f1049a = identifiersResult;
+        this.f1052a = identifiersResult;
         this.b = identifiersResult2;
         this.c = identifiersResult3;
         this.d = identifiersResult4;
@@ -56,7 +56,7 @@ public final class C0337j4 {
     }
 
     public final void b(Bundle bundle) {
-        IdentifiersResult identifiersResult = this.f1049a;
+        IdentifiersResult identifiersResult = this.f1052a;
         Bundle bundle2 = new Bundle();
         bundle2.putParcelable("value", identifiersResult);
         bundle.putBundle("Uuid", bundle2);
@@ -110,7 +110,7 @@ public final class C0337j4 {
     }
 
     public final String toString() {
-        return "ClientIdentifiersHolder{mUuidData=" + this.f1049a + ", mDeviceIdData=" + this.b + ", mDeviceIdHashData=" + this.c + ", mReportAdUrlData=" + this.d + ", mGetAdUrlData=" + this.e + ", mResponseClidsData=" + this.f + ", mClientClidsForRequestData=" + this.g + ", mGaidData=" + this.h + ", mHoaidData=" + this.i + ", yandexAdvIdData=" + this.j + ", customSdkHostsData=" + this.k + ", mServerTimeOffset=" + this.l + ", nextStartupTime=" + this.m + ", features=" + this.n + ", modulesConfig=" + this.o + AbstractJsonLexerKt.END_OBJ;
+        return "ClientIdentifiersHolder{mUuidData=" + this.f1052a + ", mDeviceIdData=" + this.b + ", mDeviceIdHashData=" + this.c + ", mReportAdUrlData=" + this.d + ", mGetAdUrlData=" + this.e + ", mResponseClidsData=" + this.f + ", mClientClidsForRequestData=" + this.g + ", mGaidData=" + this.h + ", mHoaidData=" + this.i + ", yandexAdvIdData=" + this.j + ", customSdkHostsData=" + this.k + ", mServerTimeOffset=" + this.l + ", nextStartupTime=" + this.m + ", features=" + this.n + ", modulesConfig=" + this.o + AbstractJsonLexerKt.END_OBJ;
     }
 
     public static C0525qa a(Bundle bundle) {

@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class Tm extends MessageNano {
     public static volatile Tm[] g;
-    public boolean f785a;
+    public boolean f788a;
     public boolean b;
     public boolean c;
     public boolean d;
@@ -32,7 +32,7 @@ public final class Tm extends MessageNano {
     }
 
     public final Tm a() {
-        this.f785a = false;
+        this.f788a = false;
         this.b = false;
         this.c = false;
         this.d = false;
@@ -44,7 +44,7 @@ public final class Tm extends MessageNano {
 
     @Override
     public final int computeSerializedSize() {
-        int computeBoolSize = CodedOutputByteBufferNano.computeBoolSize(4, this.d) + CodedOutputByteBufferNano.computeBoolSize(3, this.c) + CodedOutputByteBufferNano.computeBoolSize(2, this.b) + CodedOutputByteBufferNano.computeBoolSize(1, this.f785a) + super.computeSerializedSize();
+        int computeBoolSize = CodedOutputByteBufferNano.computeBoolSize(4, this.d) + CodedOutputByteBufferNano.computeBoolSize(3, this.c) + CodedOutputByteBufferNano.computeBoolSize(2, this.b) + CodedOutputByteBufferNano.computeBoolSize(1, this.f788a) + super.computeSerializedSize();
         boolean z = this.e;
         if (z) {
             computeBoolSize += CodedOutputByteBufferNano.computeBoolSize(5, z);
@@ -55,7 +55,7 @@ public final class Tm extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeBool(1, this.f785a);
+        codedOutputByteBufferNano.writeBool(1, this.f788a);
         codedOutputByteBufferNano.writeBool(2, this.b);
         codedOutputByteBufferNano.writeBool(3, this.c);
         codedOutputByteBufferNano.writeBool(4, this.d);
@@ -77,7 +77,7 @@ public final class Tm extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f785a = codedInputByteBufferNano.readBool();
+                this.f788a = codedInputByteBufferNano.readBool();
             } else if (readTag == 16) {
                 this.b = codedInputByteBufferNano.readBool();
             } else if (readTag == 24) {

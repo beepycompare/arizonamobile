@@ -1,6 +1,6 @@
 package io.appmetrica.analytics.impl;
 public final class C0252fm {
-    public final String f989a;
+    public final String f992a;
     public final String b;
     public final Integer c;
     public final Integer d;
@@ -8,7 +8,7 @@ public final class C0252fm {
     public final Boolean f;
 
     public C0252fm(String str, String str2, Integer num, Integer num2, String str3, Boolean bool) {
-        this.f989a = str;
+        this.f992a = str;
         this.b = str2;
         this.c = num;
         this.d = num2;

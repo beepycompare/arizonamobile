@@ -4,23 +4,23 @@ import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class k implements Converter {
-    public final b f246a;
+    public final b f249a;
 
     public k() {
         this(null, 1, null);
     }
 
     public final byte[] a(j jVar) {
-        return MessageNano.toByteArray(this.f246a.fromModel(jVar));
+        return MessageNano.toByteArray(this.f249a.fromModel(jVar));
     }
 
     @Override
     public final Object fromModel(Object obj) {
-        return MessageNano.toByteArray(this.f246a.fromModel((j) obj));
+        return MessageNano.toByteArray(this.f249a.fromModel((j) obj));
     }
 
     public k(b bVar) {
-        this.f246a = bVar;
+        this.f249a = bVar;
     }
 
     @Override
@@ -31,8 +31,8 @@ public final class k implements Converter {
         } catch (Throwable unused) {
             cVar = new c();
         }
-        this.f246a.getClass();
-        return new j(cVar.f240a, cVar.b);
+        this.f249a.getClass();
+        return new j(cVar.f243a, cVar.b);
     }
 
     public k(b bVar, int i, DefaultConstructorMarker defaultConstructorMarker) {

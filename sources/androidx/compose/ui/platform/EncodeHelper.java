@@ -96,7 +96,7 @@ public final class EncodeHelper {
     }
 
     public final void m7311encode8_81llA(long j) {
-        m7312encodeVKZWuLQ(ULong.m10155constructorimpl(AndroidColor_androidKt.m5211toColorLong8_81llA(j)));
+        m7312encodeVKZWuLQ(ULong.m10167constructorimpl(AndroidColor_androidKt.m5211toColorLong8_81llA(j)));
     }
 
     public final void m7308encodeR2X_6o(long j) {

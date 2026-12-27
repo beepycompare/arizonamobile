@@ -102,7 +102,7 @@ public abstract class DateTimeUnit {
             return new TimeBased(MathJvmKt.safeMultiply(this.nanoseconds, i));
         }
 
-        public final long m11591getDurationUwyO8pc() {
+        public final long m11603getDurationUwyO8pc() {
             Duration.Companion companion = Duration.Companion;
             return DurationKt.toDuration(this.nanoseconds, DurationUnit.NANOSECONDS);
         }

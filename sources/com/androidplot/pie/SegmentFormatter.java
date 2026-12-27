@@ -38,7 +38,7 @@ public class SegmentFormatter extends Formatter<PieChart> {
         getRadialEdgePaint().setAntiAlias(true);
         setLabelPaint(new Paint());
         getLabelPaint().setColor(-1);
-        getLabelPaint().setTextSize(18.0f);
+        getLabelPaint().setTextSize(DEFAULT_LABEL_FONT_SIZE);
         getLabelPaint().setAntiAlias(true);
         getLabelPaint().setTextAlign(Paint.Align.CENTER);
         setLabelMarkerPaint(new Paint());
@@ -67,7 +67,7 @@ public class SegmentFormatter extends Formatter<PieChart> {
         getRadialEdgePaint().setAntiAlias(true);
         setLabelPaint(new Paint());
         getLabelPaint().setColor(-1);
-        getLabelPaint().setTextSize(18.0f);
+        getLabelPaint().setTextSize(DEFAULT_LABEL_FONT_SIZE);
         getLabelPaint().setAntiAlias(true);
         getLabelPaint().setTextAlign(Paint.Align.CENTER);
         setLabelMarkerPaint(new Paint());

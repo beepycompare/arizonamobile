@@ -26,7 +26,7 @@ public final class ArchiveManifestCandidateParser {
     }
 
     public ArchiveManifestCandidateParser(ArchiveManifestParser archiveManifestParser, OriginalTzArchiveManifestParser originalTzArchiveManifestParser, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this((i & 1) != 0 ? new ArchiveManifestParser() : archiveManifestParser, (i & 2) != 0 ? new OriginalTzArchiveManifestParser() : originalTzArchiveManifestParser);
+        this((i & 1) != 0 ? new ArchiveManifestParser() : archiveManifestParser, (i & 2) != 0 ? new OriginalTzArchiveManifestParser(null, 1, null) : originalTzArchiveManifestParser);
     }
 
     public final ArchiveManifestCandidate parse(String response, ArchiveGpu selectedGpu) {

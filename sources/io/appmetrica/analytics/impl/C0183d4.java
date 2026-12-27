@@ -94,7 +94,7 @@ public final class C0183d4 extends C0236f6 {
 
     @Override
     public final void setName(String str) {
-        this.f979a = d(str);
+        this.f982a = d(str);
     }
 
     @Override
@@ -124,7 +124,7 @@ public final class C0183d4 extends C0236f6 {
         this.q = new HashMap();
         a(publicLogger);
         a(bArr);
-        this.f979a = d(str);
+        this.f982a = d(str);
         setType(i);
     }
 
@@ -174,20 +174,20 @@ public final class C0183d4 extends C0236f6 {
         Db db = Db.EVENT_TYPE_UNDEFINED;
         c0183d4.d = 40976;
         C0301hj c0301hj = new C0301hj();
-        c0301hj.b = c0352jj.f1056a.currency.getCurrencyCode().getBytes();
-        c0301hj.f = c0352jj.f1056a.priceMicros;
-        c0301hj.c = StringUtils.stringToBytesForProtobuf(new C0771zn(200, "revenue productID", c0352jj.e).a(c0352jj.f1056a.productID));
-        c0301hj.f1023a = ((Integer) WrapUtils.getOrDefault(c0352jj.f1056a.quantity, 1)).intValue();
+        c0301hj.b = c0352jj.f1059a.currency.getCurrencyCode().getBytes();
+        c0301hj.f = c0352jj.f1059a.priceMicros;
+        c0301hj.c = StringUtils.stringToBytesForProtobuf(new C0771zn(200, "revenue productID", c0352jj.e).a(c0352jj.f1059a.productID));
+        c0301hj.f1026a = ((Integer) WrapUtils.getOrDefault(c0352jj.f1059a.quantity, 1)).intValue();
         C0693wn c0693wn = c0352jj.b;
-        String str = c0352jj.f1056a.payload;
+        String str = c0352jj.f1059a.payload;
         c0693wn.getClass();
         c0301hj.d = StringUtils.stringToBytesForProtobuf(c0693wn.a(str));
-        if (Oo.a(c0352jj.f1056a.receipt)) {
+        if (Oo.a(c0352jj.f1059a.receipt)) {
             C0172cj c0172cj = new C0172cj();
-            String str2 = (String) c0352jj.c.a(c0352jj.f1056a.receipt.data);
-            i = !StringUtils.equalsNullSafety(c0352jj.f1056a.receipt.data, str2) ? c0352jj.f1056a.receipt.data.length() : 0;
-            c0172cj.f934a = StringUtils.stringToBytesForProtobuf(str2);
-            c0172cj.b = StringUtils.stringToBytesForProtobuf((String) c0352jj.d.a(c0352jj.f1056a.receipt.signature));
+            String str2 = (String) c0352jj.c.a(c0352jj.f1059a.receipt.data);
+            i = !StringUtils.equalsNullSafety(c0352jj.f1059a.receipt.data, str2) ? c0352jj.f1059a.receipt.data.length() : 0;
+            c0172cj.f937a = StringUtils.stringToBytesForProtobuf(str2);
+            c0172cj.b = StringUtils.stringToBytesForProtobuf((String) c0352jj.d.a(c0352jj.f1059a.receipt.signature));
             c0301hj.e = c0172cj;
         } else {
             i = 0;
@@ -207,7 +207,7 @@ public final class C0183d4 extends C0236f6 {
         this.q = new HashMap();
         a(publicLogger);
         this.b = e(str);
-        this.f979a = d(str2);
+        this.f982a = d(str2);
         setType(i);
         setCustomType(i2);
     }

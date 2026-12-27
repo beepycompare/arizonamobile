@@ -20,7 +20,7 @@ final class AdjustedTimeMark implements TimeMark {
         this.adjustment = j;
     }
 
-    public final long m11344getAdjustmentUwyO8pc() {
+    public final long m11356getAdjustmentUwyO8pc() {
         return this.adjustment;
     }
 
@@ -39,17 +39,17 @@ final class AdjustedTimeMark implements TimeMark {
     }
 
     @Override
-    public TimeMark mo11341minusLRDsOJo(long j) {
-        return TimeMark.DefaultImpls.m11467minusLRDsOJo(this, j);
+    public TimeMark mo11353minusLRDsOJo(long j) {
+        return TimeMark.DefaultImpls.m11479minusLRDsOJo(this, j);
     }
 
     @Override
-    public long mo11340elapsedNowUwyO8pc() {
-        return Duration.m11380minusLRDsOJo(this.mark.mo11340elapsedNowUwyO8pc(), this.adjustment);
+    public long mo11352elapsedNowUwyO8pc() {
+        return Duration.m11392minusLRDsOJo(this.mark.mo11352elapsedNowUwyO8pc(), this.adjustment);
     }
 
     @Override
-    public TimeMark mo11343plusLRDsOJo(long j) {
-        return new AdjustedTimeMark(this.mark, Duration.m11381plusLRDsOJo(this.adjustment, j), null);
+    public TimeMark mo11355plusLRDsOJo(long j) {
+        return new AdjustedTimeMark(this.mark, Duration.m11393plusLRDsOJo(this.adjustment, j), null);
     }
 }

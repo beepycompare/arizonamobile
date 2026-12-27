@@ -20,13 +20,13 @@ public final class UShortArrayBuilder extends PrimitiveArrayBuilder<UShortArray>
     private UShortArrayBuilder(short[] bufferWithData) {
         Intrinsics.checkNotNullParameter(bufferWithData, "bufferWithData");
         this.buffer = bufferWithData;
-        this.position = UShortArray.m10321getSizeimpl(bufferWithData);
+        this.position = UShortArray.m10333getSizeimpl(bufferWithData);
         ensureCapacity$kotlinx_serialization_core(10);
     }
 
     @Override
     public UShortArray build$kotlinx_serialization_core() {
-        return UShortArray.m10313boximpl(m11685buildamswpOA$kotlinx_serialization_core());
+        return UShortArray.m10325boximpl(m11697buildamswpOA$kotlinx_serialization_core());
     }
 
     @Override
@@ -36,25 +36,25 @@ public final class UShortArrayBuilder extends PrimitiveArrayBuilder<UShortArray>
 
     @Override
     public void ensureCapacity$kotlinx_serialization_core(int i) {
-        if (UShortArray.m10321getSizeimpl(this.buffer) < i) {
+        if (UShortArray.m10333getSizeimpl(this.buffer) < i) {
             short[] sArr = this.buffer;
-            short[] copyOf = Arrays.copyOf(sArr, RangesKt.coerceAtLeast(i, UShortArray.m10321getSizeimpl(sArr) * 2));
+            short[] copyOf = Arrays.copyOf(sArr, RangesKt.coerceAtLeast(i, UShortArray.m10333getSizeimpl(sArr) * 2));
             Intrinsics.checkNotNullExpressionValue(copyOf, "copyOf(...)");
-            this.buffer = UShortArray.m10315constructorimpl(copyOf);
+            this.buffer = UShortArray.m10327constructorimpl(copyOf);
         }
     }
 
-    public final void m11684appendxj2QHRw$kotlinx_serialization_core(short s) {
+    public final void m11696appendxj2QHRw$kotlinx_serialization_core(short s) {
         PrimitiveArrayBuilder.ensureCapacity$kotlinx_serialization_core$default(this, 0, 1, null);
         short[] sArr = this.buffer;
         int position$kotlinx_serialization_core = getPosition$kotlinx_serialization_core();
         this.position = position$kotlinx_serialization_core + 1;
-        UShortArray.m10325set01HTLdE(sArr, position$kotlinx_serialization_core, s);
+        UShortArray.m10337set01HTLdE(sArr, position$kotlinx_serialization_core, s);
     }
 
-    public short[] m11685buildamswpOA$kotlinx_serialization_core() {
+    public short[] m11697buildamswpOA$kotlinx_serialization_core() {
         short[] copyOf = Arrays.copyOf(this.buffer, getPosition$kotlinx_serialization_core());
         Intrinsics.checkNotNullExpressionValue(copyOf, "copyOf(...)");
-        return UShortArray.m10315constructorimpl(copyOf);
+        return UShortArray.m10327constructorimpl(copyOf);
     }
 }

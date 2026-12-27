@@ -3,7 +3,7 @@ package io.appmetrica.analytics.impl;
 import android.content.Context;
 import java.util.HashMap;
 public final class C0597t5 {
-    public final HashMap f1214a = new HashMap();
+    public final HashMap f1217a = new HashMap();
     public final HashMap b = new HashMap();
     public final Context c;
 

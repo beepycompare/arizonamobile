@@ -1,33 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="match_parent">
-    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
-        <androidx.cardview.widget.CardView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_4sdp" android:layout_marginRight="@dimen/_4sdp" android:layout_marginHorizontal="@dimen/_4sdp" app:cardBackgroundColor="@color/transparent100" app:cardCornerRadius="@dimen/_10sdp">
-            <FrameLayout android:id="@+id/item_level_usually_container_full" android:background="@drawable/event_prise_item_bg" android:layout_width="@dimen/_80sdp" android:layout_height="@dimen/_80sdp">
-                <LinearLayout android:orientation="vertical" android:id="@+id/item_level_usually_container" android:layout_width="match_parent" android:layout_height="match_parent">
-                    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-                        <ImageView android:id="@+id/item_level_ic_usually" android:layout_width="match_parent" android:layout_height="@dimen/_70sdp" android:src="@drawable/baseline_warning_24"/>
-                        <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="bottom" android:id="@+id/item_level_name_usually" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_6sdp" android:layout_marginRight="@dimen/_6sdp" android:layout_marginBottom="@dimen/_4sdp" android:lines="2" android:fontFamily="@font/pfdindisplaypro_regular" android:layout_marginHorizontal="@dimen/_6sdp"/>
-                    </FrameLayout>
-                </LinearLayout>
-                <FrameLayout android:id="@+id/locked" android:background="#b31f2329" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-                    <ImageView android:layout_gravity="center" android:layout_width="@dimen/_16sdp" android:layout_height="@dimen/_16sdp" android:src="@drawable/event_task_ic_lock"/>
-                </FrameLayout>
-                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/received" android:background="#9a1f2329" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-                    <ImageView android:layout_gravity="center" android:layout_width="@dimen/_16sdp" android:layout_height="@dimen/_16sdp" android:src="@drawable/event_award_recieved"/>
-                    <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/event_main" android:gravity="center" android:id="@+id/tv_error_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/event_award_received" android:fontFamily="@font/heading_now_56_bold"/>
-                </LinearLayout>
-                <androidx.cardview.widget.CardView android:layout_gravity="center" android:id="@+id/button" android:layout_width="@dimen/_52sdp" android:layout_height="@dimen/_18sdp" app:cardBackgroundColor="@color/event_main" app:cardCornerRadius="@dimen/_4sdp">
-                    <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/black" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/event_award_get" android:fontFamily="@font/pfdindisplaypro_regular"/>
-                </androidx.cardview.widget.CardView>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <FrameLayout android:id="@+id/item_level_usually_container_full" android:background="@drawable/event_award_bg_next" android:layout_width="@dimen/_79sdp" android:layout_height="@dimen/_79sdp" android:layout_marginLeft="@dimen/_3sdp" android:layout_marginRight="@dimen/_3sdp" android:layout_marginHorizontal="@dimen/_3sdp">
+        <FrameLayout android:id="@+id/item_level_usually_container" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_gravity="top|center_horizontal" android:id="@+id/item_level_ic_usually" android:layout_width="@dimen/_46sdp" android:layout_height="@dimen/_46sdp" android:layout_marginTop="@dimen/_7sdp" android:scaleType="fitCenter" android:contentDescription="@null"/>
+            <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/white" android:ellipsize="end" android:gravity="center" android:layout_gravity="bottom" android:id="@+id/item_level_name_usually" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_4sdp" android:layout_marginRight="@dimen/_4sdp" android:layout_marginBottom="@dimen/_6sdp" android:maxLines="2" android:includeFontPadding="false" android:shadowColor="@color/event_text_shadow" android:shadowDy="1" android:shadowRadius="3" android:fontFamily="@font/heading_now_64_regular" android:layout_marginHorizontal="@dimen/_4sdp"/>
+        </FrameLayout>
+        <FrameLayout android:id="@+id/locked" android:background="@color/event_award_dim_locked" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_gravity="center" android:layout_width="@dimen/_18sdp" android:layout_height="@dimen/_18sdp" android:src="@drawable/event_ic_lock" android:contentDescription="@null"/>
+        </FrameLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/received" android:background="@color/event_award_dim_received" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_width="@dimen/_13sdp" android:layout_height="@dimen/_13sdp" android:src="@drawable/event_ic_check_circle" android:contentDescription="@null"/>
+            <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/event_received_text" android:gravity="center" android:id="@+id/tv_error_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/event_award_received" android:includeFontPadding="false" android:shadowColor="@color/event_text_shadow" android:shadowDy="1" android:shadowRadius="4" android:fontFamily="@font/heading_now_64_regular"/>
+        </LinearLayout>
+        <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/event_button_text" android:gravity="center" android:layout_gravity="center" android:id="@+id/button" android:background="@drawable/event_task_btn_bg" android:visibility="gone" android:layout_width="@dimen/_53sdp" android:layout_height="@dimen/_18sdp" android:text="@string/event_award_get" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+    </FrameLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/_23sdp" android:layout_marginTop="@dimen/_9sdp">
+        <LinearLayout android:layout_gravity="center_vertical" android:orientation="horizontal" android:background="@color/event_level_track" android:layout_width="match_parent" android:layout_height="@dimen/_3sdp">
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <View android:layout_gravity="end" android:id="@+id/view_before_level" android:background="@color/event_main" android:layout_width="match_parent" android:layout_height="match_parent"/>
             </FrameLayout>
-        </androidx.cardview.widget.CardView>
-        <androidx.constraintlayout.widget.ConstraintLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_23sdp">
-            <View android:id="@+id/view_before_level" android:background="@color/event_main" android:layout_width="0dp" android:layout_height="@dimen/_4sdp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintTop_toTopOf="0" app:layout_constraintWidth_percent="0.45"/>
-            <View android:id="@+id/view_after_level" android:background="@color/event_main" android:layout_width="0dp" android:layout_height="@dimen/_4sdp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0" app:layout_constraintWidth_percent="0.45"/>
-            <RelativeLayout android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintLeft_toLeftOf="0" app:layout_constraintRight_toRightOf="0" app:layout_constraintTop_toTopOf="0">
-                <ImageView android:id="@+id/level_container" android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp" android:src="@drawable/shape_progress_level_step" android:tint="@color/event_main" android:layout_centerInParent="true"/>
-                <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/black" android:id="@+id/level_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:layout_centerInParent="true"/>
-            </RelativeLayout>
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </LinearLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <View android:layout_gravity="start" android:id="@+id/view_after_level" android:background="@color/event_main" android:layout_width="match_parent" android:layout_height="match_parent"/>
+            </FrameLayout>
+        </LinearLayout>
+        <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/event_button_text" android:gravity="center" android:layout_gravity="center" android:id="@+id/level_text" android:background="@drawable/event_level_square_on" android:layout_width="@dimen/_23sdp" android:layout_height="@dimen/_23sdp" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+    </FrameLayout>
 </LinearLayout>

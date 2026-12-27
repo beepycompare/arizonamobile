@@ -70,12 +70,12 @@ abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureState<Out
                 final ListenableFuture<? extends InputT> next = it.next();
                 int i2 = i + 1;
                 if (next.isDone()) {
-                    m9732lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(i, next);
+                    m9741lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(i, next);
                 } else {
                     next.addListener(new Runnable() {
                         @Override
                         public final void run() {
-                            AggregateFuture.this.m9732lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(i, next);
+                            AggregateFuture.this.m9741lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(i, next);
                         }
                     }, MoreExecutors.directExecutor());
                 }
@@ -86,14 +86,14 @@ abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureState<Out
             Runnable runnable = new Runnable() {
                 @Override
                 public final void run() {
-                    AggregateFuture.this.m9733lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(immutableCollection);
+                    AggregateFuture.this.m9742lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(immutableCollection);
                 }
             };
             UnmodifiableIterator<? extends ListenableFuture<? extends InputT>> it2 = this.futures.iterator();
             while (it2.hasNext()) {
                 ListenableFuture<? extends InputT> next2 = it2.next();
                 if (next2.isDone()) {
-                    m9733lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(immutableCollection);
+                    m9742lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(immutableCollection);
                 } else {
                     next2.addListener(runnable, MoreExecutors.directExecutor());
                 }
@@ -101,7 +101,7 @@ abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureState<Out
         }
     }
 
-    public void m9732lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(int index, ListenableFuture<? extends InputT> future) {
+    public void m9741lambda$init$0$comgooglecommonutilconcurrentAggregateFuture(int index, ListenableFuture<? extends InputT> future) {
         try {
             if (future.isCancelled()) {
                 this.futures = null;
@@ -110,7 +110,7 @@ abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureState<Out
                 collectValueFromNonCancelledFuture(index, future);
             }
         } finally {
-            m9733lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(null);
+            m9742lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(null);
         }
     }
 
@@ -152,7 +152,7 @@ abstract class AggregateFuture<InputT, OutputT> extends AggregateFutureState<Out
         }
     }
 
-    public void m9733lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(@CheckForNull ImmutableCollection<? extends Future<? extends InputT>> futuresIfNeedToCollectAtCompletion) {
+    public void m9742lambda$init$1$comgooglecommonutilconcurrentAggregateFuture(@CheckForNull ImmutableCollection<? extends Future<? extends InputT>> futuresIfNeedToCollectAtCompletion) {
         int decrementRemainingAndGet = decrementRemainingAndGet();
         Preconditions.checkState(decrementRemainingAndGet >= 0, "Less than 0 remaining futures");
         if (decrementRemainingAndGet == 0) {

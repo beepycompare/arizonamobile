@@ -18,64 +18,64 @@ public final class UShort implements Comparable<UShort> {
     public static final int SIZE_BYTES = 2;
     private final short data;
 
-    public static final UShort m10256boximpl(short s) {
+    public static final UShort m10268boximpl(short s) {
         return new UShort(s);
     }
 
-    public static short m10262constructorimpl(short s) {
+    public static short m10274constructorimpl(short s) {
         return s;
     }
 
-    public static boolean m10268equalsimpl(short s, Object obj) {
-        return (obj instanceof UShort) && s == ((UShort) obj).m10312unboximpl();
+    public static boolean m10280equalsimpl(short s, Object obj) {
+        return (obj instanceof UShort) && s == ((UShort) obj).m10324unboximpl();
     }
 
-    public static final boolean m10269equalsimpl0(short s, short s2) {
+    public static final boolean m10281equalsimpl0(short s, short s2) {
         return s == s2;
     }
 
     public static void getData$annotations() {
     }
 
-    public static int m10274hashCodeimpl(short s) {
+    public static int m10286hashCodeimpl(short s) {
         return Short.hashCode(s);
     }
 
-    private static final byte m10300toByteimpl(short s) {
+    private static final byte m10312toByteimpl(short s) {
         return (byte) s;
     }
 
-    private static final int m10303toIntimpl(short s) {
+    private static final int m10315toIntimpl(short s) {
         return s & MAX_VALUE;
     }
 
-    private static final long m10304toLongimpl(short s) {
+    private static final long m10316toLongimpl(short s) {
         return s & WebSocketProtocol.PAYLOAD_SHORT_MAX;
     }
 
-    private static final short m10305toShortimpl(short s) {
+    private static final short m10317toShortimpl(short s) {
         return s;
     }
 
-    private static final short m10310toUShortMh2AYeg(short s) {
+    private static final short m10322toUShortMh2AYeg(short s) {
         return s;
     }
 
     public boolean equals(Object obj) {
-        return m10268equalsimpl(this.data, obj);
+        return m10280equalsimpl(this.data, obj);
     }
 
     public int hashCode() {
-        return m10274hashCodeimpl(this.data);
+        return m10286hashCodeimpl(this.data);
     }
 
-    public final short m10312unboximpl() {
+    public final short m10324unboximpl() {
         return this.data;
     }
 
     @Override
     public int compareTo(UShort uShort) {
-        return Intrinsics.compare(m10312unboximpl() & MAX_VALUE, uShort.m10312unboximpl() & MAX_VALUE);
+        return Intrinsics.compare(m10324unboximpl() & MAX_VALUE, uShort.m10324unboximpl() & MAX_VALUE);
     }
 
     private UShort(short s) {
@@ -92,199 +92,199 @@ public final class UShort implements Comparable<UShort> {
         }
     }
 
-    private static final int m10257compareTo7apg3OU(short s, byte b) {
+    private static final int m10269compareTo7apg3OU(short s, byte b) {
         return Intrinsics.compare(s & MAX_VALUE, b & 255);
     }
 
-    private int m10260compareToxj2QHRw(short s) {
-        return Intrinsics.compare(m10312unboximpl() & MAX_VALUE, s & MAX_VALUE);
+    private int m10272compareToxj2QHRw(short s) {
+        return Intrinsics.compare(m10324unboximpl() & MAX_VALUE, s & MAX_VALUE);
     }
 
-    private static int m10261compareToxj2QHRw(short s, short s2) {
+    private static int m10273compareToxj2QHRw(short s, short s2) {
         return Intrinsics.compare(s & MAX_VALUE, s2 & MAX_VALUE);
     }
 
-    private static final int m10259compareToWZ4Q5Ns(short s, int i) {
+    private static final int m10271compareToWZ4Q5Ns(short s, int i) {
         int compare;
-        compare = Integer.compare(UInt.m10076constructorimpl(s & MAX_VALUE) ^ Integer.MIN_VALUE, i ^ Integer.MIN_VALUE);
+        compare = Integer.compare(UInt.m10088constructorimpl(s & MAX_VALUE) ^ Integer.MIN_VALUE, i ^ Integer.MIN_VALUE);
         return compare;
     }
 
-    private static final int m10258compareToVKZWuLQ(short s, long j) {
+    private static final int m10270compareToVKZWuLQ(short s, long j) {
         int compare;
-        compare = Long.compare(ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX) ^ Long.MIN_VALUE, j ^ Long.MIN_VALUE);
+        compare = Long.compare(ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX) ^ Long.MIN_VALUE, j ^ Long.MIN_VALUE);
         return compare;
     }
 
-    private static final int m10286plus7apg3OU(short s, byte b) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(s & MAX_VALUE) + UInt.m10076constructorimpl(b & 255));
+    private static final int m10298plus7apg3OU(short s, byte b) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(s & MAX_VALUE) + UInt.m10088constructorimpl(b & 255));
     }
 
-    private static final int m10289plusxj2QHRw(short s, short s2) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(s & MAX_VALUE) + UInt.m10076constructorimpl(s2 & MAX_VALUE));
+    private static final int m10301plusxj2QHRw(short s, short s2) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(s & MAX_VALUE) + UInt.m10088constructorimpl(s2 & MAX_VALUE));
     }
 
-    private static final int m10288plusWZ4Q5Ns(short s, int i) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(s & MAX_VALUE) + i);
+    private static final int m10300plusWZ4Q5Ns(short s, int i) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(s & MAX_VALUE) + i);
     }
 
-    private static final long m10287plusVKZWuLQ(short s, long j) {
-        return ULong.m10155constructorimpl(ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX) + j);
+    private static final long m10299plusVKZWuLQ(short s, long j) {
+        return ULong.m10167constructorimpl(ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX) + j);
     }
 
-    private static final int m10277minus7apg3OU(short s, byte b) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(s & MAX_VALUE) - UInt.m10076constructorimpl(b & 255));
+    private static final int m10289minus7apg3OU(short s, byte b) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(s & MAX_VALUE) - UInt.m10088constructorimpl(b & 255));
     }
 
-    private static final int m10280minusxj2QHRw(short s, short s2) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(s & MAX_VALUE) - UInt.m10076constructorimpl(s2 & MAX_VALUE));
+    private static final int m10292minusxj2QHRw(short s, short s2) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(s & MAX_VALUE) - UInt.m10088constructorimpl(s2 & MAX_VALUE));
     }
 
-    private static final int m10279minusWZ4Q5Ns(short s, int i) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(s & MAX_VALUE) - i);
+    private static final int m10291minusWZ4Q5Ns(short s, int i) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(s & MAX_VALUE) - i);
     }
 
-    private static final long m10278minusVKZWuLQ(short s, long j) {
-        return ULong.m10155constructorimpl(ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX) - j);
+    private static final long m10290minusVKZWuLQ(short s, long j) {
+        return ULong.m10167constructorimpl(ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX) - j);
     }
 
-    private static final int m10296times7apg3OU(short s, byte b) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(s & MAX_VALUE) * UInt.m10076constructorimpl(b & 255));
+    private static final int m10308times7apg3OU(short s, byte b) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(s & MAX_VALUE) * UInt.m10088constructorimpl(b & 255));
     }
 
-    private static final int m10299timesxj2QHRw(short s, short s2) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(s & MAX_VALUE) * UInt.m10076constructorimpl(s2 & MAX_VALUE));
+    private static final int m10311timesxj2QHRw(short s, short s2) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(s & MAX_VALUE) * UInt.m10088constructorimpl(s2 & MAX_VALUE));
     }
 
-    private static final int m10298timesWZ4Q5Ns(short s, int i) {
-        return UInt.m10076constructorimpl(UInt.m10076constructorimpl(s & MAX_VALUE) * i);
+    private static final int m10310timesWZ4Q5Ns(short s, int i) {
+        return UInt.m10088constructorimpl(UInt.m10088constructorimpl(s & MAX_VALUE) * i);
     }
 
-    private static final long m10297timesVKZWuLQ(short s, long j) {
-        return ULong.m10155constructorimpl(ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX) * j);
+    private static final long m10309timesVKZWuLQ(short s, long j) {
+        return ULong.m10167constructorimpl(ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX) * j);
     }
 
-    private static final int m10264div7apg3OU(short s, byte b) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(s & MAX_VALUE), UInt.m10076constructorimpl(b & 255));
+    private static final int m10276div7apg3OU(short s, byte b) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(s & MAX_VALUE), UInt.m10088constructorimpl(b & 255));
     }
 
-    private static final int m10267divxj2QHRw(short s, short s2) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(s & MAX_VALUE), UInt.m10076constructorimpl(s2 & MAX_VALUE));
+    private static final int m10279divxj2QHRw(short s, short s2) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(s & MAX_VALUE), UInt.m10088constructorimpl(s2 & MAX_VALUE));
     }
 
-    private static final int m10266divWZ4Q5Ns(short s, int i) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(s & MAX_VALUE), i);
+    private static final int m10278divWZ4Q5Ns(short s, int i) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(s & MAX_VALUE), i);
     }
 
-    private static final long m10265divVKZWuLQ(short s, long j) {
-        return UByte$$ExternalSyntheticBackportN.mNm(ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX), j);
+    private static final long m10277divVKZWuLQ(short s, long j) {
+        return UByte$$ExternalSyntheticBackportN.mNm(ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX), j);
     }
 
-    private static final int m10292rem7apg3OU(short s, byte b) {
-        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(s & MAX_VALUE), UInt.m10076constructorimpl(b & 255));
+    private static final int m10304rem7apg3OU(short s, byte b) {
+        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(s & MAX_VALUE), UInt.m10088constructorimpl(b & 255));
     }
 
-    private static final int m10295remxj2QHRw(short s, short s2) {
-        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(s & MAX_VALUE), UInt.m10076constructorimpl(s2 & MAX_VALUE));
+    private static final int m10307remxj2QHRw(short s, short s2) {
+        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(s & MAX_VALUE), UInt.m10088constructorimpl(s2 & MAX_VALUE));
     }
 
-    private static final int m10294remWZ4Q5Ns(short s, int i) {
-        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(s & MAX_VALUE), i);
+    private static final int m10306remWZ4Q5Ns(short s, int i) {
+        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(s & MAX_VALUE), i);
     }
 
-    private static final long m10293remVKZWuLQ(short s, long j) {
-        return UByte$$ExternalSyntheticBackportN.m$1(ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX), j);
+    private static final long m10305remVKZWuLQ(short s, long j) {
+        return UByte$$ExternalSyntheticBackportN.m$1(ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX), j);
     }
 
-    private static final int m10270floorDiv7apg3OU(short s, byte b) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(s & MAX_VALUE), UInt.m10076constructorimpl(b & 255));
+    private static final int m10282floorDiv7apg3OU(short s, byte b) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(s & MAX_VALUE), UInt.m10088constructorimpl(b & 255));
     }
 
-    private static final int m10273floorDivxj2QHRw(short s, short s2) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(s & MAX_VALUE), UInt.m10076constructorimpl(s2 & MAX_VALUE));
+    private static final int m10285floorDivxj2QHRw(short s, short s2) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(s & MAX_VALUE), UInt.m10088constructorimpl(s2 & MAX_VALUE));
     }
 
-    private static final int m10272floorDivWZ4Q5Ns(short s, int i) {
-        return UByte$$ExternalSyntheticBackportN.m(UInt.m10076constructorimpl(s & MAX_VALUE), i);
+    private static final int m10284floorDivWZ4Q5Ns(short s, int i) {
+        return UByte$$ExternalSyntheticBackportN.m(UInt.m10088constructorimpl(s & MAX_VALUE), i);
     }
 
-    private static final long m10271floorDivVKZWuLQ(short s, long j) {
-        return UByte$$ExternalSyntheticBackportN.mNm(ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX), j);
+    private static final long m10283floorDivVKZWuLQ(short s, long j) {
+        return UByte$$ExternalSyntheticBackportN.mNm(ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX), j);
     }
 
-    private static final byte m10281mod7apg3OU(short s, byte b) {
-        return UByte.m9993constructorimpl((byte) UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(s & MAX_VALUE), UInt.m10076constructorimpl(b & 255)));
+    private static final byte m10293mod7apg3OU(short s, byte b) {
+        return UByte.m10005constructorimpl((byte) UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(s & MAX_VALUE), UInt.m10088constructorimpl(b & 255)));
     }
 
-    private static final short m10284modxj2QHRw(short s, short s2) {
-        return m10262constructorimpl((short) UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(s & MAX_VALUE), UInt.m10076constructorimpl(s2 & MAX_VALUE)));
+    private static final short m10296modxj2QHRw(short s, short s2) {
+        return m10274constructorimpl((short) UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(s & MAX_VALUE), UInt.m10088constructorimpl(s2 & MAX_VALUE)));
     }
 
-    private static final int m10283modWZ4Q5Ns(short s, int i) {
-        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10076constructorimpl(s & MAX_VALUE), i);
+    private static final int m10295modWZ4Q5Ns(short s, int i) {
+        return UByte$$ExternalSyntheticBackportN.m$1(UInt.m10088constructorimpl(s & MAX_VALUE), i);
     }
 
-    private static final long m10282modVKZWuLQ(short s, long j) {
-        return UByte$$ExternalSyntheticBackportN.m$1(ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX), j);
+    private static final long m10294modVKZWuLQ(short s, long j) {
+        return UByte$$ExternalSyntheticBackportN.m$1(ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX), j);
     }
 
-    private static final short m10275incMh2AYeg(short s) {
-        return m10262constructorimpl((short) (s + 1));
+    private static final short m10287incMh2AYeg(short s) {
+        return m10274constructorimpl((short) (s + 1));
     }
 
-    private static final short m10263decMh2AYeg(short s) {
-        return m10262constructorimpl((short) (s - 1));
+    private static final short m10275decMh2AYeg(short s) {
+        return m10274constructorimpl((short) (s - 1));
     }
 
-    private static final UIntRange m10290rangeToxj2QHRw(short s, short s2) {
-        return new UIntRange(UInt.m10076constructorimpl(s & MAX_VALUE), UInt.m10076constructorimpl(s2 & MAX_VALUE), null);
+    private static final UIntRange m10302rangeToxj2QHRw(short s, short s2) {
+        return new UIntRange(UInt.m10088constructorimpl(s & MAX_VALUE), UInt.m10088constructorimpl(s2 & MAX_VALUE), null);
     }
 
-    private static final UIntRange m10291rangeUntilxj2QHRw(short s, short s2) {
-        return URangesKt.m11284untilJ1ME1BU(UInt.m10076constructorimpl(s & MAX_VALUE), UInt.m10076constructorimpl(s2 & MAX_VALUE));
+    private static final UIntRange m10303rangeUntilxj2QHRw(short s, short s2) {
+        return URangesKt.m11296untilJ1ME1BU(UInt.m10088constructorimpl(s & MAX_VALUE), UInt.m10088constructorimpl(s2 & MAX_VALUE));
     }
 
-    private static final short m10255andxj2QHRw(short s, short s2) {
-        return m10262constructorimpl((short) (s & s2));
+    private static final short m10267andxj2QHRw(short s, short s2) {
+        return m10274constructorimpl((short) (s & s2));
     }
 
-    private static final short m10285orxj2QHRw(short s, short s2) {
-        return m10262constructorimpl((short) (s | s2));
+    private static final short m10297orxj2QHRw(short s, short s2) {
+        return m10274constructorimpl((short) (s | s2));
     }
 
-    private static final short m10311xorxj2QHRw(short s, short s2) {
-        return m10262constructorimpl((short) (s ^ s2));
+    private static final short m10323xorxj2QHRw(short s, short s2) {
+        return m10274constructorimpl((short) (s ^ s2));
     }
 
-    private static final short m10276invMh2AYeg(short s) {
-        return m10262constructorimpl((short) (~s));
+    private static final short m10288invMh2AYeg(short s) {
+        return m10274constructorimpl((short) (~s));
     }
 
-    private static final byte m10307toUBytew2LRezQ(short s) {
-        return UByte.m9993constructorimpl((byte) s);
+    private static final byte m10319toUBytew2LRezQ(short s) {
+        return UByte.m10005constructorimpl((byte) s);
     }
 
-    private static final int m10308toUIntpVg5ArA(short s) {
-        return UInt.m10076constructorimpl(s & MAX_VALUE);
+    private static final int m10320toUIntpVg5ArA(short s) {
+        return UInt.m10088constructorimpl(s & MAX_VALUE);
     }
 
-    private static final long m10309toULongsVKNKU(short s) {
-        return ULong.m10155constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX);
+    private static final long m10321toULongsVKNKU(short s) {
+        return ULong.m10167constructorimpl(s & WebSocketProtocol.PAYLOAD_SHORT_MAX);
     }
 
-    private static final float m10302toFloatimpl(short s) {
+    private static final float m10314toFloatimpl(short s) {
         return (float) UnsignedKt.uintToDouble(s & MAX_VALUE);
     }
 
-    private static final double m10301toDoubleimpl(short s) {
+    private static final double m10313toDoubleimpl(short s) {
         return UnsignedKt.uintToDouble(s & MAX_VALUE);
     }
 
-    public static String m10306toStringimpl(short s) {
+    public static String m10318toStringimpl(short s) {
         return String.valueOf(s & MAX_VALUE);
     }
 
     public String toString() {
-        return m10306toStringimpl(this.data);
+        return m10318toStringimpl(this.data);
     }
 }

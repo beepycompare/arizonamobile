@@ -41,21 +41,21 @@ public final class LogShareHelper {
 
     @JvmStatic
     public static final void shareAllLogs(Activity activity) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         Intrinsics.checkNotNullParameter(activity, "activity");
         LogShareHelper logShareHelper = INSTANCE;
         try {
             Result.Companion companion = Result.Companion;
             logShareHelper.flushCurrentLog(activity);
             logShareHelper.shareFiles(activity, logShareHelper.resolveLogFiles(activity, fullLogPaths), false);
-            m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
+            m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            INSTANCE.showError(activity, m9978exceptionOrNullimpl);
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            INSTANCE.showError(activity, m9990exceptionOrNullimpl);
         }
     }
 
@@ -73,50 +73,50 @@ public final class LogShareHelper {
     }
 
     static final Unit shareRecentLogs$lambda$0(final Activity activity) {
-        final Object m9975constructorimpl;
+        final Object m9987constructorimpl;
         LogShareHelper logShareHelper = INSTANCE;
         try {
             Result.Companion companion = Result.Companion;
             logShareHelper.flushCurrentLog(activity);
-            m9975constructorimpl = Result.m9975constructorimpl(logShareHelper.createRecentLogCopies(activity, 2097152L));
+            m9987constructorimpl = Result.m9987constructorimpl(logShareHelper.createRecentLogCopies(activity, 2097152L));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
         activity.runOnUiThread(new Runnable() {
             @Override
             public final void run() {
-                LogShareHelper.shareRecentLogs$lambda$0$1(activity, m9975constructorimpl);
+                LogShareHelper.shareRecentLogs$lambda$0$1(activity, m9987constructorimpl);
             }
         });
         return Unit.INSTANCE;
     }
 
     public static final void shareRecentLogs$lambda$0$1(Activity activity, Object obj) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         isPreparingRecentShare.set(false);
         if (activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
-        if (Result.m9982isSuccessimpl(obj)) {
+        if (Result.m9994isSuccessimpl(obj)) {
             List<? extends File> list = (List) obj;
             LogShareHelper logShareHelper = INSTANCE;
             try {
                 Result.Companion companion = Result.Companion;
                 logShareHelper.shareFiles(activity, list, true);
-                m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
+                m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-            if (m9978exceptionOrNullimpl != null) {
-                INSTANCE.showError(activity, m9978exceptionOrNullimpl);
+            Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+            if (m9990exceptionOrNullimpl != null) {
+                INSTANCE.showError(activity, m9990exceptionOrNullimpl);
             }
         }
-        Throwable m9978exceptionOrNullimpl2 = Result.m9978exceptionOrNullimpl(obj);
-        if (m9978exceptionOrNullimpl2 != null) {
-            INSTANCE.showError(activity, m9978exceptionOrNullimpl2);
+        Throwable m9990exceptionOrNullimpl2 = Result.m9990exceptionOrNullimpl(obj);
+        if (m9990exceptionOrNullimpl2 != null) {
+            INSTANCE.showError(activity, m9990exceptionOrNullimpl2);
         }
     }
 

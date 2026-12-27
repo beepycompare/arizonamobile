@@ -4,12 +4,12 @@ import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public class ECommerceOrder {
-    private final String f393a;
+    private final String f396a;
     private final List b;
     private Map c;
 
     public ECommerceOrder(String str, List<ECommerceCartItem> list) {
-        this.f393a = str;
+        this.f396a = str;
         this.b = list;
     }
 
@@ -18,7 +18,7 @@ public class ECommerceOrder {
     }
 
     public String getIdentifier() {
-        return this.f393a;
+        return this.f396a;
     }
 
     public Map<String, String> getPayload() {
@@ -31,6 +31,6 @@ public class ECommerceOrder {
     }
 
     public String toString() {
-        return "ECommerceOrder{identifier='" + this.f393a + "', cartItems=" + this.b + ", payload=" + this.c + AbstractJsonLexerKt.END_OBJ;
+        return "ECommerceOrder{identifier='" + this.f396a + "', cartItems=" + this.b + ", payload=" + this.c + AbstractJsonLexerKt.END_OBJ;
     }
 }

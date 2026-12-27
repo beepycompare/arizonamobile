@@ -23,8 +23,8 @@ public final class DeviceCountryResolver {
     }
 
     public final String detectCountryIso(Context context) {
-        Object m9975constructorimpl;
-        Object m9975constructorimpl2;
+        Object m9987constructorimpl;
+        Object m9987constructorimpl2;
         Intrinsics.checkNotNullParameter(context, "context");
         Context applicationContext = context.getApplicationContext();
         Object systemService = applicationContext.getSystemService("phone");
@@ -33,27 +33,27 @@ public final class DeviceCountryResolver {
         try {
             Result.Companion companion = Result.Companion;
             DeviceCountryResolver deviceCountryResolver = this;
-            m9975constructorimpl = Result.m9975constructorimpl(telephonyManager != null ? telephonyManager.getNetworkCountryIso() : null);
+            m9987constructorimpl = Result.m9987constructorimpl(telephonyManager != null ? telephonyManager.getNetworkCountryIso() : null);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = null;
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = null;
         }
-        String str = (String) m9975constructorimpl;
+        String str = (String) m9987constructorimpl;
         try {
             Result.Companion companion3 = Result.Companion;
             DeviceCountryResolver deviceCountryResolver2 = this;
-            m9975constructorimpl2 = Result.m9975constructorimpl(telephonyManager != null ? telephonyManager.getSimCountryIso() : null);
+            m9987constructorimpl2 = Result.m9987constructorimpl(telephonyManager != null ? telephonyManager.getSimCountryIso() : null);
         } catch (Throwable th2) {
             Result.Companion companion4 = Result.Companion;
-            m9975constructorimpl2 = Result.m9975constructorimpl(ResultKt.createFailure(th2));
+            m9987constructorimpl2 = Result.m9987constructorimpl(ResultKt.createFailure(th2));
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl2)) {
-            m9975constructorimpl2 = null;
+        if (Result.m9993isFailureimpl(m9987constructorimpl2)) {
+            m9987constructorimpl2 = null;
         }
-        String str2 = (String) m9975constructorimpl2;
+        String str2 = (String) m9987constructorimpl2;
         Locale locale = ConfigurationCompat.getLocales(applicationContext.getResources().getConfiguration()).get(0);
         Iterator it = SequencesKt.mapNotNull(SequencesKt.sequenceOf((Object[]) new String[]{str, str2, locale != null ? locale.getCountry() : null}), new Function1() {
             @Override

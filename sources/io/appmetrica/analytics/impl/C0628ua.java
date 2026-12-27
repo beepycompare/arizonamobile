@@ -8,7 +8,7 @@ import java.io.RandomAccessFile;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 public final class C0628ua {
-    public final File f1233a;
+    public final File f1236a;
     public FileLock b;
     public RandomAccessFile c;
     public FileChannel d;
@@ -19,7 +19,7 @@ public final class C0628ua {
     }
 
     public final synchronized void a() {
-        RandomAccessFile randomAccessFile = new RandomAccessFile(this.f1233a, "rw");
+        RandomAccessFile randomAccessFile = new RandomAccessFile(this.f1236a, "rw");
         this.c = randomAccessFile;
         FileChannel channel = randomAccessFile.getChannel();
         this.d = channel;
@@ -30,7 +30,7 @@ public final class C0628ua {
     }
 
     public final synchronized void b() {
-        this.f1233a.getAbsolutePath();
+        this.f1236a.getAbsolutePath();
         int i = this.e - 1;
         this.e = i;
         if (i == 0) {
@@ -49,7 +49,7 @@ public final class C0628ua {
 
     public C0628ua(File file) {
         this.e = 0;
-        this.f1233a = file;
+        this.f1236a = file;
     }
 
     public static File a(Context context, String str) {

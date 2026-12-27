@@ -8,7 +8,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.internal.connection.RealConnection;
 public final class C0665vl {
-    public final C0442n5 f1255a;
+    public final C0442n5 f1258a;
     public final C0416m5 b;
     public final InterfaceC0577sb c;
     public final InterfaceC0577sb d;
@@ -18,7 +18,7 @@ public final class C0665vl {
     public Long h = null;
 
     public C0665vl(C0442n5 c0442n5, C0416m5 c0416m5, Ea ea, M2 m2, C0613tl c0613tl) {
-        this.f1255a = c0442n5;
+        this.f1258a = c0442n5;
         this.b = c0416m5;
         this.c = ea;
         this.d = m2;
@@ -47,22 +47,22 @@ public final class C0665vl {
             c0769zl.a();
             return this.f;
         } else if (a2 != 2) {
-            this.f1255a.m.info("Start background session", new Object[0]);
+            this.f1258a.m.info("Start background session", new Object[0]);
             this.g = 2;
             long j2 = c0236f6.i;
             C0251fl a3 = this.d.a(new C0277gl(j2, c0236f6.j, null));
             a(a3.d);
-            if (this.f1255a.t.c()) {
+            if (this.f1258a.t.c()) {
                 C0416m5 c0416m5 = this.b;
-                c0416m5.f1096a.n.a(C0236f6.a(c0236f6, Na.I.i()), a(a3, c0236f6.i));
+                c0416m5.f1099a.n.a(C0236f6.a(c0236f6, Na.I.i()), a(a3, c0236f6.i));
             } else {
                 int i = c0236f6.d;
                 Db db = Db.EVENT_TYPE_UNDEFINED;
                 if (i == 6145) {
                     C0416m5 c0416m52 = this.b;
-                    c0416m52.f1096a.n.a(c0236f6, a(a3, j2));
+                    c0416m52.f1099a.n.a(c0236f6, a(a3, j2));
                     C0416m5 c0416m53 = this.b;
-                    c0416m53.f1096a.n.a(C0236f6.a(c0236f6, Na.I.i()), a(a3, j2));
+                    c0416m53.f1099a.n.a(C0236f6.a(c0236f6, Na.I.i()), a(a3, j2));
                 }
             }
             this.f = a3;
@@ -127,14 +127,14 @@ public final class C0665vl {
     }
 
     public final C0251fl a(C0236f6 c0236f6) {
-        this.f1255a.m.info("Start foreground session", new Object[0]);
+        this.f1258a.m.info("Start foreground session", new Object[0]);
         long j = c0236f6.i;
         C0251fl a2 = this.c.a(new C0277gl(j, c0236f6.j, null));
         a(a2.d);
         this.g = 3;
-        ((A5) this.f1255a.p).e();
+        ((A5) this.f1258a.p).e();
         C0416m5 c0416m5 = this.b;
-        c0416m5.f1096a.n.a(C0236f6.a(c0236f6, Na.I.i()), a(a2, j));
+        c0416m5.f1099a.n.a(C0236f6.a(c0236f6, Na.I.i()), a(a2, j));
         return a2;
     }
 
@@ -147,12 +147,12 @@ public final class C0665vl {
         long j = c0236f6.i;
         long j2 = c0251fl.d;
         boolean z3 = j2 >= 0;
-        C0691wl a2 = c0251fl.f988a.e.a(j2, c0251fl.c.f1042a);
+        C0691wl a2 = c0251fl.f991a.e.a(j2, c0251fl.c.f1045a);
         if (a2 == null) {
             z = false;
             break;
         }
-        Eh eh = (Eh) c0251fl.f988a.k.a();
+        Eh eh = (Eh) c0251fl.f991a.k.a();
         Boolean[] boolArr = new Boolean[7];
         boolArr[0] = Boolean.valueOf(Intrinsics.areEqual(eh.getAnalyticsSdkVersionName(), a2.n));
         boolArr[1] = Boolean.valueOf(Intrinsics.areEqual(eh.getAnalyticsSdkBuildNumber(), a2.o));
@@ -179,12 +179,12 @@ public final class C0665vl {
         if (!z4) {
             TimeUnit timeUnit = TimeUnit.SECONDS;
             C0328il c0328il = c0251fl.c;
-            int i = ((Eh) c0251fl.f988a.k.a()).f;
+            int i = ((Eh) c0251fl.f991a.k.a()).f;
             Integer num = c0328il.e;
             if (num != null) {
                 i = num.intValue();
             }
-            if (j4 < timeUnit.toMillis(i) && j5 < timeUnit.toMillis(AbstractC0354jl.f1058a)) {
+            if (j4 < timeUnit.toMillis(i) && j5 < timeUnit.toMillis(AbstractC0354jl.f1061a)) {
                 z2 = false;
                 if (z3 || !z || z2 || c0251fl.k) {
                     b(c0251fl, c0236f6);
@@ -205,15 +205,15 @@ public final class C0665vl {
             C0416m5 c0416m5 = this.b;
             C0236f6 a2 = C0236f6.a(c0236f6, Db.EVENT_TYPE_ALIVE);
             C0743yl c0743yl = new C0743yl();
-            c0743yl.f1304a = c0251fl.d;
-            c0743yl.d = c0251fl.c.f1042a;
+            c0743yl.f1307a = c0251fl.d;
+            c0743yl.d = c0251fl.c.f1045a;
             long andIncrement = c0251fl.g.getAndIncrement();
             C0769zl c0769zl = c0251fl.b;
             c0769zl.a(C0769zl.g, Long.valueOf(c0251fl.g.get()));
             c0769zl.a();
             c0743yl.b = andIncrement;
             c0743yl.c = TimeUnit.MILLISECONDS.toSeconds(Math.max(c0251fl.i - c0251fl.e, c0251fl.j));
-            c0416m5.f1096a.n.a(a2, c0743yl);
+            c0416m5.f1099a.n.a(a2, c0743yl);
             if (c0251fl.h) {
                 c0251fl.h = false;
                 C0769zl c0769zl2 = c0251fl.b;
@@ -221,8 +221,8 @@ public final class C0665vl {
                 c0769zl2.a();
             }
         }
-        PublicLogger publicLogger = this.f1255a.m;
-        int ordinal = c0251fl.c.f1042a.ordinal();
+        PublicLogger publicLogger = this.f1258a.m;
+        int ordinal = c0251fl.c.f1045a.ordinal();
         if (ordinal == 0) {
             publicLogger.info("Finish foreground session", new Object[0]);
         } else if (ordinal == 1) {
@@ -238,7 +238,7 @@ public final class C0665vl {
 
     public static C0743yl a(C0251fl c0251fl, long j) {
         C0743yl c0743yl = new C0743yl();
-        c0743yl.f1304a = c0251fl.d;
+        c0743yl.f1307a = c0251fl.d;
         long andIncrement = c0251fl.g.getAndIncrement();
         C0769zl c0769zl = c0251fl.b;
         c0769zl.a(C0769zl.g, Long.valueOf(c0251fl.g.get()));
@@ -250,7 +250,7 @@ public final class C0665vl {
         c0769zl2.a(C0769zl.e, Long.valueOf(j2));
         c0769zl2.a();
         c0743yl.c = TimeUnit.MILLISECONDS.toSeconds(c0251fl.j);
-        c0743yl.d = c0251fl.c.f1042a;
+        c0743yl.d = c0251fl.c.f1045a;
         return c0743yl;
     }
 }

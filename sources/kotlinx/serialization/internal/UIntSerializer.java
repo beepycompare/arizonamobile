@@ -19,12 +19,12 @@ public final class UIntSerializer implements KSerializer<UInt> {
 
     @Override
     public Object deserialize(Decoder decoder) {
-        return UInt.m10070boximpl(m11674deserializeOGnWXxg(decoder));
+        return UInt.m10082boximpl(m11686deserializeOGnWXxg(decoder));
     }
 
     @Override
     public void serialize(Encoder encoder, Object obj) {
-        m11675serializeQn1smSk(encoder, ((UInt) obj).m10128unboximpl());
+        m11687serializeQn1smSk(encoder, ((UInt) obj).m10140unboximpl());
     }
 
     @Override
@@ -32,13 +32,13 @@ public final class UIntSerializer implements KSerializer<UInt> {
         return descriptor;
     }
 
-    public void m11675serializeQn1smSk(Encoder encoder, int i) {
+    public void m11687serializeQn1smSk(Encoder encoder, int i) {
         Intrinsics.checkNotNullParameter(encoder, "encoder");
         encoder.encodeInline(getDescriptor()).encodeInt(i);
     }
 
-    public int m11674deserializeOGnWXxg(Decoder decoder) {
+    public int m11686deserializeOGnWXxg(Decoder decoder) {
         Intrinsics.checkNotNullParameter(decoder, "decoder");
-        return UInt.m10076constructorimpl(decoder.decodeInline(getDescriptor()).decodeInt());
+        return UInt.m10088constructorimpl(decoder.decodeInline(getDescriptor()).decodeInt());
     }
 }

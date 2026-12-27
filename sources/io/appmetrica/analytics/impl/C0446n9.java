@@ -1,6 +1,6 @@
 package io.appmetrica.analytics.impl;
 public final class C0446n9 {
-    public Xd f1116a;
+    public Xd f1119a;
     public Wo b;
     public R8 c;
     public N9 d;
@@ -9,7 +9,7 @@ public final class C0446n9 {
     public final InterfaceC0318ia g;
 
     public C0446n9(C0472o9 c0472o9) {
-        this.f1116a = C0472o9.a(c0472o9);
+        this.f1119a = C0472o9.a(c0472o9);
         this.b = C0472o9.b(c0472o9);
         this.c = C0472o9.c(c0472o9);
         this.d = C0472o9.d(c0472o9);

@@ -10,49 +10,49 @@ import kotlinx.coroutines.internal.Segment;
 public final class SegmentOrClosed<S extends Segment<S>> {
     private final Object value;
 
-    public static final SegmentOrClosed m11573boximpl(Object obj) {
+    public static final SegmentOrClosed m11585boximpl(Object obj) {
         return new SegmentOrClosed(obj);
     }
 
-    public static <S extends Segment<S>> Object m11574constructorimpl(Object obj) {
+    public static <S extends Segment<S>> Object m11586constructorimpl(Object obj) {
         return obj;
     }
 
-    public static boolean m11575equalsimpl(Object obj, Object obj2) {
-        return (obj2 instanceof SegmentOrClosed) && Intrinsics.areEqual(obj, ((SegmentOrClosed) obj2).m11581unboximpl());
+    public static boolean m11587equalsimpl(Object obj, Object obj2) {
+        return (obj2 instanceof SegmentOrClosed) && Intrinsics.areEqual(obj, ((SegmentOrClosed) obj2).m11593unboximpl());
     }
 
-    public static final boolean m11576equalsimpl0(Object obj, Object obj2) {
+    public static final boolean m11588equalsimpl0(Object obj, Object obj2) {
         return Intrinsics.areEqual(obj, obj2);
     }
 
     public static void getSegment$annotations() {
     }
 
-    public static int m11578hashCodeimpl(Object obj) {
+    public static int m11590hashCodeimpl(Object obj) {
         if (obj == null) {
             return 0;
         }
         return obj.hashCode();
     }
 
-    public static String m11580toStringimpl(Object obj) {
+    public static String m11592toStringimpl(Object obj) {
         return "SegmentOrClosed(value=" + obj + ')';
     }
 
     public boolean equals(Object obj) {
-        return m11575equalsimpl(this.value, obj);
+        return m11587equalsimpl(this.value, obj);
     }
 
     public int hashCode() {
-        return m11578hashCodeimpl(this.value);
+        return m11590hashCodeimpl(this.value);
     }
 
     public String toString() {
-        return m11580toStringimpl(this.value);
+        return m11592toStringimpl(this.value);
     }
 
-    public final Object m11581unboximpl() {
+    public final Object m11593unboximpl() {
         return this.value;
     }
 
@@ -60,11 +60,11 @@ public final class SegmentOrClosed<S extends Segment<S>> {
         this.value = obj;
     }
 
-    public static final boolean m11579isClosedimpl(Object obj) {
+    public static final boolean m11591isClosedimpl(Object obj) {
         return obj == ConcurrentLinkedListKt.CLOSED;
     }
 
-    public static final S m11577getSegmentimpl(Object obj) {
+    public static final S m11589getSegmentimpl(Object obj) {
         if (obj != ConcurrentLinkedListKt.CLOSED) {
             Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type S of kotlinx.coroutines.internal.SegmentOrClosed");
             return (S) obj;

@@ -13,25 +13,25 @@ import kotlin.jvm.internal.Intrinsics;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
 public final class ComposableSingletons$ConnectionDialogKt {
     public static final ComposableSingletons$ConnectionDialogKt INSTANCE = new ComposableSingletons$ConnectionDialogKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> f52lambda$49536451 = ComposableLambdaKt.composableLambdaInstance(-49536451, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f54lambda$49536451 = ComposableLambdaKt.composableLambdaInstance(-49536451, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ConnectionDialogKt.lambda__49536451$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<BoxScope, Composer, Integer, Unit> f51lambda$1009157658 = ComposableLambdaKt.composableLambdaInstance(-1009157658, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f53lambda$1009157658 = ComposableLambdaKt.composableLambdaInstance(-1009157658, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ConnectionDialogKt.lambda__1009157658$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9846getLambda$1009157658$dialogs() {
-        return f51lambda$1009157658;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9855getLambda$1009157658$dialogs() {
+        return f53lambda$1009157658;
     }
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9847getLambda$49536451$dialogs() {
-        return f52lambda$49536451;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9856getLambda$49536451$dialogs() {
+        return f54lambda$49536451;
     }
 
     static final Unit lambda__49536451$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {

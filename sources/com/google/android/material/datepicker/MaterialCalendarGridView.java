@@ -55,12 +55,12 @@ final class MaterialCalendarGridView extends GridView {
         post(new Runnable() {
             @Override
             public final void run() {
-                MaterialCalendarGridView.this.m9636x267001b4();
+                MaterialCalendarGridView.this.m9645x267001b4();
             }
         });
     }
 
-    void m9636x267001b4() {
+    void m9645x267001b4() {
         ensureFocusRingSelector(getAdapter2());
     }
 

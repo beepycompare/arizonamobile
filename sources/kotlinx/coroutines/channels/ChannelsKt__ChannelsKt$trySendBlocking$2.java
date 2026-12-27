@@ -45,7 +45,7 @@ final class ChannelsKt__ChannelsKt$trySendBlocking$2 extends SuspendLambda imple
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -68,11 +68,11 @@ final class ChannelsKt__ChannelsKt$trySendBlocking$2 extends SuspendLambda imple
                 CoroutineScope coroutineScope2 = (CoroutineScope) this.L$1;
                 ResultKt.throwOnFailure(obj);
             }
-            m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
+            m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        return ChannelResult.m11523boximpl(Result.m9982isSuccessimpl(m9975constructorimpl) ? ChannelResult.Companion.m11538successJP2dKIU(Unit.INSTANCE) : ChannelResult.Companion.m11536closedJP2dKIU(Result.m9978exceptionOrNullimpl(m9975constructorimpl)));
+        return ChannelResult.m11535boximpl(Result.m9994isSuccessimpl(m9987constructorimpl) ? ChannelResult.Companion.m11550successJP2dKIU(Unit.INSTANCE) : ChannelResult.Companion.m11548closedJP2dKIU(Result.m9990exceptionOrNullimpl(m9987constructorimpl)));
     }
 }

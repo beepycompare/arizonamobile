@@ -122,7 +122,7 @@ public final class GameTestScriptStorage {
     }
 
     private final LoadedGameTestScript readBundledScript(Context context) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             GameTestScriptStorage gameTestScriptStorage = this;
@@ -134,16 +134,16 @@ public final class GameTestScriptStorage {
             BufferedReader bufferedReader = inputStreamReader instanceof BufferedReader ? (BufferedReader) inputStreamReader : new BufferedReader(inputStreamReader, 8192);
             String readText = TextStreamsKt.readText(bufferedReader);
             CloseableKt.closeFinally(bufferedReader, null);
-            m9975constructorimpl = Result.m9975constructorimpl(new LoadedGameTestScript(GameTestScriptPreferences.BUNDLED_SCRIPT_FILE_NAME, "bundled", GameTestScriptParser.parse(readText)));
+            m9987constructorimpl = Result.m9987constructorimpl(new LoadedGameTestScript(GameTestScriptPreferences.BUNDLED_SCRIPT_FILE_NAME, "bundled", GameTestScriptParser.parse(readText)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            Log.w(TAG, "Unable to load bundled test script", m9978exceptionOrNullimpl);
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            Log.w(TAG, "Unable to load bundled test script", m9990exceptionOrNullimpl);
         }
-        return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+        return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
     }
 
     /*
@@ -230,15 +230,15 @@ public final class GameTestScriptStorage {
             java.lang.String r1 = "imported"
             r3.<init>(r5, r1, r2)     // Catch: java.lang.Throwable -> L30
         L2b:
-            java.lang.Object r2 = kotlin.Result.m9975constructorimpl(r3)     // Catch: java.lang.Throwable -> L30
+            java.lang.Object r2 = kotlin.Result.m9987constructorimpl(r3)     // Catch: java.lang.Throwable -> L30
             goto L3b
         L30:
             r2 = move-exception
             kotlin.Result$Companion r3 = kotlin.Result.Companion
             java.lang.Object r2 = kotlin.ResultKt.createFailure(r2)
-            java.lang.Object r2 = kotlin.Result.m9975constructorimpl(r2)
+            java.lang.Object r2 = kotlin.Result.m9987constructorimpl(r2)
         L3b:
-            java.lang.Throwable r3 = kotlin.Result.m9978exceptionOrNullimpl(r2)
+            java.lang.Throwable r3 = kotlin.Result.m9990exceptionOrNullimpl(r2)
             if (r3 == 0) goto L5b
             java.lang.StringBuilder r5 = new java.lang.StringBuilder
             java.lang.String r1 = "Unable to load imported test script '"
@@ -250,7 +250,7 @@ public final class GameTestScriptStorage {
             java.lang.String r5 = "GameTestScriptStorage"
             android.util.Log.w(r5, r4, r3)
         L5b:
-            boolean r3 = kotlin.Result.m9981isFailureimpl(r2)
+            boolean r3 = kotlin.Result.m9993isFailureimpl(r2)
             if (r3 == 0) goto L62
             goto L63
         L62:

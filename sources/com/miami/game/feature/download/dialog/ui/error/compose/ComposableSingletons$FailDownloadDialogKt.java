@@ -19,15 +19,15 @@ public final class ComposableSingletons$FailDownloadDialogKt {
             return ComposableSingletons$FailDownloadDialogKt.lambda_1227895377$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<BoxScope, Composer, Integer, Unit> f55lambda$1379772152 = ComposableLambdaKt.composableLambdaInstance(-1379772152, false, new Function3() {
+    private static Function3<BoxScope, Composer, Integer, Unit> f57lambda$1379772152 = ComposableLambdaKt.composableLambdaInstance(-1379772152, false, new Function3() {
         @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$FailDownloadDialogKt.lambda__1379772152$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    public final Function3<BoxScope, Composer, Integer, Unit> m9851getLambda$1379772152$dialogs() {
-        return f55lambda$1379772152;
+    public final Function3<BoxScope, Composer, Integer, Unit> m9860getLambda$1379772152$dialogs() {
+        return f57lambda$1379772152;
     }
 
     public final Function3<BoxScope, Composer, Integer, Unit> getLambda$1227895377$dialogs() {

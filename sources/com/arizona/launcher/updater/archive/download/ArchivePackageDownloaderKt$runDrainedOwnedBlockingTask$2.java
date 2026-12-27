@@ -58,7 +58,7 @@ final class ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2<T> extends 
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         ?? anonymousClass2;
         Deferred async$default;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
@@ -69,14 +69,14 @@ final class ArchivePackageDownloaderKt$runDrainedOwnedBlockingTask$2<T> extends 
             Function0<Unit> function0 = this.$cancelIfOwned;
             try {
                 Result.Companion companion = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(function0.invoke());
+                m9987constructorimpl = Result.m9987constructorimpl(function0.invoke());
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-            if (m9978exceptionOrNullimpl != null) {
-                e.addSuppressed(m9978exceptionOrNullimpl);
+            Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+            if (m9990exceptionOrNullimpl != null) {
+                e.addSuppressed(m9990exceptionOrNullimpl);
             }
             this.L$0 = SpillingKt.nullOutSpilledVariable(coroutineScope);
             this.L$1 = SpillingKt.nullOutSpilledVariable(anonymousClass2);

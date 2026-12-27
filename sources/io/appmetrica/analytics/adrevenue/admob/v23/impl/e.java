@@ -5,11 +5,11 @@ import io.appmetrica.analytics.modulesapi.internal.client.ClientContext;
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenue;
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenueProcessor;
 public abstract class e implements ModuleAdRevenueProcessor {
-    protected final b f229a;
+    protected final b f232a;
     public final ClientContext b;
 
     public e(b bVar, ClientContext clientContext) {
-        this.f229a = bVar;
+        this.f232a = bVar;
         this.b = clientContext;
     }
 

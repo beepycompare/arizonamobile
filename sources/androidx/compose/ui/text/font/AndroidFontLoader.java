@@ -16,7 +16,7 @@ public final class AndroidFontLoader implements PlatformFontLoader {
 
     @Override
     public android.graphics.Typeface loadBlocking(Font font) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         android.graphics.Typeface typeface;
         android.graphics.Typeface load;
         if (font instanceof AndroidFont) {
@@ -33,12 +33,12 @@ public final class AndroidFontLoader implements PlatformFontLoader {
                     Result.Companion companion = Result.Companion;
                     AndroidFontLoader androidFontLoader = this;
                     load = AndroidFontLoader_androidKt.load((ResourceFont) font, this.context);
-                    m9975constructorimpl = Result.m9975constructorimpl(load);
+                    m9987constructorimpl = Result.m9987constructorimpl(load);
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                    m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
                 }
-                typeface = Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+                typeface = Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
             } else if (FontLoadingStrategy.m7707equalsimpl0(mo7665getLoadingStrategyPKNRLFQ, FontLoadingStrategy.Companion.m7711getAsyncPKNRLFQ())) {
                 throw new UnsupportedOperationException("Unsupported Async font load path");
             } else {

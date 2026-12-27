@@ -190,7 +190,7 @@ public final class SlotTableAddressSpace {
         int i = this.unallocatedStart;
         int i2 = this.unallocatedEnd;
         this.unallocatedStart = i2;
-        return ((UInt.m10076constructorimpl(i2) & 4294967295L) << 32) | (UInt.m10076constructorimpl(i) & 4294967295L);
+        return ((UInt.m10088constructorimpl(i2) & 4294967295L) << 32) | (UInt.m10088constructorimpl(i) & 4294967295L);
     }
 
     public final void restoreSlots(int i, int i2) {

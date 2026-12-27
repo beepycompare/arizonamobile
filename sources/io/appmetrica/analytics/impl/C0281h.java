@@ -11,12 +11,12 @@ public final class C0281h extends Ra {
 
     @Override
     public final void a(List<AbstractC0299hh> list) {
-        list.add(this.f747a.p);
-        list.add(this.f747a.o);
-        list.add(this.f747a.r);
-        list.add(this.f747a.g);
+        list.add(this.f750a.p);
+        list.add(this.f750a.o);
+        list.add(this.f750a.r);
+        list.add(this.f750a.g);
         if (this.b.d()) {
-            list.add(this.f747a.q);
+            list.add(this.f750a.q);
         }
     }
 }

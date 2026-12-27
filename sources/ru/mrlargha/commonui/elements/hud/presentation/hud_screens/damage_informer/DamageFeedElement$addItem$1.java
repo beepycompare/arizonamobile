@@ -1,7 +1,6 @@
 package ru.mrlargha.commonui.elements.hud.presentation.hud_screens.damage_informer;
 
 import androidx.compose.runtime.GapComposerKt;
-import androidx.media3.common.C;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -46,7 +45,7 @@ final class DamageFeedElement$addItem$1 extends SuspendLambda implements Functio
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             Long showTime = this.$item.getShowTime();
-            long longValue = showTime != null ? showTime.longValue() : C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS;
+            long longValue = showTime != null ? showTime.longValue() : 3000L;
             this.label = 1;
             if (DelayKt.delay(longValue, this) == coroutine_suspended) {
                 return coroutine_suspended;

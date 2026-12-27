@@ -24,7 +24,7 @@ public final class SmallPersistentVector<E> extends AbstractPersistentList<E> im
     public SmallPersistentVector(Object[] buffer) {
         Intrinsics.checkNotNullParameter(buffer, "buffer");
         this.buffer = buffer;
-        CommonFunctionsKt.m11496assert(buffer.length <= 32);
+        CommonFunctionsKt.m11508assert(buffer.length <= 32);
     }
 
     @Override

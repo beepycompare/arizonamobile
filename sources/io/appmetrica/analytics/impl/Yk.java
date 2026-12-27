@@ -5,17 +5,17 @@ import io.appmetrica.analytics.coreapi.internal.servicecomponents.ServiceModuleR
 import io.appmetrica.analytics.coreapi.internal.servicecomponents.ServiceModuleReporterComponentLifecycleListener;
 import java.util.concurrent.CopyOnWriteArrayList;
 public final class Yk implements ServiceModuleReporterComponentLifecycle, ServiceModuleReporterComponentLifecycleListener {
-    public final CopyOnWriteArrayList f864a = new CopyOnWriteArrayList();
+    public final CopyOnWriteArrayList f867a = new CopyOnWriteArrayList();
 
     @Override
     public final void onMainReporterCreated(ServiceModuleReporterComponentContext serviceModuleReporterComponentContext) {
-        for (ServiceModuleReporterComponentLifecycleListener serviceModuleReporterComponentLifecycleListener : this.f864a) {
+        for (ServiceModuleReporterComponentLifecycleListener serviceModuleReporterComponentLifecycleListener : this.f867a) {
             serviceModuleReporterComponentLifecycleListener.onMainReporterCreated(serviceModuleReporterComponentContext);
         }
     }
 
     @Override
     public final void subscribe(ServiceModuleReporterComponentLifecycleListener serviceModuleReporterComponentLifecycleListener) {
-        this.f864a.add(serviceModuleReporterComponentLifecycleListener);
+        this.f867a.add(serviceModuleReporterComponentLifecycleListener);
     }
 }

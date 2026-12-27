@@ -13,17 +13,17 @@ public final class LayoutCorner {
         this(f, z);
     }
 
-    public static LayoutCorner m9532copyD5KLDUw$default(LayoutCorner layoutCorner, float f, boolean z, int i, Object obj) {
+    public static LayoutCorner m9541copyD5KLDUw$default(LayoutCorner layoutCorner, float f, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             f = layoutCorner.radius;
         }
         if ((i & 2) != 0) {
             z = layoutCorner.isFixed;
         }
-        return layoutCorner.m9534copyD5KLDUw(f, z);
+        return layoutCorner.m9543copyD5KLDUw(f, z);
     }
 
-    public final float m9533component1D9Ej5fM() {
+    public final float m9542component1D9Ej5fM() {
         return this.radius;
     }
 
@@ -31,7 +31,7 @@ public final class LayoutCorner {
         return this.isFixed;
     }
 
-    public final LayoutCorner m9534copyD5KLDUw(float f, boolean z) {
+    public final LayoutCorner m9543copyD5KLDUw(float f, boolean z) {
         return new LayoutCorner(f, z, null);
     }
 
@@ -59,7 +59,7 @@ public final class LayoutCorner {
         this.isFixed = z;
     }
 
-    public final float m9535getRadiusD9Ej5fM() {
+    public final float m9544getRadiusD9Ej5fM() {
         return this.radius;
     }
 

@@ -1,10 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <plurals name="ash_inspection_start_hint">
+        <item quantity="one">Найдите %1$d след пожара</item>
+        <item quantity="few">Найдите %1$d следа пожара</item>
+        <item quantity="many">Найдите %1$d следов пожара</item>
+        <item quantity="other">Найдите %1$d следа пожара</item>
+    </plurals>
     <plurals name="documents_health_flu_vaccine_hours_left">
         <item quantity="one">Осталось %1$d час</item>
         <item quantity="few">Осталось %1$d часа</item>
         <item quantity="many">Осталось %1$d часов</item>
         <item quantity="other">Осталось %1$d часа</item>
+    </plurals>
+    <plurals name="donate_auction_bids_count">
+        <item quantity="one">%d ставка</item>
+        <item quantity="few">%d ставки</item>
+        <item quantity="many">%d ставок</item>
+        <item quantity="other">%d ставок</item>
+    </plurals>
+    <plurals name="event_days_left">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
     </plurals>
     <plurals name="exo_controls_fastforward_by_amount_description">
         <item quantity="one">Fast forward %d second</item>
@@ -13,6 +31,30 @@
     <plurals name="exo_controls_rewind_by_amount_description">
         <item quantity="one">Rewind %d second</item>
         <item quantity="other">Rewind %d seconds</item>
+    </plurals>
+    <plurals name="fish_cutting_hud_jars">
+        <item quantity="one">До %d банки икры</item>
+        <item quantity="few">До %d банок икры</item>
+        <item quantity="many">До %d банок икры</item>
+        <item quantity="other">До %d банок икры</item>
+    </plurals>
+    <plurals name="fish_cutting_jars_black">
+        <item quantity="one">Банка чёрной икры</item>
+        <item quantity="few">Банки чёрной икры</item>
+        <item quantity="many">Банок чёрной икры</item>
+        <item quantity="other">Банки чёрной икры</item>
+    </plurals>
+    <plurals name="fish_cutting_jars_gold">
+        <item quantity="one">Банка золотой икры</item>
+        <item quantity="few">Банки золотой икры</item>
+        <item quantity="many">Банок золотой икры</item>
+        <item quantity="other">Банки золотой икры</item>
+    </plurals>
+    <plurals name="fish_cutting_jars_red">
+        <item quantity="one">Банка красной икры</item>
+        <item quantity="few">Банки красной икры</item>
+        <item quantity="many">Банок красной икры</item>
+        <item quantity="other">Банки красной икры</item>
     </plurals>
     <plurals name="ghetto_territories">
         <item quantity="one">%d территория</item>
@@ -23,6 +65,60 @@
     <plurals name="mtrl_badge_content_description">
         <item quantity="one">%d new notification</item>
         <item quantity="other">%d new notifications</item>
+    </plurals>
+    <plurals name="new_year_gifts_all_prizes_subtitle">
+        <item quantity="one">%1$d приз и эксклюзивная награда</item>
+        <item quantity="few">%1$d приза и эксклюзивная награда</item>
+        <item quantity="many">%1$d призов и эксклюзивная награда</item>
+        <item quantity="other">%1$d приза и эксклюзивная награда</item>
+    </plurals>
+    <plurals name="new_year_gifts_inside_prizes">
+        <item quantity="one">Внутри %1$d приз</item>
+        <item quantity="few">Внутри %1$d приза</item>
+        <item quantity="many">Внутри %1$d призов</item>
+        <item quantity="other">Внутри %1$d приза</item>
+    </plurals>
+    <plurals name="new_year_gifts_inside_prizes_wonder">
+        <item quantity="one">Внутри %1$d приз и Новогоднее чудо</item>
+        <item quantity="few">Внутри %1$d приза и Новогоднее чудо</item>
+        <item quantity="many">Внутри %1$d призов и Новогоднее чудо</item>
+        <item quantity="other">Внутри %1$d приза и Новогоднее чудо</item>
+    </plurals>
+    <plurals name="new_year_gifts_prizes_count">
+        <item quantity="one">%1$s приз</item>
+        <item quantity="few">%1$s приза</item>
+        <item quantity="many">%1$s призов</item>
+        <item quantity="other">%1$s приза</item>
+    </plurals>
+    <plurals name="new_year_mail_hours">
+        <item quantity="one">час</item>
+        <item quantity="few">часа</item>
+        <item quantity="many">часов</item>
+        <item quantity="other">часа</item>
+    </plurals>
+    <plurals name="new_year_mail_minutes">
+        <item quantity="one">минута</item>
+        <item quantity="few">минуты</item>
+        <item quantity="many">минут</item>
+        <item quantity="other">минуты</item>
+    </plurals>
+    <plurals name="new_year_mail_new_count">
+        <item quantity="one">%d новое</item>
+        <item quantity="few">%d новых</item>
+        <item quantity="many">%d новых</item>
+        <item quantity="other">%d новых</item>
+    </plurals>
+    <plurals name="new_year_mail_seconds">
+        <item quantity="one">секунда</item>
+        <item quantity="few">секунды</item>
+        <item quantity="many">секунд</item>
+        <item quantity="other">секунды</item>
+    </plurals>
+    <plurals name="new_year_mail_take_all_count">
+        <item quantity="one">%d письмо</item>
+        <item quantity="few">%d письма</item>
+        <item quantity="many">%d писем</item>
+        <item quantity="other">%d письма</item>
     </plurals>
     <plurals name="october_street_days">
         <item quantity="one">%1$d день</item>
@@ -65,5 +161,11 @@
         <item quantity="few">%d ранга</item>
         <item quantity="many">%d рангов</item>
         <item quantity="other">%d ранга</item>
+    </plurals>
+    <plurals name="wild_night_days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
     </plurals>
 </resources>

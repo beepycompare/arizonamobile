@@ -5,7 +5,7 @@ import io.appmetrica.analytics.ecommerce.ECommerceScreen;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class Kl extends ECommerceEvent {
-    public final Dj f636a;
+    public final Dj f639a;
     public final InterfaceC0626u8 b;
 
     public Kl(ECommerceScreen eCommerceScreen) {
@@ -27,11 +27,11 @@ public final class Kl extends ECommerceEvent {
     }
 
     public final String toString() {
-        return "ShownScreenInfoEvent{screen=" + this.f636a + ", converter=" + this.b + AbstractJsonLexerKt.END_OBJ;
+        return "ShownScreenInfoEvent{screen=" + this.f639a + ", converter=" + this.b + AbstractJsonLexerKt.END_OBJ;
     }
 
     public Kl(Dj dj, InterfaceC0626u8 interfaceC0626u8) {
-        this.f636a = dj;
+        this.f639a = dj;
         this.b = interfaceC0626u8;
     }
 }

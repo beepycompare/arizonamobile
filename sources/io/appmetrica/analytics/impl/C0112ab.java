@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.json.JSONObject;
 public final class C0112ab {
-    public static final HashSet f888a;
+    public static final HashSet f891a;
 
     static {
         HashSet hashSet = new HashSet();
-        f888a = hashSet;
+        f891a = hashSet;
         hashSet.add("get_ad");
         hashSet.add("report");
         hashSet.add("report_ad");

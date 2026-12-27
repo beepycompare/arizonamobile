@@ -26,16 +26,16 @@ public interface TimeSource {
 
         @Override
         public ComparableTimeMark markNow() {
-            return ValueTimeMark.m11470boximpl(m11469markNowz9LOYto());
+            return ValueTimeMark.m11482boximpl(m11481markNowz9LOYto());
         }
 
         @Override
         public TimeMark markNow() {
-            return ValueTimeMark.m11470boximpl(m11469markNowz9LOYto());
+            return ValueTimeMark.m11482boximpl(m11481markNowz9LOYto());
         }
 
-        public long m11469markNowz9LOYto() {
-            return MonotonicTimeSource.INSTANCE.m11464markNowz9LOYto();
+        public long m11481markNowz9LOYto() {
+            return MonotonicTimeSource.INSTANCE.m11476markNowz9LOYto();
         }
 
         public String toString() {
@@ -47,51 +47,51 @@ public interface TimeSource {
         public static final class ValueTimeMark implements ComparableTimeMark {
             private final long reading;
 
-            public static final ValueTimeMark m11470boximpl(long j) {
+            public static final ValueTimeMark m11482boximpl(long j) {
                 return new ValueTimeMark(j);
             }
 
-            public static long m11473constructorimpl(long j) {
+            public static long m11485constructorimpl(long j) {
                 return j;
             }
 
-            public static boolean m11475equalsimpl(long j, Object obj) {
-                return (obj instanceof ValueTimeMark) && j == ((ValueTimeMark) obj).m11487unboximpl();
+            public static boolean m11487equalsimpl(long j, Object obj) {
+                return (obj instanceof ValueTimeMark) && j == ((ValueTimeMark) obj).m11499unboximpl();
             }
 
-            public static final boolean m11476equalsimpl0(long j, long j2) {
+            public static final boolean m11488equalsimpl0(long j, long j2) {
                 return j == j2;
             }
 
-            public static int m11479hashCodeimpl(long j) {
+            public static int m11491hashCodeimpl(long j) {
                 return Long.hashCode(j);
             }
 
-            public static String m11484toStringimpl(long j) {
+            public static String m11496toStringimpl(long j) {
                 return "ValueTimeMark(reading=" + j + ')';
             }
 
             @Override
             public boolean equals(Object obj) {
-                return m11475equalsimpl(this.reading, obj);
+                return m11487equalsimpl(this.reading, obj);
             }
 
             @Override
             public int hashCode() {
-                return m11479hashCodeimpl(this.reading);
+                return m11491hashCodeimpl(this.reading);
             }
 
             public String toString() {
-                return m11484toStringimpl(this.reading);
+                return m11496toStringimpl(this.reading);
             }
 
-            public final long m11487unboximpl() {
+            public final long m11499unboximpl() {
                 return this.reading;
             }
 
-            public static int m11472compareToimpl(long j, ComparableTimeMark other) {
+            public static int m11484compareToimpl(long j, ComparableTimeMark other) {
                 Intrinsics.checkNotNullParameter(other, "other");
-                return m11470boximpl(j).compareTo(other);
+                return m11482boximpl(j).compareTo(other);
             }
 
             @Override
@@ -100,92 +100,92 @@ public interface TimeSource {
             }
 
             @Override
-            public ComparableTimeMark mo11341minusLRDsOJo(long j) {
-                return m11470boximpl(m11485minusLRDsOJo(j));
+            public ComparableTimeMark mo11353minusLRDsOJo(long j) {
+                return m11482boximpl(m11497minusLRDsOJo(j));
             }
 
             @Override
-            public TimeMark mo11341minusLRDsOJo(long j) {
-                return m11470boximpl(m11485minusLRDsOJo(j));
+            public TimeMark mo11353minusLRDsOJo(long j) {
+                return m11482boximpl(m11497minusLRDsOJo(j));
             }
 
             @Override
-            public ComparableTimeMark mo11343plusLRDsOJo(long j) {
-                return m11470boximpl(m11486plusLRDsOJo(j));
+            public ComparableTimeMark mo11355plusLRDsOJo(long j) {
+                return m11482boximpl(m11498plusLRDsOJo(j));
             }
 
             @Override
-            public TimeMark mo11343plusLRDsOJo(long j) {
-                return m11470boximpl(m11486plusLRDsOJo(j));
+            public TimeMark mo11355plusLRDsOJo(long j) {
+                return m11482boximpl(m11498plusLRDsOJo(j));
             }
 
             private ValueTimeMark(long j) {
                 this.reading = j;
             }
 
-            public static long m11474elapsedNowUwyO8pc(long j) {
-                return MonotonicTimeSource.INSTANCE.m11463elapsedFrom6eNON_k(j);
+            public static long m11486elapsedNowUwyO8pc(long j) {
+                return MonotonicTimeSource.INSTANCE.m11475elapsedFrom6eNON_k(j);
             }
 
             @Override
-            public long mo11340elapsedNowUwyO8pc() {
-                return m11474elapsedNowUwyO8pc(this.reading);
+            public long mo11352elapsedNowUwyO8pc() {
+                return m11486elapsedNowUwyO8pc(this.reading);
             }
 
-            public static long m11483plusLRDsOJo(long j, long j2) {
-                return MonotonicTimeSource.INSTANCE.m11461adjustReading6QKq23U(j, j2);
+            public static long m11495plusLRDsOJo(long j, long j2) {
+                return MonotonicTimeSource.INSTANCE.m11473adjustReading6QKq23U(j, j2);
             }
 
-            public long m11486plusLRDsOJo(long j) {
-                return m11483plusLRDsOJo(this.reading, j);
+            public long m11498plusLRDsOJo(long j) {
+                return m11495plusLRDsOJo(this.reading, j);
             }
 
-            public static long m11481minusLRDsOJo(long j, long j2) {
-                return MonotonicTimeSource.INSTANCE.m11461adjustReading6QKq23U(j, Duration.m11396unaryMinusUwyO8pc(j2));
+            public static long m11493minusLRDsOJo(long j, long j2) {
+                return MonotonicTimeSource.INSTANCE.m11473adjustReading6QKq23U(j, Duration.m11408unaryMinusUwyO8pc(j2));
             }
 
-            public long m11485minusLRDsOJo(long j) {
-                return m11481minusLRDsOJo(this.reading, j);
+            public long m11497minusLRDsOJo(long j) {
+                return m11493minusLRDsOJo(this.reading, j);
             }
 
-            public static boolean m11478hasPassedNowimpl(long j) {
-                return !Duration.m11378isNegativeimpl(m11474elapsedNowUwyO8pc(j));
+            public static boolean m11490hasPassedNowimpl(long j) {
+                return !Duration.m11390isNegativeimpl(m11486elapsedNowUwyO8pc(j));
             }
 
             @Override
             public boolean hasPassedNow() {
-                return m11478hasPassedNowimpl(this.reading);
+                return m11490hasPassedNowimpl(this.reading);
             }
 
-            public static boolean m11477hasNotPassedNowimpl(long j) {
-                return Duration.m11378isNegativeimpl(m11474elapsedNowUwyO8pc(j));
+            public static boolean m11489hasNotPassedNowimpl(long j) {
+                return Duration.m11390isNegativeimpl(m11486elapsedNowUwyO8pc(j));
             }
 
             @Override
             public boolean hasNotPassedNow() {
-                return m11477hasNotPassedNowimpl(this.reading);
+                return m11489hasNotPassedNowimpl(this.reading);
             }
 
             @Override
-            public long mo11342minusUwyO8pc(ComparableTimeMark other) {
+            public long mo11354minusUwyO8pc(ComparableTimeMark other) {
                 Intrinsics.checkNotNullParameter(other, "other");
-                return m11482minusUwyO8pc(this.reading, other);
+                return m11494minusUwyO8pc(this.reading, other);
             }
 
-            public static long m11482minusUwyO8pc(long j, ComparableTimeMark other) {
+            public static long m11494minusUwyO8pc(long j, ComparableTimeMark other) {
                 Intrinsics.checkNotNullParameter(other, "other");
                 if (!(other instanceof ValueTimeMark)) {
-                    throw new IllegalArgumentException("Subtracting or comparing time marks from different time sources is not possible: " + ((Object) m11484toStringimpl(j)) + " and " + other);
+                    throw new IllegalArgumentException("Subtracting or comparing time marks from different time sources is not possible: " + ((Object) m11496toStringimpl(j)) + " and " + other);
                 }
-                return m11480minus6eNON_k(j, ((ValueTimeMark) other).m11487unboximpl());
+                return m11492minus6eNON_k(j, ((ValueTimeMark) other).m11499unboximpl());
             }
 
-            public static final long m11480minus6eNON_k(long j, long j2) {
-                return MonotonicTimeSource.INSTANCE.m11462differenceBetweenfRLX17w(j, j2);
+            public static final long m11492minus6eNON_k(long j, long j2) {
+                return MonotonicTimeSource.INSTANCE.m11474differenceBetweenfRLX17w(j, j2);
             }
 
-            public static final int m11471compareTo6eNON_k(long j, long j2) {
-                return Duration.m11351compareToLRDsOJo(m11480minus6eNON_k(j, j2), Duration.Companion.m11447getZEROUwyO8pc());
+            public static final int m11483compareTo6eNON_k(long j, long j2) {
+                return Duration.m11363compareToLRDsOJo(m11492minus6eNON_k(j, j2), Duration.Companion.m11459getZEROUwyO8pc());
             }
         }
     }

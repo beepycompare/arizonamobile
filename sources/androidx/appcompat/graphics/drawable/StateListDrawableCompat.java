@@ -11,6 +11,7 @@ import androidx.appcompat.resources.Compatibility;
 import androidx.appcompat.resources.R;
 import androidx.appcompat.widget.ResourceManagerInternal;
 import androidx.core.content.res.TypedArrayUtils;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import java.io.IOException;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
@@ -79,7 +80,7 @@ public class StateListDrawableCompat extends DrawableContainerCompat {
             if (depth2 < depth && next2 == 3) {
                 return;
             }
-            if (next2 == 2 && depth2 <= depth && xmlPullParser.getName().equals("item")) {
+            if (next2 == 2 && depth2 <= depth && xmlPullParser.getName().equals(FishingGameProtocol.CATCH_TYPE_ITEM)) {
                 TypedArray obtainAttributes = TypedArrayUtils.obtainAttributes(resources, theme, attributeSet, R.styleable.StateListDrawableItem);
                 int resourceId = obtainAttributes.getResourceId(R.styleable.StateListDrawableItem_android_drawable, -1);
                 Drawable drawable = resourceId > 0 ? ResourceManagerInternal.get().getDrawable(context, resourceId) : null;

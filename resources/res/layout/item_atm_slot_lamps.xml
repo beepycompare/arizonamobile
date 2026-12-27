@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:textSize="@dimen/_6sdp" android:textColor="#ff3b45" android:layout_gravity="top|center_horizontal" android:id="@+id/slotErrorHint" android:background="@drawable/atm_lamps_error_hint" android:paddingTop="@dimen/_1sdp" android:paddingBottom="@dimen/_1sdp" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp" android:text="@string/atm_lamps_wrong_color" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:paddingStart="@dimen/_3sdp" android:paddingEnd="@dimen/_3sdp"/>
+    <FrameLayout android:layout_gravity="bottom|center_horizontal" android:id="@+id/tray" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_61sdp" android:layout_height="@dimen/_112sdp">
+        <ImageView android:id="@+id/slotBody" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/atm_lamps_box_red" android:scaleType="fitXY"/>
+        <ImageView android:id="@+id/slotBill1" android:layout_marginTop="@dimen/_76sdp" android:layout_marginStart="@dimen/_12sdp" style="@style/AtmLampsSortedBulb"/>
+        <ImageView android:id="@+id/slotBill2" android:layout_marginTop="@dimen/_75sdp" android:layout_marginStart="@dimen/_31sdp" style="@style/AtmLampsSortedBulb"/>
+        <ImageView android:id="@+id/slotBill3" android:layout_marginTop="@dimen/_55sdp" android:layout_marginStart="@dimen/_11sdp" style="@style/AtmLampsSortedBulb"/>
+        <ImageView android:id="@+id/slotBill4" android:layout_marginTop="@dimen/_54sdp" android:layout_marginStart="@dimen/_32sdp" style="@style/AtmLampsSortedBulb"/>
+        <ImageView android:id="@+id/slotBill5" android:layout_marginTop="@dimen/_33sdp" android:layout_marginStart="@dimen/_12sdp" style="@style/AtmLampsSortedBulb"/>
+        <ImageView android:id="@+id/slotBill6" android:layout_marginTop="@dimen/_33sdp" android:layout_marginStart="@dimen/_31sdp" style="@style/AtmLampsSortedBulb"/>
+        <ImageView android:id="@+id/slotBill7" android:layout_marginTop="@dimen/_11sdp" android:layout_marginStart="@dimen/_11sdp" style="@style/AtmLampsSortedBulb"/>
+        <ImageView android:id="@+id/slotBill8" android:layout_marginTop="@dimen/_11sdp" android:layout_marginStart="@dimen/_32sdp" style="@style/AtmLampsSortedBulb"/>
+        <TextView android:textSize="@dimen/_6sdp" android:textColor="#352719" android:layout_gravity="bottom|center_horizontal" android:id="@+id/slotLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_5sdp" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+    </FrameLayout>
+</FrameLayout>

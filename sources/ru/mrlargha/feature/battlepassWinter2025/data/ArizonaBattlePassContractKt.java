@@ -13,7 +13,7 @@ public final class ArizonaBattlePassContractKt {
                 trimStart = null;
             }
             if (trimStart != null) {
-                String trimEnd = StringsKt.trimEnd(FirebaseConfigHelper.INSTANCE.getProjectResourceUrl(false), '/');
+                String trimEnd = StringsKt.trimEnd(FirebaseConfigHelper.getProjectResourceUrl$default(FirebaseConfigHelper.INSTANCE, false, 1, null), '/');
                 return (StringsKt.contains$default((CharSequence) trimStart, '/', false, 2, (Object) null) ? new StringBuilder().append(trimEnd).append("/").append(trimStart) : new StringBuilder().append(trimEnd).append("/assets/images/donate/").append(trimStart).append(".webp")).toString();
             }
         }

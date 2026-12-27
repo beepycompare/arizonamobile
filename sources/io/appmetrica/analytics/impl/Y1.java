@@ -12,25 +12,25 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 public final class Y1 {
     public static C1 d;
-    public final Context f852a;
+    public final Context f855a;
     public final B1 b;
     public A1 c;
 
     public Y1(Context context, B1 b1) {
-        this.f852a = context;
+        this.f855a = context;
         this.b = b1;
     }
 
     public final void b() {
-        Na.a(this.f852a);
-        PublicLogger.Companion.init(this.f852a);
-        Context context = this.f852a;
+        Na.a(this.f855a);
+        PublicLogger.Companion.init(this.f855a);
+        Context context = this.f855a;
         B1 b1 = this.b;
         if (d == null) {
             O1 o1 = new O1(context, b1, new C0597t5(context));
             Gk gk = Na.I.v;
             R1 r1 = new R1(o1);
-            LinkedHashMap linkedHashMap = gk.f568a;
+            LinkedHashMap linkedHashMap = gk.f571a;
             Object obj = linkedHashMap.get(1);
             if (obj == null) {
                 obj = new ArrayList();
@@ -43,7 +43,7 @@ public final class Y1 {
         if (c1 != null) {
             this.c = new A1(c1);
             Na na = Na.I;
-            na.f = new Mj(na.f685a, new Nj(c1));
+            na.f = new Mj(na.f688a, new Nj(c1));
             c1.onCreate();
         }
     }

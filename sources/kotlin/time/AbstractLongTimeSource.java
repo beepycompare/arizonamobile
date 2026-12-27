@@ -75,46 +75,46 @@ public abstract class AbstractLongTimeSource implements TimeSource.WithComparabl
         }
 
         @Override
-        public ComparableTimeMark mo11341minusLRDsOJo(long j) {
-            return ComparableTimeMark.DefaultImpls.m11345minusLRDsOJo(this, j);
+        public ComparableTimeMark mo11353minusLRDsOJo(long j) {
+            return ComparableTimeMark.DefaultImpls.m11357minusLRDsOJo(this, j);
         }
 
         @Override
-        public long mo11340elapsedNowUwyO8pc() {
-            return Duration.m11380minusLRDsOJo(LongSaturatedMathKt.saturatingOriginsDiff(this.timeSource.adjustedRead(), this.startedAt, this.timeSource.getUnit()), this.offset);
+        public long mo11352elapsedNowUwyO8pc() {
+            return Duration.m11392minusLRDsOJo(LongSaturatedMathKt.saturatingOriginsDiff(this.timeSource.adjustedRead(), this.startedAt, this.timeSource.getUnit()), this.offset);
         }
 
         @Override
-        public ComparableTimeMark mo11343plusLRDsOJo(long j) {
+        public ComparableTimeMark mo11355plusLRDsOJo(long j) {
             DurationUnit unit = this.timeSource.getUnit();
-            if (Duration.m11377isInfiniteimpl(j)) {
-                return new LongTimeMark(LongSaturatedMathKt.m11459saturatingAddNuflL3o(this.startedAt, unit, j), this.timeSource, Duration.Companion.m11447getZEROUwyO8pc(), null);
+            if (Duration.m11389isInfiniteimpl(j)) {
+                return new LongTimeMark(LongSaturatedMathKt.m11471saturatingAddNuflL3o(this.startedAt, unit, j), this.timeSource, Duration.Companion.m11459getZEROUwyO8pc(), null);
             }
-            long m11395truncateToUwyO8pc$kotlin_stdlib = Duration.m11395truncateToUwyO8pc$kotlin_stdlib(j, unit);
-            long m11381plusLRDsOJo = Duration.m11381plusLRDsOJo(Duration.m11380minusLRDsOJo(j, m11395truncateToUwyO8pc$kotlin_stdlib), this.offset);
-            long m11459saturatingAddNuflL3o = LongSaturatedMathKt.m11459saturatingAddNuflL3o(this.startedAt, unit, m11395truncateToUwyO8pc$kotlin_stdlib);
-            long m11395truncateToUwyO8pc$kotlin_stdlib2 = Duration.m11395truncateToUwyO8pc$kotlin_stdlib(m11381plusLRDsOJo, unit);
-            long m11459saturatingAddNuflL3o2 = LongSaturatedMathKt.m11459saturatingAddNuflL3o(m11459saturatingAddNuflL3o, unit, m11395truncateToUwyO8pc$kotlin_stdlib2);
-            long m11380minusLRDsOJo = Duration.m11380minusLRDsOJo(m11381plusLRDsOJo, m11395truncateToUwyO8pc$kotlin_stdlib2);
-            long m11365getInWholeNanosecondsimpl = Duration.m11365getInWholeNanosecondsimpl(m11380minusLRDsOJo);
-            if (m11459saturatingAddNuflL3o2 != 0 && m11365getInWholeNanosecondsimpl != 0 && (m11459saturatingAddNuflL3o2 ^ m11365getInWholeNanosecondsimpl) < 0) {
-                long duration = DurationKt.toDuration(MathKt.getSign(m11365getInWholeNanosecondsimpl), unit);
-                m11459saturatingAddNuflL3o2 = LongSaturatedMathKt.m11459saturatingAddNuflL3o(m11459saturatingAddNuflL3o2, unit, duration);
-                m11380minusLRDsOJo = Duration.m11380minusLRDsOJo(m11380minusLRDsOJo, duration);
+            long m11407truncateToUwyO8pc$kotlin_stdlib = Duration.m11407truncateToUwyO8pc$kotlin_stdlib(j, unit);
+            long m11393plusLRDsOJo = Duration.m11393plusLRDsOJo(Duration.m11392minusLRDsOJo(j, m11407truncateToUwyO8pc$kotlin_stdlib), this.offset);
+            long m11471saturatingAddNuflL3o = LongSaturatedMathKt.m11471saturatingAddNuflL3o(this.startedAt, unit, m11407truncateToUwyO8pc$kotlin_stdlib);
+            long m11407truncateToUwyO8pc$kotlin_stdlib2 = Duration.m11407truncateToUwyO8pc$kotlin_stdlib(m11393plusLRDsOJo, unit);
+            long m11471saturatingAddNuflL3o2 = LongSaturatedMathKt.m11471saturatingAddNuflL3o(m11471saturatingAddNuflL3o, unit, m11407truncateToUwyO8pc$kotlin_stdlib2);
+            long m11392minusLRDsOJo = Duration.m11392minusLRDsOJo(m11393plusLRDsOJo, m11407truncateToUwyO8pc$kotlin_stdlib2);
+            long m11377getInWholeNanosecondsimpl = Duration.m11377getInWholeNanosecondsimpl(m11392minusLRDsOJo);
+            if (m11471saturatingAddNuflL3o2 != 0 && m11377getInWholeNanosecondsimpl != 0 && (m11471saturatingAddNuflL3o2 ^ m11377getInWholeNanosecondsimpl) < 0) {
+                long duration = DurationKt.toDuration(MathKt.getSign(m11377getInWholeNanosecondsimpl), unit);
+                m11471saturatingAddNuflL3o2 = LongSaturatedMathKt.m11471saturatingAddNuflL3o(m11471saturatingAddNuflL3o2, unit, duration);
+                m11392minusLRDsOJo = Duration.m11392minusLRDsOJo(m11392minusLRDsOJo, duration);
             }
-            if ((1 | (m11459saturatingAddNuflL3o2 - 1)) == Long.MAX_VALUE) {
-                m11380minusLRDsOJo = Duration.Companion.m11447getZEROUwyO8pc();
+            if ((1 | (m11471saturatingAddNuflL3o2 - 1)) == Long.MAX_VALUE) {
+                m11392minusLRDsOJo = Duration.Companion.m11459getZEROUwyO8pc();
             }
-            return new LongTimeMark(m11459saturatingAddNuflL3o2, this.timeSource, m11380minusLRDsOJo, null);
+            return new LongTimeMark(m11471saturatingAddNuflL3o2, this.timeSource, m11392minusLRDsOJo, null);
         }
 
         @Override
-        public long mo11342minusUwyO8pc(ComparableTimeMark other) {
+        public long mo11354minusUwyO8pc(ComparableTimeMark other) {
             Intrinsics.checkNotNullParameter(other, "other");
             if (other instanceof LongTimeMark) {
                 LongTimeMark longTimeMark = (LongTimeMark) other;
                 if (Intrinsics.areEqual(this.timeSource, longTimeMark.timeSource)) {
-                    return Duration.m11381plusLRDsOJo(LongSaturatedMathKt.saturatingOriginsDiff(this.startedAt, longTimeMark.startedAt, this.timeSource.getUnit()), Duration.m11380minusLRDsOJo(this.offset, longTimeMark.offset));
+                    return Duration.m11393plusLRDsOJo(LongSaturatedMathKt.saturatingOriginsDiff(this.startedAt, longTimeMark.startedAt, this.timeSource.getUnit()), Duration.m11392minusLRDsOJo(this.offset, longTimeMark.offset));
                 }
             }
             throw new IllegalArgumentException("Subtracting or comparing time marks from different time sources is not possible: " + this + " and " + other);
@@ -122,21 +122,21 @@ public abstract class AbstractLongTimeSource implements TimeSource.WithComparabl
 
         @Override
         public boolean equals(Object obj) {
-            return (obj instanceof LongTimeMark) && Intrinsics.areEqual(this.timeSource, ((LongTimeMark) obj).timeSource) && Duration.m11357equalsimpl0(mo11342minusUwyO8pc((ComparableTimeMark) obj), Duration.Companion.m11447getZEROUwyO8pc());
+            return (obj instanceof LongTimeMark) && Intrinsics.areEqual(this.timeSource, ((LongTimeMark) obj).timeSource) && Duration.m11369equalsimpl0(mo11354minusUwyO8pc((ComparableTimeMark) obj), Duration.Companion.m11459getZEROUwyO8pc());
         }
 
         @Override
         public int hashCode() {
-            return (Duration.m11373hashCodeimpl(this.offset) * 37) + Long.hashCode(this.startedAt);
+            return (Duration.m11385hashCodeimpl(this.offset) * 37) + Long.hashCode(this.startedAt);
         }
 
         public String toString() {
-            return "LongTimeMark(" + this.startedAt + DurationUnitKt.shortName(this.timeSource.getUnit()) + " + " + ((Object) Duration.m11392toStringimpl(this.offset)) + ", " + this.timeSource + ')';
+            return "LongTimeMark(" + this.startedAt + DurationUnitKt.shortName(this.timeSource.getUnit()) + " + " + ((Object) Duration.m11404toStringimpl(this.offset)) + ", " + this.timeSource + ')';
         }
     }
 
     @Override
     public ComparableTimeMark markNow() {
-        return new LongTimeMark(adjustedRead(), this, Duration.Companion.m11447getZEROUwyO8pc(), null);
+        return new LongTimeMark(adjustedRead(), this, Duration.Companion.m11459getZEROUwyO8pc(), null);
     }
 }

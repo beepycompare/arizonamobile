@@ -4,7 +4,6 @@ import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Pair;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.adjust.sdk.Constants;
 import io.appmetrica.analytics.coreapi.internal.data.IBinaryDataHelper;
 import java.util.HashSet;
@@ -22,8 +21,8 @@ public final class C0221eh extends AbstractC0299hh {
         }
         try {
             JSONObject jSONObject = new JSONObject(value);
-            if (TtmlNode.TEXT_EMPHASIS_MARK_OPEN.equals(jSONObject.optString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY))) {
-                ap apVar = this.f1021a.t;
+            if (TtmlNode.TEXT_EMPHASIS_MARK_OPEN.equals(jSONObject.optString("type"))) {
+                ap apVar = this.f1024a.t;
                 synchronized (apVar) {
                     apVar.c(apVar.b() + 1);
                 }
@@ -41,12 +40,12 @@ public final class C0221eh extends AbstractC0299hh {
     }
 
     public final void b() {
-        ap apVar = this.f1021a.t;
+        ap apVar = this.f1024a.t;
         synchronized (apVar) {
             apVar.a(apVar.a() + 1);
         }
-        this.f1021a.z();
-        C0265g9 c0265g9 = this.f1021a.l;
+        this.f1024a.z();
+        C0265g9 c0265g9 = this.f1024a.l;
         if (c0265g9.c == null) {
             c0265g9.a();
         }
@@ -55,11 +54,11 @@ public final class C0221eh extends AbstractC0299hh {
         c0317i9.b = new HashSet();
         c0317i9.d = 0;
         C0317i9 c0317i92 = c0265g9.c;
-        c0317i92.f1034a = true;
+        c0317i92.f1037a = true;
         C0394l9 c0394l9 = c0265g9.b;
         IBinaryDataHelper iBinaryDataHelper = c0394l9.c;
         C0368k9 c0368k9 = c0394l9.b;
-        c0394l9.f1081a.getClass();
+        c0394l9.f1084a.getClass();
         iBinaryDataHelper.insert("event_hashes", c0368k9.toByteArray((C0368k9) C0342j9.a(c0317i92)));
     }
 
@@ -68,7 +67,7 @@ public final class C0221eh extends AbstractC0299hh {
             try {
                 String queryParameter = Uri.parse(str).getQueryParameter(Constants.REFERRER);
                 if (!TextUtils.isEmpty(queryParameter)) {
-                    C0750z2 c0750z2 = this.f1021a.t().y;
+                    C0750z2 c0750z2 = this.f1024a.t().y;
                     for (String str2 : Uri.decode(queryParameter).split("&")) {
                         String decode = Uri.decode(str2);
                         int indexOf = decode.indexOf("=");
@@ -89,8 +88,8 @@ public final class C0221eh extends AbstractC0299hh {
             return true;
         }
         if (c0750z2 != null) {
-            for (Pair pair : c0750z2.f1309a) {
-                if (Oo.a(pair.first, str) && ((obj = pair.second) == null || ((C0724y2) obj).f1289a.equals(str2))) {
+            for (Pair pair : c0750z2.f1312a) {
+                if (Oo.a(pair.first, str) && ((obj = pair.second) == null || ((C0724y2) obj).f1292a.equals(str2))) {
                     return true;
                 }
             }

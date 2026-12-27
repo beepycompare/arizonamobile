@@ -305,7 +305,7 @@ public final class Dispatcher {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "executorService", imports = {}))
-    public final ExecutorService m11740deprecated_executorService() {
+    public final ExecutorService m11752deprecated_executorService() {
         return executorService();
     }
 }

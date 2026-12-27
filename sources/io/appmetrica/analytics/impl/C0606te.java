@@ -6,17 +6,17 @@ import io.appmetrica.analytics.coreapi.internal.io.SslSocketFactoryProvider;
 import io.appmetrica.analytics.modulesapi.internal.network.SimpleNetworkApi;
 import io.appmetrica.analytics.modulesapi.internal.service.ServiceNetworkContext;
 public final class C0606te implements ServiceNetworkContext {
-    public final C0649v5 f1220a;
+    public final C0649v5 f1223a;
     public final String b = new Fo().a();
     public final Xl c = new Xl();
 
     public C0606te(Context context) {
-        this.f1220a = new C0649v5(new F5(context), new Ji(Na.k().h()));
+        this.f1223a = new C0649v5(new F5(context), new Ji(Na.k().h()));
     }
 
     @Override
     public final IExecutionPolicy getExecutionPolicy() {
-        return this.f1220a;
+        return this.f1223a;
     }
 
     @Override

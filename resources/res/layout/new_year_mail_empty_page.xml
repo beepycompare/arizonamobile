@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:paddingTop="@dimen/_11sdp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/_20sdp" android:paddingEnd="@dimen/_20sdp">
+        <ImageView android:id="@+id/iv_stamp" android:layout_width="@dimen/_76sdp" android:layout_height="@dimen/_43sdp" android:src="@drawable/new_year_mail_postmark_empty" android:alpha="0.7"/>
+        <ImageView android:id="@+id/iv_moon" android:visibility="gone" android:layout_width="@dimen/_65sdp" android:layout_height="@dimen/_65sdp" android:src="@drawable/new_year_mail_moon"/>
+        <TextView android:textSize="@dimen/_12sdp" android:textColor="#ff172c24" android:gravity="center" android:id="@+id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:letterSpacing="0.01"/>
+        <TextView android:textSize="@dimen/_7sdp" android:textColor="#b3314637" android:gravity="center" android:id="@+id/tv_text" android:layout_width="@dimen/_198sdp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp" android:lineSpacingMultiplier="1.2" android:fontFamily="@font/heading_now_64_regular"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/countdown" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp">
+            <include android:id="@+id/tile_hours" layout="@layout/new_year_mail_timer_tile"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/NewYearMailColon"/>
+            <include android:id="@+id/tile_minutes" layout="@layout/new_year_mail_timer_tile"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/NewYearMailColon"/>
+            <include android:id="@+id/tile_seconds" layout="@layout/new_year_mail_timer_tile"/>
+        </LinearLayout>
+        <TextView android:textSize="@dimen/_6sdp" android:textColor="#8c314637" android:gravity="center" android:id="@+id/tv_caption" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium"/>
+        <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/card_last" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_7sdp" app:backgroundMainColor="#0f172c24" app:corners="@dimen/_4sdp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="@dimen/_3sdp" android:paddingBottom="@dimen/_3sdp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/_5sdp" android:paddingEnd="@dimen/_5sdp">
+                <ImageView android:layout_width="@dimen/_6sdp" android:layout_height="@dimen/_6sdp" android:src="@drawable/new_year_mail_ic_clock" android:tint="#ff5b6b60"/>
+                <TextView android:textSize="@dimen/_6sdp" android:textColor="#ff5b6b60" android:id="@+id/tv_last" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium" android:layout_marginStart="@dimen/_3sdp"/>
+            </LinearLayout>
+        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+        <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/btn_remind" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="wrap_content" android:layout_height="@dimen/_22sdp" android:layout_marginTop="@dimen/_6sdp" android:minWidth="@dimen/_111sdp" app:backgroundMainColor="#99ffffff" app:borderMainColor="#40172c24" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_6sdp">
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingStart="@dimen/_9sdp" android:paddingEnd="@dimen/_9sdp">
+                <ImageView android:id="@+id/iv_remind" android:layout_width="@dimen/_8sdp" android:layout_height="@dimen/_8sdp" android:src="@drawable/new_year_mail_ic_bell" android:tint="#ff172c24"/>
+                <TextView android:textSize="@dimen/_6sdp" android:textColor="#ff172c24" android:id="@+id/tv_remind" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:layout_marginStart="@dimen/_4sdp" android:letterSpacing="0.03"/>
+            </LinearLayout>
+        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    </LinearLayout>
+</FrameLayout>

@@ -190,7 +190,7 @@ public final class ModsSynchronizer {
     }
 
     public final JSONObject lastGood(String source) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         File root;
         JSONObject readManifest;
         Intrinsics.checkNotNullParameter(source, "source");
@@ -201,7 +201,7 @@ public final class ModsSynchronizer {
             readManifest = readManifest(root);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
         if (!Intrinsics.areEqual(readManifest.getString("sourceUri"), source)) {
             throw new IllegalArgumentException("Failed requirement.".toString());
@@ -223,11 +223,11 @@ public final class ModsSynchronizer {
                 throw new IllegalArgumentException("Failed requirement.".toString());
             }
         }
-        m9975constructorimpl = Result.m9975constructorimpl(configuration(root));
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = null;
+        m9987constructorimpl = Result.m9987constructorimpl(configuration(root));
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = null;
         }
-        return (JSONObject) m9975constructorimpl;
+        return (JSONObject) m9987constructorimpl;
     }
 
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u001f\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0016"}, d2 = {"Lcom/miami/game/core/settings/mods/ModsSynchronizer$Pending;", "", UtilsKt.SCHEME_FILE, "Lcom/miami/game/core/settings/mods/ModsDocuments$Entry;", "previous", "Lorg/json/JSONObject;", "<init>", "(Lcom/miami/game/core/settings/mods/ModsDocuments$Entry;Lorg/json/JSONObject;)V", "getFile", "()Lcom/miami/game/core/settings/mods/ModsDocuments$Entry;", "getPrevious", "()Lorg/json/JSONObject;", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
@@ -362,11 +362,11 @@ public final class ModsSynchronizer {
             }
             Result.Companion companion = Result.Companion;
             ModsSynchronizer modsSynchronizer = this;
-            Object m9975constructorimpl = Result.m9975constructorimpl(readManifest(root));
-            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                m9975constructorimpl = null;
+            Object m9987constructorimpl = Result.m9987constructorimpl(readManifest(root));
+            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                m9987constructorimpl = null;
             }
-            JSONObject jSONObject = (JSONObject) m9975constructorimpl;
+            JSONObject jSONObject = (JSONObject) m9987constructorimpl;
             if (jSONObject == null || !Intrinsics.areEqual(jSONObject.optString("sourceUri"), source)) {
                 jSONObject = null;
             }

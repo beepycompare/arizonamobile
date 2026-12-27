@@ -10,6 +10,8 @@ import androidx.room.util.DBUtil;
 import androidx.room.util.TableInfo;
 import androidx.sqlite.SQLite;
 import androidx.sqlite.SQLiteConnection;
+import com.arizonagames.feature.minigames.ashinspection.AshInspectionProtocol;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import io.appmetrica.analytics.impl.M2;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -87,7 +89,7 @@ public final class AppDatabase_Impl extends AppDatabase {
                 Intrinsics.checkNotNullParameter(connection, "connection");
                 LinkedHashMap linkedHashMap = new LinkedHashMap();
                 linkedHashMap.put("slot", new TableInfo.Column("slot", "INTEGER", true, 1, null, 1));
-                linkedHashMap.put("item", new TableInfo.Column("item", "INTEGER", false, 0, null, 1));
+                linkedHashMap.put(FishingGameProtocol.CATCH_TYPE_ITEM, new TableInfo.Column(FishingGameProtocol.CATCH_TYPE_ITEM, "INTEGER", false, 0, null, 1));
                 linkedHashMap.put(TtmlNode.ATTR_ID, new TableInfo.Column(TtmlNode.ATTR_ID, "INTEGER", true, 0, null, 1));
                 linkedHashMap.put("text", new TableInfo.Column("text", "TEXT", false, 0, null, 1));
                 linkedHashMap.put("item_type", new TableInfo.Column("item_type", "INTEGER", false, 0, null, 1));
@@ -101,7 +103,7 @@ public final class AppDatabase_Impl extends AppDatabase {
                 linkedHashMap.put("isActive", new TableInfo.Column("isActive", "INTEGER", false, 0, null, 1));
                 linkedHashMap.put("itemStrength", new TableInfo.Column("itemStrength", "INTEGER", false, 0, null, 1));
                 linkedHashMap.put("blackout", new TableInfo.Column("blackout", "INTEGER", false, 0, null, 1));
-                linkedHashMap.put("time", new TableInfo.Column("time", "INTEGER", false, 0, null, 1));
+                linkedHashMap.put(AshInspectionProtocol.REASON_TIME, new TableInfo.Column(AshInspectionProtocol.REASON_TIME, "INTEGER", false, 0, null, 1));
                 linkedHashMap.put("acsSlot", new TableInfo.Column("acsSlot", "INTEGER", false, 0, null, 1));
                 linkedHashMap.put("inventoryType", new TableInfo.Column("inventoryType", "INTEGER", true, 0, null, 1));
                 linkedHashMap.put("isColored", new TableInfo.Column("isColored", "INTEGER", true, 0, null, 1));

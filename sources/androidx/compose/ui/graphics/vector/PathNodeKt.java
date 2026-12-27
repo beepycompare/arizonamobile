@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.compose.ui.graphics.vector.PathNode;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.media3.extractor.text.ttml.TtmlNode;
+import com.arizonagames.feature.arizona.newyeargifts.pages.NewYearGiftsOpenPage;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Metadata;
@@ -74,7 +75,7 @@ public final class PathNodeKt {
                     i2 += 2;
                 }
                 return;
-            case 'M':
+            case NewYearGiftsOpenPage.CLOSED_BACKGROUND_ALPHA:
                 pathMoveNodeFromArgs(arrayList, fArr, i);
                 return;
             case 'Q':

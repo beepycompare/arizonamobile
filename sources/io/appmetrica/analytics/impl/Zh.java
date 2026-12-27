@@ -16,7 +16,7 @@ public class Zh extends Y3 {
     public final Bundle c() {
         Bundle bundle = new Bundle();
         this.b.toBundle(bundle);
-        C0169cg c0169cg = this.f854a;
+        C0169cg c0169cg = this.f857a;
         synchronized (c0169cg) {
             bundle.putParcelable("PROCESS_CFG_OBJ", c0169cg);
         }
@@ -26,7 +26,7 @@ public class Zh extends Y3 {
     public final synchronized String d() {
         W8 w8;
         w8 = this.c;
-        return w8.f826a.isEmpty() ? null : new JSONObject(w8.f826a).toString();
+        return w8.f829a.isEmpty() ? null : new JSONObject(w8.f829a).toString();
     }
 
     public final synchronized String e() {

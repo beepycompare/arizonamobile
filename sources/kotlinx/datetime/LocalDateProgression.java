@@ -94,7 +94,7 @@ public class LocalDateProgression implements Collection<LocalDate>, KMappedMarke
     }
 
     public LocalDateProgression(LocalDate start, LocalDate endInclusive, long j) {
-        this(LongProgression.Companion.fromClosedRange(start.m11598toEpochDays(), endInclusive.m11598toEpochDays(), j));
+        this(LongProgression.Companion.fromClosedRange(start.m11610toEpochDays(), endInclusive.m11610toEpochDays(), j));
         Intrinsics.checkNotNullParameter(start, "start");
         Intrinsics.checkNotNullParameter(endInclusive, "endInclusive");
     }
@@ -166,7 +166,7 @@ public class LocalDateProgression implements Collection<LocalDate>, KMappedMarke
 
     public boolean contains(LocalDate value) {
         Intrinsics.checkNotNullParameter(value, "value");
-        return MathKt.containsUnsafe(this.longProgression, value.m11598toEpochDays());
+        return MathKt.containsUnsafe(this.longProgression, value.m11610toEpochDays());
     }
 
     @Override

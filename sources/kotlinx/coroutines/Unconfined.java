@@ -20,7 +20,7 @@ public final class Unconfined extends CoroutineDispatcher {
     }
 
     @Override
-    public void mo11571dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+    public void mo11583dispatch(CoroutineContext coroutineContext, Runnable runnable) {
         YieldContext yieldContext = (YieldContext) coroutineContext.get(YieldContext.Key);
         if (yieldContext != null) {
             yieldContext.dispatcherWasUnconfined = true;

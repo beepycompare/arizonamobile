@@ -4,10 +4,10 @@ import android.content.Context;
 import io.appmetrica.analytics.coreapi.internal.executors.IHandlerExecutor;
 import io.appmetrica.analytics.coreutils.internal.services.SafePackageManager;
 public final class Ig {
-    public final SafePackageManager f600a;
+    public final SafePackageManager f603a;
 
     public Ig(SafePackageManager safePackageManager) {
-        this.f600a = safePackageManager;
+        this.f603a = safePackageManager;
     }
 
     public final T9 a(Context context) {
@@ -15,7 +15,7 @@ public final class Ig {
         Na na = Na.I;
         IHandlerExecutor g = na.d.g();
         Zo zo = na.D().c;
-        String installerPackageName = this.f600a.getInstallerPackageName(context, context.getPackageName());
+        String installerPackageName = this.f603a.getInstallerPackageName(context, context.getPackageName());
         if (installerPackageName != null) {
             int hashCode = installerPackageName.hashCode();
             if (hashCode != -1637701853) {

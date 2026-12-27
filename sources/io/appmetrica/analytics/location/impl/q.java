@@ -11,7 +11,7 @@ import io.appmetrica.analytics.locationapi.internal.LocationReceiver;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiverProvider;
 import kotlin.jvm.internal.Intrinsics;
 public final class q implements LastKnownLocationExtractorProvider, LocationReceiverProvider {
-    public final String f1346a = "location-passive-provider";
+    public final String f1349a = "location-passive-provider";
     public r b;
 
     public final r a(Context context, PermissionExtractor permissionExtractor, IHandlerExecutor iHandlerExecutor, LocationListener locationListener) {
@@ -42,7 +42,7 @@ public final class q implements LastKnownLocationExtractorProvider, LocationRece
 
     @Override
     public final String getIdentifier() {
-        return this.f1346a;
+        return this.f1349a;
     }
 
     @Override

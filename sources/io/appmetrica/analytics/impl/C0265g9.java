@@ -1,11 +1,11 @@
 package io.appmetrica.analytics.impl;
 public final class C0265g9 {
-    public final int f998a;
+    public final int f1001a;
     public final C0394l9 b;
     public C0317i9 c;
 
     public C0265g9(C0394l9 c0394l9, int i) {
-        this.f998a = i;
+        this.f1001a = i;
         this.b = c0394l9;
     }
 
@@ -26,12 +26,12 @@ public final class C0265g9 {
             if (r3 != 0) goto L13
             goto L30
         L13:
-            io.appmetrica.analytics.impl.j9 r3 = r1.f1081a     // Catch: java.lang.Throwable -> L52
+            io.appmetrica.analytics.impl.j9 r3 = r1.f1084a     // Catch: java.lang.Throwable -> L52
             io.appmetrica.analytics.impl.k9 r4 = r1.b     // Catch: java.lang.Throwable -> L52
             io.appmetrica.analytics.impl.O9 r2 = r4.toState(r2)     // Catch: java.lang.Throwable -> L52
             r3.getClass()     // Catch: java.lang.Throwable -> L52
             io.appmetrica.analytics.impl.i9 r3 = new io.appmetrica.analytics.impl.i9     // Catch: java.lang.Throwable -> L52
-            boolean r4 = r2.f703a     // Catch: java.lang.Throwable -> L52
+            boolean r4 = r2.f706a     // Catch: java.lang.Throwable -> L52
             int r5 = r2.b     // Catch: java.lang.Throwable -> L52
             int r6 = r2.c     // Catch: java.lang.Throwable -> L52
             int[] r2 = r2.d     // Catch: java.lang.Throwable -> L52
@@ -39,14 +39,14 @@ public final class C0265g9 {
             r3.<init>(r4, r5, r6, r2)     // Catch: java.lang.Throwable -> L52
             goto L72
         L30:
-            io.appmetrica.analytics.impl.j9 r2 = r1.f1081a     // Catch: java.lang.Throwable -> L52
+            io.appmetrica.analytics.impl.j9 r2 = r1.f1084a     // Catch: java.lang.Throwable -> L52
             io.appmetrica.analytics.impl.k9 r3 = r1.b     // Catch: java.lang.Throwable -> L52
             r3.getClass()     // Catch: java.lang.Throwable -> L52
             io.appmetrica.analytics.impl.O9 r3 = new io.appmetrica.analytics.impl.O9     // Catch: java.lang.Throwable -> L52
             r3.<init>()     // Catch: java.lang.Throwable -> L52
             r2.getClass()     // Catch: java.lang.Throwable -> L52
             io.appmetrica.analytics.impl.i9 r2 = new io.appmetrica.analytics.impl.i9     // Catch: java.lang.Throwable -> L52
-            boolean r4 = r3.f703a     // Catch: java.lang.Throwable -> L52
+            boolean r4 = r3.f706a     // Catch: java.lang.Throwable -> L52
             int r5 = r3.b     // Catch: java.lang.Throwable -> L52
             int r6 = r3.c     // Catch: java.lang.Throwable -> L52
             int[] r3 = r3.d     // Catch: java.lang.Throwable -> L52
@@ -55,14 +55,14 @@ public final class C0265g9 {
             r3 = r2
             goto L72
         L52:
-            io.appmetrica.analytics.impl.j9 r2 = r1.f1081a
+            io.appmetrica.analytics.impl.j9 r2 = r1.f1084a
             io.appmetrica.analytics.impl.k9 r1 = r1.b
             r1.getClass()
             io.appmetrica.analytics.impl.O9 r1 = new io.appmetrica.analytics.impl.O9
             r1.<init>()
             r2.getClass()
             io.appmetrica.analytics.impl.i9 r3 = new io.appmetrica.analytics.impl.i9
-            boolean r2 = r1.f703a
+            boolean r2 = r1.f706a
             int r4 = r1.b
             int r5 = r1.c
             int[] r1 = r1.d
@@ -71,7 +71,7 @@ public final class C0265g9 {
         L72:
             r7.c = r3
             int r1 = r3.c
-            int r2 = r7.f998a
+            int r2 = r7.f1001a
             if (r1 == r2) goto L95
             r3.c = r2
             r1 = 0
@@ -79,7 +79,7 @@ public final class C0265g9 {
             io.appmetrica.analytics.impl.l9 r7 = r7.b
             io.appmetrica.analytics.coreapi.internal.data.IBinaryDataHelper r1 = r7.c
             io.appmetrica.analytics.impl.k9 r2 = r7.b
-            io.appmetrica.analytics.impl.j9 r7 = r7.f1081a
+            io.appmetrica.analytics.impl.j9 r7 = r7.f1084a
             r7.getClass()
             io.appmetrica.analytics.impl.O9 r7 = io.appmetrica.analytics.impl.C0342j9.a(r3)
             byte[] r7 = r2.toByteArray(r7)

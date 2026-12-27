@@ -6,7 +6,7 @@ import io.appmetrica.analytics.ecommerce.ECommerceReferrer;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 public final class Il extends ECommerceEvent {
-    public final C0323ig f602a;
+    public final C0323ig f605a;
     public final Ng b;
     public final InterfaceC0626u8 c;
 
@@ -29,11 +29,11 @@ public final class Il extends ECommerceEvent {
     }
 
     public final String toString() {
-        return "ShownProductDetailInfoEvent{product=" + this.f602a + ", referrer=" + this.b + ", converter=" + this.c + AbstractJsonLexerKt.END_OBJ;
+        return "ShownProductDetailInfoEvent{product=" + this.f605a + ", referrer=" + this.b + ", converter=" + this.c + AbstractJsonLexerKt.END_OBJ;
     }
 
     public Il(C0323ig c0323ig, Ng ng, InterfaceC0626u8 interfaceC0626u8) {
-        this.f602a = c0323ig;
+        this.f605a = c0323ig;
         this.b = ng;
         this.c = interfaceC0626u8;
     }

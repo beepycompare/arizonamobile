@@ -30,7 +30,7 @@ final class ContinuationCallback implements Callback, Function1<Throwable, Unit>
     @Override
     public void onResponse(Call call, Response response) {
         Result.Companion companion = Result.Companion;
-        this.continuation.resumeWith(Result.m9975constructorimpl(response));
+        this.continuation.resumeWith(Result.m9987constructorimpl(response));
     }
 
     @Override
@@ -39,7 +39,7 @@ final class ContinuationCallback implements Callback, Function1<Throwable, Unit>
             return;
         }
         Result.Companion companion = Result.Companion;
-        this.continuation.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(iOException)));
+        this.continuation.resumeWith(Result.m9987constructorimpl(ResultKt.createFailure(iOException)));
     }
 
     public void invoke2(Throwable th) {

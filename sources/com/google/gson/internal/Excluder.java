@@ -28,7 +28,7 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
     private List<ExclusionStrategy> serializationStrategies = Collections.emptyList();
     private List<ExclusionStrategy> deserializationStrategies = Collections.emptyList();
 
-    public Excluder m9827clone() {
+    public Excluder m9836clone() {
         try {
             return (Excluder) super.clone();
         } catch (CloneNotSupportedException e) {
@@ -37,45 +37,45 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
     }
 
     public Excluder withVersion(double d) {
-        Excluder m9827clone = m9827clone();
-        m9827clone.version = d;
-        return m9827clone;
+        Excluder m9836clone = m9836clone();
+        m9836clone.version = d;
+        return m9836clone;
     }
 
     public Excluder withModifiers(int... iArr) {
-        Excluder m9827clone = m9827clone();
-        m9827clone.modifiers = 0;
+        Excluder m9836clone = m9836clone();
+        m9836clone.modifiers = 0;
         for (int i : iArr) {
-            m9827clone.modifiers = i | m9827clone.modifiers;
+            m9836clone.modifiers = i | m9836clone.modifiers;
         }
-        return m9827clone;
+        return m9836clone;
     }
 
     public Excluder disableInnerClassSerialization() {
-        Excluder m9827clone = m9827clone();
-        m9827clone.serializeInnerClasses = false;
-        return m9827clone;
+        Excluder m9836clone = m9836clone();
+        m9836clone.serializeInnerClasses = false;
+        return m9836clone;
     }
 
     public Excluder excludeFieldsWithoutExposeAnnotation() {
-        Excluder m9827clone = m9827clone();
-        m9827clone.requireExpose = true;
-        return m9827clone;
+        Excluder m9836clone = m9836clone();
+        m9836clone.requireExpose = true;
+        return m9836clone;
     }
 
     public Excluder withExclusionStrategy(ExclusionStrategy exclusionStrategy, boolean z, boolean z2) {
-        Excluder m9827clone = m9827clone();
+        Excluder m9836clone = m9836clone();
         if (z) {
             ArrayList arrayList = new ArrayList(this.serializationStrategies);
-            m9827clone.serializationStrategies = arrayList;
+            m9836clone.serializationStrategies = arrayList;
             arrayList.add(exclusionStrategy);
         }
         if (z2) {
             ArrayList arrayList2 = new ArrayList(this.deserializationStrategies);
-            m9827clone.deserializationStrategies = arrayList2;
+            m9836clone.deserializationStrategies = arrayList2;
             arrayList2.add(exclusionStrategy);
         }
-        return m9827clone;
+        return m9836clone;
     }
 
     @Override

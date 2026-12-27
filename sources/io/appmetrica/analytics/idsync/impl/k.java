@@ -11,7 +11,7 @@ import java.util.Arrays;
 import kotlin.time.DurationKt;
 public final class k extends MessageNano {
     public static volatile k[] j;
-    public byte[] f432a;
+    public byte[] f435a;
     public j b;
     public byte[] c;
     public i[] d;
@@ -38,7 +38,7 @@ public final class k extends MessageNano {
 
     public final k a() {
         byte[] bArr = WireFormatNano.EMPTY_BYTES;
-        this.f432a = bArr;
+        this.f435a = bArr;
         this.b = null;
         this.c = bArr;
         this.d = i.b();
@@ -55,10 +55,10 @@ public final class k extends MessageNano {
     public final int computeSerializedSize() {
         int[] iArr;
         int computeSerializedSize = super.computeSerializedSize();
-        byte[] bArr = this.f432a;
+        byte[] bArr = this.f435a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f432a);
+            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f435a);
         }
         j jVar = this.b;
         if (jVar != null) {
@@ -113,10 +113,10 @@ public final class k extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        byte[] bArr = this.f432a;
+        byte[] bArr = this.f435a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f432a);
+            codedOutputByteBufferNano.writeBytes(1, this.f435a);
         }
         j jVar = this.b;
         if (jVar != null) {
@@ -182,7 +182,7 @@ public final class k extends MessageNano {
                 case 0:
                     break;
                 case 10:
-                    this.f432a = codedInputByteBufferNano.readBytes();
+                    this.f435a = codedInputByteBufferNano.readBytes();
                     break;
                 case 18:
                     if (this.b == null) {

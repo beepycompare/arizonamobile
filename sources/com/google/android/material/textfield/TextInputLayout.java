@@ -222,13 +222,13 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             this.editText.post(new Runnable() {
                 @Override
                 public final void run() {
-                    TextInputLayout.this.m9696xa47602b9();
+                    TextInputLayout.this.m9705xa47602b9();
                 }
             });
         }
     }
 
-    void m9696xa47602b9() {
+    void m9705xa47602b9() {
         this.editText.requestLayout();
     }
 
@@ -1828,7 +1828,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
                 f = StaticLayoutBuilderCompat.obtain(this.placeholderText, textPaint, i).setIsRtl(getLayoutDirection() == 1).setIncludePad(true).setLineSpacing(this.placeholderTextView.getLineSpacingExtra(), this.placeholderTextView.getLineSpacingMultiplier()).setStaticLayoutBuilderConfigurer(new StaticLayoutBuilderConfigurer() {
                     @Override
                     public final void configure(StaticLayout.Builder builder) {
-                        TextInputLayout.this.m9697xd6b8ec95(builder);
+                        TextInputLayout.this.m9706xd6b8ec95(builder);
                     }
                 }).build().getHeight() + (this.boxBackgroundMode == 1 ? this.collapsingTextHelper.getCollapsedTextHeight() + this.boxCollapsedPaddingTopPx + this.extraSpaceBetweenPlaceholderAndHint : 0.0f);
             } catch (StaticLayoutBuilderCompat.StaticLayoutBuilderCompatException e) {
@@ -1841,7 +1841,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    void m9697xd6b8ec95(StaticLayout.Builder builder) {
+    void m9706xd6b8ec95(StaticLayout.Builder builder) {
         builder.setBreakStrategy(this.placeholderTextView.getBreakStrategy());
     }
 

@@ -5,12 +5,12 @@ import io.appmetrica.analytics.coreutils.internal.io.FileUtils;
 import java.io.File;
 import kotlin.Unit;
 public final class C0758za {
-    public volatile Boolean f1316a;
+    public volatile Boolean f1319a;
 
     public final void a(Context context) {
-        if (this.f1316a == null) {
+        if (this.f1319a == null) {
             synchronized (this) {
-                if (this.f1316a == null) {
+                if (this.f1319a == null) {
                     boolean z = false;
                     try {
                         File fileFromAppStorage = FileUtils.getFileFromAppStorage(context, "uuid.dat");
@@ -22,7 +22,7 @@ public final class C0758za {
                         }
                     } catch (Throwable unused) {
                     }
-                    this.f1316a = Boolean.valueOf(z);
+                    this.f1319a = Boolean.valueOf(z);
                 }
                 Unit unit = Unit.INSTANCE;
             }

@@ -15,7 +15,7 @@ public final class b implements ProtobufConverter {
         for (String str : permittedPermissions) {
             arrayList.add(str.getBytes(Charsets.UTF_8));
         }
-        eVar.f1429a = (byte[][]) arrayList.toArray(new byte[0]);
+        eVar.f1432a = (byte[][]) arrayList.toArray(new byte[0]);
         return eVar;
     }
 
@@ -27,7 +27,7 @@ public final class b implements ProtobufConverter {
     public final io.appmetrica.analytics.remotepermissions.internal.config.FeatureConfig toModel(io.appmetrica.analytics.remotepermissions.impl.e r6) {
         /*
             r5 = this;
-            byte[][] r5 = r6.f1429a
+            byte[][] r5 = r6.f1432a
             if (r5 == 0) goto L23
             java.util.ArrayList r6 = new java.util.ArrayList
             int r0 = r5.length

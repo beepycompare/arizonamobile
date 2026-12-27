@@ -2,6 +2,7 @@ package com.arizona.launcher.updater.apk;
 
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import coil3.util.UtilsKt;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -85,16 +86,16 @@ public final class FileLauncherApkResumeStore implements LauncherApkResumeStore 
             r5 = r0
         L3e:
             java.lang.Boolean r5 = java.lang.Boolean.valueOf(r5)     // Catch: java.lang.Throwable -> L47
-            java.lang.Object r5 = kotlin.Result.m9975constructorimpl(r5)     // Catch: java.lang.Throwable -> L47
+            java.lang.Object r5 = kotlin.Result.m9987constructorimpl(r5)     // Catch: java.lang.Throwable -> L47
             goto L52
         L47:
             r5 = move-exception
             kotlin.Result$Companion r2 = kotlin.Result.Companion
             java.lang.Object r5 = kotlin.ResultKt.createFailure(r5)
-            java.lang.Object r5 = kotlin.Result.m9975constructorimpl(r5)
+            java.lang.Object r5 = kotlin.Result.m9987constructorimpl(r5)
         L52:
             java.lang.Boolean r0 = java.lang.Boolean.valueOf(r0)
-            boolean r2 = kotlin.Result.m9981isFailureimpl(r5)
+            boolean r2 = kotlin.Result.m9993isFailureimpl(r5)
             if (r2 == 0) goto L5d
             r5 = r0
         L5d:
@@ -179,7 +180,7 @@ public final class FileLauncherApkResumeStore implements LauncherApkResumeStore 
         }
     }
 
-    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\t\u001a\u00020\u00052\u0006\u0010\n\u001a\u00020\u000bJ\u0010\u0010\f\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\r\u001a\u00020\u0005J\u0010\u0010\u000e\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\u0005H\u0002J\u0010\u0010\u0010\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\u0005H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lcom/arizona/launcher/updater/apk/FileLauncherApkResumeStore$Companion;", "", "<init>", "()V", "SIDECAR_SUFFIX", "", "TEMP_SUFFIX", "FORMAT_VERSION", "", "encode", TtmlNode.TAG_METADATA, "Lcom/arizona/launcher/updater/apk/LauncherApkResumeMetadata;", "parse", "raw", "escape", "value", "unescape", "SHA256_REGEX", "Lkotlin/text/Regex;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\t\u001a\u00020\u00052\u0006\u0010\n\u001a\u00020\u000bJ\u0010\u0010\f\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\r\u001a\u00020\u0005J\u0010\u0010\u000e\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\u0005H\u0002J\u0010\u0010\u0010\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\u0005H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lcom/arizona/launcher/updater/apk/FileLauncherApkResumeStore$Companion;", "", "<init>", "()V", "SIDECAR_SUFFIX", "", "TEMP_SUFFIX", "FORMAT_VERSION", "", "encode", TtmlNode.TAG_METADATA, "Lcom/arizona/launcher/updater/apk/LauncherApkResumeMetadata;", "parse", "raw", FishingGameProtocol.RESULT_ESCAPE, "value", "unescape", "SHA256_REGEX", "Lkotlin/text/Regex;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -213,7 +214,7 @@ public final class FileLauncherApkResumeStore implements LauncherApkResumeStore 
             String str2;
             Long longOrNull;
             Long longOrNull2;
-            Object m9975constructorimpl;
+            Object m9987constructorimpl;
             String str3;
             String str4;
             Long valueOf;
@@ -246,15 +247,15 @@ public final class FileLauncherApkResumeStore implements LauncherApkResumeStore 
                             Companion companion = FileLauncherApkResumeStore.Companion;
                             try {
                                 Result.Companion companion2 = Result.Companion;
-                                m9975constructorimpl = Result.m9975constructorimpl(LauncherApkValidatorKind.valueOf(str10));
+                                m9987constructorimpl = Result.m9987constructorimpl(LauncherApkValidatorKind.valueOf(str10));
                             } catch (Throwable th) {
                                 Result.Companion companion3 = Result.Companion;
-                                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
                             }
-                            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                                m9975constructorimpl = null;
+                            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                                m9987constructorimpl = null;
                             }
-                            LauncherApkValidatorKind launcherApkValidatorKind = (LauncherApkValidatorKind) m9975constructorimpl;
+                            LauncherApkValidatorKind launcherApkValidatorKind = (LauncherApkValidatorKind) m9987constructorimpl;
                             if (launcherApkValidatorKind != null && (str3 = (String) linkedHashMap.get("validatorValue")) != null) {
                                 String str11 = !StringsKt.isBlank(str3) ? str3 : null;
                                 if (str11 == null || (str4 = (String) linkedHashMap.get("expectedSizeBytes")) == null) {

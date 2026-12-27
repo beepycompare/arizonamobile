@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.Arrays;
 public final class Um extends MessageNano {
     public static volatile Um[] c;
-    public String f802a;
+    public String f805a;
     public byte[] b;
 
     public Um() {
@@ -29,7 +29,7 @@ public final class Um extends MessageNano {
     }
 
     public final Um a() {
-        this.f802a = "";
+        this.f805a = "";
         this.b = WireFormatNano.EMPTY_BYTES;
         this.cachedSize = -1;
         return this;
@@ -38,16 +38,16 @@ public final class Um extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f802a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f802a);
+        if (!this.f805a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f805a);
         }
         return !Arrays.equals(this.b, WireFormatNano.EMPTY_BYTES) ? CodedOutputByteBufferNano.computeBytesSize(2, this.b) + computeSerializedSize : computeSerializedSize;
     }
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f802a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f802a);
+        if (!this.f805a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f805a);
         }
         if (!Arrays.equals(this.b, WireFormatNano.EMPTY_BYTES)) {
             codedOutputByteBufferNano.writeBytes(2, this.b);
@@ -62,7 +62,7 @@ public final class Um extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f802a = codedInputByteBufferNano.readString();
+                this.f805a = codedInputByteBufferNano.readString();
             } else if (readTag != 18) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

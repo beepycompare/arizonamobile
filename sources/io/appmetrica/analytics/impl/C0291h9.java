@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import android.content.ContentValues;
 public final class C0291h9 {
-    public final String f1014a;
+    public final String f1017a;
     public String b;
     public final Long c;
     public final Long d;
@@ -27,7 +27,7 @@ public final class C0291h9 {
 
     public C0291h9(ContentValues contentValues) {
         C0651v7 model = new C0677w7(null, 1, null).toModel(contentValues);
-        this.f1014a = model.a().l();
+        this.f1017a = model.a().l();
         this.b = model.a().r();
         this.c = model.c();
         this.d = model.b();

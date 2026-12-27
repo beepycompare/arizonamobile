@@ -3,14 +3,14 @@ package io.appmetrica.analytics.impl;
 import android.content.Context;
 import kotlin.jvm.functions.Function1;
 public final class C0322ie {
-    public final Function1 f1036a;
+    public final Function1 f1039a;
 
     public C0322ie(C0451ne c0451ne) {
-        this.f1036a = c0451ne;
+        this.f1039a = c0451ne;
     }
 
     public final C0347je a(Context context, C0324ih c0324ih) {
-        return new C0347je(context, c0324ih, this.f1036a, new InterfaceC0580se() {
+        return new C0347je(context, c0324ih, this.f1039a, new InterfaceC0580se() {
             @Override
             public final Fl a(I0 i0) {
                 return C0322ie.a(i0);
@@ -19,7 +19,7 @@ public final class C0322ie {
     }
 
     public final C0347je b(Context context, C0324ih c0324ih) {
-        return new C0347je(context, c0324ih, this.f1036a, new InterfaceC0580se() {
+        return new C0347je(context, c0324ih, this.f1039a, new InterfaceC0580se() {
             @Override
             public final Fl a(I0 i0) {
                 return C0322ie.b(i0);

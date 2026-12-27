@@ -131,7 +131,7 @@ final class RoomDatabaseKt__RoomDatabase_androidKt {
                             continuation = (Continuation) this.L$0;
                             ResultKt.throwOnFailure(obj);
                         }
-                        continuation.resumeWith(Result.m9975constructorimpl(obj));
+                        continuation.resumeWith(Result.m9987constructorimpl(obj));
                         return Unit.INSTANCE;
                     }
                 }

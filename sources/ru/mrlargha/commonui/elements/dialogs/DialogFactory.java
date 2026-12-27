@@ -17,7 +17,8 @@ import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.elements.dialogs.table.TableCell;
 import ru.mrlargha.commonui.elements.dialogs.table.TableDialog;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-@Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010%\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\bÆ\u0002\u0018\u00002\u00020\u0001:\u0002\u001e\u001fB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0007JV\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0014\u001a\u00020\u00122\u0006\u0010\u0015\u001a\u00020\u00122\u0006\u0010\u0016\u001a\u00020\u00062\u0006\u0010\u0017\u001a\u00020\u00122\u0006\u0010\u0018\u001a\u00020\u0019J\u001c\u0010\u001a\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u001c0\u001b0\u001b2\u0006\u0010\u001d\u001a\u00020\u0012H\u0002R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogFactory;", "", "<init>", "()V", "customCreators", "", "", "Lru/mrlargha/commonui/elements/dialogs/DialogFactory$DialogCreator;", "registerDialogCreator", "", "style", "creator", "createDialog", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "dialogID", "caption", "", "info", "leftButton", "rightButton", "backendId", "inputHint", "context", "Landroid/content/Context;", "parseTable", "", "Lru/mrlargha/commonui/elements/dialogs/table/TableCell;", "data", "DialogParams", "DialogCreator", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+import ru.mrlargha.commonui.utils.emoji.RichTextTimerClock;
+@Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010%\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\bÆ\u0002\u0018\u00002\u00020\u0001:\u0002\u001f B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0007JV\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0014\u001a\u00020\u00122\u0006\u0010\u0015\u001a\u00020\u00122\u0006\u0010\u0016\u001a\u00020\u00062\u0006\u0010\u0017\u001a\u00020\u00122\u0006\u0010\u0018\u001a\u00020\u0019JX\u0010\u001a\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0014\u001a\u00020\u00122\u0006\u0010\u0015\u001a\u00020\u00122\u0006\u0010\u0016\u001a\u00020\u00062\u0006\u0010\u0017\u001a\u00020\u00122\u0006\u0010\u0018\u001a\u00020\u0019H\u0002J\u001c\u0010\u001b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u001d0\u001c0\u001c2\u0006\u0010\u001e\u001a\u00020\u0012H\u0002R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006!"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogFactory;", "", "<init>", "()V", "customCreators", "", "", "Lru/mrlargha/commonui/elements/dialogs/DialogFactory$DialogCreator;", "registerDialogCreator", "", "style", "creator", "createDialog", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "dialogID", "caption", "", "info", "leftButton", "rightButton", "backendId", "inputHint", "context", "Landroid/content/Context;", "createDialogElement", "parseTable", "", "Lru/mrlargha/commonui/elements/dialogs/table/TableCell;", "data", "DialogParams", "DialogCreator", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class DialogFactory {
     public static final DialogFactory INSTANCE = new DialogFactory();
     private static final Map<Integer, DialogCreator> customCreators = new LinkedHashMap();
@@ -247,32 +248,44 @@ public final class DialogFactory {
         sb.append("Input hint: " + inputHint);
         Log.d("MrLargha DialogFactory", sb.toString());
         ChatEmoji.INSTANCE.init(context);
+        RichTextTimerClock.Session beginSession = RichTextTimerClock.INSTANCE.beginSession();
+        try {
+            SAMPUIElement createDialogElement = createDialogElement(targetActivity, i, i2, caption, info, leftButton, rightButton, i3, inputHint, context);
+            DialogTimerTicker.Companion.attach(targetActivity.findViewById(createDialogElement.getViewId()), beginSession);
+            return createDialogElement;
+        } catch (Throwable th) {
+            RichTextTimerClock.INSTANCE.endSession(beginSession);
+            throw th;
+        }
+    }
+
+    private final SAMPUIElement createDialogElement(Activity activity, int i, int i2, String str, String str2, String str3, String str4, int i3, String str5, Context context) {
         DialogCreator dialogCreator = customCreators.get(Integer.valueOf(i2));
         if (dialogCreator != null) {
-            return dialogCreator.create(new DialogParams(targetActivity, i, i2, caption, info, leftButton, rightButton, i3, inputHint, context));
+            return dialogCreator.create(new DialogParams(activity, i, i2, str, str2, str3, str4, i3, str5, context));
         }
         switch (i2) {
             case 0:
-                return new InfoDialog(targetActivity, i3, caption, info, leftButton, rightButton, i);
+                return new InfoDialog(activity, i3, str, str2, str3, str4, i);
             case 1:
-                return new UserInputDialog(targetActivity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, caption, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, info, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, leftButton, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, rightButton, 0.0f, null, 3, null), false, i, inputHint);
+                return new UserInputDialog(activity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str2, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str3, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str4, 0.0f, null, 3, null), false, i, str5);
             case 2:
             case 4:
-                return new TableDialog(targetActivity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, caption, 0.0f, null, 3, null), parseTable(info), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, leftButton, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, rightButton, 0.0f, null, 3, null), false, i);
+                return new TableDialog(activity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str, 0.0f, null, 3, null), parseTable(str2), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str3, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str4, 0.0f, null, 3, null), false, i);
             case 3:
-                return new UserInputDialog(targetActivity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, caption, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, info, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, leftButton, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, rightButton, 0.0f, null, 3, null), true, i, inputHint);
+                return new UserInputDialog(activity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str2, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str3, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str4, 0.0f, null, 3, null), true, i, str5);
             case 5:
-                return new TableDialog(targetActivity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, caption, 0.0f, null, 3, null), parseTable(info), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, leftButton, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, rightButton, 0.0f, null, 3, null), true, i);
+                return new TableDialog(activity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str, 0.0f, null, 3, null), parseTable(str2), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str3, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str4, 0.0f, null, 3, null), true, i);
             case 6:
-                return new DialogWithdraw(targetActivity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, caption, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, info, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, leftButton, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, rightButton, 0.0f, null, 3, null), false, i, inputHint);
+                return new DialogWithdraw(activity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str2, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str3, 0.0f, null, 3, null), ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str4, 0.0f, null, 3, null), false, i, str5);
             case 7:
-                return new DialogSign(targetActivity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, caption, 0.0f, null, 3, null), info, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, !StringsKt.isBlank(leftButton) ? leftButton : rightButton, 0.0f, null, 3, null), i);
+                return new DialogSign(activity, i3, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, str, 0.0f, null, 3, null), str2, ChatEmoji.toSpannable$default(ChatEmoji.INSTANCE, !StringsKt.isBlank(str3) ? str3 : str4, 0.0f, null, 3, null), i);
             case 8:
-                return new DialogBuyCrypto(targetActivity, i3, caption, info, leftButton, rightButton, i, inputHint);
+                return new DialogBuyCrypto(activity, i3, str, str2, str3, str4, i, str5);
             case 9:
-                return new DialogBankTaxPayment(targetActivity, i3, caption, info, leftButton, inputHint, i);
+                return new DialogBankTaxPayment(activity, i3, str, str2, str3, str5, i);
             case 10:
-                return new DialogBankHistory(targetActivity, i3, caption, info, i, false, null, 96, null);
+                return new DialogBankHistory(activity, i3, str, str2, i, false, null, 96, null);
             default:
                 throw new IllegalArgumentException("Unsupported style number: " + i2 + "!");
         }

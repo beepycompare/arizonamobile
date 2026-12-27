@@ -22,21 +22,21 @@ public final class C0188d9 implements Converter {
             }
             Map.Entry entry = (Map.Entry) obj;
             C0213e9 c0213e9 = new C0213e9();
-            c0213e9.f964a = (String) entry.getKey();
+            c0213e9.f967a = (String) entry.getKey();
             c0213e9.b = (byte[]) entry.getValue();
             c0213e9Arr[i] = c0213e9;
             i = i2;
         }
-        c0239f9.f981a = c0213e9Arr;
+        c0239f9.f984a = c0213e9Arr;
         return MessageNano.toByteArray(c0239f9);
     }
 
     @Override
     public final Map<String, byte[]> toModel(byte[] bArr) {
-        C0213e9[] c0213e9Arr = ((C0239f9) MessageNano.mergeFrom(new C0239f9(), bArr)).f981a;
+        C0213e9[] c0213e9Arr = ((C0239f9) MessageNano.mergeFrom(new C0239f9(), bArr)).f984a;
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(c0213e9Arr.length), 16));
         for (C0213e9 c0213e9 : c0213e9Arr) {
-            Pair pair = TuplesKt.to(c0213e9.f964a, c0213e9.b);
+            Pair pair = TuplesKt.to(c0213e9.f967a, c0213e9.b);
             linkedHashMap.put(pair.getFirst(), pair.getSecond());
         }
         return linkedHashMap;

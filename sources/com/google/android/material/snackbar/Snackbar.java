@@ -166,13 +166,13 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
         actionView.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                Snackbar.this.m9678lambda$setAction$0$comgoogleandroidmaterialsnackbarSnackbar(onClickListener, view);
+                Snackbar.this.m9687lambda$setAction$0$comgoogleandroidmaterialsnackbarSnackbar(onClickListener, view);
             }
         });
         return this;
     }
 
-    void m9678lambda$setAction$0$comgoogleandroidmaterialsnackbarSnackbar(View.OnClickListener onClickListener, View view) {
+    void m9687lambda$setAction$0$comgoogleandroidmaterialsnackbarSnackbar(View.OnClickListener onClickListener, View view) {
         onClickListener.onClick(view);
         dispatchDismiss(1);
     }
@@ -183,14 +183,14 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
         closeViewOrThrow.setOnClickListener(z ? new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                Snackbar.this.m9679x429a879c(view);
+                Snackbar.this.m9688x429a879c(view);
             }
         } : null);
         getSnackbarLayout().removeOrRestorePaddingEnd(z);
         return this;
     }
 
-    void m9679x429a879c(View view) {
+    void m9688x429a879c(View view) {
         dismiss();
     }
 
@@ -204,7 +204,7 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
     }
 
     public Snackbar setCloseIconDrawable(Drawable drawable) {
-        getCloseViewOrThrow().m9581x11712a47(drawable);
+        getCloseViewOrThrow().m9590x11712a47(drawable);
         return this;
     }
 

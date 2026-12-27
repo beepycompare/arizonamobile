@@ -7,7 +7,7 @@ import kotlin.enums.EnumEntriesKt;
 public final class NativeCrashSource {
     public static final NativeCrashSource CRASHPAD;
     public static final NativeCrashSource UNKNOWN;
-    private static final NativeCrashSource[] f1369a;
+    private static final NativeCrashSource[] f1372a;
     private static final EnumEntries b;
 
     static {
@@ -16,7 +16,7 @@ public final class NativeCrashSource {
         NativeCrashSource nativeCrashSource2 = new NativeCrashSource("CRASHPAD", 1);
         CRASHPAD = nativeCrashSource2;
         NativeCrashSource[] nativeCrashSourceArr = {nativeCrashSource, nativeCrashSource2};
-        f1369a = nativeCrashSourceArr;
+        f1372a = nativeCrashSourceArr;
         b = EnumEntriesKt.enumEntries(nativeCrashSourceArr);
     }
 
@@ -32,6 +32,6 @@ public final class NativeCrashSource {
     }
 
     public static NativeCrashSource[] values() {
-        return (NativeCrashSource[]) f1369a.clone();
+        return (NativeCrashSource[]) f1372a.clone();
     }
 }

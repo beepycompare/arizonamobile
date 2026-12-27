@@ -1,6 +1,6 @@
 package io.appmetrica.analytics.impl;
 public final class C0208e4 implements InterfaceC0470o7 {
-    public final String f961a = "client.db";
+    public final String f964a = "client.db";
     public final String b = "metrica_client_data.db";
 
     @Override
@@ -10,6 +10,6 @@ public final class C0208e4 implements InterfaceC0470o7 {
 
     @Override
     public final String b() {
-        return this.f961a;
+        return this.f964a;
     }
 }

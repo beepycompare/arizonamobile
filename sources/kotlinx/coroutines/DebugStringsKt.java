@@ -12,21 +12,21 @@ public final class DebugStringsKt {
     }
 
     public static final String toDebugString(Continuation<?> continuation) {
-        String m9975constructorimpl;
+        String m9987constructorimpl;
         if (continuation instanceof DispatchedContinuation) {
             return ((DispatchedContinuation) continuation).toString();
         }
         try {
             Result.Companion companion = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(continuation + '@' + getHexAddress(continuation));
+            m9987constructorimpl = Result.m9987constructorimpl(continuation + '@' + getHexAddress(continuation));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9978exceptionOrNullimpl(m9975constructorimpl) != null) {
-            m9975constructorimpl = continuation.getClass().getName() + '@' + getHexAddress(continuation);
+        if (Result.m9990exceptionOrNullimpl(m9987constructorimpl) != null) {
+            m9987constructorimpl = continuation.getClass().getName() + '@' + getHexAddress(continuation);
         }
-        return (String) m9975constructorimpl;
+        return (String) m9987constructorimpl;
     }
 
     public static final String getClassSimpleName(Object obj) {

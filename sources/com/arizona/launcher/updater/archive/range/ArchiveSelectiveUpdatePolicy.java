@@ -55,78 +55,78 @@ public final class ArchiveSelectiveUpdatePolicy {
             kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r12, r0)
             java.util.List r0 = r11.getEntries()
             r1 = 0
-            if (r0 != 0) goto L18
+            if (r0 != 0) goto L17
             return r1
-        L18:
+        L17:
             long r2 = r10.getTotalUncompressedBytes()
             long r4 = r11.getInstalledSize()
             int r11 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
-            if (r11 == 0) goto L25
+            if (r11 == 0) goto L24
             return r1
-        L25:
+        L24:
             java.util.List r10 = r10.getEntries()
             java.lang.Iterable r10 = (java.lang.Iterable) r10
             java.util.ArrayList r11 = new java.util.ArrayList
             r11.<init>()
             java.util.Collection r11 = (java.util.Collection) r11
             java.util.Iterator r10 = r10.iterator()
-        L36:
+        L35:
             boolean r2 = r10.hasNext()
-            if (r2 == 0) goto L4d
+            if (r2 == 0) goto L4c
             java.lang.Object r2 = r10.next()
             r3 = r2
             com.arizona.launcher.updater.archive.range.RemoteZipEntry r3 = (com.arizona.launcher.updater.archive.range.RemoteZipEntry) r3
             boolean r3 = r3.isDirectory()
-            if (r3 != 0) goto L36
+            if (r3 != 0) goto L35
             r11.add(r2)
-            goto L36
-        L4d:
+            goto L35
+        L4c:
             java.util.List r11 = (java.util.List) r11
             com.arizona.launcher.updater.archive.range.ArchiveSelectiveUpdatePolicy$$ExternalSyntheticLambda0 r10 = new com.arizona.launcher.updater.archive.range.ArchiveSelectiveUpdatePolicy$$ExternalSyntheticLambda0
             r10.<init>()
             java.util.Map r10 = r9.uniqueByKey(r11, r10)
-            if (r10 != 0) goto L5b
+            if (r10 != 0) goto L5a
             return r1
-        L5b:
+        L5a:
             com.arizona.launcher.updater.archive.range.ArchiveSelectiveUpdatePolicy$$ExternalSyntheticLambda1 r11 = new com.arizona.launcher.updater.archive.range.ArchiveSelectiveUpdatePolicy$$ExternalSyntheticLambda1
             r11.<init>()
             java.util.Map r11 = r9.uniqueByKey(r0, r11)
-            if (r11 != 0) goto L67
+            if (r11 != 0) goto L66
             return r1
-        L67:
+        L66:
             com.arizona.launcher.updater.archive.range.ArchiveSelectiveUpdatePolicy$$ExternalSyntheticLambda2 r0 = new com.arizona.launcher.updater.archive.range.ArchiveSelectiveUpdatePolicy$$ExternalSyntheticLambda2
             r0.<init>()
             java.util.Map r9 = r9.uniqueByKey(r12, r0)
-            if (r9 != 0) goto L73
+            if (r9 != 0) goto L72
             return r1
-        L73:
+        L72:
             java.util.Set r12 = r10.keySet()
             java.util.Set r0 = r11.keySet()
             boolean r12 = kotlin.jvm.internal.Intrinsics.areEqual(r12, r0)
-            if (r12 != 0) goto L82
+            if (r12 != 0) goto L81
             return r1
-        L82:
+        L81:
             java.util.Set r12 = r11.keySet()
             java.util.Set r0 = r9.keySet()
             boolean r12 = kotlin.jvm.internal.Intrinsics.areEqual(r12, r0)
-            if (r12 != 0) goto L91
+            if (r12 != 0) goto L90
             return r1
-        L91:
+        L90:
             java.util.Set r12 = r11.keySet()
             java.lang.Iterable r12 = (java.lang.Iterable) r12
             boolean r0 = r12 instanceof java.util.Collection
             r2 = 1
-            if (r0 == 0) goto La6
+            if (r0 == 0) goto La5
             r0 = r12
             java.util.Collection r0 = (java.util.Collection) r0
             boolean r0 = r0.isEmpty()
-            if (r0 == 0) goto La6
+            if (r0 == 0) goto La5
             return r2
-        La6:
+        La5:
             java.util.Iterator r12 = r12.iterator()
-        Laa:
+        La9:
             boolean r0 = r12.hasNext()
-            if (r0 == 0) goto Lfa
+            if (r0 == 0) goto Lf9
             java.lang.Object r0 = r12.next()
             java.lang.String r0 = (java.lang.String) r0
             java.lang.Object r3 = kotlin.collections.MapsKt.getValue(r11, r0)
@@ -138,23 +138,23 @@ public final class ArchiveSelectiveUpdatePolicy {
             long r5 = r3.getSize()
             long r7 = r0.getSize()
             int r5 = (r5 > r7 ? 1 : (r5 == r7 ? 0 : -1))
-            if (r5 != 0) goto Lf9
+            if (r5 != 0) goto Lf8
             long r5 = r3.getCrc32()
             long r7 = r0.getCrc32()
             int r3 = (r5 > r7 ? 1 : (r5 == r7 ? 0 : -1))
-            if (r3 != 0) goto Lf9
+            if (r3 != 0) goto Lf8
             long r5 = r4.getSize()
             long r7 = r0.getSize()
             int r3 = (r5 > r7 ? 1 : (r5 == r7 ? 0 : -1))
-            if (r3 != 0) goto Lf9
+            if (r3 != 0) goto Lf8
             long r3 = r4.getCrc32()
             long r5 = r0.getCrc32()
             int r0 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
-            if (r0 != 0) goto Lf9
-            goto Laa
-        Lf9:
+            if (r0 != 0) goto Lf8
+            goto La9
+        Lf8:
             return r1
-        Lfa:
+        Lf9:
             return r2
         */
         throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.range.ArchiveSelectiveUpdatePolicy.remoteRegularEntriesMatchExpected(com.arizona.launcher.updater.archive.range.RemoteZipIndex, com.arizona.launcher.updater.archive.model.ArchivePackage, java.util.List):boolean");

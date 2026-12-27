@@ -13,7 +13,7 @@ import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.util.ArrayList;
 import java.util.Arrays;
 public class FirstPartyDataEmailSha256Attribute {
-    private final L6 f1416a = new L6("appmetrica_1pd_email_sha256", new C0600t8(), new C0320ic(new D4(100)));
+    private final L6 f1419a = new L6("appmetrica_1pd_email_sha256", new C0600t8(), new C0320ic(new D4(100)));
     private final Dl b;
 
     FirstPartyDataEmailSha256Attribute(Dl dl) {
@@ -25,10 +25,10 @@ public class FirstPartyDataEmailSha256Attribute {
     }
 
     public UserProfileUpdate<? extends Ho> withEmailValues(Iterable<String> iterable) {
-        String str = this.f1416a.c;
+        String str = this.f1419a.c;
         ArrayList a2 = this.b.a(iterable);
         C0771zn c0771zn = new C0771zn(200, "First party data emails attribute", PublicLogger.getAnonymousInstance());
-        L6 l6 = this.f1416a;
-        return new UserProfileUpdate<>(new C0745yn(str, a2, 10, c0771zn, l6.f646a, new J4(l6.b)));
+        L6 l6 = this.f1419a;
+        return new UserProfileUpdate<>(new C0745yn(str, a2, 10, c0771zn, l6.f649a, new J4(l6.b)));
     }
 }

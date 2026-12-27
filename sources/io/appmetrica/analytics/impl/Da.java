@@ -12,14 +12,14 @@ public final class Da extends Q4 {
         C0681wb c0681wb = bundle != null ? (C0681wb) bundle.getParcelable("io.appmetrica.analytics.impl.IdentifiersData") : null;
         if (c0681wb != null) {
             if (c0681wb.d) {
-                F4 f4 = l4.b.d.f783a;
+                F4 f4 = l4.b.d.f786a;
                 Boolean bool = f4.n;
                 Boolean bool2 = f4.i;
                 Na.I.c().c(bool != null ? bool.booleanValue() : true);
                 Na.I.h().b(bool2);
             }
         }
-        this.f729a.a(c0681wb);
+        this.f732a.a(c0681wb);
         return false;
     }
 }

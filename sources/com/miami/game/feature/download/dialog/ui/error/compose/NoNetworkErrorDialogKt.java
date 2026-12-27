@@ -222,7 +222,7 @@ public final class NoNetworkErrorDialogKt {
                 composer.updateRememberedValue(rememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            DialogButtonKt.DialogButtonYes((Function0) rememberedValue, false, ComposableSingletons$NoNetworkErrorDialogKt.INSTANCE.m9852getLambda$1799389996$dialogs(), composer, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
+            DialogButtonKt.DialogButtonYes((Function0) rememberedValue, false, ComposableSingletons$NoNetworkErrorDialogKt.INSTANCE.m9861getLambda$1799389996$dialogs(), composer, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();

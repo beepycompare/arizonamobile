@@ -5,6 +5,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.app.NotificationCompat;
 import androidx.media3.container.MdtaMetadataEntry;
 import androidx.media3.extractor.ts.TsExtractor;
+import com.arizonagames.feature.arizona.newyeargifts.pages.NewYearGiftsOpenPage;
 import com.miami.game.core.settings.SettingsMenuDefaults;
 import java.util.Collection;
 import java.util.List;
@@ -18,6 +19,7 @@ import kotlin.ranges.CharRange;
 import kotlinx.datetime.format.DateTimeFormatBuilder;
 import kotlinx.datetime.format.UnicodeFormat;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import ru.mrlargha.commonui.elements.donate.presentation.views.DonateAuctionConfettiView;
 import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_charge.ExpressTestRenderer;
 @Metadata(d1 = {"\u0000:\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\f\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010 \n\u0000\n\u0002\u0010\u0001\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\u0007\u001a\u0018\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0002\u001a\u001c\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00042\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u0004H\u0002\u001a\f\u0010\u0011\u001a\u00020\u000e*\u00020\u0012H\u0002\u001a\u0018\u0010\u0013\u001a\u00020\u000e*\u00020\u00122\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u0004H\u0002\u001a\u0014\u0010\u0014\u001a\u00020\u000e*\u00020\u00122\u0006\u0010\u0015\u001a\u00020\nH\u0002\"\u0014\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\b0\fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"byUnicodePattern", "", "Lkotlinx/datetime/format/DateTimeFormatBuilder;", "pattern", "", "unicodeDirective", "Lkotlinx/datetime/format/UnicodeFormat;", "char", "", "formatLength", "", "nonPlainCharacters", "", "unsupportedDirective", "", "fieldName", NotificationCompat.CATEGORY_RECOMMENDATION, "unknownLength", "Lkotlinx/datetime/format/UnicodeFormat$Directive;", "localizedDirective", "unsupportedPadding", "digits", "kotlinx-datetime"}, k = 2, mv = {2, 1, 0}, xi = 48)
 public final class UnicodeKt {
@@ -53,27 +55,27 @@ public final class UnicodeKt {
                     if (!(dateTimeFormatBuilder instanceof DateTimeFormatBuilder.WithTime)) {
                         throw new IllegalArgumentException(("A time-based directive " + unicodeFormat + " was used in a format builder that doesn't support time components").toString());
                     }
-                    ((UnicodeFormat.Directive.TimeBased) unicodeFormat).mo11606addToFormat((DateTimeFormatBuilder.WithTime) dateTimeFormatBuilder);
+                    ((UnicodeFormat.Directive.TimeBased) unicodeFormat).mo11618addToFormat((DateTimeFormatBuilder.WithTime) dateTimeFormatBuilder);
                 } else if (directive instanceof UnicodeFormat.Directive.YearMonthBased) {
                     if (!(dateTimeFormatBuilder instanceof DateTimeFormatBuilder.WithYearMonth)) {
                         throw new IllegalArgumentException(("A year-month-based directive " + unicodeFormat + " was used in a format builder that doesn't support year-month components").toString());
                     }
-                    ((UnicodeFormat.Directive.YearMonthBased) unicodeFormat).mo11607addToFormat((DateTimeFormatBuilder.WithYearMonth) dateTimeFormatBuilder);
+                    ((UnicodeFormat.Directive.YearMonthBased) unicodeFormat).mo11619addToFormat((DateTimeFormatBuilder.WithYearMonth) dateTimeFormatBuilder);
                 } else if (directive instanceof UnicodeFormat.Directive.DateBased) {
                     if (!(dateTimeFormatBuilder instanceof DateTimeFormatBuilder.WithDate)) {
                         throw new IllegalArgumentException(("A date-based directive " + unicodeFormat + " was used in a format builder that doesn't support date components").toString());
                     }
-                    ((UnicodeFormat.Directive.DateBased) unicodeFormat).mo11604addToFormat((DateTimeFormatBuilder.WithDate) dateTimeFormatBuilder);
+                    ((UnicodeFormat.Directive.DateBased) unicodeFormat).mo11616addToFormat((DateTimeFormatBuilder.WithDate) dateTimeFormatBuilder);
                 } else if (directive instanceof UnicodeFormat.Directive.ZoneBased) {
                     if (!(dateTimeFormatBuilder instanceof DateTimeFormatBuilder.WithDateTimeComponents)) {
                         throw new IllegalArgumentException(("A time-zone-based directive " + unicodeFormat + " was used in a format builder that doesn't support time-zone components").toString());
                     }
-                    ((UnicodeFormat.Directive.ZoneBased) unicodeFormat).mo11608addToFormat((DateTimeFormatBuilder.WithDateTimeComponents) dateTimeFormatBuilder);
+                    ((UnicodeFormat.Directive.ZoneBased) unicodeFormat).mo11620addToFormat((DateTimeFormatBuilder.WithDateTimeComponents) dateTimeFormatBuilder);
                 } else if (directive instanceof UnicodeFormat.Directive.OffsetBased) {
                     if (!(dateTimeFormatBuilder instanceof DateTimeFormatBuilder.WithUtcOffset)) {
                         throw new IllegalArgumentException(("A UTC-offset-based directive " + unicodeFormat + " was used in a format builder that doesn't support UTC offset components").toString());
                     }
-                    ((UnicodeFormat.Directive.OffsetBased) unicodeFormat).mo11605addToFormat((DateTimeFormatBuilder.WithUtcOffset) dateTimeFormatBuilder);
+                    ((UnicodeFormat.Directive.OffsetBased) unicodeFormat).mo11617addToFormat((DateTimeFormatBuilder.WithUtcOffset) dateTimeFormatBuilder);
                 } else if (!(directive instanceof UnknownUnicodeDirective)) {
                     throw new NoWhenBranchMatchedException();
                 } else {
@@ -131,7 +133,7 @@ public final class UnicodeKt {
                 return new UnicodeFormat.Directive.DateBased.DayOfYear(i);
             case 'E':
                 return new UnicodeFormat.Directive.DateBased.DayOfWeek(i);
-            case 'F':
+            case DonateAuctionConfettiView.PARTICLE_COUNT:
                 return new UnicodeFormat.Directive.DateBased.DayOfWeekInMonth(i);
             case TsExtractor.TS_SYNC_BYTE:
                 return new UnicodeFormat.Directive.YearMonthBased.Era(i);
@@ -139,7 +141,7 @@ public final class UnicodeKt {
                 return new UnicodeFormat.Directive.TimeBased.HourOfDay(i);
             case 'L':
                 return new UnicodeFormat.Directive.YearMonthBased.StandaloneMonthOfYear(i);
-            case 'M':
+            case NewYearGiftsOpenPage.CLOSED_BACKGROUND_ALPHA:
                 return new UnicodeFormat.Directive.YearMonthBased.MonthOfYear(i);
             case MdtaMetadataEntry.TYPE_INDICATOR_UNSIGNED_INT64:
                 return new UnicodeFormat.Directive.TimeBased.WithSubsecondPrecision.NanoOfDay(i);

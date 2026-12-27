@@ -33,11 +33,11 @@ public final class ArchiveDownloadRedirectGuardState {
         if (str != null) {
             Result.Companion companion = Result.Companion;
             ArchiveDownloadRedirectGuardState archiveDownloadRedirectGuardState = this;
-            Object m9975constructorimpl = Result.m9975constructorimpl(Boolean.valueOf(StringsKt.equals(new URI(str).getScheme(), Constants.SCHEME, true) && !StringsKt.equals(new URI(url).getScheme(), Constants.SCHEME, true)));
-            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                m9975constructorimpl = true;
+            Object m9987constructorimpl = Result.m9987constructorimpl(Boolean.valueOf(StringsKt.equals(new URI(str).getScheme(), Constants.SCHEME, true) && !StringsKt.equals(new URI(url).getScheme(), Constants.SCHEME, true)));
+            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                m9987constructorimpl = true;
             }
-            if (((Boolean) m9975constructorimpl).booleanValue()) {
+            if (((Boolean) m9987constructorimpl).booleanValue()) {
                 return false;
             }
             this.followUpAttempts++;

@@ -15,7 +15,7 @@ public final class CloudyDefaults {
     private CloudyDefaults() {
     }
 
-    public final long m9932getDefaultScrimColor0d7_KjU() {
+    public final long m9944getDefaultScrimColor0d7_KjU() {
         return DefaultScrimColor;
     }
 }

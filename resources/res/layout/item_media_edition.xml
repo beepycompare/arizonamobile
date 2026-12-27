@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_3sdp">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/editionDanger" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:backgroundMainColor="#40ff3b3b" app:backgroundSecondColor="#0dff3b3b" app:borderMainColor="#80ff3b3b" app:borderWidth="@dimen/_0_28sdp" app:corners="@dimen/_2sdp" app:gradientAngle="0"/>
+    <LinearLayout android:orientation="horizontal" android:paddingBottom="@dimen/_4sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/_1sdp" android:paddingEnd="@dimen/_2sdp">
+        <ImageView android:id="@+id/editionIcon" android:layout_width="@dimen/_11sdp" android:layout_height="@dimen/_11sdp" android:layout_marginTop="@dimen/_5sdp" android:scaleType="fitCenter"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/_3sdp">
+            <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/media_text" android:id="@+id/editionName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65_medium"/>
+            <TextView android:textSize="@dimen/_5sdp" android:textColor="@color/media_text_status" android:id="@+id/editionStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+            <include android:id="@+id/editionProgress" android:layout_width="match_parent" android:layout_height="@dimen/_1sdp" android:layout_marginTop="@dimen/_4sdp" layout="@layout/media_progress_bar"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

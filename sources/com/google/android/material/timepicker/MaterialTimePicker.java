@@ -200,7 +200,7 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         this.okButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                MaterialTimePicker.this.m9699x6d8f60b9(viewGroup2, view);
+                MaterialTimePicker.this.m9708x6d8f60b9(viewGroup2, view);
             }
         });
         int i2 = this.positiveButtonTextResId;
@@ -212,7 +212,7 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         this.cancelButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                MaterialTimePicker.this.m9700x7e452d7a(view);
+                MaterialTimePicker.this.m9709x7e452d7a(view);
             }
         });
         int i3 = this.negativeButtonTextResId;
@@ -225,13 +225,13 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         this.modeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
-                MaterialTimePicker.this.m9701x8efafa3b(view);
+                MaterialTimePicker.this.m9710x8efafa3b(view);
             }
         });
         return viewGroup2;
     }
 
-    void m9699x6d8f60b9(ViewGroup viewGroup, View view) {
+    void m9708x6d8f60b9(ViewGroup viewGroup, View view) {
         TimePickerPresenter timePickerPresenter = this.activePresenter;
         if (timePickerPresenter instanceof TimePickerTextInputPresenter) {
             TimePickerTextInputPresenter timePickerTextInputPresenter = (TimePickerTextInputPresenter) timePickerPresenter;
@@ -247,14 +247,14 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         dismiss();
     }
 
-    void m9700x7e452d7a(View view) {
+    void m9709x7e452d7a(View view) {
         for (View.OnClickListener onClickListener : this.negativeButtonListeners) {
             onClickListener.onClick(view);
         }
         dismiss();
     }
 
-    void m9701x8efafa3b(View view) {
+    void m9710x8efafa3b(View view) {
         this.inputMode = this.inputMode == 0 ? 1 : 0;
         updateInputMode(this.modeButton);
     }
@@ -266,13 +266,13 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
             view.postDelayed(new Runnable() {
                 @Override
                 public final void run() {
-                    MaterialTimePicker.this.m9702xde954046();
+                    MaterialTimePicker.this.m9711xde954046();
                 }
             }, 100L);
         }
     }
 
-    void m9702xde954046() {
+    void m9711xde954046() {
         TimePickerPresenter timePickerPresenter = this.activePresenter;
         if (timePickerPresenter instanceof TimePickerTextInputPresenter) {
             ((TimePickerTextInputPresenter) timePickerPresenter).resetChecked();

@@ -56,12 +56,12 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
                 return Iterators.transform(AbstractNetwork.this.edges().iterator(), new Function() {
                     @Override
                     public final Object apply(Object obj) {
-                        return AbstractNetwork.AnonymousClass1.C00621.this.m9720lambda$iterator$0$comgooglecommongraphAbstractNetwork$1$1(obj);
+                        return AbstractNetwork.AnonymousClass1.C00621.this.m9729lambda$iterator$0$comgooglecommongraphAbstractNetwork$1$1(obj);
                     }
                 });
             }
 
-            EndpointPair m9720lambda$iterator$0$comgooglecommongraphAbstractNetwork$1$1(Object obj) {
+            EndpointPair m9729lambda$iterator$0$comgooglecommongraphAbstractNetwork$1$1(Object obj) {
                 return AbstractNetwork.this.incidentNodes(obj);
             }
 
@@ -250,7 +250,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
         return InvalidatableSet.of((Set) set, (Supplier<Boolean>) new Supplier() {
             @Override
             public final Object get() {
-                return AbstractNetwork.this.m9717xa0c212f3(edge);
+                return AbstractNetwork.this.m9726xa0c212f3(edge);
             }
         }, (Supplier<String>) new Supplier() {
             @Override
@@ -262,7 +262,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
         });
     }
 
-    Boolean m9717xa0c212f3(Object obj) {
+    Boolean m9726xa0c212f3(Object obj) {
         return Boolean.valueOf(edges().contains(obj));
     }
 
@@ -270,7 +270,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
         return InvalidatableSet.of((Set) set, (Supplier<Boolean>) new Supplier() {
             @Override
             public final Object get() {
-                return AbstractNetwork.this.m9718xe136d8fa(node);
+                return AbstractNetwork.this.m9727xe136d8fa(node);
             }
         }, (Supplier<String>) new Supplier() {
             @Override
@@ -282,7 +282,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
         });
     }
 
-    Boolean m9718xe136d8fa(Object obj) {
+    Boolean m9727xe136d8fa(Object obj) {
         return Boolean.valueOf(nodes().contains(obj));
     }
 
@@ -290,7 +290,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
         return InvalidatableSet.of((Set) set, (Supplier<Boolean>) new Supplier() {
             @Override
             public final Object get() {
-                return AbstractNetwork.this.m9719xa62961f6(nodeU, nodeV);
+                return AbstractNetwork.this.m9728xa62961f6(nodeU, nodeV);
             }
         }, (Supplier<String>) new Supplier() {
             @Override
@@ -302,7 +302,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
         });
     }
 
-    Boolean m9719xa62961f6(Object obj, Object obj2) {
+    Boolean m9728xa62961f6(Object obj, Object obj2) {
         return Boolean.valueOf(nodes().contains(obj) && nodes().contains(obj2));
     }
 

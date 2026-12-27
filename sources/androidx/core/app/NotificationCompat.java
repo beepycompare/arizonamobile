@@ -1799,7 +1799,7 @@ public class NotificationCompat {
                 if (charSequence != null) {
                     bundle.putCharSequence("text", charSequence);
                 }
-                bundle.putLong(KEY_TIMESTAMP, this.mTimestamp);
+                bundle.putLong("time", this.mTimestamp);
                 Person person = this.mPerson;
                 if (person != null) {
                     bundle.putCharSequence(KEY_SENDER, person.getName());
@@ -1849,7 +1849,7 @@ public class NotificationCompat {
             static Message getMessageFromBundle(Bundle bundle) {
                 Person build;
                 try {
-                    if (bundle.containsKey("text") && bundle.containsKey(KEY_TIMESTAMP)) {
+                    if (bundle.containsKey("text") && bundle.containsKey("time")) {
                         if (bundle.containsKey(KEY_PERSON)) {
                             build = Person.fromBundle(bundle.getBundle(KEY_PERSON));
                         } else if (bundle.containsKey(KEY_NOTIFICATION_PERSON) && Build.VERSION.SDK_INT >= 28) {
@@ -1857,7 +1857,7 @@ public class NotificationCompat {
                         } else {
                             build = bundle.containsKey(KEY_SENDER) ? new Person.Builder().setName(bundle.getCharSequence(KEY_SENDER)).build() : null;
                         }
-                        Message message = new Message(bundle.getCharSequence("text"), bundle.getLong(KEY_TIMESTAMP), build);
+                        Message message = new Message(bundle.getCharSequence("text"), bundle.getLong("time"), build);
                         if (bundle.containsKey("type") && bundle.containsKey(KEY_DATA_URI)) {
                             message.setData(bundle.getString("type"), (Uri) bundle.getParcelable(KEY_DATA_URI));
                         }

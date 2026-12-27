@@ -53,15 +53,15 @@ class FcmLifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
             new Handler(Looper.getMainLooper()).post(new Runnable() {
                 @Override
                 public final void run() {
-                    FcmLifecycleCallbacks.this.m9788xd8132052(intent);
+                    FcmLifecycleCallbacks.this.m9797xd8132052(intent);
                 }
             });
         } else {
-            m9788xd8132052(intent);
+            m9797xd8132052(intent);
         }
     }
 
-    public void m9788xd8132052(Intent intent) {
+    public void m9797xd8132052(Intent intent) {
         Bundle bundle = null;
         try {
             Bundle extras = intent.getExtras();

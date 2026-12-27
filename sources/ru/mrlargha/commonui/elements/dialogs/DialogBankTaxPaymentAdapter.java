@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import java.util.List;
 import java.util.Set;
 import kotlin.Metadata;
@@ -62,7 +63,7 @@ final class DialogBankTaxPaymentAdapter extends RecyclerView.Adapter<ViewHolder>
         return this.items.size();
     }
 
-    @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0018\u0000 \u000f2\u00020\u0001:\u0001\u000fB#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005¢\u0006\u0004\b\b\u0010\tJ\u0016\u0010\n\u001a\u00020\u00072\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogBankTaxPaymentAdapter$ViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/DialogBankTaxPaymentItemBinding;", "onToggle", "Lkotlin/Function1;", "", "", "<init>", "(Lru/mrlargha/commonui/databinding/DialogBankTaxPaymentItemBinding;Lkotlin/jvm/functions/Function1;)V", "bind", "item", "Lru/mrlargha/commonui/elements/dialogs/DialogBankTaxPaymentInfo;", "selected", "", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0018\u0000 \u000f2\u00020\u0001:\u0001\u000fB#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005¢\u0006\u0004\b\b\u0010\tJ\u0016\u0010\n\u001a\u00020\u00072\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogBankTaxPaymentAdapter$ViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/DialogBankTaxPaymentItemBinding;", "onToggle", "Lkotlin/Function1;", "", "", "<init>", "(Lru/mrlargha/commonui/databinding/DialogBankTaxPaymentItemBinding;Lkotlin/jvm/functions/Function1;)V", "bind", FishingGameProtocol.CATCH_TYPE_ITEM, "Lru/mrlargha/commonui/elements/dialogs/DialogBankTaxPaymentInfo;", "selected", "", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class ViewHolder extends RecyclerView.ViewHolder {
         private static final Companion Companion = new Companion(null);
         private static final String EMPTY_CELL = "-";
@@ -89,7 +90,7 @@ final class DialogBankTaxPaymentAdapter extends RecyclerView.Adapter<ViewHolder>
             ChatEmoji chatEmoji = ChatEmoji.INSTANCE;
             String name = item.getName();
             if (StringsKt.isBlank(name)) {
-                name = EMPTY_CELL;
+                name = "-";
             }
             textView.setText(ChatEmoji.toSpannable$default(chatEmoji, name, 0.0f, null, 3, null));
             dialogBankTaxPaymentItemBinding.bankTaxPaymentItemAmount.setText(DialogBankTaxPaymentKt.access$toDialogBankTaxPaymentMoneyText(item.getTax()));

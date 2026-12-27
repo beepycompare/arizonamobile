@@ -10,7 +10,7 @@ import io.appmetrica.analytics.networktasks.internal.IParamsAppender;
 import io.appmetrica.analytics.networktasks.internal.NetworkTaskForSendingDataParamsAppender;
 import io.appmetrica.analytics.networktasks.internal.RequestBodyEncrypter;
 public final class C0609th implements IParamsAppender {
-    public final AdvIdWithLimitedAppender f1221a;
+    public final AdvIdWithLimitedAppender f1224a;
     public final NetworkTaskForSendingDataParamsAppender b;
     public C7 c;
     public final C0345jc d;
@@ -25,7 +25,7 @@ public final class C0609th implements IParamsAppender {
     }
 
     public C0609th(AdvIdWithLimitedAppender advIdWithLimitedAppender, NetworkTaskForSendingDataParamsAppender networkTaskForSendingDataParamsAppender, C0345jc c0345jc) {
-        this.f1221a = advIdWithLimitedAppender;
+        this.f1224a = advIdWithLimitedAppender;
         this.b = networkTaskForSendingDataParamsAppender;
         this.d = c0345jc;
     }
@@ -40,7 +40,7 @@ public final class C0609th implements IParamsAppender {
         this.b.appendEncryptedData(builder);
         C7 c7 = this.c;
         if (c7 != null) {
-            builder.appendQueryParameter(CommonUrlParts.DEVICE_ID, StringUtils.ifIsEmptyToDef(c7.f494a, eh.getDeviceId()));
+            builder.appendQueryParameter(CommonUrlParts.DEVICE_ID, StringUtils.ifIsEmptyToDef(c7.f497a, eh.getDeviceId()));
             builder.appendQueryParameter(CommonUrlParts.UUID, StringUtils.ifIsEmptyToDef(this.c.b, eh.getUuid()));
             a(builder, CommonUrlParts.ANALYTICS_SDK_VERSION_NAME, this.c.c);
             builder.appendQueryParameter(CommonUrlParts.APP_VERSION, StringUtils.ifIsEmptyToDef(this.c.f, eh.getAppVersion()));
@@ -69,7 +69,7 @@ public final class C0609th implements IParamsAppender {
         builder.appendQueryParameter(CommonUrlParts.APP_SET_ID, eh.getAppSetId());
         builder.appendQueryParameter(CommonUrlParts.APP_SET_ID_SCOPE, eh.getAppSetIdScope());
         builder.appendQueryParameter("is_main", eh.y ? "1" : "0");
-        AdvIdWithLimitedAppender advIdWithLimitedAppender = this.f1221a;
+        AdvIdWithLimitedAppender advIdWithLimitedAppender = this.f1224a;
         this.d.getClass();
         advIdWithLimitedAppender.appendParams(builder, Na.I.c().getIdentifiers());
         builder.appendQueryParameter(CommonUrlParts.REQUEST_ID, String.valueOf(this.e));

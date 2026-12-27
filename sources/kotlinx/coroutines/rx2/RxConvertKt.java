@@ -73,7 +73,7 @@ public final class RxConvertKt {
         return asFlowable(flow, coroutineContext);
     }
 
-    public static Observable m11586from$default(Flow flow, CoroutineContext coroutineContext, int i, Object obj) {
+    public static Observable m11598from$default(Flow flow, CoroutineContext coroutineContext, int i, Object obj) {
         if ((i & 1) != 0) {
             coroutineContext = EmptyCoroutineContext.INSTANCE;
         }

@@ -77,10 +77,13 @@ class JNIGLSurfaceView extends SurfaceView implements SurfaceHolder.Callback {
     private float resolveRequestedFrameRate() {
         try {
             float optDouble = (float) new JSONObject(getSettingsJson()).optDouble(SettingsMenuDefaults.KEY_VIDEO_MAX_FPS, 60.0d);
-            return optDouble > 0.0f ? optDouble : DEFAULT_MAX_FPS;
+            if (optDouble > 0.0f) {
+                return optDouble;
+            }
+            return 60.0f;
         } catch (Exception e) {
             Log.w(TAG, "Unable to resolve requested frame rate", e);
-            return DEFAULT_MAX_FPS;
+            return 60.0f;
         }
     }
 

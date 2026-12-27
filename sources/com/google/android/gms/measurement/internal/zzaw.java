@@ -1451,7 +1451,7 @@ final class zzaw extends zzos {
         contentValues.put("origin", zzahVar.zzb);
         contentValues.put("name", zzahVar.zzc.zzb);
         zzaw(contentValues, "value", Preconditions.checkNotNull(zzahVar.zzc.zza()));
-        contentValues.put(AppMeasurementSdk.ConditionalUserProperty.ACTIVE, Boolean.valueOf(zzahVar.zze));
+        contentValues.put("active", Boolean.valueOf(zzahVar.zze));
         contentValues.put(AppMeasurementSdk.ConditionalUserProperty.TRIGGER_EVENT_NAME, zzahVar.zzf);
         contentValues.put(AppMeasurementSdk.ConditionalUserProperty.TRIGGER_TIMEOUT, Long.valueOf(zzahVar.zzh));
         zzic zzicVar = this.zzu;

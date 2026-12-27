@@ -17,7 +17,7 @@ public final class N8 extends MessageNano {
     public static final int m = 6;
     public static final int n = 7;
     public static volatile N8[] o;
-    public int f684a;
+    public int f687a;
     public M8 b;
     public K8 c;
     public L8 d;
@@ -40,7 +40,7 @@ public final class N8 extends MessageNano {
     }
 
     public final N8 a() {
-        this.f684a = 0;
+        this.f687a = 0;
         this.b = null;
         this.c = null;
         this.d = null;
@@ -53,7 +53,7 @@ public final class N8 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i2 = this.f684a;
+        int i2 = this.f687a;
         if (i2 != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeInt32Size(1, i2);
         }
@@ -79,7 +79,7 @@ public final class N8 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i2 = this.f684a;
+        int i2 = this.f687a;
         if (i2 != 0) {
             codedOutputByteBufferNano.writeInt32(1, i2);
         }
@@ -122,7 +122,7 @@ public final class N8 extends MessageNano {
                         case 5:
                         case 6:
                         case 7:
-                            this.f684a = readInt32;
+                            this.f687a = readInt32;
                             continue;
                     }
                 } else if (readTag == 18) {

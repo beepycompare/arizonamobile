@@ -4,6 +4,7 @@ import android.os.Handler;
 import android.os.Process;
 import androidx.core.util.Consumer;
 import androidx.core.util.Preconditions;
+import com.arizonagames.feature.minigames.cupgame.CupGameProtocol;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
@@ -30,7 +31,7 @@ class RequestExecutor {
         } catch (ExecutionException e2) {
             throw new RuntimeException(e2);
         } catch (TimeoutException unused) {
-            throw new InterruptedException("timeout");
+            throw new InterruptedException(CupGameProtocol.REASON_TIMEOUT);
         }
     }
 

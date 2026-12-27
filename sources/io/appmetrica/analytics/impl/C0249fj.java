@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class C0249fj extends MessageNano {
     public static volatile C0249fj[] d;
-    public boolean f986a;
+    public boolean f989a;
     public C0223ej b;
     public C0198dj c;
 
@@ -29,7 +29,7 @@ public final class C0249fj extends MessageNano {
     }
 
     public final C0249fj a() {
-        this.f986a = false;
+        this.f989a = false;
         this.b = null;
         this.c = null;
         this.cachedSize = -1;
@@ -39,7 +39,7 @@ public final class C0249fj extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        boolean z = this.f986a;
+        boolean z = this.f989a;
         if (z) {
             computeSerializedSize += CodedOutputByteBufferNano.computeBoolSize(1, z);
         }
@@ -53,7 +53,7 @@ public final class C0249fj extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        boolean z = this.f986a;
+        boolean z = this.f989a;
         if (z) {
             codedOutputByteBufferNano.writeBool(1, z);
         }
@@ -75,7 +75,7 @@ public final class C0249fj extends MessageNano {
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f986a = codedInputByteBufferNano.readBool();
+                this.f989a = codedInputByteBufferNano.readBool();
             } else if (readTag == 18) {
                 if (this.b == null) {
                     this.b = new C0223ej();

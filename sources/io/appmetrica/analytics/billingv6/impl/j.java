@@ -4,12 +4,12 @@ import com.android.billingclient.api.BillingResult;
 import io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable;
 import java.util.List;
 public final class j extends SafeRunnable {
-    public final k f302a;
+    public final k f305a;
     public final BillingResult b;
     public final List c;
 
     public j(k kVar, BillingResult billingResult, List list) {
-        this.f302a = kVar;
+        this.f305a = kVar;
         this.b = billingResult;
         this.c = list;
     }

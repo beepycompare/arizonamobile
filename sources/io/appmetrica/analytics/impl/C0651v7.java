@@ -1,6 +1,6 @@
 package io.appmetrica.analytics.impl;
 public final class C0651v7 {
-    public final Long f1248a;
+    public final Long f1251a;
     public final Al b;
     public final Long c;
     public final Db d;
@@ -9,7 +9,7 @@ public final class C0651v7 {
     public final C0625u7 g;
 
     public C0651v7(Long l, Al al, Long l2, Db db, Long l3, Long l4, C0625u7 c0625u7) {
-        this.f1248a = l;
+        this.f1251a = l;
         this.b = al;
         this.c = l2;
         this.d = db;

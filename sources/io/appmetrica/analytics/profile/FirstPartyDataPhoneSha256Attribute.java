@@ -13,7 +13,7 @@ import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.util.ArrayList;
 import java.util.Arrays;
 public class FirstPartyDataPhoneSha256Attribute {
-    private final L6 f1417a = new L6("appmetrica_1pd_phone_sha256", new C0600t8(), new C0320ic(new D4(100)));
+    private final L6 f1420a = new L6("appmetrica_1pd_phone_sha256", new C0600t8(), new C0320ic(new D4(100)));
     private final Dl b;
 
     FirstPartyDataPhoneSha256Attribute(Dl dl) {
@@ -25,10 +25,10 @@ public class FirstPartyDataPhoneSha256Attribute {
     }
 
     public UserProfileUpdate<? extends Ho> withPhoneValues(Iterable<String> iterable) {
-        String str = this.f1417a.c;
+        String str = this.f1420a.c;
         ArrayList a2 = this.b.a(iterable);
         C0771zn c0771zn = new C0771zn(200, "First party data phones attribute", PublicLogger.getAnonymousInstance());
-        L6 l6 = this.f1417a;
-        return new UserProfileUpdate<>(new C0745yn(str, a2, 10, c0771zn, l6.f646a, new J4(l6.b)));
+        L6 l6 = this.f1420a;
+        return new UserProfileUpdate<>(new C0745yn(str, a2, 10, c0771zn, l6.f649a, new J4(l6.b)));
     }
 }

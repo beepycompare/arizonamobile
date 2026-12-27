@@ -2,11 +2,11 @@ package io.appmetrica.analytics.networktasks.impl;
 
 import io.appmetrica.analytics.networktasks.internal.NetworkTask;
 public final class d {
-    public final NetworkTask f1389a;
+    public final NetworkTask f1392a;
     public final String b;
 
     public d(NetworkTask networkTask) {
-        this.f1389a = networkTask;
+        this.f1392a = networkTask;
         this.b = networkTask.description();
     }
 

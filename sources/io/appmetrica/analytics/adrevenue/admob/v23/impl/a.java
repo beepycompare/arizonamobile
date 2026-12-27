@@ -5,11 +5,11 @@ import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdReve
 import java.util.ArrayList;
 import java.util.Iterator;
 public final class a implements ModuleAdRevenueProcessor {
-    public final ArrayList f228a;
+    public final ArrayList f231a;
 
     public a(b bVar, ClientContext clientContext) {
         ArrayList arrayList = new ArrayList();
-        this.f228a = arrayList;
+        this.f231a = arrayList;
         arrayList.add(new d(bVar, clientContext));
         arrayList.add(new f(bVar, clientContext));
         arrayList.add(new g(bVar, clientContext));
@@ -25,7 +25,7 @@ public final class a implements ModuleAdRevenueProcessor {
 
     @Override
     public final boolean process(Object... objArr) {
-        Iterator it = this.f228a.iterator();
+        Iterator it = this.f231a.iterator();
         while (it.hasNext()) {
             if (((ModuleAdRevenueProcessor) it.next()).process(objArr)) {
                 return true;

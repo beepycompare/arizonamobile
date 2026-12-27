@@ -66,7 +66,7 @@ public final class SecureTextFieldController {
     }
 
     public final void scheduleHide() {
-        if (ChannelResult.m11532isFailureimpl(this.resetTimerSignal.mo9057trySendJP2dKIU(Unit.INSTANCE))) {
+        if (ChannelResult.m11544isFailureimpl(this.resetTimerSignal.mo9057trySendJP2dKIU(Unit.INSTANCE))) {
             this.passwordInputTransformation.hide();
         }
     }

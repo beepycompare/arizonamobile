@@ -108,12 +108,12 @@ public class FirebaseRemoteConfig {
         return fetch().onSuccessTask(this.executor, new SuccessContinuation() {
             @Override
             public final Task then(Object obj) {
-                return FirebaseRemoteConfig.this.m9806xebd5994c((Void) obj);
+                return FirebaseRemoteConfig.this.m9815xebd5994c((Void) obj);
             }
         });
     }
 
-    Task m9806xebd5994c(Void r1) throws Exception {
+    Task m9815xebd5994c(Void r1) throws Exception {
         return activate();
     }
 
@@ -123,12 +123,12 @@ public class FirebaseRemoteConfig {
         return Tasks.whenAllComplete(task, task2).continueWithTask(this.executor, new Continuation() {
             @Override
             public final Object then(Task task3) {
-                return FirebaseRemoteConfig.this.m9805x98ca96b0(task, task2, task3);
+                return FirebaseRemoteConfig.this.m9814x98ca96b0(task, task2, task3);
             }
         });
     }
 
-    Task m9805x98ca96b0(Task task, Task task2, Task task3) throws Exception {
+    Task m9814x98ca96b0(Task task, Task task2, Task task3) throws Exception {
         if (!task.isSuccessful() || task.getResult() == null) {
             return Tasks.forResult(false);
         }
@@ -206,12 +206,12 @@ public class FirebaseRemoteConfig {
         return Tasks.call(this.executor, new Callable() {
             @Override
             public final Object call() {
-                return FirebaseRemoteConfig.this.m9808xd6203cf5(firebaseRemoteConfigSettings);
+                return FirebaseRemoteConfig.this.m9817xd6203cf5(firebaseRemoteConfigSettings);
             }
         });
     }
 
-    Void m9808xd6203cf5(FirebaseRemoteConfigSettings firebaseRemoteConfigSettings) throws Exception {
+    Void m9817xd6203cf5(FirebaseRemoteConfigSettings firebaseRemoteConfigSettings) throws Exception {
         this.frcSharedPrefs.setConfigSettings(firebaseRemoteConfigSettings);
         return null;
     }
@@ -237,12 +237,12 @@ public class FirebaseRemoteConfig {
         return Tasks.call(this.executor, new Callable() {
             @Override
             public final Object call() {
-                return FirebaseRemoteConfig.this.m9807xf98246b6();
+                return FirebaseRemoteConfig.this.m9816xf98246b6();
             }
         });
     }
 
-    Void m9807xf98246b6() throws Exception {
+    Void m9816xf98246b6() throws Exception {
         this.activatedConfigsCache.clear();
         this.fetchedConfigsCache.clear();
         this.defaultConfigsCache.clear();
@@ -300,12 +300,12 @@ public class FirebaseRemoteConfig {
         return Tasks.call(this.executor, new Callable() {
             @Override
             public final Object call() {
-                return FirebaseRemoteConfig.this.m9809x5520461b(customSignals);
+                return FirebaseRemoteConfig.this.m9818x5520461b(customSignals);
             }
         });
     }
 
-    Void m9809x5520461b(CustomSignals customSignals) throws Exception {
+    Void m9818x5520461b(CustomSignals customSignals) throws Exception {
         this.frcSharedPrefs.setCustomSignals(customSignals.customSignals);
         return null;
     }

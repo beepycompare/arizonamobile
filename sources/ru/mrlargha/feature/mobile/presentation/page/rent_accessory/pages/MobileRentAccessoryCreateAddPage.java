@@ -390,7 +390,7 @@ public final class MobileRentAccessoryCreateAddPage {
         CustomEditText customEditText = mobileRentAccessoryAddBinding.etDesc;
         InputFilter[] filters = customEditText.getFilters();
         Intrinsics.checkNotNullExpressionValue(filters, "getFilters(...)");
-        customEditText.setFilters((InputFilter[]) ArraysKt.plus((InputFilter.LengthFilter[]) filters, new InputFilter.LengthFilter(MAX_DESC_LETTERS)));
+        customEditText.setFilters((InputFilter[]) ArraysKt.plus((InputFilter.LengthFilter[]) filters, new InputFilter.LengthFilter(70)));
     }
 
     private final void update(String str, MobileRentAccessoryEvent mobileRentAccessoryEvent) {

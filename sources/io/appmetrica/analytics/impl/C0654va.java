@@ -7,11 +7,11 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 public final class C0654va {
     public static volatile C0654va c;
-    public final Context f1251a;
+    public final Context f1254a;
     public final HashMap b = new HashMap();
 
     public C0654va(Context context) {
-        this.f1251a = context;
+        this.f1254a = context;
     }
 
     public static final C0654va a(Context context) {
@@ -36,7 +36,7 @@ public final class C0654va {
         HashMap hashMap = this.b;
         obj = hashMap.get(str);
         if (obj == null) {
-            obj = new R9(this.f1251a, str);
+            obj = new R9(this.f1254a, str);
             hashMap.put(str, obj);
         }
         return (R9) obj;

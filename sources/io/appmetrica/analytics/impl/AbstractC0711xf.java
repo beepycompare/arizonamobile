@@ -5,7 +5,7 @@ import java.util.Set;
 import org.json.JSONArray;
 public abstract class AbstractC0711xf implements Zl {
     public static final String c = "xf";
-    public final InterfaceC0344jb f1283a;
+    public final InterfaceC0344jb f1286a;
     public final String b;
 
     public AbstractC0711xf(InterfaceC0344jb interfaceC0344jb) {
@@ -18,7 +18,7 @@ public abstract class AbstractC0711xf implements Zl {
 
     public final <T extends AbstractC0711xf> T a(String str, float f) {
         synchronized (this) {
-            this.f1283a.a(str, f);
+            this.f1286a.a(str, f);
         }
         return this;
     }
@@ -38,7 +38,7 @@ public abstract class AbstractC0711xf implements Zl {
     public abstract boolean b(String str);
 
     public final long c(String str, long j) {
-        return this.f1283a.getLong(str, j);
+        return this.f1286a.getLong(str, j);
     }
 
     public final C0737yf d(String str) {
@@ -49,36 +49,36 @@ public abstract class AbstractC0711xf implements Zl {
 
     public final <T extends AbstractC0711xf> T f(String str) {
         synchronized (this) {
-            this.f1283a.remove(str);
+            this.f1286a.remove(str);
         }
         return this;
     }
 
     @Override
     public void flushAsync() {
-        this.f1283a.flushAsync();
+        this.f1286a.flushAsync();
     }
 
     public AbstractC0711xf(InterfaceC0344jb interfaceC0344jb, String str) {
-        this.f1283a = interfaceC0344jb;
+        this.f1286a = interfaceC0344jb;
         this.b = str;
     }
 
     public final int c(String str, int i) {
-        return this.f1283a.getInt(str, i);
+        return this.f1286a.getInt(str, i);
     }
 
     public final String c(String str, String str2) {
-        return this.f1283a.getString(str, str2);
+        return this.f1286a.getString(str, str2);
     }
 
     public final boolean c(String str, boolean z) {
-        return this.f1283a.getBoolean(str, z);
+        return this.f1286a.getBoolean(str, z);
     }
 
     public final <T extends AbstractC0711xf> T d(String str, String str2) {
         synchronized (this) {
-            this.f1283a.a(str, str2);
+            this.f1286a.a(str, str2);
         }
         return this;
     }
@@ -94,28 +94,28 @@ public abstract class AbstractC0711xf implements Zl {
         } catch (Throwable unused) {
             str2 = null;
         }
-        this.f1283a.a(str, str2);
+        this.f1286a.a(str, str2);
         return this;
     }
 
     public final boolean c(String str) {
-        return this.f1283a.a(str);
+        return this.f1286a.a(str);
     }
 
     public Set<String> c() {
-        return this.f1283a.b();
+        return this.f1286a.b();
     }
 
     public final <T extends AbstractC0711xf> T d(String str, long j) {
         synchronized (this) {
-            this.f1283a.a(str, j);
+            this.f1286a.a(str, j);
         }
         return this;
     }
 
     public final <T extends AbstractC0711xf> T d(String str, int i) {
         synchronized (this) {
-            this.f1283a.a(str, i);
+            this.f1286a.a(str, i);
         }
         return this;
     }
@@ -126,13 +126,13 @@ public abstract class AbstractC0711xf implements Zl {
 
     public void a() {
         synchronized (this) {
-            this.f1283a.a();
+            this.f1286a.a();
         }
     }
 
     public final <T extends AbstractC0711xf> T d(String str, boolean z) {
         synchronized (this) {
-            this.f1283a.a(str, z);
+            this.f1286a.a(str, z);
         }
         return this;
     }

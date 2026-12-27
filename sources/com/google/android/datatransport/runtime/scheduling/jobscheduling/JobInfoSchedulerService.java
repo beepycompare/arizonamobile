@@ -26,13 +26,13 @@ public class JobInfoSchedulerService extends JobService {
         TransportRuntime.getInstance().getUploader().upload(priority.build(), i2, new Runnable() {
             @Override
             public final void run() {
-                JobInfoSchedulerService.this.m9548x1ff6a938(jobParameters);
+                JobInfoSchedulerService.this.m9557x1ff6a938(jobParameters);
             }
         });
         return true;
     }
 
-    void m9548x1ff6a938(JobParameters jobParameters) {
+    void m9557x1ff6a938(JobParameters jobParameters) {
         jobFinished(jobParameters, false);
     }
 }

@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.util.Arrays;
 public final class D7 extends MessageNano {
     public static volatile D7[] s;
-    public int f512a;
+    public int f515a;
     public String b;
     public String c;
     public long d;
@@ -46,7 +46,7 @@ public final class D7 extends MessageNano {
     }
 
     public final D7 a() {
-        this.f512a = -1;
+        this.f515a = -1;
         this.b = "";
         this.c = "";
         this.d = -1L;
@@ -71,7 +71,7 @@ public final class D7 extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i = this.f512a;
+        int i = this.f515a;
         if (i != -1) {
             computeSerializedSize += CodedOutputByteBufferNano.computeInt32Size(1, i);
         }
@@ -138,7 +138,7 @@ public final class D7 extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i = this.f512a;
+        int i = this.f515a;
         if (i != -1) {
             codedOutputByteBufferNano.writeInt32(1, i);
         }
@@ -218,7 +218,7 @@ public final class D7 extends MessageNano {
                 case 0:
                     break;
                 case 8:
-                    this.f512a = codedInputByteBufferNano.readInt32();
+                    this.f515a = codedInputByteBufferNano.readInt32();
                     break;
                 case 18:
                     this.b = codedInputByteBufferNano.readString();

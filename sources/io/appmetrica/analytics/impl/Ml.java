@@ -1,14 +1,14 @@
 package io.appmetrica.analytics.impl;
 public final class Ml implements Vo {
-    public final B0 f673a;
+    public final B0 f676a;
 
     public Ml(B0 b0) {
-        this.f673a = b0;
+        this.f676a = b0;
     }
 
     @Override
     public final To a(Void r3) {
-        this.f673a.getClass();
+        this.f676a.getClass();
         if (B0.a()) {
             return new To(this, true, "");
         }

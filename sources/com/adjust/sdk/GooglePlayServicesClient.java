@@ -14,18 +14,18 @@ import java.util.concurrent.TimeUnit;
 public class GooglePlayServicesClient {
 
     public static final class GooglePlayServicesConnection implements ServiceConnection {
-        public final long f169a;
+        public final long f171a;
         public boolean b = false;
         public final LinkedBlockingQueue c = new LinkedBlockingQueue(1);
 
         public GooglePlayServicesConnection(long j) {
-            this.f169a = j;
+            this.f171a = j;
         }
 
         public final IBinder a() {
             if (!this.b) {
                 this.b = true;
-                return (IBinder) this.c.poll(this.f169a, TimeUnit.MILLISECONDS);
+                return (IBinder) this.c.poll(this.f171a, TimeUnit.MILLISECONDS);
             }
             throw new IllegalStateException();
         }
@@ -62,10 +62,10 @@ public class GooglePlayServicesClient {
     }
 
     public static final class GooglePlayServicesInterface implements IInterface {
-        public final IBinder f170a;
+        public final IBinder f172a;
 
         public GooglePlayServicesInterface(IBinder iBinder) {
-            this.f170a = iBinder;
+            this.f172a = iBinder;
         }
 
         public final String a() {
@@ -73,7 +73,7 @@ public class GooglePlayServicesClient {
             Parcel obtain2 = Parcel.obtain();
             try {
                 obtain.writeInterfaceToken("com.google.android.gms.ads.identifier.internal.IAdvertisingIdService");
-                this.f170a.transact(1, obtain, obtain2, 0);
+                this.f172a.transact(1, obtain, obtain2, 0);
                 obtain2.readException();
                 return obtain2.readString();
             } finally {
@@ -84,7 +84,7 @@ public class GooglePlayServicesClient {
 
         @Override
         public final IBinder asBinder() {
-            return this.f170a;
+            return this.f172a;
         }
 
         public final Boolean b() {
@@ -93,7 +93,7 @@ public class GooglePlayServicesClient {
             try {
                 obtain.writeInterfaceToken("com.google.android.gms.ads.identifier.internal.IAdvertisingIdService");
                 obtain.writeInt(1);
-                this.f170a.transact(2, obtain, obtain2, 0);
+                this.f172a.transact(2, obtain, obtain2, 0);
                 obtain2.readException();
                 boolean z = obtain2.readInt() != 0;
                 obtain2.recycle();

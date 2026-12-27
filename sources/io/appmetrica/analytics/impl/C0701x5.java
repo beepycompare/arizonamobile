@@ -4,7 +4,7 @@ import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdReve
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Lambda;
 public final class C0701x5 extends Lambda implements Function1 {
-    public static final C0701x5 f1279a = new C0701x5();
+    public static final C0701x5 f1282a = new C0701x5();
 
     public C0701x5() {
         super(1);

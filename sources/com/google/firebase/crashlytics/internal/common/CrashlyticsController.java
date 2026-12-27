@@ -336,12 +336,12 @@ class CrashlyticsController {
         this.crashlyticsWorkers.common.submit(new Runnable() {
             @Override
             public final void run() {
-                CrashlyticsController.this.m9753xe0c67ca9(str);
+                CrashlyticsController.this.m9762xe0c67ca9(str);
             }
         });
     }
 
-    void m9753xe0c67ca9(String str) {
+    void m9762xe0c67ca9(String str) {
         doOpenSession(str, false);
     }
 

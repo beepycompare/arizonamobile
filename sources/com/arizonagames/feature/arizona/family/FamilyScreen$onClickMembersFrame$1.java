@@ -45,7 +45,7 @@ final class FamilyScreen$onClickMembersFrame$1 extends SuspendLambda implements 
             ResultKt.throwOnFailure(obj);
             Duration.Companion companion = Duration.Companion;
             this.label = 1;
-            if (DelayKt.m11499delayVtjQ1oo(DurationKt.toDuration(1000, DurationUnit.MILLISECONDS), this) == coroutine_suspended) {
+            if (DelayKt.m11511delayVtjQ1oo(DurationKt.toDuration(1000, DurationUnit.MILLISECONDS), this) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else if (i != 1) {

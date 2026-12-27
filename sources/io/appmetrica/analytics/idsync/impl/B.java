@@ -2,7 +2,7 @@ package io.appmetrica.analytics.idsync.impl;
 
 import io.appmetrica.analytics.idsync.internal.model.NetworkType;
 public abstract class B {
-    public static final int[] f418a;
+    public static final int[] f421a;
 
     static {
         int[] iArr = new int[NetworkType.values().length];
@@ -10,6 +10,6 @@ public abstract class B {
             iArr[NetworkType.CELL.ordinal()] = 1;
         } catch (NoSuchFieldError unused) {
         }
-        f418a = iArr;
+        f421a = iArr;
     }
 }

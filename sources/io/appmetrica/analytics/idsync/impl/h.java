@@ -7,7 +7,7 @@ import io.appmetrica.analytics.modulesapi.internal.service.ServiceContext;
 import java.util.concurrent.TimeUnit;
 import kotlin.jvm.internal.Intrinsics;
 public final class h {
-    public final ServiceContext f429a;
+    public final ServiceContext f432a;
     public final IHandlerExecutor c;
     public final n d;
     public volatile IdSyncConfig e;
@@ -16,7 +16,7 @@ public final class h {
     public final C0098f g = new C0098f(this);
 
     public h(ServiceContext serviceContext, SdkIdentifiers sdkIdentifiers) {
-        this.f429a = serviceContext;
+        this.f432a = serviceContext;
         this.c = serviceContext.getExecutorProvider().getModuleExecutor();
         this.d = new n(serviceContext, new G(serviceContext.getServiceStorageProvider().modulePreferences("id-sync")), sdkIdentifiers);
     }
@@ -26,7 +26,7 @@ public final class h {
         if (!Intrinsics.areEqual(this.e, idSyncConfig)) {
             this.e = idSyncConfig;
             if (a(idSyncConfig) && !this.f) {
-                this.f429a.getActivationBarrier().subscribe(idSyncConfig.getLaunchDelay(), this.c, new C0099g(this));
+                this.f432a.getActivationBarrier().subscribe(idSyncConfig.getLaunchDelay(), this.c, new C0099g(this));
                 this.f = true;
             } else if (!a(idSyncConfig) && this.f) {
                 this.f = false;

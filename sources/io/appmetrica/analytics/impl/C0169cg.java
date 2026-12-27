@@ -19,14 +19,14 @@ import java.util.UUID;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.json.JSONArray;
 public final class C0169cg implements Parcelable {
-    public final ContentValues f932a;
+    public final ContentValues f935a;
     public final ResultReceiver b;
     public static final String c = UUID.randomUUID().toString();
     public static final Parcelable.Creator<C0169cg> CREATOR = new C0143bg();
 
     public C0169cg(Context context, ResultReceiver resultReceiver) {
         ContentValues contentValues = new ContentValues();
-        this.f932a = contentValues;
+        this.f935a = contentValues;
         contentValues.put("PROCESS_CFG_PROCESS_ID", Integer.valueOf(Process.myPid()));
         contentValues.put("PROCESS_CFG_PROCESS_SESSION_ID", c);
         contentValues.put("PROCESS_CFG_SDK_API_LEVEL", Integer.valueOf(AppMetrica.getLibraryApiLevel()));
@@ -40,7 +40,7 @@ public final class C0169cg implements Parcelable {
         if (map != null) {
             HashMap b = AbstractC0305hn.b(map);
             synchronized (this) {
-                this.f932a.put("PROCESS_CFG_CLIDS", Ib.b(b));
+                this.f935a.put("PROCESS_CFG_CLIDS", Ib.b(b));
             }
         }
     }
@@ -49,7 +49,7 @@ public final class C0169cg implements Parcelable {
         List<String> list = appMetricaConfig.customHosts;
         if (list != null) {
             synchronized (this) {
-                this.f932a.put("PROCESS_CFG_CUSTOM_HOSTS", Oo.a((Collection) list) ? null : new JSONArray((Collection) list).toString());
+                this.f935a.put("PROCESS_CFG_CUSTOM_HOSTS", Oo.a((Collection) list) ? null : new JSONArray((Collection) list).toString());
             }
         }
     }
@@ -58,7 +58,7 @@ public final class C0169cg implements Parcelable {
         String str = (String) appMetricaConfig.additionalConfig.get("YMM_distributionReferrer");
         if (str != null) {
             synchronized (this) {
-                this.f932a.put("PROCESS_CFG_DISTRIBUTION_REFERRER", str);
+                this.f935a.put("PROCESS_CFG_DISTRIBUTION_REFERRER", str);
             }
             i();
         }
@@ -80,58 +80,58 @@ public final class C0169cg implements Parcelable {
     }
 
     public final String e() {
-        return this.f932a.getAsString("PROCESS_CFG_PACKAGE_NAME");
+        return this.f935a.getAsString("PROCESS_CFG_PACKAGE_NAME");
     }
 
     public final Integer f() {
-        return this.f932a.getAsInteger("PROCESS_CFG_PROCESS_ID");
+        return this.f935a.getAsInteger("PROCESS_CFG_PROCESS_ID");
     }
 
     public final String g() {
-        return this.f932a.getAsString("PROCESS_CFG_PROCESS_SESSION_ID");
+        return this.f935a.getAsString("PROCESS_CFG_PROCESS_SESSION_ID");
     }
 
     public final boolean h() {
-        return this.f932a.containsKey("PROCESS_CFG_CUSTOM_HOSTS");
+        return this.f935a.containsKey("PROCESS_CFG_CUSTOM_HOSTS");
     }
 
     public final synchronized void i() {
-        this.f932a.put("PROCESS_CFG_INSTALL_REFERRER_SOURCE", "api");
+        this.f935a.put("PROCESS_CFG_INSTALL_REFERRER_SOURCE", "api");
     }
 
     public final String toString() {
-        return "ProcessConfiguration{mParamsMapping=" + this.f932a + ", mDataResultReceiver=" + this.b + AbstractJsonLexerKt.END_OBJ;
+        return "ProcessConfiguration{mParamsMapping=" + this.f935a + ", mDataResultReceiver=" + this.b + AbstractJsonLexerKt.END_OBJ;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         Bundle bundle = new Bundle();
-        bundle.putParcelable("CFG_KEY_PROCESS_ENVIRONMENT", this.f932a);
+        bundle.putParcelable("CFG_KEY_PROCESS_ENVIRONMENT", this.f935a);
         bundle.putParcelable("CFG_KEY_PROCESS_ENVIRONMENT_RECEIVER", this.b);
         parcel.writeBundle(bundle);
     }
 
     public final HashMap a() {
-        return Ib.c(this.f932a.getAsString("PROCESS_CFG_CLIDS"));
+        return Ib.c(this.f935a.getAsString("PROCESS_CFG_CLIDS"));
     }
 
     public final String c() {
-        return this.f932a.getAsString("PROCESS_CFG_DISTRIBUTION_REFERRER");
+        return this.f935a.getAsString("PROCESS_CFG_DISTRIBUTION_REFERRER");
     }
 
     public final String d() {
-        return this.f932a.getAsString("PROCESS_CFG_INSTALL_REFERRER_SOURCE");
+        return this.f935a.getAsString("PROCESS_CFG_INSTALL_REFERRER_SOURCE");
     }
 
     public C0169cg(C0169cg c0169cg) {
         synchronized (c0169cg) {
-            this.f932a = new ContentValues(c0169cg.f932a);
+            this.f935a = new ContentValues(c0169cg.f935a);
             this.b = c0169cg.b;
         }
     }
 
     public final ArrayList b() {
-        String asString = this.f932a.getAsString("PROCESS_CFG_CUSTOM_HOSTS");
+        String asString = this.f935a.getAsString("PROCESS_CFG_CUSTOM_HOSTS");
         if (TextUtils.isEmpty(asString)) {
             return null;
         }
@@ -139,7 +139,7 @@ public final class C0169cg implements Parcelable {
     }
 
     public C0169cg(ContentValues contentValues, ResultReceiver resultReceiver) {
-        this.f932a = contentValues == null ? new ContentValues() : contentValues;
+        this.f935a = contentValues == null ? new ContentValues() : contentValues;
         this.b = resultReceiver;
     }
 }

@@ -23,12 +23,12 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 public final class c extends Call {
-    public final OkHttpClient f1384a;
+    public final OkHttpClient f1387a;
     public final Request b;
     public final NetworkClientSettings c;
 
     public c(OkHttpClient okHttpClient, Request request, NetworkClientSettings networkClientSettings) {
-        this.f1384a = okHttpClient;
+        this.f1387a = okHttpClient;
         this.b = request;
         this.c = networkClientSettings;
     }
@@ -42,7 +42,7 @@ public final class c extends Call {
         NetworkCallMetrics networkCallMetrics;
         NetworkCallMetrics networkCallMetrics2 = null;
         final d dVar = Intrinsics.areEqual(this.c.getCollectMetrics(), Boolean.TRUE) ? new d(new SystemTimeProvider()) : null;
-        OkHttpClient okHttpClient = this.f1384a;
+        OkHttpClient okHttpClient = this.f1387a;
         if (dVar != null) {
             okHttpClient = okHttpClient.newBuilder().eventListenerFactory(new EventListener.Factory() {
                 @Override
@@ -92,7 +92,7 @@ public final class c extends Call {
 
     public static okhttp3.Request a(Request request) {
         Request.Builder url = new Request.Builder().url(request.getUrl());
-        switch (a.f1382a[request.getMethod().ordinal()]) {
+        switch (a.f1385a[request.getMethod().ordinal()]) {
             case 1:
                 url.get();
                 break;

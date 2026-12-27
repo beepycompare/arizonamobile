@@ -7,7 +7,7 @@ import kotlin.enums.EnumEntriesKt;
 public final class NetworkType {
     public static final NetworkType ANY;
     public static final NetworkType CELL;
-    private static final NetworkType[] f447a;
+    private static final NetworkType[] f450a;
     private static final EnumEntries b;
 
     static {
@@ -16,7 +16,7 @@ public final class NetworkType {
         NetworkType networkType2 = new NetworkType("CELL", 1);
         CELL = networkType2;
         NetworkType[] networkTypeArr = {networkType, networkType2};
-        f447a = networkTypeArr;
+        f450a = networkTypeArr;
         b = EnumEntriesKt.enumEntries(networkTypeArr);
     }
 
@@ -32,6 +32,6 @@ public final class NetworkType {
     }
 
     public static NetworkType[] values() {
-        return (NetworkType[]) f447a.clone();
+        return (NetworkType[]) f450a.clone();
     }
 }

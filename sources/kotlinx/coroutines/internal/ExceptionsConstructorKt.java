@@ -36,19 +36,19 @@ public final class ExceptionsConstructorKt {
     }
 
     public static final <E extends Throwable> E tryCopyException(E e) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         if (e instanceof CopyableThrowable) {
             try {
                 Result.Companion companion = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(((CopyableThrowable) e).createCopy());
+                m9987constructorimpl = Result.m9987constructorimpl(((CopyableThrowable) e).createCopy());
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-                m9975constructorimpl = null;
+            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+                m9987constructorimpl = null;
             }
-            return (E) m9975constructorimpl;
+            return (E) m9987constructorimpl;
         }
         return (E) ctorCache.get(e.getClass()).invoke(e);
     }
@@ -159,18 +159,18 @@ public final class ExceptionsConstructorKt {
     }
 
     static final Throwable createConstructor$lambda$0(Method method, Throwable th) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl((Throwable) method.invoke(th, new Object[0]));
+            m9987constructorimpl = Result.m9987constructorimpl((Throwable) method.invoke(th, new Object[0]));
         } catch (Throwable th2) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th2));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th2));
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = null;
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = null;
         }
-        return (Throwable) m9975constructorimpl;
+        return (Throwable) m9987constructorimpl;
     }
 
     public static final Throwable createConstructor$lambda$1$0(Constructor constructor, Throwable th) {
@@ -211,36 +211,36 @@ public final class ExceptionsConstructorKt {
     }
 
     static final Throwable safeCtor$lambda$0(Function1 function1, Throwable th) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             Throwable th2 = (Throwable) function1.invoke(th);
             if (!Intrinsics.areEqual(th.getMessage(), th2.getMessage()) && !Intrinsics.areEqual(th2.getMessage(), th.toString())) {
                 th2 = null;
             }
-            m9975constructorimpl = Result.m9975constructorimpl(th2);
+            m9987constructorimpl = Result.m9987constructorimpl(th2);
         } catch (Throwable th3) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th3));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th3));
         }
-        return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
+        return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
     }
 
     private static final int fieldsCountOrDefault(Class<?> cls, int i) {
-        Integer m9975constructorimpl;
+        Integer m9987constructorimpl;
         JvmClassMappingKt.getKotlinClass(cls);
         try {
             Result.Companion companion = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(Integer.valueOf(fieldsCount$default(cls, 0, 1, null)));
+            m9987constructorimpl = Result.m9987constructorimpl(Integer.valueOf(fieldsCount$default(cls, 0, 1, null)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
         Integer valueOf = Integer.valueOf(i);
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = valueOf;
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = valueOf;
         }
-        return ((Number) m9975constructorimpl).intValue();
+        return ((Number) m9987constructorimpl).intValue();
     }
 
     static int fieldsCount$default(Class cls, int i, int i2, Object obj) {

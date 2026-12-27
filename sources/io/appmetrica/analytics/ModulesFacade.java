@@ -18,22 +18,22 @@ public final class ModulesFacade {
     public static final int EXTERNAL_ATTRIBUTION_KOCHAVA = 3;
     public static final int EXTERNAL_ATTRIBUTION_SINGULAR = 6;
     public static final int EXTERNAL_ATTRIBUTION_TENJIN = 4;
-    private static Nd f220a = new Nd();
+    private static Nd f223a = new Nd();
 
     public static IModuleReporter getModuleReporter(Context context, String str) {
-        Nd nd = f220a;
+        Nd nd = f223a;
         Fd fd = nd.b;
         fd.b.a(context);
         fd.d.a(str);
-        nd.c.f795a.a(context.getApplicationContext().getApplicationContext());
-        return Hi.f582a.a(context.getApplicationContext(), str);
+        nd.c.f798a.a(context.getApplicationContext().getApplicationContext());
+        return Hi.f585a.a(context.getApplicationContext(), str);
     }
 
     public static boolean isActivatedForApp() {
-        Nd nd = f220a;
+        Nd nd = f223a;
         nd.b.getClass();
         nd.c.getClass();
-        nd.f687a.getClass();
+        nd.f690a.getClass();
         return B0.a();
     }
 
@@ -42,55 +42,55 @@ public final class ModulesFacade {
     }
 
     public static void reportEvent(ModuleEvent moduleEvent) {
-        Nd nd = f220a;
-        nd.b.f549a.a(null);
+        Nd nd = f223a;
+        nd.b.f552a.a(null);
         nd.c.getClass();
         nd.d.execute(new Id(nd, moduleEvent));
     }
 
     public static void reportExternalAttribution(int i, String str) {
-        Nd nd = f220a;
+        Nd nd = f223a;
         nd.b.getClass();
         nd.c.getClass();
         nd.d.execute(new Jd(nd, i, str));
     }
 
     public static void sendEventsBuffer() {
-        Nd nd = f220a;
+        Nd nd = f223a;
         nd.b.getClass();
         nd.c.getClass();
         AppMetrica.sendEventsBuffer();
     }
 
     public static void setAdvIdentifiersTracking(boolean z) {
-        Nd nd = f220a;
+        Nd nd = f223a;
         nd.b.getClass();
         nd.c.getClass();
         nd.d.execute(new Kd(nd, z));
     }
 
     public static void setProxy(Nd nd) {
-        f220a = nd;
+        f223a = nd;
     }
 
     public static void setSessionExtra(String str, byte[] bArr) {
-        Nd nd = f220a;
+        Nd nd = f223a;
         nd.b.c.a(str);
         nd.c.getClass();
         nd.d.execute(new Ld(nd, str, bArr));
     }
 
     public static void subscribeForAutoCollectedData(Context context, String str) {
-        Nd nd = f220a;
+        Nd nd = f223a;
         Fd fd = nd.b;
         fd.b.a(context);
         fd.d.a(str);
-        nd.c.f795a.a(context.getApplicationContext());
+        nd.c.f798a.a(context.getApplicationContext());
         nd.d.execute(new Md(str));
     }
 
     public static void reportAdRevenue(AdRevenue adRevenue, Boolean bool) {
-        Nd nd = f220a;
+        Nd nd = f223a;
         boolean booleanValue = bool.booleanValue();
         nd.b.getClass();
         nd.c.getClass();

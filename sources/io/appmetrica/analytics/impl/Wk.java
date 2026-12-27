@@ -5,18 +5,18 @@ import io.appmetrica.analytics.modulesapi.internal.service.ModuleRemoteConfig;
 import io.appmetrica.analytics.modulesapi.internal.service.RemoteConfigMetaInfo;
 import kotlin.jvm.internal.Intrinsics;
 public final class Wk implements ModuleRemoteConfig {
-    public final SdkIdentifiers f833a;
+    public final SdkIdentifiers f836a;
     public final RemoteConfigMetaInfo b;
     public final Object c;
 
     public Wk(SdkIdentifiers sdkIdentifiers, RemoteConfigMetaInfo remoteConfigMetaInfo, Object obj) {
-        this.f833a = sdkIdentifiers;
+        this.f836a = sdkIdentifiers;
         this.b = remoteConfigMetaInfo;
         this.c = obj;
     }
 
     public final SdkIdentifiers a() {
-        return this.f833a;
+        return this.f836a;
     }
 
     public final RemoteConfigMetaInfo b() {
@@ -33,7 +33,7 @@ public final class Wk implements ModuleRemoteConfig {
         }
         if (obj instanceof Wk) {
             Wk wk = (Wk) obj;
-            return Intrinsics.areEqual(this.f833a, wk.f833a) && Intrinsics.areEqual(this.b, wk.b) && Intrinsics.areEqual(this.c, wk.c);
+            return Intrinsics.areEqual(this.f836a, wk.f836a) && Intrinsics.areEqual(this.b, wk.b) && Intrinsics.areEqual(this.c, wk.c);
         }
         return false;
     }
@@ -45,7 +45,7 @@ public final class Wk implements ModuleRemoteConfig {
 
     @Override
     public final SdkIdentifiers getIdentifiers() {
-        return this.f833a;
+        return this.f836a;
     }
 
     @Override
@@ -54,13 +54,13 @@ public final class Wk implements ModuleRemoteConfig {
     }
 
     public final int hashCode() {
-        int hashCode = (this.b.hashCode() + (this.f833a.hashCode() * 31)) * 31;
+        int hashCode = (this.b.hashCode() + (this.f836a.hashCode() * 31)) * 31;
         Object obj = this.c;
         return hashCode + (obj == null ? 0 : obj.hashCode());
     }
 
     public final String toString() {
-        return "ServiceModuleRemoteConfigModel(identifiers=" + this.f833a + ", remoteConfigMetaInfo=" + this.b + ", featuresConfig=" + this.c + ')';
+        return "ServiceModuleRemoteConfigModel(identifiers=" + this.f836a + ", remoteConfigMetaInfo=" + this.b + ", featuresConfig=" + this.c + ')';
     }
 
     public final Wk a(SdkIdentifiers sdkIdentifiers, RemoteConfigMetaInfo remoteConfigMetaInfo, Object obj) {
@@ -69,7 +69,7 @@ public final class Wk implements ModuleRemoteConfig {
 
     public static Wk a(Wk wk, SdkIdentifiers sdkIdentifiers, RemoteConfigMetaInfo remoteConfigMetaInfo, Object obj, int i, Object obj2) {
         if ((i & 1) != 0) {
-            sdkIdentifiers = wk.f833a;
+            sdkIdentifiers = wk.f836a;
         }
         if ((i & 2) != 0) {
             remoteConfigMetaInfo = wk.b;

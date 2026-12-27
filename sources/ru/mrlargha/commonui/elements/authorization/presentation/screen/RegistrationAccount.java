@@ -13,7 +13,6 @@ import android.widget.Toast;
 import androidx.autofill.HintConstants;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.media3.exoplayer.upstream.CmcdData;
-import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -448,7 +447,7 @@ public final class RegistrationAccount implements InterfaceController {
         Intrinsics.checkNotNullParameter(data, "data");
         switch (data.hashCode()) {
             case -1867169789:
-                if (data.equals(FirebaseAnalytics.Param.SUCCESS)) {
+                if (data.equals("success")) {
                     enableRegistrationButton();
                     String str = this.localUsername;
                     addRegData(str + "_" + this.localSurname, this.localPassword);

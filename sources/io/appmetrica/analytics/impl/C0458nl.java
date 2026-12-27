@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class C0458nl extends MessageNano {
     public static volatile C0458nl[] b;
-    public C0484ol[] f1124a;
+    public C0484ol[] f1127a;
 
     public C0458nl() {
         a();
@@ -27,7 +27,7 @@ public final class C0458nl extends MessageNano {
     }
 
     public final C0458nl a() {
-        this.f1124a = C0484ol.b();
+        this.f1127a = C0484ol.b();
         this.cachedSize = -1;
         return this;
     }
@@ -35,11 +35,11 @@ public final class C0458nl extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        C0484ol[] c0484olArr = this.f1124a;
+        C0484ol[] c0484olArr = this.f1127a;
         if (c0484olArr != null && c0484olArr.length > 0) {
             int i = 0;
             while (true) {
-                C0484ol[] c0484olArr2 = this.f1124a;
+                C0484ol[] c0484olArr2 = this.f1127a;
                 if (i >= c0484olArr2.length) {
                     break;
                 }
@@ -55,11 +55,11 @@ public final class C0458nl extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        C0484ol[] c0484olArr = this.f1124a;
+        C0484ol[] c0484olArr = this.f1127a;
         if (c0484olArr != null && c0484olArr.length > 0) {
             int i = 0;
             while (true) {
-                C0484ol[] c0484olArr2 = this.f1124a;
+                C0484ol[] c0484olArr2 = this.f1127a;
                 if (i >= c0484olArr2.length) {
                     break;
                 }
@@ -85,7 +85,7 @@ public final class C0458nl extends MessageNano {
                 }
             } else {
                 int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 10);
-                C0484ol[] c0484olArr = this.f1124a;
+                C0484ol[] c0484olArr = this.f1127a;
                 int length = c0484olArr == null ? 0 : c0484olArr.length;
                 int i = repeatedFieldArrayLength + length;
                 C0484ol[] c0484olArr2 = new C0484ol[i];
@@ -102,7 +102,7 @@ public final class C0458nl extends MessageNano {
                 C0484ol c0484ol2 = new C0484ol();
                 c0484olArr2[length] = c0484ol2;
                 codedInputByteBufferNano.readMessage(c0484ol2);
-                this.f1124a = c0484olArr2;
+                this.f1127a = c0484olArr2;
             }
         }
         return this;

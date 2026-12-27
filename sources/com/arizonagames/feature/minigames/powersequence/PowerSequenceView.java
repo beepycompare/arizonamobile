@@ -1,10 +1,14 @@
 package com.arizonagames.feature.minigames.powersequence;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PointF;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.os.Handler;
 import android.os.Looper;
@@ -25,6 +29,8 @@ import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.media3.extractor.text.ttml.TtmlNode;
+import com.arizonagames.feature.arizona.santachase.SantaChaseIntroScreen;
+import com.arizonagames.feature.minigames.powersequence.PowerSequenceView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -32,6 +38,8 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
+import kotlin.Result;
+import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.IntIterator;
@@ -46,12 +54,11 @@ import kotlin.random.Random;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
-import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
 import ru.mrlargha.commonui.minigames.Minigame;
 import ru.mrlargha.commonui.utils.MinigameSoundPlayer;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.arizona.cases.pages.adapters.CasesSameCasesAdapter;
-@Metadata(d1 = {"\u0000º\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\n\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0007\n\u0002\b\u001a\n\u0002\u0018\u0002\n\u0002\bP\u0018\u0000 Ç\u00012\u00020\u00012\u00020\u0002:\u0006Æ\u0001Ç\u0001È\u0001B7\b\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n\u001a\u0002\b\r¢\u0006\u0004\b\u000b\u0010\fJ*\u0010n\u001a\u00020C2\u0006\u0010o\u001a\u00020C2\u0006\u0010p\u001a\u00020C2\u0006\u0010q\u001a\u00020C2\b\b\u0002\u0010r\u001a\u00020CH\u0002J\u0010\u0010s\u001a\u00020C2\u0006\u0010t\u001a\u00020CH\u0002J\b\u0010u\u001a\u00020\u0015H\u0014J\b\u0010v\u001a\u00020\u0015H\u0014J\u0010\u0010w\u001a\u00020\u00142\u0006\u0010x\u001a\u00020yH\u0016J\u0010\u0010z\u001a\u00020\u00152\u0006\u0010{\u001a\u00020\u0014H\u0016J\u0010\u0010|\u001a\u00020\u00152\u0006\u0010}\u001a\u00020CH\u0014J\u0010\u0010~\u001a\u00020\u00152\u0006\u0010}\u001a\u00020CH\u0016J\b\u0010\u007f\u001a\u00020\u0014H\u0002J\t\u0010\u0080\u0001\u001a\u00020\u0015H\u0016J\t\u0010\u0081\u0001\u001a\u00020\u0015H\u0016J\t\u0010\u0082\u0001\u001a\u00020\u0015H\u0016J\t\u0010\u0083\u0001\u001a\u00020\u0015H\u0002J\u001a\u0010\u0084\u0001\u001a\u00020\u00152\u0006\u0010t\u001a\u00020C2\u0007\u0010\u0085\u0001\u001a\u00020CH\u0002J\u0012\u0010\u0086\u0001\u001a\u00020\u00152\u0007\u0010\u0087\u0001\u001a\u00020CH\u0002J\t\u0010\u0088\u0001\u001a\u00020\u0015H\u0002J\t\u0010\u0089\u0001\u001a\u00020\u0015H\u0002J*\u0010\u008a\u0001\u001a\u00020\u00152\u0007\u0010\u008b\u0001\u001a\u00020N2\u0007\u0010\u0085\u0001\u001a\u00020C2\r\u0010\u008c\u0001\u001a\b\u0012\u0004\u0012\u00020\u00150\u001bH\u0002J\t\u0010\u008d\u0001\u001a\u00020\u0015H\u0002J\u0012\u0010\u008e\u0001\u001a\u00020\u00152\u0007\u0010\u0087\u0001\u001a\u00020CH\u0002J\t\u0010\u008f\u0001\u001a\u00020\nH\u0002J\t\u0010\u0090\u0001\u001a\u00020\u0015H\u0002J\t\u0010\u0091\u0001\u001a\u00020\u0015H\u0002J\t\u0010\u0092\u0001\u001a\u00020NH\u0002J\t\u0010\u0093\u0001\u001a\u00020NH\u0002J\t\u0010\u0094\u0001\u001a\u00020\u0015H\u0002J\t\u0010\u0095\u0001\u001a\u00020\u0015H\u0002J&\u0010\u0096\u0001\u001a\u00020'2\u0007\u0010\u0097\u0001\u001a\u00020C2\u0007\u0010\u0098\u0001\u001a\u00020^2\t\b\u0002\u0010\u0099\u0001\u001a\u00020\u0014H\u0002J#\u0010\u009a\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020'2\u0007\u0010\u009b\u0001\u001a\u00020^2\u0007\u0010\u009c\u0001\u001a\u00020^H\u0002J\u0012\u0010\u009d\u0001\u001a\u00020^2\u0007\u0010\u009e\u0001\u001a\u00020CH\u0002J\t\u0010\u009f\u0001\u001a\u00020^H\u0002J\u0012\u0010 \u0001\u001a\u00020^2\u0007\u0010\u009b\u0001\u001a\u00020^H\u0002J\t\u0010¡\u0001\u001a\u00020^H\u0002J\u001b\u0010¢\u0001\u001a\u00020C2\u0007\u0010£\u0001\u001a\u00020C2\u0007\u0010\u009c\u0001\u001a\u00020^H\u0002J\u001a\u0010¤\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020'2\u0007\u0010¥\u0001\u001a\u00020^H\u0002J\u001b\u0010¦\u0001\u001a\u00020\u00152\u0007\u0010§\u0001\u001a\u00020C2\u0007\u0010¨\u0001\u001a\u00020CH\u0002J\u0012\u0010©\u0001\u001a\u00020C2\u0007\u0010ª\u0001\u001a\u00020^H\u0002J\u0012\u0010«\u0001\u001a\u00020C2\u0007\u0010ª\u0001\u001a\u00020^H\u0002J\u0012\u0010\u0098\u0001\u001a\u00020C2\u0007\u0010ª\u0001\u001a\u00020^H\u0002J\u0012\u0010¬\u0001\u001a\u00020C2\u0007\u0010ª\u0001\u001a\u00020^H\u0002J\u0012\u0010\u00ad\u0001\u001a\u00020C2\u0007\u0010ª\u0001\u001a\u00020^H\u0002J\u0012\u0010®\u0001\u001a\u00020C2\u0007\u0010ª\u0001\u001a\u00020^H\u0002J#\u0010¯\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010°\u0001\u001a\u00020^2\u0007\u0010±\u0001\u001a\u00020^H\u0002J#\u0010²\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010°\u0001\u001a\u00020^2\u0007\u0010±\u0001\u001a\u00020^H\u0002J\u0012\u0010³\u0001\u001a\u00020^2\u0007\u0010ª\u0001\u001a\u00020^H\u0002J\u0012\u0010´\u0001\u001a\u00020^2\u0007\u0010ª\u0001\u001a\u00020^H\u0002J#\u0010µ\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010§\u0001\u001a\u00020^2\u0007\u0010¨\u0001\u001a\u00020^H\u0002J#\u0010¶\u0001\u001a\u00020^2\u0006\u0010\u000e\u001a\u00020'2\u0007\u0010·\u0001\u001a\u00020^2\u0007\u0010¸\u0001\u001a\u00020CH\u0002J\u001a\u0010¹\u0001\u001a\u00020^2\u0006\u0010\u000e\u001a\u00020'2\u0007\u0010§\u0001\u001a\u00020^H\u0002J#\u0010º\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010§\u0001\u001a\u00020^2\u0007\u0010¨\u0001\u001a\u00020^H\u0002J\u001b\u0010»\u0001\u001a\u00020\u00152\u0007\u0010¼\u0001\u001a\u00020C2\u0007\u0010½\u0001\u001a\u00020CH\u0014J6\u0010¾\u0001\u001a\u00020\u00152\u0007\u0010¿\u0001\u001a\u00020\u00142\u0007\u0010°\u0001\u001a\u00020C2\u0007\u0010±\u0001\u001a\u00020C2\u0007\u0010À\u0001\u001a\u00020C2\u0007\u0010Á\u0001\u001a\u00020CH\u0014J#\u0010Â\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010§\u0001\u001a\u00020C2\u0007\u0010¨\u0001\u001a\u00020CH\u0002J#\u0010Ã\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010§\u0001\u001a\u00020^2\u0007\u0010¨\u0001\u001a\u00020^H\u0002J#\u0010Ä\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010°\u0001\u001a\u00020^2\u0007\u0010±\u0001\u001a\u00020^H\u0002J\t\u0010Å\u0001\u001a\u00020^H\u0002R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000e\u001a\u00020\u000f8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011R(\u0010\u0012\u001a\u0010\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u0015\u0018\u00010\u0013X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019R\"\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\u0015\u0018\u00010\u001bX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR\u000e\u0010 \u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010$\u001a\u00060%R\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u00105\u001a\u0012\u0012\u0004\u0012\u00020706j\b\u0012\u0004\u0012\u000207`8X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010<\u001a\b\u0012\u0004\u0012\u00020>0=X\u0082\u0004¢\u0006\u0004\n\u0002\u0010?R\u000e\u0010@\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010A\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010B\u001a\u0012\u0012\u0004\u0012\u00020C06j\b\u0012\u0004\u0012\u00020C`8X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010D\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010E\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010F\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010G\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010H\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010I\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010J\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010K\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010L\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010M\u001a\u00020NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010O\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010P\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Q\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010R\u001a\u00020SX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010T\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010U\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010V\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010W\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010X\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Y\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Z\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010[\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\\\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010]\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010_\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010`\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010a\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010b\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010c\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010d\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010e\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010f\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010g\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010h\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010i\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010j\u001a\u00020^X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010k\u001a\u00020C8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bl\u0010m¨\u0006É\u0001"}, d2 = {"Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView;", "Landroid/widget/FrameLayout;", "Lru/mrlargha/commonui/minigames/Minigame;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "config", "Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceConfig;", "sharedSoundPlayer", "Lru/mrlargha/commonui/utils/MinigameSoundPlayer;", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceConfig;Lru/mrlargha/commonui/utils/MinigameSoundPlayer;)V", "Lkotlin/jvm/JvmOverloads;", "view", "Landroid/view/View;", "getView", "()Landroid/view/View;", "onFinished", "Lkotlin/Function1;", "", "", "getOnFinished", "()Lkotlin/jvm/functions/Function1;", "setOnFinished", "(Lkotlin/jvm/functions/Function1;)V", "onCloseRequested", "Lkotlin/Function0;", "getOnCloseRequested", "()Lkotlin/jvm/functions/Function0;", "setOnCloseRequested", "(Lkotlin/jvm/functions/Function0;)V", "handler", "Landroid/os/Handler;", "backgroundView", "Landroid/widget/ImageView;", "boardView", "Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$PowerBoardView;", "titleView", "Landroid/widget/TextView;", "instructionView", "instructionCard", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "instructionInfo", "controlHintCard", "controlHintIcon", "controlHintView", "stageIconView", "stageLabelView", "stageValueView", "phaseView", "signalView", "closeControl", "colorButtons", "Ljava/util/ArrayList;", "Landroid/widget/ImageButton;", "Lkotlin/collections/ArrayList;", "buttonDrawables", "", "shapeDrawables", "shapeLogicalSizes", "", "Landroid/graphics/PointF;", "[Landroid/graphics/PointF;", "glowColors", "colorNames", "sequence", "", "round", "inputIndex", "signalProgressIndex", "activeColor", "isPlayback", "finished", "callbackSent", "gamePaused", "workGeneration", "errorUntil", "", "errorFlashActive", "allButtonsError", "totalErrors", TypedValues.CycleType.S_WAVE_PHASE, "Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$Phase;", "feedbackMessageRes", "pendingErrorReplay", "userGlowToken", "lifecycleReady", "soundPlayer", "insetLeft", "insetTop", "insetRight", "insetBottom", "designScale", "", "designOffsetX", "designOffsetY", "chromeLeftOriginX", "chromeRightOriginX", "chromeTopOriginY", "titleSlotWidthPx", "titleSlotHeightPx", "instructionTextHeightDesign", "instructionCardHeightDesign", "phaseSlotHeightDesign", "stageValueSlotHeight", "stageValueSlotWidth", "accentColor", "getAccentColor", "()I", "accentVariant", CasesSameCasesAdapter.NEW, CasesSameCasesAdapter.TOP, "blue", "alpha", "selectionGlowColor", FirebaseAnalytics.Param.INDEX, "onAttachedToWindow", "onDetachedFromWindow", "dispatchKeyEvent", "event", "Landroid/view/KeyEvent;", "onVisibilityAggregated", "isVisible", "onWindowVisibilityChanged", "visibility", "setVisibility", "isActuallyVisible", "restart", "pauseGame", "resumeGame", "beginRoundPlayback", "playSignal", "generation", "handleInput", "color", "handleWrongInput", "showFinished", "postGuarded", "delayMillis", "action", "invalidateWork", "showUserInputGlow", "sound", "requestClose", "appendNextSignal", "flashDurationForRound", "gapDurationForRound", "updateChrome", "updateButtonVisuals", "textView", "stringRes", "size", TtmlNode.BOLD, "configureTextMetrics", "textSizePx", "lineHeightPx", "resourceTextSizePx", "dimenRes", "titleTextSizePx", "configureTitleMetrics", "naturalTitleWidthPx", "naturalTitleHeightPx", "widthPx", "fitTextWidth", "maxWidthPx", "updateTransform", "width", "height", "x", "value", "y", "chromeLeftX", "chromeRightX", "chromeTopY", "layoutChromeLeft", TtmlNode.LEFT, "top", "layoutChromeRight", "rightChromeDesignX", "topChromeDesignY", "measureFixedDesign", "actualTextSlotHeight", "lineHeight", "lineCount", "naturalTextSlotHeight", "setExactChildLayoutParams", "onMeasure", "widthMeasureSpec", "heightMeasureSpec", "onLayout", "changed", TtmlNode.RIGHT, "bottom", "measureExact", "measureDesign", "layoutDesign", "instructionCardTopDesign", "PowerBoardView", "Companion", "Phase", "power-sequence"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000Î\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0007\n\u0002\b\u001a\n\u0002\u0018\u0002\n\u0002\bM\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 Ò\u00012\u00020\u00012\u00020\u0002:\bÐ\u0001Ñ\u0001Ò\u0001Ó\u0001B7\b\u0007\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n\u001a\u0002\b\r¢\u0006\u0004\b\u000b\u0010\fJ*\u0010u\u001a\u00020C2\u0006\u0010v\u001a\u00020C2\u0006\u0010w\u001a\u00020C2\u0006\u0010x\u001a\u00020C2\b\b\u0002\u0010y\u001a\u00020CH\u0002J\u0010\u0010z\u001a\u00020C2\u0006\u0010{\u001a\u00020CH\u0002J\b\u0010|\u001a\u00020\u0015H\u0014J\b\u0010}\u001a\u00020\u0015H\u0014J\u0011\u0010~\u001a\u00020\u00142\u0007\u0010\u007f\u001a\u00030\u0080\u0001H\u0016J\u0012\u0010\u0081\u0001\u001a\u00020\u00152\u0007\u0010\u0082\u0001\u001a\u00020\u0014H\u0016J\u0012\u0010\u0083\u0001\u001a\u00020\u00152\u0007\u0010\u0084\u0001\u001a\u00020CH\u0014J\u0012\u0010\u0085\u0001\u001a\u00020\u00152\u0007\u0010\u0084\u0001\u001a\u00020CH\u0016J\t\u0010\u0086\u0001\u001a\u00020\u0014H\u0002J\t\u0010\u0087\u0001\u001a\u00020\u0015H\u0016J\t\u0010\u0088\u0001\u001a\u00020\u0015H\u0016J\t\u0010\u0089\u0001\u001a\u00020\u0015H\u0016J\t\u0010\u008a\u0001\u001a\u00020\u0015H\u0002J\u001a\u0010\u008b\u0001\u001a\u00020\u00152\u0006\u0010{\u001a\u00020C2\u0007\u0010\u008c\u0001\u001a\u00020CH\u0002J\u0012\u0010\u008d\u0001\u001a\u00020\u00152\u0007\u0010\u008e\u0001\u001a\u00020CH\u0002J\t\u0010\u008f\u0001\u001a\u00020\u0015H\u0002J\t\u0010\u0090\u0001\u001a\u00020\u0015H\u0002J*\u0010\u0091\u0001\u001a\u00020\u00152\u0007\u0010\u0092\u0001\u001a\u00020U2\u0007\u0010\u008c\u0001\u001a\u00020C2\r\u0010\u0093\u0001\u001a\b\u0012\u0004\u0012\u00020\u00150\u001bH\u0002J\t\u0010\u0094\u0001\u001a\u00020\u0015H\u0002J\u0012\u0010\u0095\u0001\u001a\u00020\u00152\u0007\u0010\u008e\u0001\u001a\u00020CH\u0002J\t\u0010\u0096\u0001\u001a\u00020\nH\u0002J\t\u0010\u0097\u0001\u001a\u00020\u0015H\u0002J\t\u0010\u0098\u0001\u001a\u00020\u0015H\u0002J\t\u0010\u0099\u0001\u001a\u00020UH\u0002J\t\u0010\u009a\u0001\u001a\u00020UH\u0002J\t\u0010\u009b\u0001\u001a\u00020\u0015H\u0002J\t\u0010\u009c\u0001\u001a\u00020\u0015H\u0002J&\u0010\u009d\u0001\u001a\u00020'2\u0007\u0010\u009e\u0001\u001a\u00020C2\u0007\u0010\u009f\u0001\u001a\u00020e2\t\b\u0002\u0010 \u0001\u001a\u00020\u0014H\u0002J#\u0010¡\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020'2\u0007\u0010¢\u0001\u001a\u00020e2\u0007\u0010£\u0001\u001a\u00020eH\u0002J\u0012\u0010¤\u0001\u001a\u00020e2\u0007\u0010¥\u0001\u001a\u00020CH\u0002J\t\u0010¦\u0001\u001a\u00020eH\u0002J\u0012\u0010§\u0001\u001a\u00020e2\u0007\u0010¢\u0001\u001a\u00020eH\u0002J\t\u0010¨\u0001\u001a\u00020eH\u0002J\u001b\u0010©\u0001\u001a\u00020C2\u0007\u0010ª\u0001\u001a\u00020C2\u0007\u0010£\u0001\u001a\u00020eH\u0002J\u001a\u0010«\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020'2\u0007\u0010¬\u0001\u001a\u00020eH\u0002J\u001b\u0010\u00ad\u0001\u001a\u00020\u00152\u0007\u0010®\u0001\u001a\u00020C2\u0007\u0010¯\u0001\u001a\u00020CH\u0002J\u0012\u0010°\u0001\u001a\u00020C2\u0007\u0010±\u0001\u001a\u00020eH\u0002J\u0012\u0010²\u0001\u001a\u00020C2\u0007\u0010±\u0001\u001a\u00020eH\u0002J\u0012\u0010\u009f\u0001\u001a\u00020C2\u0007\u0010±\u0001\u001a\u00020eH\u0002J\u0012\u0010³\u0001\u001a\u00020C2\u0007\u0010±\u0001\u001a\u00020eH\u0002J\u0012\u0010´\u0001\u001a\u00020C2\u0007\u0010±\u0001\u001a\u00020eH\u0002J\u0012\u0010µ\u0001\u001a\u00020C2\u0007\u0010±\u0001\u001a\u00020eH\u0002J#\u0010¶\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010·\u0001\u001a\u00020e2\u0007\u0010¸\u0001\u001a\u00020eH\u0002J#\u0010¹\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010·\u0001\u001a\u00020e2\u0007\u0010¸\u0001\u001a\u00020eH\u0002J\u0012\u0010º\u0001\u001a\u00020e2\u0007\u0010±\u0001\u001a\u00020eH\u0002J\u0012\u0010»\u0001\u001a\u00020e2\u0007\u0010±\u0001\u001a\u00020eH\u0002J#\u0010¼\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010®\u0001\u001a\u00020e2\u0007\u0010¯\u0001\u001a\u00020eH\u0002J#\u0010½\u0001\u001a\u00020e2\u0006\u0010\u000e\u001a\u00020'2\u0007\u0010¾\u0001\u001a\u00020e2\u0007\u0010¿\u0001\u001a\u00020CH\u0002J\u001a\u0010À\u0001\u001a\u00020e2\u0006\u0010\u000e\u001a\u00020'2\u0007\u0010®\u0001\u001a\u00020eH\u0002J#\u0010Á\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010®\u0001\u001a\u00020e2\u0007\u0010¯\u0001\u001a\u00020eH\u0002J\u001b\u0010Â\u0001\u001a\u00020\u00152\u0007\u0010Ã\u0001\u001a\u00020C2\u0007\u0010Ä\u0001\u001a\u00020CH\u0014J6\u0010Å\u0001\u001a\u00020\u00152\u0007\u0010Æ\u0001\u001a\u00020\u00142\u0007\u0010·\u0001\u001a\u00020C2\u0007\u0010¸\u0001\u001a\u00020C2\u0007\u0010Ç\u0001\u001a\u00020C2\u0007\u0010È\u0001\u001a\u00020CH\u0014J#\u0010É\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010®\u0001\u001a\u00020C2\u0007\u0010¯\u0001\u001a\u00020CH\u0002J#\u0010Ê\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010®\u0001\u001a\u00020e2\u0007\u0010¯\u0001\u001a\u00020eH\u0002J#\u0010Ë\u0001\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000f2\u0007\u0010·\u0001\u001a\u00020e2\u0007\u0010¸\u0001\u001a\u00020eH\u0002J\t\u0010Ì\u0001\u001a\u00020eH\u0002J\u0015\u0010Í\u0001\u001a\u0005\u0018\u00010Î\u00012\u0007\u0010Ï\u0001\u001a\u00020CH\u0002R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000e\u001a\u00020\u000f8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011R(\u0010\u0012\u001a\u0010\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u0015\u0018\u00010\u0013X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019R\"\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\u0015\u0018\u00010\u001bX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR\u000e\u0010 \u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010$\u001a\u00060%R\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u00105\u001a\u0012\u0012\u0004\u0012\u00020706j\b\u0012\u0004\u0012\u000207`8X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010<\u001a\b\u0012\u0004\u0012\u00020>0=X\u0082\u0004¢\u0006\u0004\n\u0002\u0010?R\u000e\u0010@\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010A\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010B\u001a\u00020CX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010D\u001a\u0004\u0018\u00010EX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010F\u001a\u00020GX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010H\u001a\u0004\u0018\u00010:X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010I\u001a\u0004\u0018\u00010:X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010J\u001a\u0012\u0012\u0004\u0012\u00020C06j\b\u0012\u0004\u0012\u00020C`8X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010K\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010L\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010M\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010N\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010O\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010P\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Q\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010R\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010S\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010T\u001a\u00020UX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010V\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010W\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010X\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Y\u001a\u00020ZX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010[\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\\\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010]\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010^\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010_\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010`\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010a\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010b\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010c\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010d\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010f\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010g\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010h\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010i\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010j\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010k\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010l\u001a\u00020CX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010m\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010n\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010o\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010p\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010q\u001a\u00020eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010r\u001a\u00020C8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bs\u0010t¨\u0006Ô\u0001"}, d2 = {"Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView;", "Landroid/widget/FrameLayout;", "Lru/mrlargha/commonui/minigames/Minigame;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "config", "Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceConfig;", "sharedSoundPlayer", "Lru/mrlargha/commonui/utils/MinigameSoundPlayer;", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceConfig;Lru/mrlargha/commonui/utils/MinigameSoundPlayer;)V", "Lkotlin/jvm/JvmOverloads;", "view", "Landroid/view/View;", "getView", "()Landroid/view/View;", "onFinished", "Lkotlin/Function1;", "", "", "getOnFinished", "()Lkotlin/jvm/functions/Function1;", "setOnFinished", "(Lkotlin/jvm/functions/Function1;)V", "onCloseRequested", "Lkotlin/Function0;", "getOnCloseRequested", "()Lkotlin/jvm/functions/Function0;", "setOnCloseRequested", "(Lkotlin/jvm/functions/Function0;)V", "handler", "Landroid/os/Handler;", "backgroundView", "Landroid/widget/ImageView;", "boardView", "Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$PowerBoardView;", "titleView", "Landroid/widget/TextView;", "instructionView", "instructionCard", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "instructionInfo", "controlHintCard", "controlHintIcon", "controlHintView", "stageIconView", "stageLabelView", "stageValueView", "phaseView", "signalView", "closeControl", "colorButtons", "Ljava/util/ArrayList;", "Landroid/widget/ImageButton;", "Lkotlin/collections/ArrayList;", "buttonDrawables", "", "shapeDrawables", "shapeLogicalSizes", "", "Landroid/graphics/PointF;", "[Landroid/graphics/PointF;", "glowColors", "colorNames", "maxRound", "", "crystals", "Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceCrystals;", "stageStyle", "Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceStageStyle;", "crystalDrawables", "crystalNames", "sequence", "round", "inputIndex", "signalProgressIndex", "activeColor", "isPlayback", "finished", "callbackSent", "gamePaused", "workGeneration", "errorUntil", "", "errorFlashActive", "allButtonsError", "totalErrors", TypedValues.CycleType.S_WAVE_PHASE, "Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$Phase;", "feedbackMessageRes", "pendingErrorReplay", "userGlowToken", "lifecycleReady", "soundPlayer", "insetLeft", "insetTop", "insetRight", "insetBottom", "designScale", "", "designOffsetX", "designOffsetY", "chromeLeftOriginX", "chromeRightOriginX", "chromeTopOriginY", "titleSlotWidthPx", "titleSlotHeightPx", "instructionTextHeightDesign", "instructionCardHeightDesign", "phaseSlotHeightDesign", "stageValueSlotHeight", "stageValueSlotWidth", "accentColor", "getAccentColor", "()I", "accentVariant", CasesSameCasesAdapter.NEW, CasesSameCasesAdapter.TOP, "blue", "alpha", "selectionGlowColor", FirebaseAnalytics.Param.INDEX, "onAttachedToWindow", "onDetachedFromWindow", "dispatchKeyEvent", "event", "Landroid/view/KeyEvent;", "onVisibilityAggregated", "isVisible", "onWindowVisibilityChanged", "visibility", "setVisibility", "isActuallyVisible", "restart", "pauseGame", "resumeGame", "beginRoundPlayback", "playSignal", "generation", "handleInput", "color", "handleWrongInput", "showFinished", "postGuarded", "delayMillis", "action", "invalidateWork", "showUserInputGlow", "sound", "requestClose", "appendNextSignal", "flashDurationForRound", "gapDurationForRound", "updateChrome", "updateButtonVisuals", "textView", "stringRes", "size", TtmlNode.BOLD, "configureTextMetrics", "textSizePx", "lineHeightPx", "resourceTextSizePx", "dimenRes", "titleTextSizePx", "configureTitleMetrics", "naturalTitleWidthPx", "naturalTitleHeightPx", "widthPx", "fitTextWidth", "maxWidthPx", "updateTransform", "width", "height", "x", "value", "y", "chromeLeftX", "chromeRightX", "chromeTopY", "layoutChromeLeft", TtmlNode.LEFT, "top", "layoutChromeRight", "rightChromeDesignX", "topChromeDesignY", "measureFixedDesign", "actualTextSlotHeight", "lineHeight", "lineCount", "naturalTextSlotHeight", "setExactChildLayoutParams", "onMeasure", "widthMeasureSpec", "heightMeasureSpec", "onLayout", "changed", TtmlNode.RIGHT, "bottom", "measureExact", "measureDesign", "layoutDesign", "instructionCardTopDesign", "buildCrystalOutline", "Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$CrystalOutline;", "drawableRes", "PowerBoardView", "CrystalOutline", "Companion", "Phase", "power-sequence"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class PowerSequenceView extends FrameLayout implements Minigame {
     @Deprecated
     public static final float BUTTON_SIZE = 280.0f;
@@ -59,6 +66,14 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
     public static final int COLOR_COUNT = 4;
     @Deprecated
     public static final long CORRECT_HOLD_MS = 800;
+    @Deprecated
+    public static final float CRYSTAL_ART_SIZE = 224.0f;
+    @Deprecated
+    public static final float CRYSTAL_GLOW_RADIUS = 13.0f;
+    @Deprecated
+    public static final int CRYSTAL_OUTLINE_STEPS = 16;
+    @Deprecated
+    public static final float CRYSTAL_OUTLINE_WIDTH = 5.0f;
     private static final Companion Companion = new Companion(null);
     @Deprecated
     public static final int DEFAULT_ACCENT_BLUE = 96;
@@ -144,6 +159,9 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
     private final CustomCardView controlHintCard;
     private final ImageView controlHintIcon;
     private final TextView controlHintView;
+    private final int[] crystalDrawables;
+    private final int[] crystalNames;
+    private final PowerSequenceCrystals crystals;
     private float designOffsetX;
     private float designOffsetY;
     private float designScale;
@@ -166,6 +184,7 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
     private final TextView instructionView;
     private boolean isPlayback;
     private boolean lifecycleReady;
+    private final int maxRound;
     private Function0<Unit> onCloseRequested;
     private Function1<? super Boolean, Unit> onFinished;
     private boolean pendingErrorReplay;
@@ -182,6 +201,7 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
     private MinigameSoundPlayer soundPlayer;
     private final ImageView stageIconView;
     private final TextView stageLabelView;
+    private final PowerSequenceStageStyle stageStyle;
     private float stageValueSlotHeight;
     private float stageValueSlotWidth;
     private final TextView stageValueView;
@@ -236,6 +256,8 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
 
     public PowerSequenceView(Context context, AttributeSet attributeSet, PowerSequenceConfig config, MinigameSoundPlayer minigameSoundPlayer) {
         super(context, attributeSet);
+        ?? r14;
+        int[] iArr;
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(config, "config");
         this.config = config;
@@ -295,29 +317,43 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
         this.buttonDrawables = new int[]{config.getAssets().getRedButtonRes(), config.getAssets().getBlueButtonRes(), config.getAssets().getGreenButtonRes(), config.getAssets().getYellowButtonRes()};
         this.shapeDrawables = new int[]{config.getAssets().getTriangleShapeRes(), config.getAssets().getSquareShapeRes(), config.getAssets().getCircleShapeRes(), config.getAssets().getDiamondShapeRes()};
         this.shapeLogicalSizes = new PointF[]{new PointF(50.5f, 39.0f), new PointF(48.0f, 48.0f), new PointF(50.0f, 50.0f), new PointF(58.0f, 58.0f)};
-        this.glowColors = new int[]{Color.rgb(255, 71, 61), Color.rgb(68, 146, 255), Color.rgb(70, 224, (int) TrainSpeedGaugeView.MAX_SPEED_KMH), Color.rgb(255, 184, 48)};
+        this.glowColors = new int[]{Color.rgb(255, 71, 61), Color.rgb(68, 146, 255), Color.rgb(70, 224, 140), Color.rgb(255, 184, 48)};
         this.colorNames = new int[]{R.string.power_sequence_color_red, R.string.power_sequence_color_blue, R.string.power_sequence_color_green, R.string.power_sequence_color_yellow};
+        this.maxRound = RangesKt.coerceIn(config.getRounds(), 1, 8);
+        PowerSequenceCrystals crystals = config.getCrystals();
+        this.crystals = crystals;
+        PowerSequenceStageStyle stageStyle = config.getStageStyle();
+        this.stageStyle = stageStyle;
+        this.crystalDrawables = crystals != null ? new int[]{crystals.getTriangleRes(), crystals.getSquareRes(), crystals.getCircleRes(), crystals.getDiamondRes()} : null;
+        if (crystals != null) {
+            r14 = 1;
+            iArr = new int[]{crystals.getTriangleNameRes(), crystals.getSquareNameRes(), crystals.getCircleNameRes(), crystals.getDiamondNameRes()};
+        } else {
+            r14 = 1;
+            iArr = null;
+        }
+        this.crystalNames = iArr;
         this.sequence = new ArrayList<>(8);
-        this.round = 1;
+        this.round = r14;
         this.activeColor = -1;
         this.phase = Phase.MEMORY;
         this.soundPlayer = minigameSoundPlayer;
         this.designScale = 1.0f;
-        this.titleSlotWidthPx = 1;
-        this.titleSlotHeightPx = 1;
+        this.titleSlotWidthPx = r14;
+        this.titleSlotHeightPx = r14;
         this.instructionTextHeightDesign = 104.0f;
         this.instructionCardHeightDesign = 142.0f;
         this.phaseSlotHeightDesign = 40.0f;
         this.stageValueSlotHeight = 60.0f;
         this.stageValueSlotWidth = 132.0f;
         setWillNotDraw(false);
-        setImportantForAccessibility(1);
+        setImportantForAccessibility(r14);
         imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
         imageView.setImageResource(config.getAppearance().getBackgroundRes());
         imageView.setContentDescription(null);
-        customCardView3.setImportantForAccessibility(1);
-        customCardView3.setClickable(true);
-        customCardView3.setFocusable(true);
+        customCardView3.setImportantForAccessibility(r14);
+        customCardView3.setClickable(r14);
+        customCardView3.setFocusable((boolean) r14);
         customCardView3.setContentDescription(context.getString(R.string.power_sequence_close_content_description));
         customCardView3.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -347,7 +383,7 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
         textView4.setGravity(17);
         textView4.setMaxLines(1);
         textView4.setSingleLine(true);
-        textView$default3.setTextColor(-1);
+        textView$default3.setTextColor(stageStyle.getSignalColor());
         textView$default3.setGravity(17);
         textView$default3.setMaxLines(2);
         powerBoardView.setContentDescription(context.getString(config.getAppearance().getInstructionRes()));
@@ -374,14 +410,20 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
         });
         for (final int i = 0; i < 4; i++) {
             ImageButton imageButton = new ImageButton(context);
-            imageButton.setBackgroundResource(this.buttonDrawables[i]);
-            imageButton.setImageResource(this.shapeDrawables[i]);
+            if (this.crystalDrawables != null && this.crystalNames != null) {
+                imageButton.setBackground(null);
+                imageButton.setImageResource(this.crystalDrawables[i]);
+                imageButton.setContentDescription(context.getString(R.string.power_sequence_crystal_description, context.getString(this.crystalNames[i])));
+            } else {
+                imageButton.setBackgroundResource(this.buttonDrawables[i]);
+                imageButton.setImageResource(this.shapeDrawables[i]);
+                imageButton.setContentDescription(context.getString(R.string.power_sequence_button_description, context.getString(this.colorNames[i])));
+            }
             imageButton.setScaleType(ImageView.ScaleType.FIT_CENTER);
             imageButton.setPadding(0, 0, 0, 0);
             imageButton.setStateListAnimator(null);
             imageButton.setFocusable(true);
             imageButton.setImportantForAccessibility(1);
-            imageButton.setContentDescription(context.getString(R.string.power_sequence_button_description, context.getString(this.colorNames[i])));
             imageButton.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view) {
@@ -391,13 +433,14 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
             this.colorButtons.add(imageButton);
             addView(imageButton);
         }
+        this.boardView.prepareCrystalOutlines();
         restart();
         setFocusableInTouchMode(true);
         this.lifecycleReady = true;
     }
 
     public PowerSequenceView(Context context, AttributeSet attributeSet, PowerSequenceConfig powerSequenceConfig, MinigameSoundPlayer minigameSoundPlayer, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(context, (i & 2) != 0 ? null : attributeSet, (i & 4) != 0 ? new PowerSequenceConfig(null, null, 3, null) : powerSequenceConfig, (i & 8) != 0 ? null : minigameSoundPlayer);
+        this(context, (i & 2) != 0 ? null : attributeSet, (i & 4) != 0 ? new PowerSequenceConfig(null, null, 0, null, null, 31, null) : powerSequenceConfig, (i & 8) != 0 ? null : minigameSoundPlayer);
     }
 
     @Override
@@ -735,7 +778,7 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
 
     static final Unit handleInput$lambda$1(PowerSequenceView powerSequenceView) {
         int i = powerSequenceView.round;
-        if (i == 8) {
+        if (i >= powerSequenceView.maxRound) {
             powerSequenceView.showFinished();
         } else {
             powerSequenceView.round = i + 1;
@@ -944,7 +987,7 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
 
     private final void updateChrome() {
         int i;
-        this.stageValueView.setText(getContext().getString(R.string.power_sequence_stage_value, Integer.valueOf(this.round)));
+        this.stageValueView.setText(getContext().getString(R.string.power_sequence_stage_value, Integer.valueOf(this.round), Integer.valueOf(this.maxRound)));
         TextView textView = this.phaseView;
         Context context = getContext();
         int i2 = WhenMappings.$EnumSwitchMapping$0[this.phase.ordinal()];
@@ -979,6 +1022,7 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
         boolean z = false;
         int i = 0;
         while (true) {
+            boolean z2 = true;
             if (!it.hasNext()) {
                 break;
             }
@@ -988,7 +1032,7 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
                 CollectionsKt.throwIndexOverflow();
             }
             ImageButton imageButton = (ImageButton) next;
-            boolean z2 = this.activeColor == i;
+            z2 = (this.activeColor == i && this.crystals == null) ? false : false;
             float f = 1.0f;
             imageButton.setAlpha((this.gamePaused || this.finished) ? 0.62f : 1.0f);
             imageButton.setScaleX(z2 ? 1.08f : 1.0f);
@@ -1216,14 +1260,14 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
         configureTextMetrics(this.stageLabelView, size(20.0f), size(24.0f));
         fitTextWidth(this.stageLabelView, size(152.0f));
         configureTextMetrics(this.stageValueView, size(60.0f), size(60.0f));
-        Iterator<Integer> it = new IntRange(1, 8).iterator();
+        Iterator<Integer> it = new IntRange(1, this.maxRound).iterator();
         if (!it.hasNext()) {
             throw new NoSuchElementException();
         }
         IntIterator intIterator = (IntIterator) it;
-        float measureText = this.stageValueView.getPaint().measureText(getContext().getResources().getString(R.string.power_sequence_stage_value, Integer.valueOf(intIterator.nextInt())));
+        float measureText = this.stageValueView.getPaint().measureText(getContext().getResources().getString(R.string.power_sequence_stage_value, Integer.valueOf(intIterator.nextInt()), Integer.valueOf(this.maxRound)));
         while (it.hasNext()) {
-            measureText = Math.max(measureText, this.stageValueView.getPaint().measureText(getContext().getResources().getString(R.string.power_sequence_stage_value, Integer.valueOf(intIterator.nextInt()))));
+            measureText = Math.max(measureText, this.stageValueView.getPaint().measureText(getContext().getResources().getString(R.string.power_sequence_stage_value, Integer.valueOf(intIterator.nextInt()), Integer.valueOf(this.maxRound))));
         }
         this.stageValueSlotWidth = Math.max(132.0f, (measureText / this.designScale) + 8.0f);
         this.stageValueSlotHeight = actualTextSlotHeight(this.stageValueView, 60.0f, 1);
@@ -1254,7 +1298,7 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
                 CollectionsKt.throwIndexOverflow();
             }
             ImageButton imageButton = (ImageButton) obj;
-            PointF pointF = this.shapeLogicalSizes[i3];
+            PointF pointF = this.crystals != null ? new PointF(224.0f, 224.0f) : this.shapeLogicalSizes[i3];
             int roundToInt = MathKt.roundToInt(((280.0f - pointF.x) * this.designScale) / 2.0f);
             int roundToInt2 = MathKt.roundToInt(((280.0f - pointF.y) * this.designScale) / 2.0f);
             if (imageButton.getPaddingLeft() != roundToInt || imageButton.getPaddingTop() != roundToInt2 || imageButton.getPaddingRight() != roundToInt || imageButton.getPaddingBottom() != roundToInt2) {
@@ -1278,9 +1322,11 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
         layoutDesign(this.controlHintCard, 1540.0f, 956.0f);
         this.controlHintIcon.layout(size(9.0f), size(14.0f), size(9.0f) + this.controlHintIcon.getMeasuredWidth(), size(14.0f) + this.controlHintIcon.getMeasuredHeight());
         this.controlHintView.layout(size(50.0f), size(8.0f), size(50.0f) + this.controlHintView.getMeasuredWidth(), size(8.0f) + this.controlHintView.getMeasuredHeight());
-        layoutChromeRight(this.stageIconView, 1403.0f, 54.0f);
-        layoutChromeRight(this.stageLabelView, 1519.0f, 54.0f);
-        layoutChromeRight(this.stageValueView, 1519.0f, 82.0f - ((this.stageValueSlotHeight - 60.0f) / 2.0f));
+        float shiftX = this.stageStyle.getShiftX();
+        layoutChromeRight(this.stageIconView, 1403.0f + shiftX, 54.0f);
+        float f2 = shiftX + 1519.0f;
+        layoutChromeRight(this.stageLabelView, f2, 54.0f);
+        layoutChromeRight(this.stageValueView, f2, 82.0f - ((this.stageValueSlotHeight - 60.0f) / 2.0f));
         layoutDesign(this.phaseView, 848.5f, 208.0f - (this.phaseSlotHeightDesign / 2.0f));
         layoutDesign(this.signalView, 780.0f, 234.0f);
         layoutChromeRight(this.closeControl, 1759.0f, 36.0f);
@@ -1311,12 +1357,16 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
         return (Math.max(chromeTopY(196.0f), (chromeTopY(48.0f) + this.titleView.getMeasuredHeight()) + size(16.0f)) - this.chromeTopOriginY) / this.designScale;
     }
 
-    @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0014J\u0010\u0010\u001b\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\u0010\u0010\u001c\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0002R$\u0010\b\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u0007@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\fR$\u0010\u000e\u001a\u00020\r2\u0006\u0010\u0006\u001a\u00020\r@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001d"}, d2 = {"Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$PowerBoardView;", "Landroid/view/View;", "context", "Landroid/content/Context;", "<init>", "(Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView;Landroid/content/Context;)V", "value", "", "activeColor", "getActiveColor", "()I", "setActiveColor", "(I)V", "", "allButtonsError", "getAllButtonsError", "()Z", "setAllButtonsError", "(Z)V", "glowPaint", "Landroid/graphics/Paint;", "errorPaint", "stageProgressPaint", "onDraw", "", "canvas", "Landroid/graphics/Canvas;", "drawStageProgress", "drawSignalProgress", "power-sequence"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0082\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u001e\u001a\u00020\u001fJ\u0010\u0010 \u001a\u00020\u001f2\u0006\u0010!\u001a\u00020\"H\u0014J#\u0010#\u001a\u00020\u001f2\u0006\u0010!\u001a\u00020\"2\f\u0010$\u001a\b\u0012\u0004\u0012\u00020&0%H\u0002¢\u0006\u0002\u0010'J\u0010\u0010(\u001a\u00020\u001f2\u0006\u0010!\u001a\u00020\"H\u0002J\u0010\u0010)\u001a\u00020\u001f2\u0006\u0010!\u001a\u00020\"H\u0002R$\u0010\b\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u0007@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\fR$\u0010\u000e\u001a\u00020\r2\u0006\u0010\u0006\u001a\u00020\r@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u001a\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u001c0\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006*"}, d2 = {"Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$PowerBoardView;", "Landroid/view/View;", "context", "Landroid/content/Context;", "<init>", "(Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView;Landroid/content/Context;)V", "value", "", "activeColor", "getActiveColor", "()I", "setActiveColor", "(I)V", "", "allButtonsError", "getAllButtonsError", "()Z", "setAllButtonsError", "(Z)V", "glowPaint", "Landroid/graphics/Paint;", "errorPaint", "stageProgressPaint", "outlinePaint", "outlineRect", "Landroid/graphics/RectF;", "crystalOutlines", "", "Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$CrystalOutline;", "outlinesRequested", "prepareCrystalOutlines", "", "onDraw", "canvas", "Landroid/graphics/Canvas;", "drawCrystalOutlines", "centers", "", "Landroid/graphics/PointF;", "(Landroid/graphics/Canvas;[Landroid/graphics/PointF;)V", "drawStageProgress", "drawSignalProgress", "power-sequence"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private final class PowerBoardView extends View {
         private int activeColor;
         private boolean allButtonsError;
+        private volatile List<CrystalOutline> crystalOutlines;
         private final Paint errorPaint;
         private final Paint glowPaint;
+        private final Paint outlinePaint;
+        private final RectF outlineRect;
+        private boolean outlinesRequested;
         private final Paint stageProgressPaint;
         final PowerSequenceView this$0;
 
@@ -1360,6 +1410,9 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
             Paint paint2 = new Paint(1);
             paint2.setStyle(Paint.Style.FILL);
             this.stageProgressPaint = paint2;
+            this.outlinePaint = new Paint(3);
+            this.outlineRect = new RectF();
+            this.crystalOutlines = CollectionsKt.emptyList();
         }
 
         public final int getActiveColor() {
@@ -1380,6 +1433,26 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
             invalidate();
         }
 
+        public final void prepareCrystalOutlines() {
+            final int[] iArr = this.this$0.crystalDrawables;
+            if (iArr == null || this.outlinesRequested) {
+                return;
+            }
+            this.outlinesRequested = true;
+            final PowerSequenceView powerSequenceView = this.this$0;
+            new Thread(new Runnable() {
+                @Override
+                public final void run() {
+                    PowerSequenceView.PowerBoardView.prepareCrystalOutlines$lambda$0(iArr, this, powerSequenceView);
+                }
+            }, "PowerSequenceOutlines").start();
+        }
+
+        public static final void prepareCrystalOutlines$lambda$0$1(PowerBoardView powerBoardView, List list) {
+            powerBoardView.crystalOutlines = list;
+            powerBoardView.invalidate();
+        }
+
         @Override
         protected void onDraw(Canvas canvas) {
             Intrinsics.checkNotNullParameter(canvas, "canvas");
@@ -1390,16 +1463,20 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
             drawStageProgress(canvas);
             drawSignalProgress(canvas);
             PointF[] pointFArr = {new PointF(810.0f, 422.0f), new PointF(1110.0f, 422.0f), new PointF(810.0f, 710.0f), new PointF(1110.0f, 710.0f)};
-            int i = this.activeColor;
-            if (i >= 0 && i < 4) {
-                PointF pointF = pointFArr[i];
-                this.glowPaint.setColor(this.this$0.selectionGlowColor(i));
-                this.glowPaint.setAlpha(82);
-                canvas.drawCircle(pointF.x, pointF.y, 162.0f, this.glowPaint);
-                this.glowPaint.setAlpha(44);
-                canvas.drawCircle(pointF.x, pointF.y, 182.0f, this.glowPaint);
+            if (this.this$0.crystals != null) {
+                drawCrystalOutlines(canvas, pointFArr);
+            } else {
+                int i = this.activeColor;
+                if (i >= 0 && i < 4) {
+                    PointF pointF = pointFArr[i];
+                    this.glowPaint.setColor(this.this$0.selectionGlowColor(i));
+                    this.glowPaint.setAlpha(82);
+                    canvas.drawCircle(pointF.x, pointF.y, 162.0f, this.glowPaint);
+                    this.glowPaint.setAlpha(44);
+                    canvas.drawCircle(pointF.x, pointF.y, 182.0f, this.glowPaint);
+                }
             }
-            if (this.allButtonsError) {
+            if (this.allButtonsError && this.this$0.crystals == null) {
                 for (int i2 = 0; i2 < 4; i2++) {
                     PointF pointF2 = pointFArr[i2];
                     this.glowPaint.setColor(Color.rgb(255, 61, 83));
@@ -1416,20 +1493,57 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
             canvas.restore();
         }
 
+        private final void drawCrystalOutlines(Canvas canvas, PointF[] pointFArr) {
+            int accentColor;
+            List<Integer> outlineColors;
+            Integer num;
+            PowerSequenceView powerSequenceView = this.this$0;
+            int i = 0;
+            for (Object obj : this.crystalOutlines) {
+                int i2 = i + 1;
+                if (i < 0) {
+                    CollectionsKt.throwIndexOverflow();
+                }
+                CrystalOutline crystalOutline = (CrystalOutline) obj;
+                if (crystalOutline != null) {
+                    if (this.allButtonsError) {
+                        accentColor = Color.rgb(255, 61, 83);
+                    } else if (i == this.activeColor) {
+                        PowerSequenceCrystals powerSequenceCrystals = powerSequenceView.crystals;
+                        accentColor = (powerSequenceCrystals == null || (outlineColors = powerSequenceCrystals.getOutlineColors()) == null || (num = (Integer) CollectionsKt.getOrNull(outlineColors, i)) == null) ? powerSequenceView.getAccentColor() : num.intValue();
+                    }
+                    PointF pointF = pointFArr[i];
+                    this.outlineRect.set(pointF.x - (crystalOutline.getRing().getWidth() / 2.0f), pointF.y - (crystalOutline.getRing().getHeight() / 2.0f), pointF.x + (crystalOutline.getRing().getWidth() / 2.0f), pointF.y + (crystalOutline.getRing().getHeight() / 2.0f));
+                    this.outlinePaint.setColor(accentColor);
+                    this.outlinePaint.setAlpha(SantaChaseIntroScreen.SHADE_BOTTOM_ALPHA);
+                    canvas.drawBitmap(crystalOutline.getGlow(), (Rect) null, this.outlineRect, this.outlinePaint);
+                    this.outlinePaint.setAlpha(255);
+                    canvas.drawBitmap(crystalOutline.getRing(), (Rect) null, this.outlineRect, this.outlinePaint);
+                }
+                i = i2;
+            }
+        }
+
         private final void drawStageProgress(Canvas canvas) {
             int accentColor;
+            PowerSequenceStageStyle powerSequenceStageStyle = this.this$0.stageStyle;
+            int i = this.this$0.maxRound;
             PowerSequenceView powerSequenceView = this.this$0;
-            for (int i = 0; i < 8; i++) {
+            for (int i2 = 0; i2 < i; i2++) {
                 Paint paint = this.stageProgressPaint;
-                if (i < powerSequenceView.round - 1 || (powerSequenceView.phase == Phase.CORRECT && i == powerSequenceView.round - 1)) {
+                if (powerSequenceStageStyle.getSegmentColor() != null && i2 < powerSequenceView.round) {
+                    accentColor = powerSequenceStageStyle.getSegmentColor().intValue();
+                } else if (powerSequenceStageStyle.getSegmentColor() != null) {
+                    accentColor = Color.argb(89, 255, 255, 255);
+                } else if (i2 < powerSequenceView.round - 1 || (powerSequenceView.phase == Phase.CORRECT && i2 == powerSequenceView.round - 1)) {
                     accentColor = powerSequenceView.getAccentColor();
                 } else {
                     accentColor = Color.argb(66, 255, 255, 255);
                 }
                 paint.setColor(accentColor);
-                float rightChromeDesignX = powerSequenceView.rightChromeDesignX(1519.0f) + (i * 20.0f);
+                float rightChromeDesignX = powerSequenceView.rightChromeDesignX(powerSequenceStageStyle.getShiftX() + 1519.0f) + (i2 * powerSequenceStageStyle.getSegmentStep());
                 float f = powerSequenceView.topChromeDesignY(146.0f);
-                canvas.drawRect(rightChromeDesignX, f, rightChromeDesignX + 15.0f, f + 6.0f, this.stageProgressPaint);
+                canvas.drawRect(rightChromeDesignX, f, rightChromeDesignX + powerSequenceStageStyle.getSegmentWidth(), f + powerSequenceStageStyle.getSegmentHeight(), this.stageProgressPaint);
             }
         }
 
@@ -1442,7 +1556,8 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
                 r14 = this;
                 com.arizonagames.feature.minigames.powersequence.PowerSequenceView r0 = r14.this$0
                 int r0 = com.arizonagames.feature.minigames.powersequence.PowerSequenceView.access$getRound$p(r0)
-                r1 = 8
+                com.arizonagames.feature.minigames.powersequence.PowerSequenceView r1 = r14.this$0
+                int r1 = com.arizonagames.feature.minigames.powersequence.PowerSequenceView.access$getMaxRound$p(r1)
                 r2 = 1
                 int r0 = kotlin.ranges.RangesKt.coerceIn(r0, r2, r1)
                 float r1 = (float) r0
@@ -1460,50 +1575,50 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
                 com.arizonagames.feature.minigames.powersequence.PowerSequenceView r1 = r14.this$0
                 r5 = 0
                 r6 = r5
-            L22:
-                if (r6 >= r0) goto L83
+            L26:
+                if (r6 >= r0) goto L87
                 com.arizonagames.feature.minigames.powersequence.PowerSequenceView$Phase r7 = com.arizonagames.feature.minigames.powersequence.PowerSequenceView.access$getPhase$p(r1)
                 int[] r8 = com.arizonagames.feature.minigames.powersequence.PowerSequenceView.PowerBoardView.WhenMappings.$EnumSwitchMapping$0
                 int r7 = r7.ordinal()
                 r7 = r8[r7]
-                if (r7 == r2) goto L4d
+                if (r7 == r2) goto L51
                 r8 = 2
-                if (r7 == r8) goto L46
+                if (r7 == r8) goto L4a
                 r8 = 3
-                if (r7 == r8) goto L43
+                if (r7 == r8) goto L47
                 r8 = 4
-                if (r7 != r8) goto L3d
-            L3b:
+                if (r7 != r8) goto L41
+            L3f:
                 r7 = r5
-                goto L54
-            L3d:
+                goto L58
+            L41:
                 kotlin.NoWhenBranchMatchedException r14 = new kotlin.NoWhenBranchMatchedException
                 r14.<init>()
                 throw r14
-            L43:
-                if (r6 >= r0) goto L3b
-                goto L53
-            L46:
+            L47:
+                if (r6 >= r0) goto L3f
+                goto L57
+            L4a:
                 int r7 = com.arizonagames.feature.minigames.powersequence.PowerSequenceView.access$getInputIndex$p(r1)
-                if (r6 >= r7) goto L3b
-                goto L53
-            L4d:
+                if (r6 >= r7) goto L3f
+                goto L57
+            L51:
                 int r7 = com.arizonagames.feature.minigames.powersequence.PowerSequenceView.access$getSignalProgressIndex$p(r1)
-                if (r6 != r7) goto L3b
-            L53:
+                if (r6 != r7) goto L3f
+            L57:
                 r7 = r2
-            L54:
+            L58:
                 android.graphics.Paint r8 = r14.stageProgressPaint
                 r9 = 255(0xff, float:3.57E-43)
-                if (r7 == 0) goto L63
+                if (r7 == 0) goto L67
                 r7 = 221(0xdd, float:3.1E-43)
                 r10 = 96
                 int r7 = android.graphics.Color.rgb(r9, r7, r10)
-                goto L69
-            L63:
+                goto L6d
+            L67:
                 r7 = 66
                 int r7 = android.graphics.Color.argb(r7, r9, r9, r9)
-            L69:
+            L6d:
                 r8.setColor(r7)
                 float r7 = (float) r6
                 r8 = 1110441984(0x42300000, float:44.0)
@@ -1516,15 +1631,104 @@ public final class PowerSequenceView extends FrameLayout implements Minigame {
                 r8 = r15
                 r8.drawRect(r9, r10, r11, r12, r13)
                 int r6 = r6 + 1
-                goto L22
-            L83:
+                goto L26
+            L87:
                 return
             */
             throw new UnsupportedOperationException("Method not decompiled: com.arizonagames.feature.minigames.powersequence.PowerSequenceView.PowerBoardView.drawSignalProgress(android.graphics.Canvas):void");
         }
+
+        static final void prepareCrystalOutlines$lambda$0(int[] iArr, final PowerBoardView powerBoardView, PowerSequenceView powerSequenceView) {
+            ArrayList arrayList = new ArrayList(iArr.length);
+            for (int i : iArr) {
+                arrayList.add(powerSequenceView.buildCrystalOutline(i));
+            }
+            final ArrayList arrayList2 = arrayList;
+            powerBoardView.post(new Runnable() {
+                @Override
+                public final void run() {
+                    PowerSequenceView.PowerBoardView.prepareCrystalOutlines$lambda$0$1(PowerSequenceView.PowerBoardView.this, arrayList2);
+                }
+            });
+        }
     }
 
-    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\t\n\u0002\b\u001c\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0010X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0010X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0010X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0010X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0010X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0010X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0010X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0010X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0010X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006,"}, d2 = {"Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$Companion;", "", "<init>", "()V", "DESIGN_WIDTH", "", "DESIGN_HEIGHT", "BUTTON_SIZE", "DEFAULT_ACCENT_COLOR", "", "DEFAULT_ACCENT_RED", "DEFAULT_ACCENT_GREEN", "DEFAULT_ACCENT_BLUE", "COLOR_COUNT", "MAX_ROUND", "LEAD_DELAY_MS", "", "EARLY_FLASH_DURATION_MS", "EARLY_GAP_DURATION_MS", "LATE_FLASH_DURATION_MS", "LATE_GAP_DURATION_MS", "ERROR_FLASH_MS", "USER_GLOW_MS", "STAGE_CUE_DELAY_MS", "CORRECT_HOLD_MS", "ERROR_MESSAGE_HOLD_MS", "MAX_ERRORS", "MAX_IDENTICAL_SIGNALS", "DEFAULT_INSTRUCTION_TOP", "INSTRUCTION_TITLE_GAP", "INSTRUCTION_CARD_WIDTH", "INSTRUCTION_CARD_MIN_HEIGHT", "INSTRUCTION_TEXT_WIDTH", "INSTRUCTION_TEXT_MIN_HEIGHT", "INSTRUCTION_TEXT_LEFT", "INSTRUCTION_TEXT_TOP", "INSTRUCTION_INFO_LEFT", "INSTRUCTION_INFO_SIZE", "INSTRUCTION_CARD_BOTTOM_PADDING", "PHASE_TEXT_WIDTH", "PHASE_LINE_HEIGHT", "PHASE_BLOCK_HEIGHT", "PHASE_BLOCK_CENTER_X", "PHASE_BLOCK_CENTER_Y", "power-sequence"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\n"}, d2 = {"Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$CrystalOutline;", "", "ring", "Landroid/graphics/Bitmap;", "glow", "<init>", "(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap;)V", "getRing", "()Landroid/graphics/Bitmap;", "getGlow", "power-sequence"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    private static final class CrystalOutline {
+        private final Bitmap glow;
+        private final Bitmap ring;
+
+        public CrystalOutline(Bitmap ring, Bitmap glow) {
+            Intrinsics.checkNotNullParameter(ring, "ring");
+            Intrinsics.checkNotNullParameter(glow, "glow");
+            this.ring = ring;
+            this.glow = glow;
+        }
+
+        public final Bitmap getGlow() {
+            return this.glow;
+        }
+
+        public final Bitmap getRing() {
+            return this.ring;
+        }
+    }
+
+    public final CrystalOutline buildCrystalOutline(int i) {
+        Object m9987constructorimpl;
+        CrystalOutline crystalOutline;
+        try {
+            Result.Companion companion = Result.Companion;
+            PowerSequenceView powerSequenceView = this;
+            Bitmap decodeResource = BitmapFactory.decodeResource(getResources(), i);
+            if (decodeResource == null) {
+                crystalOutline = null;
+            } else {
+                float max = 224.0f / Math.max(decodeResource.getWidth(), decodeResource.getHeight());
+                int max2 = Math.max(1, MathKt.roundToInt(decodeResource.getWidth() * max));
+                int max3 = Math.max(1, MathKt.roundToInt(decodeResource.getHeight() * max));
+                Bitmap createScaledBitmap = Bitmap.createScaledBitmap(decodeResource, max2, max3, true);
+                Intrinsics.checkNotNullExpressionValue(createScaledBitmap, "createScaledBitmap(...)");
+                Bitmap extractAlpha = createScaledBitmap.extractAlpha();
+                Intrinsics.checkNotNullExpressionValue(extractAlpha, "extractAlpha(...)");
+                int roundToInt = MathKt.roundToInt(31.0f);
+                int i2 = roundToInt * 2;
+                Bitmap createBitmap = Bitmap.createBitmap(max2 + i2, max3 + i2, Bitmap.Config.ALPHA_8);
+                Intrinsics.checkNotNullExpressionValue(createBitmap, "createBitmap(...)");
+                Canvas canvas = new Canvas(createBitmap);
+                Paint paint = new Paint(1);
+                int i3 = 0;
+                while (i3 < 16) {
+                    double d = (i3 * 6.283185307179586d) / 16.0d;
+                    float f = roundToInt;
+                    canvas.drawBitmap(extractAlpha, (((float) Math.cos(d)) * 5.0f) + f, f + (((float) Math.sin(d)) * 5.0f), paint);
+                    i3++;
+                    decodeResource = decodeResource;
+                }
+                Bitmap bitmap = decodeResource;
+                Bitmap createBitmap2 = Bitmap.createBitmap(createBitmap.getWidth(), createBitmap.getHeight(), Bitmap.Config.ALPHA_8);
+                Intrinsics.checkNotNullExpressionValue(createBitmap2, "createBitmap(...)");
+                Canvas canvas2 = new Canvas(createBitmap2);
+                Paint paint2 = new Paint(1);
+                paint2.setMaskFilter(new BlurMaskFilter(13.0f, BlurMaskFilter.Blur.NORMAL));
+                Unit unit = Unit.INSTANCE;
+                canvas2.drawBitmap(createBitmap, 0.0f, 0.0f, paint2);
+                if (createScaledBitmap != bitmap) {
+                    createScaledBitmap.recycle();
+                }
+                bitmap.recycle();
+                extractAlpha.recycle();
+                crystalOutline = new CrystalOutline(createBitmap, createBitmap2);
+            }
+            m9987constructorimpl = Result.m9987constructorimpl(crystalOutline);
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+        }
+        return (CrystalOutline) (Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl);
+    }
+
+    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\n\n\u0002\u0010\t\n\u0002\b\u001c\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0014X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0014X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0014X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0014X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0014X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0014X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0014X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0014X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0014X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u00060"}, d2 = {"Lcom/arizonagames/feature/minigames/powersequence/PowerSequenceView$Companion;", "", "<init>", "()V", "CRYSTAL_ART_SIZE", "", "CRYSTAL_OUTLINE_WIDTH", "CRYSTAL_GLOW_RADIUS", "CRYSTAL_OUTLINE_STEPS", "", "DESIGN_WIDTH", "DESIGN_HEIGHT", "BUTTON_SIZE", "DEFAULT_ACCENT_COLOR", "DEFAULT_ACCENT_RED", "DEFAULT_ACCENT_GREEN", "DEFAULT_ACCENT_BLUE", "COLOR_COUNT", "MAX_ROUND", "LEAD_DELAY_MS", "", "EARLY_FLASH_DURATION_MS", "EARLY_GAP_DURATION_MS", "LATE_FLASH_DURATION_MS", "LATE_GAP_DURATION_MS", "ERROR_FLASH_MS", "USER_GLOW_MS", "STAGE_CUE_DELAY_MS", "CORRECT_HOLD_MS", "ERROR_MESSAGE_HOLD_MS", "MAX_ERRORS", "MAX_IDENTICAL_SIGNALS", "DEFAULT_INSTRUCTION_TOP", "INSTRUCTION_TITLE_GAP", "INSTRUCTION_CARD_WIDTH", "INSTRUCTION_CARD_MIN_HEIGHT", "INSTRUCTION_TEXT_WIDTH", "INSTRUCTION_TEXT_MIN_HEIGHT", "INSTRUCTION_TEXT_LEFT", "INSTRUCTION_TEXT_TOP", "INSTRUCTION_INFO_LEFT", "INSTRUCTION_INFO_SIZE", "INSTRUCTION_CARD_BOTTOM_PADDING", "PHASE_TEXT_WIDTH", "PHASE_LINE_HEIGHT", "PHASE_BLOCK_HEIGHT", "PHASE_BLOCK_CENTER_X", "PHASE_BLOCK_CENTER_Y", "power-sequence"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

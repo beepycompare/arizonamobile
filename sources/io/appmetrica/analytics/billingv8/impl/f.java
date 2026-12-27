@@ -8,7 +8,7 @@ import io.appmetrica.analytics.billinginterface.internal.library.UtilsProvider;
 import java.util.List;
 import kotlin.jvm.functions.Function0;
 public final class f implements ProductDetailsResponseListener {
-    public final String f312a;
+    public final String f315a;
     public final BillingClient b;
     public final UtilsProvider c;
     public final Function0 d;
@@ -17,7 +17,7 @@ public final class f implements ProductDetailsResponseListener {
     public final n g;
 
     public f(String str, BillingClient billingClient, UtilsProvider utilsProvider, h hVar, List list, d dVar, n nVar) {
-        this.f312a = str;
+        this.f315a = str;
         this.b = billingClient;
         this.c = utilsProvider;
         this.d = hVar;

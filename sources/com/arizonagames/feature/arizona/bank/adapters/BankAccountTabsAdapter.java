@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import com.arizonagames.feature.arizona.bank.BankAccountInfo;
 import com.arizonagames.feature.arizona.bank.databinding.BankMainAccountTabItemBinding;
+import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import java.util.Iterator;
 import java.util.List;
 import kotlin.Metadata;
@@ -96,7 +97,7 @@ public final class BankAccountTabsAdapter extends RecyclerView.Adapter<BankAccou
         return -1;
     }
 
-    @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J*\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0012\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00070\rJ\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\b\u001a\u00020\tH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/adapters/BankAccountTabsAdapter$BankAccountTabViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lcom/arizonagames/feature/arizona/bank/databinding/BankMainAccountTabItemBinding;", "<init>", "(Lcom/arizonagames/feature/arizona/bank/databinding/BankMainAccountTabItemBinding;)V", "bind", "", "item", "Lcom/arizonagames/feature/arizona/bank/BankAccountInfo;", "isSelected", "", "onClick", "Lkotlin/Function1;", "", "buildAccountTitle", "", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J*\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0012\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00070\rJ\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\b\u001a\u00020\tH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/adapters/BankAccountTabsAdapter$BankAccountTabViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lcom/arizonagames/feature/arizona/bank/databinding/BankMainAccountTabItemBinding;", "<init>", "(Lcom/arizonagames/feature/arizona/bank/databinding/BankMainAccountTabItemBinding;)V", "bind", "", FishingGameProtocol.CATCH_TYPE_ITEM, "Lcom/arizonagames/feature/arizona/bank/BankAccountInfo;", "isSelected", "", "onClick", "Lkotlin/Function1;", "", "buildAccountTitle", "", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class BankAccountTabViewHolder extends RecyclerView.ViewHolder {
         private final BankMainAccountTabItemBinding binding;
 

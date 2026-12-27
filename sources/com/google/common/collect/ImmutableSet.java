@@ -127,7 +127,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         int max = Math.max(setSize, 2);
         if (max < CUTOFF) {
             int highestOneBit = Integer.highestOneBit(max - 1) << 1;
-            while (highestOneBit * DESIRED_LOAD_FACTOR < max) {
+            while (highestOneBit * 0.7d < max) {
                 highestOneBit <<= 1;
             }
             return highestOneBit;

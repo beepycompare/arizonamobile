@@ -10,7 +10,7 @@ public interface CachedDataProvider {
         private volatile long d;
         private long e = 0;
         private Object f = null;
-        private final SystemTimeProvider f357a = new SystemTimeProvider();
+        private final SystemTimeProvider f360a = new SystemTimeProvider();
 
         public CachedData(long j, long j2, String str) {
             this.b = String.format("[CachedData-%s]", str);
@@ -36,7 +36,7 @@ public interface CachedDataProvider {
 
         public void setData(T t) {
             this.f = t;
-            this.e = this.f357a.currentTimeMillis();
+            this.e = this.f360a.currentTimeMillis();
         }
 
         public void setExpirationPolicy(long j, long j2) {
@@ -48,12 +48,12 @@ public interface CachedDataProvider {
             if (this.e == 0) {
                 return false;
             }
-            long currentTimeMillis = this.f357a.currentTimeMillis() - this.e;
+            long currentTimeMillis = this.f360a.currentTimeMillis() - this.e;
             return currentTimeMillis > this.d || currentTimeMillis < 0;
         }
 
         public final boolean shouldUpdateData() {
-            long currentTimeMillis = this.f357a.currentTimeMillis() - this.e;
+            long currentTimeMillis = this.f360a.currentTimeMillis() - this.e;
             return currentTimeMillis > this.c || currentTimeMillis < 0;
         }
 

@@ -3,7 +3,7 @@ package ru.mrlargha.feature.event.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import androidx.constraintlayout.widget.ConstraintLayout;
+import android.widget.HorizontalScrollView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
@@ -11,17 +11,17 @@ public final class EventEventsScreenBinding implements ViewBinding {
     public final EventEventsItemBinding event1;
     public final EventEventsItemBinding event2;
     public final EventEventsItemBinding event3;
-    private final ConstraintLayout rootView;
+    private final HorizontalScrollView rootView;
 
-    private EventEventsScreenBinding(ConstraintLayout constraintLayout, EventEventsItemBinding eventEventsItemBinding, EventEventsItemBinding eventEventsItemBinding2, EventEventsItemBinding eventEventsItemBinding3) {
-        this.rootView = constraintLayout;
+    private EventEventsScreenBinding(HorizontalScrollView horizontalScrollView, EventEventsItemBinding eventEventsItemBinding, EventEventsItemBinding eventEventsItemBinding2, EventEventsItemBinding eventEventsItemBinding3) {
+        this.rootView = horizontalScrollView;
         this.event1 = eventEventsItemBinding;
         this.event2 = eventEventsItemBinding2;
         this.event3 = eventEventsItemBinding3;
     }
 
     @Override
-    public ConstraintLayout getRoot() {
+    public HorizontalScrollView getRoot() {
         return this.rootView;
     }
 
@@ -49,7 +49,7 @@ public final class EventEventsScreenBinding implements ViewBinding {
                 int i3 = R.id.event3;
                 View findChildViewById3 = ViewBindings.findChildViewById(view, i3);
                 if (findChildViewById3 != null) {
-                    return new EventEventsScreenBinding((ConstraintLayout) view, bind, bind2, EventEventsItemBinding.bind(findChildViewById3));
+                    return new EventEventsScreenBinding((HorizontalScrollView) view, bind, bind2, EventEventsItemBinding.bind(findChildViewById3));
                 }
                 i = i3;
             } else {

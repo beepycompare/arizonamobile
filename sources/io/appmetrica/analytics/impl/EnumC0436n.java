@@ -4,9 +4,9 @@ public enum EnumC0436n {
     c("Bad application object"),
     d("Internal inconsistency");
 
-    public final String f1107a;
+    public final String f1110a;
 
     EnumC0436n(String str) {
-        this.f1107a = str;
+        this.f1110a = str;
     }
 }

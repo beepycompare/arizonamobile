@@ -11,7 +11,7 @@ import io.appmetrica.analytics.modulesapi.internal.service.ServiceContext;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import java.util.concurrent.TimeUnit;
 public final class r implements s {
-    public final ServiceContext f439a;
+    public final ServiceContext f442a;
     public final String b;
     public final String c = CommonUrlParts.ADV_ID;
     public final String d = CommonUrlParts.HUAWEI_OAID;
@@ -25,14 +25,14 @@ public final class r implements s {
     public final u l;
 
     public r(ServiceContext serviceContext, String str) {
-        this.f439a = serviceContext;
+        this.f442a = serviceContext;
         this.b = str;
         this.l = new u(serviceContext);
     }
 
     @Override
     public final void a(final String str, SdkIdentifiers sdkIdentifiers) {
-        PlatformIdentifiers platformIdentifiers = this.f439a.getPlatformIdentifiers();
+        PlatformIdentifiers platformIdentifiers = this.f442a.getPlatformIdentifiers();
         AdvertisingIdsHolder identifiers = platformIdentifiers.getAdvIdentifiersProvider().getIdentifiers();
         Uri.Builder buildUpon = Uri.parse(this.b).buildUpon();
         AdTrackingInfo adTrackingInfo = identifiers.getGoogle().mAdTrackingInfo;
@@ -54,7 +54,7 @@ public final class r implements s {
             buildUpon.appendQueryParameter(this.h, id);
         }
         final String uri = buildUpon.build().toString();
-        final IHandlerExecutor supportIOExecutor = this.f439a.getExecutorProvider().getSupportIOExecutor();
+        final IHandlerExecutor supportIOExecutor = this.f442a.getExecutorProvider().getSupportIOExecutor();
         final long currentTimeMillis = this.k.currentTimeMillis();
         supportIOExecutor.execute(new Runnable() {
             @Override

@@ -11,7 +11,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndexResult;", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolver$readRemoteIndex$result$1", f = "ArchiveManifestResolver.kt", i = {}, l = {272}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
+@DebugMetadata(c = "com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolver$readRemoteIndex$result$1", f = "ArchiveManifestResolver.kt", i = {}, l = {312}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
 final class ArchiveManifestResolver$readRemoteIndex$result$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super OriginalTzArchivePackageIndexResult>, Object> {
     final OriginalTzArchivePackageDescriptor $packageDescriptor;
     final String $serverBaseUrl;

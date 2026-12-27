@@ -8,10 +8,10 @@ public final class C0336j3 extends Wi {
 
     @Override
     public final Object a(int i) {
-        return Boolean.valueOf(this.f831a.getResources().getBoolean(i));
+        return Boolean.valueOf(this.f834a.getResources().getBoolean(i));
     }
 
     public final Boolean b(int i) {
-        return Boolean.valueOf(this.f831a.getResources().getBoolean(i));
+        return Boolean.valueOf(this.f834a.getResources().getBoolean(i));
     }
 }

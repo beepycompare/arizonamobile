@@ -81,17 +81,17 @@ public final class Handshake {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "tlsVersion", imports = {}))
-    public final TlsVersion m11747deprecated_tlsVersion() {
+    public final TlsVersion m11759deprecated_tlsVersion() {
         return this.tlsVersion;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "cipherSuite", imports = {}))
-    public final CipherSuite m11742deprecated_cipherSuite() {
+    public final CipherSuite m11754deprecated_cipherSuite() {
         return this.cipherSuite;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "peerCertificates", imports = {}))
-    public final List<Certificate> m11745deprecated_peerCertificates() {
+    public final List<Certificate> m11757deprecated_peerCertificates() {
         return peerCertificates();
     }
 
@@ -102,12 +102,12 @@ public final class Handshake {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "peerPrincipal", imports = {}))
-    public final Principal m11746deprecated_peerPrincipal() {
+    public final Principal m11758deprecated_peerPrincipal() {
         return peerPrincipal();
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "localCertificates", imports = {}))
-    public final List<Certificate> m11743deprecated_localCertificates() {
+    public final List<Certificate> m11755deprecated_localCertificates() {
         return this.localCertificates;
     }
 
@@ -118,7 +118,7 @@ public final class Handshake {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "localPrincipal", imports = {}))
-    public final Principal m11744deprecated_localPrincipal() {
+    public final Principal m11756deprecated_localPrincipal() {
         return localPrincipal();
     }
 
@@ -209,7 +209,7 @@ public final class Handshake {
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "moved to extension function", replaceWith = @ReplaceWith(expression = "sslSession.handshake()", imports = {}))
-        public final Handshake m11748deprecated_get(SSLSession sslSession) throws IOException {
+        public final Handshake m11760deprecated_get(SSLSession sslSession) throws IOException {
             Intrinsics.checkNotNullParameter(sslSession, "sslSession");
             return get(sslSession);
         }

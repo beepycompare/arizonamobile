@@ -98,7 +98,7 @@ final class RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1<T>
         @Override
         public final Object invokeSuspend(Object obj) {
             CompletableDeferred<T> completableDeferred;
-            Object m9975constructorimpl;
+            Object m9987constructorimpl;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
             if (i == 0) {
@@ -119,8 +119,8 @@ final class RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1<T>
                     th = th;
                     completableDeferred = completableDeferred2;
                     Result.Companion companion2 = Result.Companion;
-                    m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
-                    CompletableDeferredKt.completeWith(completableDeferred, m9975constructorimpl);
+                    m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+                    CompletableDeferredKt.completeWith(completableDeferred, m9987constructorimpl);
                     return Unit.INSTANCE;
                 }
             } else if (i != 1) {
@@ -132,13 +132,13 @@ final class RunBlockingUninterruptible_androidKt$runBlockingUninterruptible$1<T>
                 } catch (Throwable th2) {
                     th = th2;
                     Result.Companion companion22 = Result.Companion;
-                    m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
-                    CompletableDeferredKt.completeWith(completableDeferred, m9975constructorimpl);
+                    m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+                    CompletableDeferredKt.completeWith(completableDeferred, m9987constructorimpl);
                     return Unit.INSTANCE;
                 }
             }
-            m9975constructorimpl = Result.m9975constructorimpl(obj);
-            CompletableDeferredKt.completeWith(completableDeferred, m9975constructorimpl);
+            m9987constructorimpl = Result.m9987constructorimpl(obj);
+            CompletableDeferredKt.completeWith(completableDeferred, m9987constructorimpl);
             return Unit.INSTANCE;
         }
     }

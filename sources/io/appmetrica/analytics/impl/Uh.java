@@ -1,6 +1,6 @@
 package io.appmetrica.analytics.impl;
 public final class Uh {
-    public final C0306ho f799a = new C0306ho(new Ae("Event name"));
+    public final C0306ho f802a = new C0306ho(new Ae("Event name"));
     public final C0306ho b = new C0306ho(new Ae("Error message"));
     public final C0306ho c = new C0306ho(new Ae("Error identifier"));
     public final C0306ho d = new C0306ho(new Ce("Unhandled exception"));

@@ -21,14 +21,14 @@ public final class Pi extends Mn {
     @Override
     public final void f() {
         this.b.a();
-        Eh eh = (Eh) ((C0442n5) this.f674a).k.a();
+        Eh eh = (Eh) ((C0442n5) this.f677a).k.a();
         if (eh.k.a(eh.j)) {
             String str = eh.m;
             if (TextUtils.isEmpty(str) || "-1".equals(str)) {
                 return;
             }
             try {
-                a(C0684we.a((C0442n5) this.f674a));
+                a(C0684we.a((C0442n5) this.f677a));
             } catch (Throwable unused) {
             }
         }
@@ -44,8 +44,8 @@ public final class Pi extends Mn {
             return;
         }
         this.e.remove(this.d);
-        if (((Eh) ((C0442n5) this.f674a).k.a()).g > 0) {
-            this.e.executeDelayed(this.d, TimeUnit.SECONDS.toMillis(((Eh) ((C0442n5) this.f674a).k.a()).g));
+        if (((Eh) ((C0442n5) this.f677a).k.a()).g > 0) {
+            this.e.executeDelayed(this.d, TimeUnit.SECONDS.toMillis(((Eh) ((C0442n5) this.f677a).k.a()).g));
         }
     }
 }

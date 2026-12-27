@@ -10,7 +10,7 @@ public final class C0454nh extends AbstractC0299hh {
 
     @Override
     public final boolean a(C0236f6 c0236f6) {
-        C0442n5 c0442n5 = this.f1021a;
+        C0442n5 c0442n5 = this.f1024a;
         if (!this.b.c()) {
             if (!this.b.d()) {
                 E9 e9 = c0442n5.n;
@@ -18,12 +18,12 @@ public final class C0454nh extends AbstractC0299hh {
             }
             ap apVar = this.b;
             synchronized (apVar) {
-                JSONObject a2 = apVar.f898a.a();
+                JSONObject a2 = apVar.f901a.a();
                 if (!a2.optBoolean("first_event_done", false)) {
-                    apVar.f898a.a(a2.put("first_event_done", true));
+                    apVar.f901a.a(a2.put("first_event_done", true));
                 }
-                bp bpVar = apVar.f898a;
-                bp.a(bpVar.f918a);
+                bp bpVar = apVar.f901a;
+                bp.a(bpVar.f921a);
                 bp.a(bpVar.b);
             }
         }

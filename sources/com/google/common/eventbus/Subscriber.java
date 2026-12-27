@@ -31,12 +31,12 @@ class Subscriber {
         this.executor.execute(new Runnable() {
             @Override
             public final void run() {
-                Subscriber.this.m9711lambda$dispatchEvent$0$comgooglecommoneventbusSubscriber(event);
+                Subscriber.this.m9720lambda$dispatchEvent$0$comgooglecommoneventbusSubscriber(event);
             }
         });
     }
 
-    void m9711lambda$dispatchEvent$0$comgooglecommoneventbusSubscriber(Object obj) {
+    void m9720lambda$dispatchEvent$0$comgooglecommoneventbusSubscriber(Object obj) {
         try {
             invokeSubscriberMethod(obj);
         } catch (InvocationTargetException e) {

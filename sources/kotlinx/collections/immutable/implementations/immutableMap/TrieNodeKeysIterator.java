@@ -7,7 +7,7 @@ import kotlinx.collections.immutable.internal.CommonFunctionsKt;
 public final class TrieNodeKeysIterator<K, V> extends TrieNodeBaseIterator<K, V, K> {
     @Override
     public K next() {
-        CommonFunctionsKt.m11496assert(hasNextKey());
+        CommonFunctionsKt.m11508assert(hasNextKey());
         setIndex(getIndex() + 2);
         return (K) getBuffer()[getIndex() - 2];
     }

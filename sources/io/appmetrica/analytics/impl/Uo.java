@@ -9,7 +9,7 @@ public final class Uo implements Vo {
         LinkedList linkedList = new LinkedList();
         boolean z = true;
         for (To to : list) {
-            if (!to.f786a) {
+            if (!to.f789a) {
                 linkedList.add(to.b);
                 z = false;
             }

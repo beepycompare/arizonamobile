@@ -199,7 +199,7 @@ final class ContentInViewNode$launchAnimation$2 extends SuspendLambda implements
                 }
                 Unit unit = Unit.INSTANCE;
                 Result.Companion companion = Result.Companion;
-                ((ContentInViewNode.Request) bringIntoViewRequestPriorityQueue.requests.removeAt(bringIntoViewRequestPriorityQueue.requests.getSize() - 1)).getContinuation().resumeWith(Result.m9975constructorimpl(unit));
+                ((ContentInViewNode.Request) bringIntoViewRequestPriorityQueue.requests.removeAt(bringIntoViewRequestPriorityQueue.requests.getSize() - 1)).getContinuation().resumeWith(Result.m9987constructorimpl(unit));
                 contentInViewNode = contentInViewNode2;
             }
             z = contentInViewNode2.trackingFocusedChild;

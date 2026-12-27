@@ -143,6 +143,13 @@
     </style>
     <style name="AppTheme.PopupOverlay" parent="@style/ThemeOverlay.AppCompat.Light">
     </style>
+    <style name="AtmLampsSortedBulb" parent="">
+        <item name="android:visibility">invisible</item>
+        <item name="android:layout_width">@dimen/_18sdp</item>
+        <item name="android:layout_height">@dimen/_23sdp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
     <style name="BankAmountBaseStyle" parent="">
         <item name="android:textSize">@dimen/_16sdp</item>
         <item name="android:includeFontPadding">false</item>
@@ -3793,6 +3800,28 @@
     <style name="CardView.Light" parent="@style/CardView">
         <item name="cardBackgroundColor">@color/cardview_light_background</item>
     </style>
+    <style name="CupGamePanelLabel" parent="">
+        <item name="android:textSize">@dimen/_8sdp</item>
+        <item name="android:textColor">#ffffff</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
+    </style>
+    <style name="CupGamePanelValue" parent="">
+        <item name="android:textSize">@dimen/_12sdp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
+    </style>
+    <style name="CupGameRoundLight" parent="">
+        <item name="android:layout_width">@dimen/_5sdp</item>
+        <item name="android:layout_height">@dimen/_5sdp</item>
+        <item name="backgroundMainColor">#59ffffff</item>
+        <item name="corners">@dimen/_3sdp</item>
+    </style>
     <style name="DialogBankHistoryHeaderTextStyle" parent="">
         <item name="android:textSize">@dimen/_5sdp</item>
         <item name="android:textColor">#93abba</item>
@@ -3840,6 +3869,15 @@
     <style name="DialogWindowTheme" parent="">
         <item name="android:windowClipToOutline">false</item>
     </style>
+    <style name="DonateAuctionSectionTitle" parent="">
+        <item name="android:textSize">@dimen/_6sdp</item>
+        <item name="android:textColor">#ffc21a</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
+    </style>
     <style name="EdgeToEdgeFloatingDialogTheme" parent="@android:style/Theme.DeviceDefault.Dialog">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>
@@ -3852,6 +3890,64 @@
     </style>
     <style name="EdgeToEdgeFloatingDialogWindowTheme" parent="">
         <item name="android:dialogTheme">@style/EdgeToEdgeFloatingDialogTheme</item>
+    </style>
+    <style name="EventCardButton" parent="">
+        <item name="android:textSize">@dimen/_9sdp</item>
+        <item name="android:textColor">@color/event_button_text</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/event_event_btn_bg</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/_28sdp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_65_medium</item>
+    </style>
+    <style name="EventCardDescription" parent="">
+        <item name="android:textSize">@dimen/_8sdp</item>
+        <item name="android:textColor">@color/event_text_secondary</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">3</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineSpacingMultiplier">1</item>
+        <item name="android:fontFamily">@font/heading_now_64_regular</item>
+    </style>
+    <style name="EventCardReward" parent="">
+        <item name="android:layout_width">@dimen/_38sdp</item>
+        <item name="android:layout_height">@dimen/_38sdp</item>
+    </style>
+    <style name="EventCardTitle" parent="">
+        <item name="android:textSize">@dimen/_11sdp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
+    </style>
+    <style name="EventPanelText" parent="">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_64_regular</item>
+    </style>
+    <style name="EventTab" parent="">
+        <item name="android:textSize">@dimen/_9sdp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/event_tab_unselect_bg</item>
+        <item name="android:layout_width">@dimen/_99sdp</item>
+        <item name="android:layout_height">@dimen/_24sdp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_65_medium</item>
+        <item name="android:layout_marginEnd">@dimen/_7sdp</item>
     </style>
     <style name="ExoMediaButton" parent="">
         <item name="android:background">?android:attr/selectableItemBackground</item>
@@ -4018,6 +4114,40 @@
     <style name="ExoStyledControls.TimeText.Separator" parent="@style/ExoStyledControls.TimeText">
         <item name="android:textColor">@color/exo_white_opacity_70</item>
         <item name="android:text">·</item>
+    </style>
+    <style name="FishCuttingMetricLabel" parent="">
+        <item name="android:textSize">@dimen/_6sdp</item>
+        <item name="android:textColor">#e4e3da</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
+    </style>
+    <style name="FishCuttingMetricValue" parent="">
+        <item name="android:textSize">@dimen/_12sdp</item>
+        <item name="android:textColor">#ffffff</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/_2sdp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
+    </style>
+    <style name="FishCuttingStatLabel" parent="">
+        <item name="android:textSize">@dimen/_5sdp</item>
+        <item name="android:textColor">#ffffff</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_64_regular</item>
+    </style>
+    <style name="FishCuttingStatValue" parent="">
+        <item name="android:textSize">@dimen/_8sdp</item>
+        <item name="android:textColor">#ffffff</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
     </style>
     <style name="FloatingDialogWindowTheme" parent="">
         <item name="android:backgroundDimEnabled">true</item>
@@ -4259,6 +4389,34 @@
     </style>
     <style name="MyThemeOverlayOutlinedDense" parent="">
         <item name="editTextStyle">@style/MyTextInputEditText_outlinedBox_dense_h</item>
+    </style>
+    <style name="NewYearGiftsCaption" parent="">
+        <item name="android:textSize">@dimen/_5sdp</item>
+        <item name="android:textColor">#80ffffff</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
+    </style>
+    <style name="NewYearGiftsMoneyText" parent="">
+        <item name="android:textSize">@dimen/_10sdp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
+    </style>
+    <style name="NewYearMailColon" parent="">
+        <item name="android:textSize">@dimen/_11sdp</item>
+        <item name="android:textColor">#59172c24</item>
+        <item name="android:text">:</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/heading_now_66_bold</item>
+        <item name="android:layout_marginStart">@dimen/_4sdp</item>
+        <item name="android:layout_marginEnd">@dimen/_4sdp</item>
     </style>
     <style name="NoPaddingTextInputLayout" parent="@style/Widget.MaterialComponents.TextInputLayout.FilledBox">
         <item name="android:padding">0dp</item>
@@ -8278,9 +8436,9 @@
         <item name="winterBpWelcomeTextColors">#FFFFFFFF,#FFFFF600</item>
     </style>
     <style name="ThemeOverlay.WinterBattlePass.WildNight" parent="@style/ThemeOverlay.WinterBattlePass.PurpleWaves">
-        <item name="winterBpAccent">@color/wild_night_action</item>
+        <item name="winterBpAccent">@color/wild_night_accent</item>
         <item name="winterBpAction">@color/wild_night_action</item>
-        <item name="winterBpExperienceShadow">@color/wild_night_action</item>
+        <item name="winterBpExperienceShadow">@color/wild_night_progress</item>
         <item name="winterBpLevelFreeBg">@color/wild_night_level_free_surface</item>
         <item name="winterBpLevelFreeLockedOverlay">@android:color/transparent</item>
         <item name="winterBpLevelFreeText">@color/wild_night_text</item>
@@ -8292,62 +8450,62 @@
         <item name="winterBpLevelPremiumText">@color/wild_night_text</item>
         <item name="winterBpLevelProgressNotPassed">@color/wild_night_track</item>
         <item name="winterBpLevelProgressNotPassedText">@color/wild_night_text</item>
-        <item name="winterBpLevelProgressPassed">@color/wild_night_action</item>
-        <item name="winterBpLevelProgressPassedText">@color/wild_night_on_action</item>
-        <item name="winterBpLevelReceived">@color/wild_night_action</item>
+        <item name="winterBpLevelProgressPassed">@color/wild_night_level_passed</item>
+        <item name="winterBpLevelProgressPassedText">@color/wild_night_text</item>
+        <item name="winterBpLevelReceived">@color/wild_night_accent</item>
         <item name="winterBpLevelSetBorder">@color/wild_night_card_border</item>
         <item name="winterBpMainInfoBg">@color/wild_night_overlay</item>
-        <item name="winterBpMainInfoIcon">@color/wild_night_action</item>
+        <item name="winterBpMainInfoIcon">@color/wild_night_gold</item>
         <item name="winterBpMainInfoText">@color/wild_night_text</item>
         <item name="winterBpMainProgressTrack">@color/wild_night_surface_muted</item>
         <item name="winterBpModalBackground">@color/wild_night_surface</item>
         <item name="winterBpModalOverlay">@color/wild_night_dialog_overlay</item>
         <item name="winterBpNavActiveText">@color/wild_night_text</item>
-        <item name="winterBpNavInactiveText">@color/wild_night_on_action</item>
+        <item name="winterBpNavInactiveText">@color/wild_night_nav_inactive</item>
         <item name="winterBpNavSelectedBg">@android:color/transparent</item>
-        <item name="winterBpOnAction">@color/wild_night_text_dark</item>
+        <item name="winterBpOnAction">@color/wild_night_on_action</item>
         <item name="winterBpPremiumCardBg">@color/wild_night_surface</item>
         <item name="winterBpPremiumCardBorder">@color/wild_night_border</item>
         <item name="winterBpPremiumCardText">@color/wild_night_text</item>
-        <item name="winterBpPremiumCheck">@color/wild_night_action</item>
+        <item name="winterBpPremiumCheck">@color/wild_night_gold</item>
         <item name="winterBpPremiumChipBg">@color/wild_night_surface_muted</item>
         <item name="winterBpPremiumEnd">@color/wild_night_green_dark</item>
-        <item name="winterBpPremiumOutline">@color/wild_night_action</item>
+        <item name="winterBpPremiumOutline">@color/wild_night_gold</item>
         <item name="winterBpPremiumPlusButtonBg">@color/wild_night_action</item>
-        <item name="winterBpPremiumPlusButtonText">@color/wild_night_text_dark</item>
-        <item name="winterBpPremiumPlusHeading">@color/wild_night_action</item>
+        <item name="winterBpPremiumPlusButtonText">@color/wild_night_on_action</item>
+        <item name="winterBpPremiumPlusHeading">@color/wild_night_gold</item>
         <item name="winterBpPremiumStandardButtonBg">@color/wild_night_text</item>
         <item name="winterBpPremiumStandardButtonText">@color/wild_night_text_dark</item>
         <item name="winterBpPremiumStart">@color/wild_night_surface_alt</item>
-        <item name="winterBpPremiumTextAccent">@color/wild_night_action</item>
+        <item name="winterBpPremiumTextAccent">@color/wild_night_gold</item>
         <item name="winterBpPurchaseButtonBg">@color/wild_night_action</item>
-        <item name="winterBpPurchaseButtonText">@color/wild_night_text_dark</item>
-        <item name="winterBpPurchaseTitleAccentColor">@color/wild_night_action</item>
+        <item name="winterBpPurchaseButtonText">@color/wild_night_on_action</item>
+        <item name="winterBpPurchaseTitleAccentColor">@color/wild_night_gold</item>
         <item name="winterBpPurchaseTitlePrimaryColor">@color/wild_night_text</item>
         <item name="winterBpSelectedText">@color/wild_night_text_dark</item>
         <item name="winterBpTaskBorder">@color/wild_night_card_border</item>
-        <item name="winterBpTaskCategoryPremiumEnd">@color/wild_night_action</item>
-        <item name="winterBpTaskCategoryPremiumStart">@color/wild_night_action</item>
+        <item name="winterBpTaskCategoryPremiumEnd">@color/wild_night_action_end</item>
+        <item name="winterBpTaskCategoryPremiumStart">@color/wild_night_action_start</item>
         <item name="winterBpTaskCategorySelectedEnd">@color/wild_night_text</item>
         <item name="winterBpTaskCategorySelectedStart">@color/wild_night_text</item>
         <item name="winterBpTaskCategoryUnselectedBg">@color/wild_night_rating_chip</item>
-        <item name="winterBpTaskInfoAccent">@color/wild_night_action</item>
+        <item name="winterBpTaskInfoAccent">@color/wild_night_gold</item>
         <item name="winterBpTaskLockEnd">@color/wild_night_task_lock</item>
-        <item name="winterBpTaskLockIcon">@color/wild_night_action</item>
+        <item name="winterBpTaskLockIcon">@color/wild_night_accent</item>
         <item name="winterBpTaskLockStart">@color/wild_night_task_lock</item>
         <item name="winterBpTaskLockTextColors">#FFFFFFFF,#FFFFFF00</item>
         <item name="winterBpTaskPattern">@null</item>
-        <item name="winterBpTaskProgressDone">@color/wild_night_action</item>
+        <item name="winterBpTaskProgressDone">@color/wild_night_gold</item>
         <item name="winterBpTaskRemainingBg">@color/wild_night_task_deadline_bg</item>
         <item name="winterBpTaskSelectedBg">@color/wild_night_task_selected</item>
-        <item name="winterBpTaskSelectedBorder">@color/wild_night_action</item>
+        <item name="winterBpTaskSelectedBorder">@color/wild_night_label_premium_border</item>
         <item name="winterBpTaskSurfaceBg">@color/wild_night_task_card</item>
         <item name="winterBpTaskSurfaceText">@color/wild_night_text</item>
         <item name="winterBpTaskSurfaceTrack">@color/wild_night_text</item>
         <item name="winterBpTaskTextDisabled">@color/wild_night_nav_inactive</item>
         <item name="winterBpTaskTextMuted">@color/wild_night_text_muted</item>
         <item name="winterBpTaskTextSoft">@color/wild_night_level_package_description</item>
-        <item name="winterBpTaskTimerLabel">@color/wild_night_action</item>
+        <item name="winterBpTaskTimerLabel">@color/wild_night_accent</item>
         <item name="winterBpTaskTimerValue">@color/wild_night_text</item>
         <item name="winterBpTaskUnselectedBg">@color/wild_night_task_card</item>
         <item name="winterBpTextDark">@color/wild_night_text_dark</item>
@@ -8377,6 +8535,15 @@
     </style>
     <style name="TransparentBackgroundDialog" parent="@style/Theme.MaterialComponents.Dialog.Alert">
         <item name="android:backgroundTint">@color/ap_transparent</item>
+    </style>
+    <style name="TuningGradientText" parent="">
+        <item name="android:textStyle">italic</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">@font/gothampro_bold</item>
+    </style>
+    <style name="TuningGradientText.Black" parent="@style/TuningGradientText">
+        <item name="android:textStyle">italic|bold</item>
     </style>
     <style name="Widget.App.CardView" parent="@style/Widget.MaterialComponents.CardView">
         <item name="cardCornerRadius">8dp</item>

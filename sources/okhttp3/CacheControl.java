@@ -107,52 +107,52 @@ public final class CacheControl {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "noCache", imports = {}))
-    public final boolean m11715deprecated_noCache() {
+    public final boolean m11727deprecated_noCache() {
         return this.noCache;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "noStore", imports = {}))
-    public final boolean m11716deprecated_noStore() {
+    public final boolean m11728deprecated_noStore() {
         return this.noStore;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "maxAgeSeconds", imports = {}))
-    public final int m11711deprecated_maxAgeSeconds() {
+    public final int m11723deprecated_maxAgeSeconds() {
         return this.maxAgeSeconds;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "sMaxAgeSeconds", imports = {}))
-    public final int m11719deprecated_sMaxAgeSeconds() {
+    public final int m11731deprecated_sMaxAgeSeconds() {
         return this.sMaxAgeSeconds;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "mustRevalidate", imports = {}))
-    public final boolean m11714deprecated_mustRevalidate() {
+    public final boolean m11726deprecated_mustRevalidate() {
         return this.mustRevalidate;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "maxStaleSeconds", imports = {}))
-    public final int m11712deprecated_maxStaleSeconds() {
+    public final int m11724deprecated_maxStaleSeconds() {
         return this.maxStaleSeconds;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "minFreshSeconds", imports = {}))
-    public final int m11713deprecated_minFreshSeconds() {
+    public final int m11725deprecated_minFreshSeconds() {
         return this.minFreshSeconds;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "onlyIfCached", imports = {}))
-    public final boolean m11718deprecated_onlyIfCached() {
+    public final boolean m11730deprecated_onlyIfCached() {
         return this.onlyIfCached;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "noTransform", imports = {}))
-    public final boolean m11717deprecated_noTransform() {
+    public final boolean m11729deprecated_noTransform() {
         return this.noTransform;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "immutable", imports = {}))
-    public final boolean m11710deprecated_immutable() {
+    public final boolean m11722deprecated_immutable() {
         return this.immutable;
     }
 
@@ -255,30 +255,30 @@ public final class CacheControl {
             return _CacheControlCommonKt.commonImmutable(this);
         }
 
-        public final Builder m11720maxAgeLRDsOJo(long j) {
-            long m11366getInWholeSecondsimpl = Duration.m11366getInWholeSecondsimpl(j);
-            if (m11366getInWholeSecondsimpl < 0) {
-                throw new IllegalArgumentException(("maxAge < 0: " + m11366getInWholeSecondsimpl).toString());
+        public final Builder m11732maxAgeLRDsOJo(long j) {
+            long m11378getInWholeSecondsimpl = Duration.m11378getInWholeSecondsimpl(j);
+            if (m11378getInWholeSecondsimpl < 0) {
+                throw new IllegalArgumentException(("maxAge < 0: " + m11378getInWholeSecondsimpl).toString());
             }
-            this.maxAgeSeconds = _CacheControlCommonKt.commonClampToInt(m11366getInWholeSecondsimpl);
+            this.maxAgeSeconds = _CacheControlCommonKt.commonClampToInt(m11378getInWholeSecondsimpl);
             return this;
         }
 
-        public final Builder m11721maxStaleLRDsOJo(long j) {
-            long m11366getInWholeSecondsimpl = Duration.m11366getInWholeSecondsimpl(j);
-            if (m11366getInWholeSecondsimpl < 0) {
-                throw new IllegalArgumentException(("maxStale < 0: " + m11366getInWholeSecondsimpl).toString());
+        public final Builder m11733maxStaleLRDsOJo(long j) {
+            long m11378getInWholeSecondsimpl = Duration.m11378getInWholeSecondsimpl(j);
+            if (m11378getInWholeSecondsimpl < 0) {
+                throw new IllegalArgumentException(("maxStale < 0: " + m11378getInWholeSecondsimpl).toString());
             }
-            this.maxStaleSeconds = _CacheControlCommonKt.commonClampToInt(m11366getInWholeSecondsimpl);
+            this.maxStaleSeconds = _CacheControlCommonKt.commonClampToInt(m11378getInWholeSecondsimpl);
             return this;
         }
 
-        public final Builder m11722minFreshLRDsOJo(long j) {
-            long m11366getInWholeSecondsimpl = Duration.m11366getInWholeSecondsimpl(j);
-            if (m11366getInWholeSecondsimpl < 0) {
-                throw new IllegalArgumentException(("minFresh < 0: " + m11366getInWholeSecondsimpl).toString());
+        public final Builder m11734minFreshLRDsOJo(long j) {
+            long m11378getInWholeSecondsimpl = Duration.m11378getInWholeSecondsimpl(j);
+            if (m11378getInWholeSecondsimpl < 0) {
+                throw new IllegalArgumentException(("minFresh < 0: " + m11378getInWholeSecondsimpl).toString());
             }
-            this.minFreshSeconds = _CacheControlCommonKt.commonClampToInt(m11366getInWholeSecondsimpl);
+            this.minFreshSeconds = _CacheControlCommonKt.commonClampToInt(m11378getInWholeSecondsimpl);
             return this;
         }
 

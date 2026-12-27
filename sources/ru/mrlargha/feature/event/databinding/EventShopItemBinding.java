@@ -19,9 +19,11 @@ public final class EventShopItemBinding implements ViewBinding {
     public final ImageView ivName;
     public final TextView price;
     private final FrameLayout rootView;
+    public final TextView tvCurrency;
+    public final TextView tvLimit;
     public final TextView tvTitle;
 
-    private EventShopItemBinding(FrameLayout frameLayout, ImageView imageView, LinearLayout linearLayout, LinearLayout linearLayout2, TextView textView, ImageView imageView2, ImageView imageView3, TextView textView2, TextView textView3) {
+    private EventShopItemBinding(FrameLayout frameLayout, ImageView imageView, LinearLayout linearLayout, LinearLayout linearLayout2, TextView textView, ImageView imageView2, ImageView imageView3, TextView textView2, TextView textView3, TextView textView4, TextView textView5) {
         this.rootView = frameLayout;
         this.bg = imageView;
         this.btnSelect = linearLayout;
@@ -30,7 +32,9 @@ public final class EventShopItemBinding implements ViewBinding {
         this.ivCurrency = imageView2;
         this.ivName = imageView3;
         this.price = textView2;
-        this.tvTitle = textView3;
+        this.tvCurrency = textView3;
+        this.tvLimit = textView4;
+        this.tvTitle = textView5;
     }
 
     @Override
@@ -72,10 +76,18 @@ public final class EventShopItemBinding implements ViewBinding {
                                 i = R.id.price;
                                 TextView textView2 = (TextView) ViewBindings.findChildViewById(view, i);
                                 if (textView2 != null) {
-                                    i = R.id.tv_title;
+                                    i = R.id.tv_currency;
                                     TextView textView3 = (TextView) ViewBindings.findChildViewById(view, i);
                                     if (textView3 != null) {
-                                        return new EventShopItemBinding((FrameLayout) view, imageView, linearLayout, linearLayout2, textView, imageView2, imageView3, textView2, textView3);
+                                        i = R.id.tv_limit;
+                                        TextView textView4 = (TextView) ViewBindings.findChildViewById(view, i);
+                                        if (textView4 != null) {
+                                            i = R.id.tv_title;
+                                            TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
+                                            if (textView5 != null) {
+                                                return new EventShopItemBinding((FrameLayout) view, imageView, linearLayout, linearLayout2, textView, imageView2, imageView3, textView2, textView3, textView4, textView5);
+                                            }
+                                        }
                                     }
                                 }
                             }

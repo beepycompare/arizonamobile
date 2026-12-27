@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.ImageBitmap;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import coil3.util.UtilsKt;
-import com.google.firebase.analytics.FirebaseAnalytics;
+import com.arizonagames.feature.minigames.fishcutting.FishCuttingProtocol;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigInfo;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
@@ -656,31 +656,31 @@ public final class LauncherBackgroundWriter {
                     }
                     return "unknown(" + i + ")";
                 }
-                return "failure";
+                return FishCuttingProtocol.RESULT_FAILURE;
             }
             return "no_fetch_yet";
         }
-        return FirebaseAnalytics.Param.SUCCESS;
+        return "success";
     }
 
     private final String calculateFileHashOrEmpty(File file) {
-        Object m9975constructorimpl;
+        Object m9987constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             LauncherBackgroundWriter launcherBackgroundWriter = this;
-            m9975constructorimpl = Result.m9975constructorimpl(calculateFileHash(file));
+            m9987constructorimpl = Result.m9987constructorimpl(calculateFileHash(file));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
+            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
-        if (m9978exceptionOrNullimpl != null) {
-            Log.e(TAG, "calculateFileHashOrEmpty: failed for " + file.getAbsolutePath(), m9978exceptionOrNullimpl);
+        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
+        if (m9990exceptionOrNullimpl != null) {
+            Log.e(TAG, "calculateFileHashOrEmpty: failed for " + file.getAbsolutePath(), m9990exceptionOrNullimpl);
         }
-        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
-            m9975constructorimpl = "";
+        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
+            m9987constructorimpl = "";
         }
-        return (String) m9975constructorimpl;
+        return (String) m9987constructorimpl;
     }
 
     private final String calculateFileHash(File file) {

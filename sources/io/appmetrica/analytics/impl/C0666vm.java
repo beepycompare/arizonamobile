@@ -5,15 +5,15 @@ import io.appmetrica.analytics.StartupParamsItemStatus;
 import io.appmetrica.analytics.coreapi.internal.identifiers.IdentifierStatus;
 import io.appmetrica.analytics.internal.IdentifiersResult;
 public final class C0666vm {
-    public final C0718xm f1256a = new C0718xm();
+    public final C0718xm f1259a = new C0718xm();
 
     public final StartupParamsItem a(IdentifiersResult identifiersResult) {
         StartupParamsItemStatus startupParamsItemStatus;
         String str = identifiersResult.id;
-        C0718xm c0718xm = this.f1256a;
+        C0718xm c0718xm = this.f1259a;
         IdentifierStatus identifierStatus = identifiersResult.status;
         c0718xm.getClass();
-        int i = AbstractC0692wm.f1275a[identifierStatus.ordinal()];
+        int i = AbstractC0692wm.f1278a[identifierStatus.ordinal()];
         if (i == 1) {
             startupParamsItemStatus = StartupParamsItemStatus.OK;
         } else if (i == 2) {

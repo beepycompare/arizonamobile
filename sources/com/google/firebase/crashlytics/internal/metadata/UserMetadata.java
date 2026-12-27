@@ -58,13 +58,13 @@ public class UserMetadata {
             this.crashlyticsWorkers.diskWrite.submit(new Runnable() {
                 @Override
                 public final void run() {
-                    UserMetadata.this.m9766xeeb41fb7(str, keys, rolloutAssignmentList);
+                    UserMetadata.this.m9775xeeb41fb7(str, keys, rolloutAssignmentList);
                 }
             });
         }
     }
 
-    void m9766xeeb41fb7(String str, Map map, List list) {
+    void m9775xeeb41fb7(String str, Map map, List list) {
         if (getUserId() != null) {
             this.metaDataStore.writeUserData(str, getUserId());
         }
@@ -150,7 +150,7 @@ public class UserMetadata {
                 this.crashlyticsWorkers.diskWrite.submit(new Runnable() {
                     @Override
                     public final void run() {
-                        UserMetadata.this.m9767x8982b7e8(rolloutAssignmentList);
+                        UserMetadata.this.m9776x8982b7e8(rolloutAssignmentList);
                     }
                 });
                 return true;
@@ -159,7 +159,7 @@ public class UserMetadata {
         }
     }
 
-    void m9767x8982b7e8(List list) {
+    void m9776x8982b7e8(List list) {
         this.metaDataStore.writeRolloutState(this.sessionIdentifier, list);
     }
 
@@ -220,7 +220,7 @@ public class UserMetadata {
             Runnable runnable = new Runnable() {
                 @Override
                 public final void run() {
-                    UserMetadata.SerializeableKeysMap.this.m9768xb9b680d3();
+                    UserMetadata.SerializeableKeysMap.this.m9777xb9b680d3();
                 }
             };
             if (MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.queuedSerializer, null, runnable)) {
@@ -228,7 +228,7 @@ public class UserMetadata {
             }
         }
 
-        void m9768xb9b680d3() {
+        void m9777xb9b680d3() {
             this.queuedSerializer.set(null);
             serializeIfMarked();
         }

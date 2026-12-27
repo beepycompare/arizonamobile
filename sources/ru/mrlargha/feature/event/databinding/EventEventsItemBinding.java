@@ -18,6 +18,7 @@ public final class EventEventsItemBinding implements ViewBinding {
     public final EventPriseItemEventBinding item2;
     public final EventPriseItemEventBinding item3;
     public final ImageView ivEventBg;
+    public final ImageView ivEventRemote;
     public final LinearLayout playersContainer;
     private final CardView rootView;
     public final TextView tvAttemptsAvailable;
@@ -26,7 +27,7 @@ public final class EventEventsItemBinding implements ViewBinding {
     public final TextView tvEventName;
     public final TextView tvParticipants;
 
-    private EventEventsItemBinding(CardView cardView, LinearLayout linearLayout, TextView textView, LinearLayout linearLayout2, EventPriseItemEventBinding eventPriseItemEventBinding, EventPriseItemEventBinding eventPriseItemEventBinding2, EventPriseItemEventBinding eventPriseItemEventBinding3, ImageView imageView, LinearLayout linearLayout3, TextView textView2, TextView textView3, TextView textView4, TextView textView5, TextView textView6) {
+    private EventEventsItemBinding(CardView cardView, LinearLayout linearLayout, TextView textView, LinearLayout linearLayout2, EventPriseItemEventBinding eventPriseItemEventBinding, EventPriseItemEventBinding eventPriseItemEventBinding2, EventPriseItemEventBinding eventPriseItemEventBinding3, ImageView imageView, ImageView imageView2, LinearLayout linearLayout3, TextView textView2, TextView textView3, TextView textView4, TextView textView5, TextView textView6) {
         this.rootView = cardView;
         this.attempsContainer = linearLayout;
         this.btnJoin = textView;
@@ -35,6 +36,7 @@ public final class EventEventsItemBinding implements ViewBinding {
         this.item2 = eventPriseItemEventBinding2;
         this.item3 = eventPriseItemEventBinding3;
         this.ivEventBg = imageView;
+        this.ivEventRemote = imageView2;
         this.playersContainer = linearLayout3;
         this.tvAttemptsAvailable = textView2;
         this.tvErrorText = textView3;
@@ -83,25 +85,29 @@ public final class EventEventsItemBinding implements ViewBinding {
                             i = R.id.iv_event_bg;
                             ImageView imageView = (ImageView) ViewBindings.findChildViewById(view, i);
                             if (imageView != null) {
-                                i = R.id.players_container;
-                                LinearLayout linearLayout3 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                if (linearLayout3 != null) {
-                                    i = R.id.tv_attempts_available;
-                                    TextView textView2 = (TextView) ViewBindings.findChildViewById(view, i);
-                                    if (textView2 != null) {
-                                        i = R.id.tv_error_text;
-                                        TextView textView3 = (TextView) ViewBindings.findChildViewById(view, i);
-                                        if (textView3 != null) {
-                                            i = R.id.tv_event_description;
-                                            TextView textView4 = (TextView) ViewBindings.findChildViewById(view, i);
-                                            if (textView4 != null) {
-                                                i = R.id.tv_event_name;
-                                                TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                if (textView5 != null) {
-                                                    i = R.id.tv_participants;
-                                                    TextView textView6 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                    if (textView6 != null) {
-                                                        return new EventEventsItemBinding((CardView) view, linearLayout, textView, linearLayout2, bind, bind2, bind3, imageView, linearLayout3, textView2, textView3, textView4, textView5, textView6);
+                                i = R.id.iv_event_remote;
+                                ImageView imageView2 = (ImageView) ViewBindings.findChildViewById(view, i);
+                                if (imageView2 != null) {
+                                    i = R.id.players_container;
+                                    LinearLayout linearLayout3 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                    if (linearLayout3 != null) {
+                                        i = R.id.tv_attempts_available;
+                                        TextView textView2 = (TextView) ViewBindings.findChildViewById(view, i);
+                                        if (textView2 != null) {
+                                            i = R.id.tv_error_text;
+                                            TextView textView3 = (TextView) ViewBindings.findChildViewById(view, i);
+                                            if (textView3 != null) {
+                                                i = R.id.tv_event_description;
+                                                TextView textView4 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                if (textView4 != null) {
+                                                    i = R.id.tv_event_name;
+                                                    TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                    if (textView5 != null) {
+                                                        i = R.id.tv_participants;
+                                                        TextView textView6 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                        if (textView6 != null) {
+                                                            return new EventEventsItemBinding((CardView) view, linearLayout, textView, linearLayout2, bind, bind2, bind3, imageView, imageView2, linearLayout3, textView2, textView3, textView4, textView5, textView6);
+                                                        }
                                                     }
                                                 }
                                             }

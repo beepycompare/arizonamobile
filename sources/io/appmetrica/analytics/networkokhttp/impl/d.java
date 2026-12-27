@@ -12,7 +12,7 @@ import okhttp3.Handshake;
 import okhttp3.Protocol;
 import okhttp3.Request;
 public final class d extends EventListener {
-    public final TimeProvider f1385a;
+    public final TimeProvider f1388a;
     public long b;
     public long c;
     public long d;
@@ -26,7 +26,7 @@ public final class d extends EventListener {
     public boolean l;
 
     public d(TimeProvider timeProvider) {
-        this.f1385a = timeProvider;
+        this.f1388a = timeProvider;
     }
 
     public static Long a(long j, long j2) {
@@ -38,7 +38,7 @@ public final class d extends EventListener {
 
     @Override
     public final void callFailed(Call call, IOException iOException) {
-        long currentTimeMillis = this.f1385a.currentTimeMillis();
+        long currentTimeMillis = this.f1388a.currentTimeMillis();
         if (this.b > 0 && this.c == 0) {
             this.c = currentTimeMillis;
         }
@@ -56,12 +56,12 @@ public final class d extends EventListener {
 
     @Override
     public final void connectEnd(Call call, InetSocketAddress inetSocketAddress, Proxy proxy, Protocol protocol) {
-        this.e = this.f1385a.currentTimeMillis();
+        this.e = this.f1388a.currentTimeMillis();
     }
 
     @Override
     public final void connectStart(Call call, InetSocketAddress inetSocketAddress, Proxy proxy) {
-        this.d = this.f1385a.currentTimeMillis();
+        this.d = this.f1388a.currentTimeMillis();
     }
 
     @Override
@@ -72,36 +72,36 @@ public final class d extends EventListener {
 
     @Override
     public final void dnsEnd(Call call, String str, List list) {
-        this.c = this.f1385a.currentTimeMillis();
+        this.c = this.f1388a.currentTimeMillis();
     }
 
     @Override
     public final void dnsStart(Call call, String str) {
-        this.b = this.f1385a.currentTimeMillis();
+        this.b = this.f1388a.currentTimeMillis();
     }
 
     @Override
     public final void requestHeadersEnd(Call call, Request request) {
-        this.h = this.f1385a.currentTimeMillis();
+        this.h = this.f1388a.currentTimeMillis();
     }
 
     @Override
     public final void responseBodyEnd(Call call, long j) {
-        this.j = this.f1385a.currentTimeMillis();
+        this.j = this.f1388a.currentTimeMillis();
     }
 
     @Override
     public final void responseHeadersStart(Call call) {
-        this.i = this.f1385a.currentTimeMillis();
+        this.i = this.f1388a.currentTimeMillis();
     }
 
     @Override
     public final void secureConnectEnd(Call call, Handshake handshake) {
-        this.g = this.f1385a.currentTimeMillis();
+        this.g = this.f1388a.currentTimeMillis();
     }
 
     @Override
     public final void secureConnectStart(Call call) {
-        this.f = this.f1385a.currentTimeMillis();
+        this.f = this.f1388a.currentTimeMillis();
     }
 }

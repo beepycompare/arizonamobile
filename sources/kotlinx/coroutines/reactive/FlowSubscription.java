@@ -248,7 +248,7 @@ public final class FlowSubscription<T> extends AbstractCoroutine<Unit> implement
                 continuation = (Continuation) producer$volatile$FU.getAndSet(flowSubscription, null);
             } while (continuation == null);
             Result.Companion companion = Result.Companion;
-            continuation.resumeWith(Result.m9975constructorimpl(Unit.INSTANCE));
+            continuation.resumeWith(Result.m9987constructorimpl(Unit.INSTANCE));
         }
     }
 }

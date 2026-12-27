@@ -2,6 +2,7 @@ package kotlinx.metadata.internal.metadata;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.media3.extractor.ts.TsExtractor;
+import com.arizonagames.feature.arizona.santachase.SantaChaseIntroScreen;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.io.IOException;
 import java.io.InputStream;
@@ -7317,7 +7318,7 @@ public final class ProtoBuf {
                                     continue;
                                     z = z4;
                                     break;
-                                case 242:
+                                case SantaChaseIntroScreen.SHADE_BOTTOM_ALPHA:
                                     GeneratedMessageLite.Builder builder2 = (this.bitField0_ & 64) == 64 ? this.typeTable_.toBuilder() : null;
                                     TypeTable typeTable = (TypeTable) codedInputStream.readMessage(TypeTable.PARSER, extensionRegistryLite);
                                     this.typeTable_ = typeTable;
@@ -12334,7 +12335,7 @@ public final class ProtoBuf {
                                     }
                                     codedInputStream.popLimit(pushLimit);
                                     continue;
-                                case 242:
+                                case SantaChaseIntroScreen.SHADE_BOTTOM_ALPHA:
                                     TypeTable.Builder builder3 = (this.bitField0_ & 128) == 128 ? this.typeTable_.toBuilder() : null;
                                     TypeTable typeTable = (TypeTable) codedInputStream.readMessage(TypeTable.PARSER, extensionRegistryLite);
                                     this.typeTable_ = typeTable;

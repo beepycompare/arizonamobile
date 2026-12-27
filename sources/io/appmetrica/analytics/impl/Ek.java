@@ -21,7 +21,7 @@ import io.appmetrica.analytics.modulesapi.internal.service.ServiceNetworkContext
 import io.appmetrica.analytics.modulesapi.internal.service.ServiceStorageProvider;
 import io.appmetrica.analytics.modulesapi.internal.service.ServiceWakeLock;
 public final class Ek implements ServiceContext {
-    public final ModuleServiceLifecycleController f535a;
+    public final ModuleServiceLifecycleController f538a;
     public final C0606te b = new C0606te(getContext());
     public final C0761zd c = new C0761zd();
     public final C0225el d = new C0225el(getContext(), new C0200dl(new Z1()));
@@ -30,7 +30,7 @@ public final class Ek implements ServiceContext {
     public final H6 g = new H6();
 
     public Ek(ModuleServiceLifecycleController moduleServiceLifecycleController) {
-        this.f535a = moduleServiceLifecycleController;
+        this.f538a = moduleServiceLifecycleController;
     }
 
     public final C0606te a() {
@@ -73,7 +73,7 @@ public final class Ek implements ServiceContext {
             synchronized (na) {
                 c0207e3 = na.e;
                 if (c0207e3 == null) {
-                    c0207e3 = new C0207e3(na.d.a(), na.l().f1016a);
+                    c0207e3 = new C0207e3(na.d.a(), na.l().f1019a);
                     na.e = c0207e3;
                 }
             }
@@ -84,7 +84,7 @@ public final class Ek implements ServiceContext {
 
     @Override
     public final Context getContext() {
-        return Na.I.f685a;
+        return Na.I.f688a;
     }
 
     @Override
@@ -114,7 +114,7 @@ public final class Ek implements ServiceContext {
 
     @Override
     public final ModuleServiceLifecycleController getModuleServiceLifecycleController() {
-        return this.f535a;
+        return this.f538a;
     }
 
     @Override

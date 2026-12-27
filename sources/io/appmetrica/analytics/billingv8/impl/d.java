@@ -3,17 +3,17 @@ package io.appmetrica.analytics.billingv8.impl;
 import com.android.billingclient.api.BillingClient;
 import java.util.LinkedHashSet;
 public final class d {
-    public final BillingClient f310a;
+    public final BillingClient f313a;
     public final LinkedHashSet b = new LinkedHashSet();
 
     public d(BillingClient billingClient) {
-        this.f310a = billingClient;
+        this.f313a = billingClient;
     }
 
     public final void a(Object obj) {
         this.b.remove(obj);
         if (this.b.size() == 0) {
-            this.f310a.endConnection();
+            this.f313a.endConnection();
         }
     }
 }

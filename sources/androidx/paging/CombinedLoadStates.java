@@ -39,33 +39,33 @@ public final class CombinedLoadStates {
             boolean r2 = r5.isIdle()
             r3 = 1
             r4 = 0
-            if (r2 == 0) goto L38
-            if (r6 == 0) goto L33
+            if (r2 == 0) goto L36
+            if (r6 == 0) goto L31
             boolean r2 = r6.isIdle()
-            goto L34
-        L33:
+            goto L32
+        L31:
             r2 = r3
-        L34:
-            if (r2 == 0) goto L38
+        L32:
+            if (r2 == 0) goto L36
             r2 = r3
-            goto L39
-        L38:
+            goto L37
+        L36:
             r2 = r4
-        L39:
+        L37:
             r1.isIdle = r2
             boolean r2 = r5.hasError()
-            if (r2 != 0) goto L4d
-            if (r6 == 0) goto L48
+            if (r2 != 0) goto L4b
+            if (r6 == 0) goto L46
             boolean r2 = r6.hasError()
-            goto L49
-        L48:
+            goto L47
+        L46:
             r2 = r4
-        L49:
-            if (r2 == 0) goto L4c
-            goto L4d
-        L4c:
+        L47:
+            if (r2 == 0) goto L4a
+            goto L4b
+        L4a:
             r3 = r4
-        L4d:
+        L4b:
             r1.hasError = r3
             return
         */

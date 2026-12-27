@@ -67,7 +67,7 @@ class TimePickerView extends ConstraintLayout implements TimePickerControls {
         materialButtonToggleGroup.addOnButtonCheckedListener(new MaterialButtonToggleGroup.OnButtonCheckedListener() {
             @Override
             public final void onButtonChecked(MaterialButtonToggleGroup materialButtonToggleGroup2, int i2, boolean z) {
-                TimePickerView.this.m9705x9f44237d(materialButtonToggleGroup2, i2, z);
+                TimePickerView.this.m9714x9f44237d(materialButtonToggleGroup2, i2, z);
             }
         });
         this.minuteView = (Chip) findViewById(R.id.material_minute_tv);
@@ -76,20 +76,20 @@ class TimePickerView extends ConstraintLayout implements TimePickerControls {
         clockFaceView.setOnEnterKeyPressedListener(new ClockFaceView.OnEnterKeyPressedListener() {
             @Override
             public final void onEnterKeyPressed() {
-                TimePickerView.this.m9706xc89878be();
+                TimePickerView.this.m9715xc89878be();
             }
         });
         setupDoubleTap();
         setUpDisplay();
     }
 
-    void m9705x9f44237d(MaterialButtonToggleGroup materialButtonToggleGroup, int i, boolean z) {
+    void m9714x9f44237d(MaterialButtonToggleGroup materialButtonToggleGroup, int i, boolean z) {
         if (z && this.onPeriodChangeListener != null) {
             this.onPeriodChangeListener.onPeriodChange(i == R.id.material_clock_period_pm_button ? 1 : 0);
         }
     }
 
-    void m9706xc89878be() {
+    void m9715xc89878be() {
         OnSelectionChange onSelectionChange;
         if (!this.hourView.isChecked() || (onSelectionChange = this.onSelectionChangeListener) == null) {
             return;

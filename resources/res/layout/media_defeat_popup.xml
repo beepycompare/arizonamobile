@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="#a6010403" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="center" android:layout_width="@dimen/_200sdp" android:layout_height="wrap_content" app:backgroundMainColor="#f21a1c1f" app:backgroundSecondColor="#f22a2d31" app:borderMainColor="#1affffff" app:borderWidth="@dimen/_0_28sdp" app:corners="@dimen/_4sdp" app:gradientAngle="0">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:padding="@dimen/_10sdp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/defeatEditionIcon" android:layout_width="@dimen/_22sdp" android:layout_height="@dimen/_22sdp" android:scaleType="fitCenter" android:alpha="0.8"/>
+            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/media_text_secondary" android:gravity="center" android:id="@+id/defeatText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_7sdp" android:lineSpacingExtra="@dimen/_1sdp" android:fontFamily="@font/heading_now_64_regular"/>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/defeatClose" android:layout_width="@dimen/_80sdp" android:layout_height="@dimen/_18sdp" android:layout_marginTop="@dimen/_10sdp" app:backgroundMainColor="#33ffffff" app:corners="@dimen/_3sdp">
+                <TextView android:textSize="@dimen/_6sdp" android:textColor="@android:color/white" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/media_close" android:fontFamily="@font/heading_now_65_medium"/>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

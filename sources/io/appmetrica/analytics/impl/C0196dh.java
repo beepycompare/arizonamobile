@@ -8,7 +8,7 @@ public final class C0196dh extends Ra {
 
     @Override
     public final void a(List<AbstractC0299hh> list) {
-        list.add(this.f747a.l);
-        list.add(this.f747a.b);
+        list.add(this.f750a.l);
+        list.add(this.f750a.b);
     }
 }

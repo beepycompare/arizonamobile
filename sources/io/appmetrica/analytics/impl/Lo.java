@@ -9,7 +9,7 @@ import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 public final class Lo extends MessageNano {
     public static volatile Lo[] b;
-    public Io[] f657a;
+    public Io[] f660a;
 
     public Lo() {
         a();
@@ -27,7 +27,7 @@ public final class Lo extends MessageNano {
     }
 
     public final Lo a() {
-        this.f657a = Io.b();
+        this.f660a = Io.b();
         this.cachedSize = -1;
         return this;
     }
@@ -35,11 +35,11 @@ public final class Lo extends MessageNano {
     @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        Io[] ioArr = this.f657a;
+        Io[] ioArr = this.f660a;
         if (ioArr != null && ioArr.length > 0) {
             int i = 0;
             while (true) {
-                Io[] ioArr2 = this.f657a;
+                Io[] ioArr2 = this.f660a;
                 if (i >= ioArr2.length) {
                     break;
                 }
@@ -55,11 +55,11 @@ public final class Lo extends MessageNano {
 
     @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        Io[] ioArr = this.f657a;
+        Io[] ioArr = this.f660a;
         if (ioArr != null && ioArr.length > 0) {
             int i = 0;
             while (true) {
-                Io[] ioArr2 = this.f657a;
+                Io[] ioArr2 = this.f660a;
                 if (i >= ioArr2.length) {
                     break;
                 }
@@ -85,7 +85,7 @@ public final class Lo extends MessageNano {
                 }
             } else {
                 int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 10);
-                Io[] ioArr = this.f657a;
+                Io[] ioArr = this.f660a;
                 int length = ioArr == null ? 0 : ioArr.length;
                 int i = repeatedFieldArrayLength + length;
                 Io[] ioArr2 = new Io[i];
@@ -102,7 +102,7 @@ public final class Lo extends MessageNano {
                 Io io3 = new Io();
                 ioArr2[length] = io3;
                 codedInputByteBufferNano.readMessage(io3);
-                this.f657a = ioArr2;
+                this.f660a = ioArr2;
             }
         }
         return this;

@@ -2,7 +2,7 @@ package io.appmetrica.analytics.impl;
 
 import kotlin.enums.EnumEntriesKt;
 public final class M {
-    public static final M f658a;
+    public static final M f661a;
     public static final M b;
     public static final M c;
     public static final M d;
@@ -10,7 +10,7 @@ public final class M {
 
     static {
         M m = new M("ALLOWED", 0);
-        f658a = m;
+        f661a = m;
         M m2 = new M("FORBIDDEN_BY_CLIENT_CONFIG", 1);
         b = m2;
         M m3 = new M("FORBIDDEN_BY_REMOTE_CONFIG", 2);

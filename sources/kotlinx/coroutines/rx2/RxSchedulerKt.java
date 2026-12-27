@@ -31,7 +31,7 @@ public final class RxSchedulerKt {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Since 1.4.2, binary compatibility with earlier versions")
-    public static final SchedulerCoroutineDispatcher m11587asCoroutineDispatcher(Scheduler scheduler) {
+    public static final SchedulerCoroutineDispatcher m11599asCoroutineDispatcher(Scheduler scheduler) {
         return new SchedulerCoroutineDispatcher(scheduler);
     }
 

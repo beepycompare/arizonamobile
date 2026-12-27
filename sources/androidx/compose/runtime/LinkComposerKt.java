@@ -73,7 +73,7 @@ public final class LinkComposerKt {
 
     public static final long toInsertAddress(long j) {
         int context = GroupHandleKt.getContext(j);
-        return (UInt.m10076constructorimpl((-10) - GroupHandleKt.getGroup(j)) & 4294967295L) | (context << 32);
+        return (UInt.m10088constructorimpl((-10) - GroupHandleKt.getGroup(j)) & 4294967295L) | (context << 32);
     }
 
     private static final long toGroupHandle(long j) {
@@ -255,7 +255,7 @@ public final class LinkComposerKt {
     }
 
     private static final long toGroupHandle(int i) {
-        return UInt.m10076constructorimpl(i) & 4294967295L;
+        return UInt.m10088constructorimpl(i) & 4294967295L;
     }
 
     public static final Integer findSubcompositionContextGroup(SlotTable slotTable, CompositionContext compositionContext) {

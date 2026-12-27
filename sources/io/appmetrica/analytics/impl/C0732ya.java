@@ -9,7 +9,7 @@ import kotlin.Unit;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class C0732ya implements ep {
     public static final C0706xa h = new C0706xa();
-    public final Context f1296a;
+    public final Context f1299a;
     public final String b;
     public final IHandlerExecutor c;
     public final long d;
@@ -18,7 +18,7 @@ public final class C0732ya implements ep {
     public volatile boolean g;
 
     public C0732ya(Context context, String str, IHandlerExecutor iHandlerExecutor, long j) {
-        this.f1296a = context;
+        this.f1299a = context;
         this.b = str;
         this.c = iHandlerExecutor;
         this.d = j;
@@ -60,7 +60,7 @@ public final class C0732ya implements ep {
             if (bufferedFileWriter2 != null) {
                 return bufferedFileWriter2;
             }
-            File fileFromSdkStorage = FileUtils.getFileFromSdkStorage(this.f1296a, this.b);
+            File fileFromSdkStorage = FileUtils.getFileFromSdkStorage(this.f1299a, this.b);
             if (fileFromSdkStorage == null) {
                 return null;
             }
@@ -80,8 +80,8 @@ public final class C0732ya implements ep {
                 return;
             }
             try {
-                File fileFromSdkStorage = FileUtils.getFileFromSdkStorage(this.f1296a, this.b);
-                if (fileFromSdkStorage != null && !fileFromSdkStorage.exists() && (fileFromAppStorage = FileUtils.getFileFromAppStorage(this.f1296a, this.b)) != null) {
+                File fileFromSdkStorage = FileUtils.getFileFromSdkStorage(this.f1299a, this.b);
+                if (fileFromSdkStorage != null && !fileFromSdkStorage.exists() && (fileFromAppStorage = FileUtils.getFileFromAppStorage(this.f1299a, this.b)) != null) {
                     FileUtils.copyToNullable(fileFromAppStorage, fileFromSdkStorage);
                 }
             } catch (Throwable unused) {
