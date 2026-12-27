@@ -5,6 +5,9 @@ on:
   # schedule:
   #   - cron: '0 * * * *'
 
+permissions:
+  contents: write
+
 jobs:
   decompile:
     runs-on: ubuntu-latest
@@ -28,7 +31,7 @@ jobs:
         run: |
           LAST_VERSION=$(cat last_version.txt)
           if [ "$LAST_VERSION" = "${{ steps.version.outputs.version }}" ]; then
-            echo "Already decompiled this version."
+            echo "Already decompiled this version, skipping."
             echo "skip=true" >> $GITHUB_OUTPUT
           else
             echo "skip=false" >> $GITHUB_OUTPUT
@@ -48,14 +51,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y openjdk-17-jre-headless wget unzip
-          wget https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip
-          unzip -o jadx-1.5.7.zip
+          wget https://github.com/skylot/jadx/releases/download/v1.4.7/jadx-1.4.7.zip
+          unzip -o jadx-1.4.7.zip
 
       - name: Decompile APK
         if: steps.check_version.outputs.skip == 'false'
         run: |
           rm -rf sources resources jadx_out
-          ./bin/jadx \
+          timeout --kill-after=1m 30m ./bin/jadx \
             --respect-bytecode-access-modifiers \
             --comments-level warn \
             -d jadx_out app.apk
@@ -78,4 +81,5 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Decompiled APK version ${{ steps.version.outputs.version_name }}
+          commit_author: "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
           file_pattern: 'sources/* resources/* last_version.txt'
